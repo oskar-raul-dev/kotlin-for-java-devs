@@ -706,7 +706,7 @@ salida de `javap` guardada en la prueba que muestra los métodos `static` y las 
 
 **Objetivo:** reemplazar decoradores, holders perezosos y listeners escritos a mano por delegación de clase y de
 propiedades, y escribir delegados propios (`getValue`/`setValue`, `provideDelegate`).
-**Sección:** `01-language` · **Build:** nivel 1 · **Caso:** Banco · **Estado:** nueva
+**Sección:** `01-language` · **Build:** nivel 1 · **Caso:** Banco · **Estado:** existe (B4, tanda 2)
 
 | Java | Kotlin | Nota |
 |---|---|---|
@@ -744,7 +744,7 @@ queda en orden.
 
 **Objetivo:** diseñar DSLs type-safe con lambdas con receptor, evitar que se mezclen los receptores de bloques
 anidados y saber cuándo un DSL ayuda y cuándo estorba.
-**Sección:** `01-language` · **Build:** nivel 1 · **Caso:** Ambos · **Estado:** nueva
+**Sección:** `01-language` · **Build:** nivel 1 · **Caso:** Ambos · **Estado:** existe (B4, tanda 2)
 
 | Java | Kotlin | Nota |
 |---|---|---|

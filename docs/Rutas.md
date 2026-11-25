@@ -35,15 +35,15 @@ Las lecciones de un paso se hacen en el orden en que aparecen. En `jdbc`, los ej
 | Ruta | Para quién | Secciones | Hoy |
 |---|---|---|---|
 | [1 · Corta](#1--corta-crash) | Quien necesita leer y escribir Kotlin ya | `tutorials`, `01-language` | ✅ completa |
-| [2 · Lenguaje completo](#2--lenguaje-completo) | La base de todas las demás | `tutorials`, `01-language` | 🟡 12 de 16 lecciones |
+| [2 · Lenguaje completo](#2--lenguaje-completo) | La base de todas las demás | `tutorials`, `01-language` | 🟡 14 de 16 lecciones |
 | [3 · Backend sin Spring Boot](#3--backend-sin-spring-boot-ktor) | Servicios con Ktor y librerías sueltas | `01`, `02`, `04`, `05`, `10`, `07`, `08` | 🟡 lenguaje, JDBC y corrutinas |
 | [4 · Spring reactivo](#4--spring-reactivo) | WebFlux con corrutinas y R2DBC | `01`, `02`, `03`, `04`, `05`, `09`, `13` | 🟡 lenguaje, JDBC, corrutinas y reactivo |
 | [5 · Spring MVC clásico](#5--spring-mvc-clásico) | Spring Boot bloqueante con JPA | `01`, `04`, `05`, `09`, `13` | 🟡 lenguaje, JDBC y JPA |
 | [6 · Móvil](#6--móvil-android-y-multiplataforma) | Android y Kotlin Multiplatform | `01`, `02`, `04`, `05`, `11`, `12` | 🟡 lenguaje y corrutinas |
 | [7 · Concurrencia a fondo](#7--concurrencia-a-fondo) | Corrutinas, `Flow`, reactivo y el JMM | `01`, `02`, `03`, `06` | 🟡 lenguaje, corrutinas y reactivo |
 | [8 · Mantener código legacy](#8--mantener-código-legacy) | Proyectos en Kotlin 1.4 a 1.9 o con Java mezclado | `01`, `06`, `20`–`22` | 🟡 lenguaje y track 19 (humo) |
-| [9 · Entrevista](#9--entrevista) | Preparar una entrevista de Kotlin | `01`, `02`, `04`, `07`, `25` | 🟡 los 🎤 de 28 lecciones |
-| [10 · Completa](#10--completa-full) | Todo el curso | Todas | 🟡 B2 y B3 de B10, B4 en curso (tanda 1 de 3) |
+| [9 · Entrevista](#9--entrevista) | Preparar una entrevista de Kotlin | `01`, `02`, `04`, `07`, `25` | 🟡 los 🎤 de 30 lecciones |
+| [10 · Completa](#10--completa-full) | Todo el curso | Todas | 🟡 B2 y B3 de B10, B4 en curso (tanda 2 de 3) |
 
 Las rutas 3 a 6 comparten el [bloque común](#bloque-común-de-lenguaje); la 2 lo contiene entero.
 
@@ -76,7 +76,7 @@ El lenguaje y su stdlib a fondo; es la base de todas las demás rutas.
 | 3 | `oop`, `collections`, `functional` | Núcleo + ⚡ |
 | 4 | `io`, `json`, `datetime`, `exceptions` | Núcleo + ⚡ |
 | 5 | `generics`, `inline`; `interop` **(B4)** | Núcleo + ⚡ |
-| 6 | `delegation`, `dsl`, `kotlin2` **(B4)** | Núcleo + ⚡ |
+| 6 | `delegation`, `dsl`; `kotlin2` **(B4)** | Núcleo + ⚡ |
 
 **Al terminar:** puedes escribir una librería en Kotlin y llamarla desde Java. **Sigue con:** la ruta de tu
 objetivo (3 a 9).
@@ -146,7 +146,7 @@ Android con Compose y una capa compartida con Kotlin Multiplatform.
 
 | Paso | Qué | Medida |
 |---|---|---|
-| 1 | [Bloque común](#bloque-común-de-lenguaje), más `json`, `datetime`, `delegation` y `dsl` **(B4)** | Núcleo |
+| 1 | [Bloque común](#bloque-común-de-lenguaje), más `json`, `datetime`, `delegation` y `dsl` | Núcleo |
 | 2 | `02 · fundamentals`, `cancellation`, `dispatchers`, `flow`, `hotflows`, `testing` | Núcleo |
 | 3 | `04 · sqldelight` **(B8)** | Núcleo |
 | 4 | `05 · kotest` y `mockk` **(B8)** | 🟢 y 🎤 |
@@ -192,7 +192,7 @@ Las preguntas típicas, los algoritmos de pizarra y la revisión de PRs.
 | Paso | Qué | Medida |
 |---|---|---|
 | 1 | [Ruta 1](#1--corta-crash) | 🎯 |
-| 2 | Los 🎤 de las 28 lecciones con código (cada `Exercises.md` los lista al inicio) | 🎤 (168) |
+| 2 | Los 🎤 de las 30 lecciones con código (cada `Exercises.md` los lista al inicio) | 🎤 (180) |
 | 3 | `control`: los algoritmos de pizarra (búsqueda binaria, ventana deslizante, Kadane, comprar y vender) | 🟡 y 🟠 |
 | 4 | `02 · fundamentals`, `cancellation`, `sync` | 🎤 |
 | 5 | `07 · idioms` y `gof` **(B9)** | 🎤 |

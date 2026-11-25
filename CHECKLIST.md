@@ -67,7 +67,7 @@ legacy, web y móvil) y deja lo transversal al final; las decisiones, en [`docs/
 | B1 · Tutoriales | 5 tutoriales numerados, 72 ejercicios, 136 comprobaciones | — | — | — | ✅ |
 | B2 · Ejercicios a la escala nueva | Las 12 lecciones con código: de 25 a 40 ejercicios, 🎤 marcados y su ⚡ ([detalle](#b2-en-detalle)) | 12 (rehacer ejercicios) | B0, B0′ | Ninguna | ✅ |
 | **B3 · Corrutinas y reactivo** | `02-coroutines` y `03-reactive`, con su build (y en el `includeBuild` del composite) | 14 | B0 | kotlinx-coroutines 1.11.0 (y `-test`, `-reactor`, `-rx3`), Turbine 1.2.1, atomicfu 0.33.0, Reactor BOM 2026.0.0, reactor-kotlin-extensions 1.3.3, RxJava 3.1.12, RxKotlin 3.0.1 (fijadas) | ✅ |
-| B4 · `01-language` nuevas | `generics`, `inline`, `interop`, `delegation`, `dsl`, `kotlin2` | 6 | B0 | Ninguna (`interop` agrega Java al módulo; JSpecify) | 🟡 👉 tanda 1 de 3 |
+| B4 · `01-language` nuevas | `generics`, `inline`, `interop`, `delegation`, `dsl`, `kotlin2` | 6 | B0 | Ninguna (`interop` agrega Java al módulo; JSpecify) | 🟡 👉 tanda 2 de 3 |
 | B5 · Tracks legacy | `20` y `21` creados y corriendo en sus contenedores; contenido de `22` | 10 | A8 | Gradle de los tracks 14 (6.8.x) y 16 (7.6.x), JUnit 4 o 5 en 1.4, Spring Boot 2.7 | ⬜️ |
 | B6 · Backend web | `04 · r2dbc` (adelantado), `09-spring` (con WebFlux) y `10-ktor` | 8 | B3 | R2DBC, Spring Boot, SpringMockK, Ktor | ⬜️ |
 | B6′ · API Spring (`13-spring-api`) | La API de transferencias del Banco en dos sabores opcionales, `mvc` y `reactive`, con el mismo contrato de pruebas ([detalle](#13-spring-api)) | 2 proyectos | B6 | Spring Boot (y Security, Actuator, Data Redis), springdoc-openapi, Flyway, EhCache 3, Caffeine, Resilience4j o Spring Retry, Valkey (imagen Docker), Testcontainers | ⬜️ |
@@ -118,7 +118,7 @@ módulo, que tiene avisos a propósito) y `javap` desde la prueba con `ToolProvi
 | Tanda | Lecciones | Pruebas | Ejercicios | Estado |
 |---|---|---|---|---|
 | 1 | `generics`, `inline` | 27 | 80 + 2 ⚡ | ✅ |
-| 2 | `delegation`, `dsl` | | | ⬜️ |
+| 2 | `delegation`, `dsl` | 20 | 80 + 2 ⚡ | ✅ |
 | 3 | `interop` (Java en el módulo, JSpecify), `kotlin2` (con `version-probes.sh`) | | | ⬜️ |
 
 ### B3 en detalle
@@ -214,9 +214,9 @@ ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o 
 | 14 | `exceptions` | ✅ | ✅ | ✅ 40 | ✅ enunciado | ✅ | B2 | `LISTO` |
 | 29 | `generics` | ✅ | ✅ 13 | ✅ 40 | ✅ enunciado | ✅ | B4 | `LISTO` |
 | 30 | `inline` | ✅ | ✅ 14 | ✅ 40 | ✅ enunciado | ✅ | B4 | `LISTO` |
+| 31 | `delegation` | ✅ | ✅ 12 | ✅ 40 | ✅ enunciado | ✅ | B4 | `LISTO` |
+| 32 | `dsl` | ✅ | ✅ 8 | ✅ 40 | ✅ enunciado | ✅ | B4 | `LISTO` |
 | — | `interop` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B4 | `PENDIENTE` |
-| — | `delegation` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B4 | `PENDIENTE` |
-| — | `dsl` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B4 | `PENDIENTE` |
 | — | `kotlin2` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B4 | `PENDIENTE` |
 
 ### 02-coroutines
@@ -709,3 +709,13 @@ y el ⚡ de `09 · webflux` achicado (la API completa y la prueba de carga pasan
   Java ve `List<? extends MarketEvent>` pero `List<Trade>` sin comodín (`Trade` es `final`). Un tipo fantasma en una
   `value class` ya compila en 1.7 (el `[1.8]` es para envolver un `T`). Enunciados corregidos con esas mediciones antes
   de cerrarlos. README: 1148 ejercicios y 332 pruebas. Tag `b4-batch1`.
+- **2026-11-25** · **B4, tanda 2 (`delegation`, `dsl`):** dos lecciones con código, 20 pruebas, 40 ejercicios más el ⚡
+  y 6 🎤 cada una, y su guía. Reusan `Money` de `basics`, `AccountStatus` y `Position` de `oop` y `UnbalancedEntry` de
+  `exceptions`. Medido con `kotlinc` 2.4.21: lo que entra por `postAll` en un decorador con `by` no pasa por el `post`
+  sobrescrito; `by map` lee un `5.9` como `Long` `5` sin error (pasa por `Number`) y un `Int` como `Long` sin error;
+  `observable` avisa aunque el valor no cambie; `lateinit` sobre un `Int` no compila; con dos interfaces que declaran el
+  mismo método hay que sobrescribirlo; sin `@DslMarker`, un `entry` anidado compila y agrega un asiento de más, y con la
+  marca no compila; la marca en un tipo función pide `@Target(TYPE)`; los parámetros de contexto y los campos de
+  respaldo explícitos compilan sin opciones solo en 2.4 (de 2.1 a 2.3 pedían `-X…`), los context receivers sin nombre
+  ya no compilan en 2.4 y `$$` es estable desde 2.2. Enunciados corregidos con esas mediciones (`by map` con números,
+  `Validation` en vez de un `Either` que `exceptions` no tiene). README: 1230 ejercicios y 352 pruebas. Tag `b4-batch2`.

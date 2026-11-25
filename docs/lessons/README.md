@@ -57,6 +57,8 @@ que se lee para aprender.
 | 10 | [`exceptions`](01-language/10-exceptions.md) — Sin checked exceptions, errores como valores | Banco | 16 | 40 + ⚡ |
 | 11 | [`generics`](01-language/11-generics.md) — Varianza, `*`, `reified`, `T & Any`, `typealias` | Mercado | 13 | 40 + ⚡ |
 | 12 | [`inline`](01-language/12-inline.md) — `noinline`, `crossinline`, contratos, `value class` | Banco | 14 | 40 + ⚡ |
+| 13 | [`delegation`](01-language/13-delegation.md) — Delegados propios, `by map`, delegación de clase | Banco | 12 | 40 + ⚡ |
+| 14 | [`dsl`](01-language/14-dsl.md) — `@DslMarker`, builders | Ambos | 8 | 40 + ⚡ |
 
 `datagen` no es una lección y no tiene guía: genera los datos de los casos y las órdenes del libro (`orderStream`) (ver
 [`Casos.md`](../Casos.md#datos)).
