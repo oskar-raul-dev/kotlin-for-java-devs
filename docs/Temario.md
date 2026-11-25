@@ -585,7 +585,7 @@ reintento con la misma clave que no duplica asientos, y una comprobación de que
 
 **Objetivo:** escribir APIs genéricas que acepten lo que deben (varianza en la declaración y en el uso), saber qué se
 borra en runtime y cuándo `reified` lo evita, y leer las firmas genéricas de la stdlib sin adivinar.
-**Sección:** `01-language` · **Build:** nivel 1 · **Caso:** Mercado · **Estado:** nueva
+**Sección:** `01-language` · **Build:** nivel 1 · **Caso:** Mercado · **Estado:** existe (B4, tanda 1)
 
 | Java | Kotlin | Nota |
 |---|---|---|
@@ -626,7 +626,7 @@ versión vieja no cambia después de un `plus`, y una que asigna un `PersistentL
 
 **Objetivo:** saber qué hace `inline` con el bytecode y cuándo vale la pena, controlar los `return` dentro de lambdas,
 y tipar valores (`AccountId`, cantidades, centavos) con `value class` sin pagar un objeto por valor.
-**Sección:** `01-language` · **Build:** nivel 1 · **Caso:** Banco · **Estado:** nueva
+**Sección:** `01-language` · **Build:** nivel 1 · **Caso:** Banco · **Estado:** existe (B4, tanda 1)
 
 | Java | Kotlin | Nota |
 |---|---|---|

@@ -120,7 +120,7 @@ all tests with both databases up** (no SKIPPED).
   `07`, `25`) · 2 Gradle + libraries/Docker (`03`–`06`) · 3 framework (`09`, `10`) · 4 multi-module/platforms
   (`11`, `12`) · 5 build tooling (`08`) · 6 legacy in a container (`20`–`22`).
 - Lessons: `01-language` has `basics`, `control`, `strings`, `oop`, `collections`, `functional`, `exceptions`, `io`,
-  `datetime`, `json` (plus `datagen`, the data generator, which is not a lesson); `02-coroutines` has `fundamentals`,
+  `datetime`, `json`, `generics`, `inline` (phase B4 continues; plus `datagen`, the data generator, which is not a lesson); `02-coroutines` has `fundamentals`,
   `cancellation`, `dispatchers`, `channels`, `flow`, `hotflows`, `sync`, `internals`, `testing`, `loom`; `03-reactive` has
   `reactor`, `rxjava`, `bridges`, `backpressure`; `04-data` has `jdbc.*` and `jpa`. Each lesson has a `Main.kt` (demo only), logic in separate
   `.kt` files so it is testable, an `Exercises.md`, and a mirrored `src/test/.../<lesson>/<Lesson>Test.kt` using

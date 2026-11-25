@@ -10,8 +10,8 @@ ejercicios graduados **sin soluciones**. Los ejemplos y los ejercicios siguen do
 > **Estado:** fase A cerrada (monorepo, Kotlin 2.4.21, track 1.9 con su contenedor) y fase B en curso: los 5
 > tutoriales están listos, todo el código y los ejercicios ya usan los casos Banco y Mercado, y el temario nuevo
 > está completo y revisado (B0 cerrado). Las 12 lecciones con ejercicios ya tienen 40 cada una más su ⚡ (B2
-> cerrado). Hay 14 lecciones con código en `01-language` y `04-data`, verificadas en
-> Kotlin 2.4.21, cada una con su guía en [`docs/lessons/`](docs/lessons/README.md). El avance está en
+> cerrado). Hay 30 lecciones con código en `01-language`, `02-coroutines`, `03-reactive` y `04-data` (B3 cerrado; B4,
+> lecciones nuevas de `01-language`, en curso), verificadas en Kotlin 2.4.21, cada una con su guía en [`docs/lessons/`](docs/lessons/README.md). El avance está en
 > [`CHECKLIST.md`](CHECKLIST.md) (con el orden de lo que falta) y las decisiones en
 > [`docs/Decisions.md`](docs/Decisions.md).
 
@@ -79,7 +79,7 @@ cd 22-legacy-kotlin19 && ./gradlew test                         # track legacy K
 - `--args` pasa argumentos al `main(args)`.
 - `--console=plain` quita la barra de progreso de Gradle, que se mezcla con lo que se escribe en la consola.
 
-Estado actual: **305 pruebas** en la base (107 en `01-language`, 109 en `02-coroutines`, 39 en `03-reactive` y 50 en
+Estado actual: **332 pruebas** en la base (134 en `01-language`, 109 en `02-coroutines`, 39 en `03-reactive` y 50 en
 `04-data`), todas en verde, más **4 de humo**
 en `22-legacy-kotlin19`. Las 26 de PostgreSQL y MySQL salen `SKIPPED` si sus contenedores no están arriba.
 
@@ -93,7 +93,7 @@ El número del directorio es el orden de estudio. El nivel indica qué tan compl
 | Sección | Tema | Kotlin | Build | Lecciones | Estado |
 |---|---|---|---|---|---|
 | [`tutorials/`](tutorials/) | Guías de la terminal | 2.4 | 0 | `01-install`, `02-cli`, `03-repl`, `04-decompile`, `05-debug` | ✅ 5 tutoriales, 72 ejercicios |
-| [`01-language/`](01-language/) | El lenguaje y su stdlib desde Java | 2.4 | 1 | `basics`, `control`, `strings`, `oop`, `io`, `collections`, `functional`, `json`, `datetime`, `exceptions` · luego `generics`, `inline`, `interop`, `delegation`, `dsl`, `kotlin2` | 🟡 10 lecciones |
+| [`01-language/`](01-language/) | El lenguaje y su stdlib desde Java | 2.4 | 1 | `basics`, `control`, `strings`, `oop`, `io`, `collections`, `functional`, `json`, `datetime`, `exceptions`, `generics`, `inline` · luego `interop`, `delegation`, `dsl`, `kotlin2` | 🟡 12 lecciones (B4 en curso) |
 | [`02-coroutines/`](02-coroutines/) | Corrutinas, `Flow` y concurrencia | 2.4 | 1 | `fundamentals`, `cancellation`, `dispatchers`, `channels`, `flow`, `hotflows`, `sync`, `internals`, `testing`, `loom` | ✅ 10 lecciones (B3) |
 | [`03-reactive/`](03-reactive/) | Reactor, RxJava y puentes con corrutinas | 2.4 | 2 | `reactor`, `rxjava`, `bridges`, `backpressure` | ✅ 4 lecciones (B3) |
 | [`04-data/`](04-data/) | Bases de datos relacionales | 2.4 | 2 | `jdbc` (SQLite, PostgreSQL, MySQL), `jpa` · luego `exposed`, `jooq`, `r2dbc`, `sqldelight` | 🟡 4 lecciones |
@@ -138,7 +138,7 @@ RxJava 3.1.12 y RxKotlin 3.0.1.
 
 Paquete raíz: `dev.raul.oskar.learning.kotlin`. Cada subpaquete tiene su `Main.kt` y su `Exercises.md` en
 `<sección>/src/main/kotlin/…/<subpaquete>/`, y sus pruebas en el mismo paquete bajo `<sección>/src/test/kotlin`.
-Las lecciones 1–9 y 14 están en `01-language`; las de bases de datos (10–13), en `04-data`; las de corrutinas (15–24),
+Las lecciones 1–9, 14 y 29–30 están en `01-language`; las de bases de datos (10–13), en `04-data`; las de corrutinas (15–24),
 en `02-coroutines`, y las de reactivo (25–28), en `03-reactive`; cada una de esas dos secciones trae su propio paquete
 `cases` (copias mínimas de `Money` y de los casos). Cada una tiene su
 **guía** en [`docs/lessons/`](docs/lessons/README.md): por dónde empezar a leer, qué muestra cada archivo y qué prueba
@@ -176,6 +176,8 @@ no van en un archivo: las pruebas las piden al vuelo con `orderStream(seed, coun
 | 26 | `rxjava` | Los cinco tipos, error sin `onError`, `subscribeBy` y `CompositeDisposable` de RxKotlin, `subscribeOn`/`observeOn`, `null` desde platform types, `TestScheduler`, el mismo pipeline y la migración incremental a corrutinas (`await`, `asFlow`, `rxSingle`) | [40 + ⚡](03-reactive/src/main/kotlin/dev/raul/oskar/learning/kotlin/rxjava/Exercises.md) | — |
 | 27 | `bridges` | `awaitSingle`/`awaitSingleOrNull`, `asFlow`, `mono { }`, `flux { }`, `asFlux`; cancelación, contexto (`ReactorContext`) y backpressure cruzando en las dos direcciones | [40 + ⚡](03-reactive/src/main/kotlin/dev/raul/oskar/learning/kotlin/bridges/Exercises.md) | — |
 | 28 | `backpressure` | `request(n)` frente a suspensión; buffer acotado, descarte y último valor en Reactor, `Flowable` y `Flow` (con lo que llega en cada caso medido); `Observable` sin backpressure; relojes sin demanda | [40 + ⚡](03-reactive/src/main/kotlin/dev/raul/oskar/learning/kotlin/backpressure/Exercises.md) | — |
+| 29 | `generics` | Varianza en la declaración (`Source<out T>`, `Handler<in T>`) y en el uso, proyección estrella, borrado y `reified` (`decode<List<Tick>>`), arreglos covariantes de la JVM, cotas con `where`, `T & Any`, guion bajo, `typealias` (también anidado), `OrderBook<O : Order>` genérico | [40 + ⚡](01-language/src/main/kotlin/dev/raul/oskar/learning/kotlin/generics/Exercises.md) | — |
+| 30 | `inline` | Qué copia `inline`, returns no locales, `break`/`continue` en lambdas, `noinline`, `crossinline` (y la excepción que escapa en otro hilo), `@PublishedApi`, contratos (y uno falso), `AccountId`/`Cents` como `value class`: nombres alterados y cuándo se boxean | [40 + ⚡](01-language/src/main/kotlin/dev/raul/oskar/learning/kotlin/inline/Exercises.md) | — |
 
 `jdbc/` (sin subpaquete) tiene lo compartido: el ledger del Banco (`LedgerRepository`), la interfaz `Dialect`, las extensiones
 `mapRows` e `inTransaction`, y el recorrido `runDemo`. Las tres bases pasan **la misma batería de pruebas**
@@ -185,7 +187,7 @@ los tres motores comparten un solo `jdbc/Exercises.md`, con cada ejercicio etiqu
 
 ## Ejercicios
 
-**1066 ejercicios** en 26 archivos `Exercises.md`, 40 por lección más su ⚡ (fases B2 y B3), sin soluciones.
+**1148 ejercicios** en 28 archivos `Exercises.md`, 40 por lección más su ⚡ (fases B2, B3 y B4), sin soluciones.
 
 **Semáforo:**
 

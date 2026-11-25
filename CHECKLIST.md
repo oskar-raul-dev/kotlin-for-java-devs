@@ -55,7 +55,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Siguiente: B4.** B0, B0′, B0″ y B1 están cerrados (tag `phase-b0`); B2 (tag `phase-b2`) y B3 (tag `phase-b3`, [detalle](#b3-en-detalle)), también. El orden va primero por lo pedido explícitamente (corrutinas, reactivo,
+👉 **En curso: B4** ([detalle](#b4-en-detalle)). B0, B0′, B0″ y B1 están cerrados (tag `phase-b0`); B2 (tag `phase-b2`) y B3 (tag `phase-b3`, [detalle](#b3-en-detalle)), también. El orden va primero por lo pedido explícitamente (corrutinas, reactivo,
 legacy, web y móvil) y deja lo transversal al final; las decisiones, en [`docs/Decisions.md`](docs/Decisions.md); el contenido de cada lección, en
 [`docs/Temario.md`](docs/Temario.md) (su trazabilidad dice caso, ⚡ y ejercicios de cada una).
 
@@ -67,7 +67,7 @@ legacy, web y móvil) y deja lo transversal al final; las decisiones, en [`docs/
 | B1 · Tutoriales | 5 tutoriales numerados, 72 ejercicios, 136 comprobaciones | — | — | — | ✅ |
 | B2 · Ejercicios a la escala nueva | Las 12 lecciones con código: de 25 a 40 ejercicios, 🎤 marcados y su ⚡ ([detalle](#b2-en-detalle)) | 12 (rehacer ejercicios) | B0, B0′ | Ninguna | ✅ |
 | **B3 · Corrutinas y reactivo** | `02-coroutines` y `03-reactive`, con su build (y en el `includeBuild` del composite) | 14 | B0 | kotlinx-coroutines 1.11.0 (y `-test`, `-reactor`, `-rx3`), Turbine 1.2.1, atomicfu 0.33.0, Reactor BOM 2026.0.0, reactor-kotlin-extensions 1.3.3, RxJava 3.1.12, RxKotlin 3.0.1 (fijadas) | ✅ |
-| B4 · `01-language` nuevas | `generics`, `inline`, `interop`, `delegation`, `dsl`, `kotlin2` | 6 | B0 | Ninguna (`interop` agrega Java al módulo; JSpecify) | ⬜️ 👉 |
+| B4 · `01-language` nuevas | `generics`, `inline`, `interop`, `delegation`, `dsl`, `kotlin2` | 6 | B0 | Ninguna (`interop` agrega Java al módulo; JSpecify) | 🟡 👉 tanda 1 de 3 |
 | B5 · Tracks legacy | `20` y `21` creados y corriendo en sus contenedores; contenido de `22` | 10 | A8 | Gradle de los tracks 14 (6.8.x) y 16 (7.6.x), JUnit 4 o 5 en 1.4, Spring Boot 2.7 | ⬜️ |
 | B6 · Backend web | `04 · r2dbc` (adelantado), `09-spring` (con WebFlux) y `10-ktor` | 8 | B3 | R2DBC, Spring Boot, SpringMockK, Ktor | ⬜️ |
 | B6′ · API Spring (`13-spring-api`) | La API de transferencias del Banco en dos sabores opcionales, `mvc` y `reactive`, con el mismo contrato de pruebas ([detalle](#13-spring-api)) | 2 proyectos | B6 | Spring Boot (y Security, Actuator, Data Redis), springdoc-openapi, Flyway, EhCache 3, Caffeine, Resilience4j o Spring Retry, Valkey (imagen Docker), Testcontainers | ⬜️ |
@@ -105,6 +105,21 @@ ejercicios a 30 por lección: por eso va por fases.
 - [ ] **Documentos al día en el mismo cambio:** estado de la entrada del temario, tabla y conteos del README, esta
       fila del checklist y su bitácora, el plan y, si hay versiones nuevas, `docs/Versions.md`.
 - [ ] **Commit** por tanda con el escaneo de referencias externas vacío; tag al cerrar cada fase.
+
+### B4 en detalle
+
+Las 6 lecciones nuevas de `01-language`, con código, pruebas, ejercicios, ⚡ y guía (numeradas 29–34 en el README).
+Decidido con el usuario al empezar (2026-11-24): 3 tandas de 2, de menos a más riesgo en el build; mismo formato que
+B2 y B3 (40 + ⚡ como el 41, 6 🎤, sin prueba provista para el ⚡); commit y tag por tanda, sin push. Para `interop`:
+JSpecify fijado en su última versión estable, `-Werror` solo en `javac` (nunca `allWarningsAsErrors` en todo el
+módulo, que tiene avisos a propósito) y `javap` desde la prueba con `ToolProvider`. `kotlin2` extiende
+`scripts/version-probes.sh`.
+
+| Tanda | Lecciones | Pruebas | Ejercicios | Estado |
+|---|---|---|---|---|
+| 1 | `generics`, `inline` | 27 | 80 + 2 ⚡ | ✅ |
+| 2 | `delegation`, `dsl` | | | ⬜️ |
+| 3 | `interop` (Java en el módulo, JSpecify), `kotlin2` (con `version-probes.sh`) | | | ⬜️ |
 
 ### B3 en detalle
 
@@ -197,8 +212,8 @@ ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o 
 | 8 | `json` | ✅ | ✅ | ✅ 40 | ✅ enunciado | ✅ | B2 | `LISTO` |
 | 9 | `datetime` | ✅ | ✅ | ✅ 40 | ✅ enunciado | ✅ | B2 | `LISTO` |
 | 14 | `exceptions` | ✅ | ✅ | ✅ 40 | ✅ enunciado | ✅ | B2 | `LISTO` |
-| — | `generics` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B4 | `PENDIENTE` |
-| — | `inline` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B4 | `PENDIENTE` |
+| 29 | `generics` | ✅ | ✅ 13 | ✅ 40 | ✅ enunciado | ✅ | B4 | `LISTO` |
+| 30 | `inline` | ✅ | ✅ 14 | ✅ 40 | ✅ enunciado | ✅ | B4 | `LISTO` |
 | — | `interop` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B4 | `PENDIENTE` |
 | — | `delegation` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B4 | `PENDIENTE` |
 | — | `dsl` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B4 | `PENDIENTE` |
@@ -683,3 +698,14 @@ y el ⚡ de `09 · webflux` achicado (la API completa y la prueba de carga pasan
   produce exactamente lo pedido (5 de 1 000 con demanda 5); el contexto de Reactor y la cancelación cruzan los puentes
   en las dos direcciones. Las trampas de `null` del temario se corrigieron. B3 completo: 14 lecciones, 148 pruebas, 574
   ejercicios. README: 1066 ejercicios y 305 pruebas. Tags `b3-batch4` y `phase-b3`.
+- **2026-11-24** · **B3 verificado y pusheado** (305 pruebas en verde con las dos bases arriba, 0 enlaces rotos) y
+  **B4, tanda 1 (`generics`, `inline`):** dos lecciones con código, 27 pruebas, 40 ejercicios más el ⚡ y 6 🎤 cada
+  una, y su guía. Reusan `MarketEvent` de `json`, `Order` de `oop` y `FxRateClient` de `exceptions`. Medido con
+  `kotlinc` 2.4.21: la proyección estrella prohíbe `add`, `is List<String>` no compila, un alias anidado no ve los
+  parámetros de tipo de su clase, `reified` fuera de `inline` no compila; `break`/`continue` en lambdas falla en 2.1.21
+  y compila en 2.2.21; los contratos siguen pidiendo `@OptIn`; `===` y `vararg` sobre una `value class` no compilan; una
+  `value class` genérica que envuelve `T` se borra a `Object`; un `sumOf` propio tapa al de la stdlib aunque lleve
+  `@OverloadResolutionByLambdaReturnType`; dos sobrecargas con `List<…>` chocan solo si el retorno también coincide;
+  Java ve `List<? extends MarketEvent>` pero `List<Trade>` sin comodín (`Trade` es `final`). Un tipo fantasma en una
+  `value class` ya compila en 1.7 (el `[1.8]` es para envolver un `T`). Enunciados corregidos con esas mediciones antes
+  de cerrarlos. README: 1148 ejercicios y 332 pruebas. Tag `b4-batch1`.

@@ -45,16 +45,18 @@ que se lee para aprender.
 
 | # | Guía | Caso | Pruebas | Ejercicios |
 |---|---|---|---|---|
-| 01 | [`basics`](01-language/01-basics.md) — Tipos, números, identidad | Banco | 12 | 25 |
-| 02 | [`control`](01-language/02-control.md) — `if`/`when` como expresiones, rangos, bucles | Ambos | 6 | 24 |
-| 03 | [`strings`](01-language/03-strings.md) — Plantillas, extensiones de `String`, regex | Ambos | 7 | 24 |
-| 04 | [`oop`](01-language/04-oop.md) — Clases, herencia, `sealed`, enums, objetos | Ambos | 10 | 24 |
-| 05 | [`io`](01-language/05-io.md) — Archivos, recursos, consola, logging | Banco | 10 | 23 |
-| 06 | [`collections`](01-language/06-collections.md) — Solo lectura frente a mutable, estructuras | Mercado | 9 | 24 |
-| 07 | [`functional`](01-language/07-functional.md) — Funciones, lambdas, scope functions, pipelines | Mercado | 9 | 24 |
-| 08 | [`json`](01-language/08-json.md) — kotlinx-serialization | Mercado | 9 | 24 |
-| 09 | [`datetime`](01-language/09-datetime.md) — `java.time` correcto | Ambos | 8 | 24 |
-| 10 | [`exceptions`](01-language/10-exceptions.md) — Sin checked exceptions, errores como valores | Banco | 16 | 24 |
+| 01 | [`basics`](01-language/01-basics.md) — Tipos, números, identidad | Banco | 12 | 40 + ⚡ |
+| 02 | [`control`](01-language/02-control.md) — `if`/`when` como expresiones, rangos, bucles | Ambos | 6 | 40 + ⚡ |
+| 03 | [`strings`](01-language/03-strings.md) — Plantillas, extensiones de `String`, regex | Ambos | 7 | 40 + ⚡ |
+| 04 | [`oop`](01-language/04-oop.md) — Clases, herencia, `sealed`, enums, objetos | Ambos | 10 | 40 + ⚡ |
+| 05 | [`io`](01-language/05-io.md) — Archivos, recursos, consola, logging | Banco | 10 | 40 + ⚡ |
+| 06 | [`collections`](01-language/06-collections.md) — Solo lectura frente a mutable, estructuras | Mercado | 9 | 40 + ⚡ |
+| 07 | [`functional`](01-language/07-functional.md) — Funciones, lambdas, scope functions, pipelines | Mercado | 9 | 40 + ⚡ |
+| 08 | [`json`](01-language/08-json.md) — kotlinx-serialization | Mercado | 9 | 40 + ⚡ |
+| 09 | [`datetime`](01-language/09-datetime.md) — `java.time` correcto | Ambos | 8 | 40 + ⚡ |
+| 10 | [`exceptions`](01-language/10-exceptions.md) — Sin checked exceptions, errores como valores | Banco | 16 | 40 + ⚡ |
+| 11 | [`generics`](01-language/11-generics.md) — Varianza, `*`, `reified`, `T & Any`, `typealias` | Mercado | 13 | 40 + ⚡ |
+| 12 | [`inline`](01-language/12-inline.md) — `noinline`, `crossinline`, contratos, `value class` | Banco | 14 | 40 + ⚡ |
 
 `datagen` no es una lección y no tiene guía: genera los datos de los casos y las órdenes del libro (`orderStream`) (ver
 [`Casos.md`](../Casos.md#datos)).
@@ -93,8 +95,8 @@ Como en `02-coroutines`, `cases` trae copias mínimas de los casos y las referen
 
 | # | Guía | Caso | Pruebas | Ejercicios |
 |---|---|---|---|---|
-| 01 | [`jdbc`](04-data/01-jdbc.md) — JDBC idiomático, tres motores | Banco | 39 (13 × 3 motores) | 25 |
-| 02 | [`jpa`](04-data/02-jpa.md) — Hibernate 7 sin Spring | Banco | 11 | 24 |
+| 01 | [`jdbc`](04-data/01-jdbc.md) — JDBC idiomático, tres motores | Banco | 39 (13 × 3 motores) | 40 + ⚡ |
+| 02 | [`jpa`](04-data/02-jpa.md) — Hibernate 7 sin Spring | Banco | 11 | 40 + ⚡ |
 
 El caso es el **destino** según [`Casos.md`](../Casos.md); mientras dure el reemplazo (paso B0′), cada guía dice en
 "Estado" si su código ya pasó al caso o sigue con el dominio provisional de pedidos.
