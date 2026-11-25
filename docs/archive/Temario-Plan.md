@@ -145,6 +145,9 @@ estable en la versión anterior medida"; `[≤ 1.4]` = ya estable en la versión
 | `enumEntries<T>()` | no | no | no | no | no | exp | ok | ok | ok | ok | ok | `[2.0]` |
 | `copy()` de una `data class` con constructor `private` | ok | ok | ok | ok | ok | ok | aviso | aviso | aviso | aviso | aviso | `[2.0]` avisa que `copy()` expone el constructor; `@ConsistentCopyVisibility` lo alinea |
 | Smart cast al supertipo común con `x is B \|\| x is C` | no | no | no | no | no | no | ok | ok | ok | ok | ok | `[2.0]` (K1: "unresolved reference") |
+| Smart cast desde un `val` booleano (`val isText = x is String; if (isText) x.length`) | no | no | no | no | no | no | ok | ok | ok | ok | ok | `[2.0]` (medido en B4, tanda 3) |
+| Smart cast de una propiedad de tipo función comprobada contra `null` (`if (p.f != null) p.f()`) | no | no | no | no | no | no | ok | ok | ok | ok | ok | `[2.0]` (K1 pedía `?.invoke()`) |
+| Smart cast de una variable asignada en la lambda de una `inline` (`run { s = … }`) | no | no | no | no | no | no | ok | ok | ok | ok | ok | `[2.0]` (K1: "captured by a changing closure") |
 | `@SubclassOptInRequired` | no | no | no | no | ok | ok | exp | ok | ok | ok | ok | `[2.1]` (1.8 y 1.9 la aceptaban sin opt-in; 2.0 pidió `@ExperimentalSubclassOptIn`) |
 | `kotlin.io.path.walk` | no | no | no | no | exp | exp | exp | ok | ok | ok | ok | `[2.1]` |
 | `@Nullable` de JSpecify usado sin `?.` (desde Java) | — | — | — | ok | aviso | aviso | aviso | error | error | error | error | `[2.1]` como error (ignorado en 1.7; aviso de 1.8 a 2.0); medido a mano con `jspecify-1.0.0` |
@@ -157,6 +160,7 @@ estable en la versión anterior medida"; `[≤ 1.4]` = ya estable en la versión
 | Plugins `power-assert` y `compose-compiler` en `kotlinc/lib` | — | — | — | — | — | no | sí | sí | sí | sí | sí | `[2.0]` (medido listando `lib/`; `allopen`, `noarg`, `serialization`, `lombok`, `assignment` y `sam-with-receiver` ya estaban en 1.9). power-assert probado en 2.4.21 sobre un `require` |
 | Método con cuerpo en una interfaz → `default` de Java | — | — | — | — | — | abstracto | abstracto | abstracto | default | default | default | `[2.2]` (medido a mano con `javap`; `DefaultImpls` se sigue generando) |
 | Alias de tipo anidados | no | no | no | no | no | no | no | no | exp | ok | ok | `[2.3]` |
+| `when` exhaustivo por flujo de datos (sin la rama que un `return` anterior descartó) | no | no | no | no | no | no | no | no | no | ok | ok | `[2.3]` (medido en B4, tanda 3) |
 | `kotlin.time.Instant` y `Clock` | no | no | no | no | no | no | no | exp | exp | ok | ok | `[2.3]` |
 | *Context parameters* (`context(log: …) fun`) | no | no | no | no | no | no | no | exp | exp | exp | ok | `[2.4]` |
 | *Explicit backing fields* (`val x: List<T> field = …`) | no | no | no | no | no | no | exp | exp | exp | exp | ok | `[2.4]` |

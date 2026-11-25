@@ -10,8 +10,8 @@ ejercicios graduados **sin soluciones**. Los ejemplos y los ejercicios siguen do
 > **Estado:** fase A cerrada (monorepo, Kotlin 2.4.21, track 1.9 con su contenedor) y fase B en curso: los 5
 > tutoriales están listos, todo el código y los ejercicios ya usan los casos Banco y Mercado, y el temario nuevo
 > está completo y revisado (B0 cerrado). Las 12 lecciones con ejercicios ya tienen 40 cada una más su ⚡ (B2
-> cerrado). Hay 32 lecciones con código en `01-language`, `02-coroutines`, `03-reactive` y `04-data` (B3 cerrado; B4,
-> lecciones nuevas de `01-language`, en curso), verificadas en Kotlin 2.4.21, cada una con su guía en [`docs/lessons/`](docs/lessons/README.md). El avance está en
+> cerrado). Hay 34 lecciones con código en `01-language`, `02-coroutines`, `03-reactive` y `04-data` (B3 y B4
+> cerrados), verificadas en Kotlin 2.4.21, cada una con su guía en [`docs/lessons/`](docs/lessons/README.md). El avance está en
 > [`CHECKLIST.md`](CHECKLIST.md) (con el orden de lo que falta) y las decisiones en
 > [`docs/Decisions.md`](docs/Decisions.md).
 
@@ -79,7 +79,7 @@ cd 22-legacy-kotlin19 && ./gradlew test                         # track legacy K
 - `--args` pasa argumentos al `main(args)`.
 - `--console=plain` quita la barra de progreso de Gradle, que se mezcla con lo que se escribe en la consola.
 
-Estado actual: **352 pruebas** en la base (154 en `01-language`, 109 en `02-coroutines`, 39 en `03-reactive` y 50 en
+Estado actual: **376 pruebas** en la base (178 en `01-language`, 109 en `02-coroutines`, 39 en `03-reactive` y 50 en
 `04-data`), todas en verde, más **4 de humo**
 en `22-legacy-kotlin19`. Las 26 de PostgreSQL y MySQL salen `SKIPPED` si sus contenedores no están arriba.
 
@@ -93,7 +93,7 @@ El número del directorio es el orden de estudio. El nivel indica qué tan compl
 | Sección | Tema | Kotlin | Build | Lecciones | Estado |
 |---|---|---|---|---|---|
 | [`tutorials/`](tutorials/) | Guías de la terminal | 2.4 | 0 | `01-install`, `02-cli`, `03-repl`, `04-decompile`, `05-debug` | ✅ 5 tutoriales, 72 ejercicios |
-| [`01-language/`](01-language/) | El lenguaje y su stdlib desde Java | 2.4 | 1 | `basics`, `control`, `strings`, `oop`, `io`, `collections`, `functional`, `json`, `datetime`, `exceptions`, `generics`, `inline`, `delegation`, `dsl` · luego `interop`, `kotlin2` | 🟡 14 lecciones (B4 en curso) |
+| [`01-language/`](01-language/) | El lenguaje y su stdlib desde Java | 2.4 | 1 | `basics`, `control`, `strings`, `oop`, `io`, `collections`, `functional`, `json`, `datetime`, `exceptions`, `generics`, `inline`, `interop`, `delegation`, `dsl`, `kotlin2` | ✅ 16 lecciones (B4) |
 | [`02-coroutines/`](02-coroutines/) | Corrutinas, `Flow` y concurrencia | 2.4 | 1 | `fundamentals`, `cancellation`, `dispatchers`, `channels`, `flow`, `hotflows`, `sync`, `internals`, `testing`, `loom` | ✅ 10 lecciones (B3) |
 | [`03-reactive/`](03-reactive/) | Reactor, RxJava y puentes con corrutinas | 2.4 | 2 | `reactor`, `rxjava`, `bridges`, `backpressure` | ✅ 4 lecciones (B3) |
 | [`04-data/`](04-data/) | Bases de datos relacionales | 2.4 | 2 | `jdbc` (SQLite, PostgreSQL, MySQL), `jpa` · luego `exposed`, `jooq`, `r2dbc`, `sqldelight` | 🟡 4 lecciones |
@@ -124,6 +124,7 @@ Fijadas a propósito; el detalle, los tracks legacy y cómo actualizarlas están
 | Kotlin (plugins `jvm`, `serialization`, `jpa`, `allopen`) | 2.4.21 |
 | kotlinx-serialization-json | 1.13.0 |
 | Kermit (logging) | 2.2.0 |
+| JSpecify (anotaciones de nulabilidad, `01-language`) | 1.0.1 |
 | JDK (toolchain) | 21 |
 | Gradle (wrapper) | 9.9.1 |
 
@@ -138,7 +139,7 @@ RxJava 3.1.12 y RxKotlin 3.0.1.
 
 Paquete raíz: `dev.raul.oskar.learning.kotlin`. Cada subpaquete tiene su `Main.kt` y su `Exercises.md` en
 `<sección>/src/main/kotlin/…/<subpaquete>/`, y sus pruebas en el mismo paquete bajo `<sección>/src/test/kotlin`.
-Las lecciones 1–9, 14 y 29–32 están en `01-language`; las de bases de datos (10–13), en `04-data`; las de corrutinas (15–24),
+Las lecciones 1–9, 14 y 29–34 están en `01-language`; las de bases de datos (10–13), en `04-data`; las de corrutinas (15–24),
 en `02-coroutines`, y las de reactivo (25–28), en `03-reactive`; cada una de esas dos secciones trae su propio paquete
 `cases` (copias mínimas de `Money` y de los casos). Cada una tiene su
 **guía** en [`docs/lessons/`](docs/lessons/README.md): por dónde empezar a leer, qué muestra cada archivo y qué prueba
@@ -180,6 +181,8 @@ no van en un archivo: las pruebas las piden al vuelo con `orderStream(seed, coun
 | 30 | `inline` | Qué copia `inline`, returns no locales, `break`/`continue` en lambdas, `noinline`, `crossinline` (y la excepción que escapa en otro hilo), `@PublishedApi`, contratos (y uno falso), `AccountId`/`Cents` como `value class`: nombres alterados y cuándo se boxean | [40 + ⚡](01-language/src/main/kotlin/dev/raul/oskar/learning/kotlin/inline/Exercises.md) | — |
 | 31 | `delegation` | Delegación de clase (`AuditedLedger : Ledger by inner`) y la trampa de `this`, el delegado fijo, `lazy` y sus modos, `observable` y `vetoable`, `by map` y sus fallas tardías (también el número truncado), `lateinit` y `notNull`, `by this::status`, campo de respaldo explícito `[2.4]`, delegados propios y `provideDelegate` | [40 + ⚡](01-language/src/main/kotlin/dev/raul/oskar/learning/kotlin/delegation/Exercises.md) | — |
 | 32 | `dsl` | Lambdas con receptor, `journalEntry { }` que rechaza un asiento desbalanceado, el builder que escapa, `@DslMarker`, `buildString`/`buildList`, plantillas con `$$` `[2.2]`, parámetros de contexto `[2.4]` y el retiro de los context receivers | [40 + ⚡](01-language/src/main/kotlin/dev/raul/oskar/learning/kotlin/dsl/Exercises.md) | — |
+| 33 | `interop` | Platform types (el NPE que viaja y el chequeo en el borde), JSpecify como error `[2.1]`, excepciones comprobadas en las dos direcciones, `object`/`companion` con `@JvmStatic`, `@JvmField`, `const`, `@JvmOverloads`, `@file:JvmName`, `@Throws`, `default` `[2.2]`, `@JvmRecord`, listas de solo lectura que Java modifica; Java y Kotlin en el mismo módulo, una prueba en Java y `javap` desde la prueba | [40 + ⚡](01-language/src/main/kotlin/dev/raul/oskar/learning/kotlin/interop/Exercises.md) | — |
+| 34 | `kotlin2` | Lo de 2.0 a 2.4 con su etiqueta medida: smart casts de K2, guardas `[2.2]`, exhaustividad por flujo de datos `[2.3]`, `Uuid` `[2.4]`, `Instant`/`Clock` `[2.3]`, hex y Base64 `[2.2]`, `enumEntries`, `@SubclassOptInRequired` `[2.1]`, lo de 2.4 junto, lambdas con `invokedynamic`; cuatro pruebas nuevas en `scripts/version-probes.sh` | [40 + ⚡](01-language/src/main/kotlin/dev/raul/oskar/learning/kotlin/kotlin2/Exercises.md) | — |
 
 `jdbc/` (sin subpaquete) tiene lo compartido: el ledger del Banco (`LedgerRepository`), la interfaz `Dialect`, las extensiones
 `mapRows` e `inTransaction`, y el recorrido `runDemo`. Las tres bases pasan **la misma batería de pruebas**
@@ -189,7 +192,7 @@ los tres motores comparten un solo `jdbc/Exercises.md`, con cada ejercicio etiqu
 
 ## Ejercicios
 
-**1230 ejercicios** en 30 archivos `Exercises.md`, 40 por lección más su ⚡ (fases B2, B3 y B4), sin soluciones.
+**1312 ejercicios** en 32 archivos `Exercises.md`, 40 por lección más su ⚡ (fases B2, B3 y B4), sin soluciones.
 
 **Semáforo:**
 

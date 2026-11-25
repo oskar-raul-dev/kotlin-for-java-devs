@@ -55,7 +55,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **En curso: B4** ([detalle](#b4-en-detalle)). B0, B0′, B0″ y B1 están cerrados (tag `phase-b0`); B2 (tag `phase-b2`) y B3 (tag `phase-b3`, [detalle](#b3-en-detalle)), también. El orden va primero por lo pedido explícitamente (corrutinas, reactivo,
+👉 **Sigue: B5.** B0, B0′, B0″ y B1 están cerrados (tag `phase-b0`); B2 (tag `phase-b2`), B3 (tag `phase-b3`, [detalle](#b3-en-detalle)) y B4 (tag `phase-b4`, [detalle](#b4-en-detalle)), también. El orden va primero por lo pedido explícitamente (corrutinas, reactivo,
 legacy, web y móvil) y deja lo transversal al final; las decisiones, en [`docs/Decisions.md`](docs/Decisions.md); el contenido de cada lección, en
 [`docs/Temario.md`](docs/Temario.md) (su trazabilidad dice caso, ⚡ y ejercicios de cada una).
 
@@ -67,7 +67,7 @@ legacy, web y móvil) y deja lo transversal al final; las decisiones, en [`docs/
 | B1 · Tutoriales | 5 tutoriales numerados, 72 ejercicios, 136 comprobaciones | — | — | — | ✅ |
 | B2 · Ejercicios a la escala nueva | Las 12 lecciones con código: de 25 a 40 ejercicios, 🎤 marcados y su ⚡ ([detalle](#b2-en-detalle)) | 12 (rehacer ejercicios) | B0, B0′ | Ninguna | ✅ |
 | **B3 · Corrutinas y reactivo** | `02-coroutines` y `03-reactive`, con su build (y en el `includeBuild` del composite) | 14 | B0 | kotlinx-coroutines 1.11.0 (y `-test`, `-reactor`, `-rx3`), Turbine 1.2.1, atomicfu 0.33.0, Reactor BOM 2026.0.0, reactor-kotlin-extensions 1.3.3, RxJava 3.1.12, RxKotlin 3.0.1 (fijadas) | ✅ |
-| B4 · `01-language` nuevas | `generics`, `inline`, `interop`, `delegation`, `dsl`, `kotlin2` | 6 | B0 | Ninguna (`interop` agrega Java al módulo; JSpecify) | 🟡 👉 tanda 2 de 3 |
+| B4 · `01-language` nuevas | `generics`, `inline`, `interop`, `delegation`, `dsl`, `kotlin2` | 6 | B0 | JSpecify 1.0.1 (fijada; `interop` agrega Java al módulo) | ✅ |
 | B5 · Tracks legacy | `20` y `21` creados y corriendo en sus contenedores; contenido de `22` | 10 | A8 | Gradle de los tracks 14 (6.8.x) y 16 (7.6.x), JUnit 4 o 5 en 1.4, Spring Boot 2.7 | ⬜️ |
 | B6 · Backend web | `04 · r2dbc` (adelantado), `09-spring` (con WebFlux) y `10-ktor` | 8 | B3 | R2DBC, Spring Boot, SpringMockK, Ktor | ⬜️ |
 | B6′ · API Spring (`13-spring-api`) | La API de transferencias del Banco en dos sabores opcionales, `mvc` y `reactive`, con el mismo contrato de pruebas ([detalle](#13-spring-api)) | 2 proyectos | B6 | Spring Boot (y Security, Actuator, Data Redis), springdoc-openapi, Flyway, EhCache 3, Caffeine, Resilience4j o Spring Retry, Valkey (imagen Docker), Testcontainers | ⬜️ |
@@ -119,7 +119,7 @@ módulo, que tiene avisos a propósito) y `javap` desde la prueba con `ToolProvi
 |---|---|---|---|---|
 | 1 | `generics`, `inline` | 27 | 80 + 2 ⚡ | ✅ |
 | 2 | `delegation`, `dsl` | 20 | 80 + 2 ⚡ | ✅ |
-| 3 | `interop` (Java en el módulo, JSpecify), `kotlin2` (con `version-probes.sh`) | | | ⬜️ |
+| 3 | `interop` (Java en el módulo, JSpecify), `kotlin2` (con `version-probes.sh`) | 24 (5 en Java) | 80 + 2 ⚡ | ✅ |
 
 ### B3 en detalle
 
@@ -216,8 +216,8 @@ ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o 
 | 30 | `inline` | ✅ | ✅ 14 | ✅ 40 | ✅ enunciado | ✅ | B4 | `LISTO` |
 | 31 | `delegation` | ✅ | ✅ 12 | ✅ 40 | ✅ enunciado | ✅ | B4 | `LISTO` |
 | 32 | `dsl` | ✅ | ✅ 8 | ✅ 40 | ✅ enunciado | ✅ | B4 | `LISTO` |
-| — | `interop` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B4 | `PENDIENTE` |
-| — | `kotlin2` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B4 | `PENDIENTE` |
+| 33 | `interop` | ✅ | ✅ 14 | ✅ 40 | ✅ enunciado | ✅ | B4 | `LISTO` |
+| 34 | `kotlin2` | ✅ | ✅ 10 | ✅ 40 | ✅ enunciado | ✅ | B4 | `LISTO` |
 
 ### 02-coroutines
 
@@ -719,3 +719,16 @@ y el ⚡ de `09 · webflux` achicado (la API completa y la prueba de carga pasan
   respaldo explícitos compilan sin opciones solo en 2.4 (de 2.1 a 2.3 pedían `-X…`), los context receivers sin nombre
   ya no compilan en 2.4 y `$$` es estable desde 2.2. Enunciados corregidos con esas mediciones (`by map` con números,
   `Validation` en vez de un `Either` que `exceptions` no tiene). README: 1230 ejercicios y 352 pruebas. Tag `b4-batch2`.
+- **2026-11-25** · **B4, tanda 3 (`interop`, `kotlin2`) y cierre de B4:** dos lecciones con código, 24 pruebas (5 de
+  ellas en Java, `InteropJavaTest`), 40 ejercicios más el ⚡ y 6 🎤 cada una, y su guía. `01-language` pasa a mezclar
+  Java y Kotlin: `src/main/java` y `src/test/java`, JSpecify 1.0.1 fijado (`docs/Versions.md`, decisión 23), `javac`
+  con `-Xlint:all -Werror` (medido: un tipo crudo rompe el build) y `javap` desde la prueba con `ToolProvider`. Medido
+  con `kotlinc`: declarar `String` en el borde **sí** comprueba un platform type ("currencyName(...) must not be
+  null"); el NPE lejano es el del tipo inferido (se corrigió la trampa del temario); `@Nullable` de JSpecify es aviso en
+  2.0 y error en 2.1 y 2.4, y `-Xnullability-annotations=@org.jspecify.annotations:warn` lo baja a aviso; un miembro
+  `internal` sale `member$módulo` pero una función `internal` de nivel superior no se altera; `-Xjvm-default` está
+  deprecada desde 2.2; `listOf` acepta `set` desde Java; el constructor `private` con companion tiene un gemelo público
+  sintético. `kotlin2` agregó cuatro pruebas a `scripts/version-probes.sh` (smart casts desde un `val` booleano, de una
+  propiedad función y en una lambda `inline` `[2.0]`; `when` exhaustivo por flujo de datos `[2.3]`) y sus filas a la
+  referencia medida. `k2-notes.md` apunta a la lección. B4 completo: 6 lecciones, 71 pruebas, 246 ejercicios. README:
+  1312 ejercicios y 376 pruebas. Tags `b4-batch3` y `phase-b4`.

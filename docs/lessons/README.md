@@ -59,6 +59,8 @@ que se lee para aprender.
 | 12 | [`inline`](01-language/12-inline.md) — `noinline`, `crossinline`, contratos, `value class` | Banco | 14 | 40 + ⚡ |
 | 13 | [`delegation`](01-language/13-delegation.md) — Delegados propios, `by map`, delegación de clase | Banco | 12 | 40 + ⚡ |
 | 14 | [`dsl`](01-language/14-dsl.md) — `@DslMarker`, builders | Ambos | 8 | 40 + ⚡ |
+| 15 | [`interop`](01-language/15-interop.md) — Platform types, `@Jvm*`, Java y Kotlin en el mismo módulo | Banco | 14 (9 en Kotlin, 5 en Java) | 40 + ⚡ |
+| 16 | [`kotlin2`](01-language/16-kotlin2.md) — Lo de 2.0 a 2.4, con su etiqueta | Ambos | 10 | 40 + ⚡ |
 
 `datagen` no es una lección y no tiene guía: genera los datos de los casos y las órdenes del libro (`orderStream`) (ver
 [`Casos.md`](../Casos.md#datos)).

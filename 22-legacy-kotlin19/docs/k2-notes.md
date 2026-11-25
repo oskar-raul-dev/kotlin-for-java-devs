@@ -65,10 +65,11 @@ Cualquier log, prueba o mensaje que dependa de ese texto cambia al migrar.
 
 ## Lo que no se vio aquí y hay que cubrir en la lección
 
-El código del curso v1 era sencillo y no tocó los cambios de comportamiento más conocidos de K2. Pendiente de
-ejemplos propios ⚠️:
+El código del curso v1 era sencillo y no tocó los cambios de comportamiento más conocidos de K2. Los dos primeros ya
+tienen ejemplos propios en la lección `01-language/kotlin2` (B4): `@JvmSerializableLambda` y el `toString()` de las
+lambdas, y cuatro smart casts nuevos medidos con `scripts/version-probes.sh` (`||` con tipos comunes, `val` booleano,
+propiedad de tipo función, variable asignada en una lambda `inline`). Siguen pendientes ⚠️ (en los ejercicios de
+`kotlin2`):
 
-- Lambdas con `invokedynamic`: la serialización de lambdas (`@JvmSerializableLambda`) y la opción `-Xlambdas=class`.
-- Smart casts nuevos de K2 (variables locales capturadas, `||` con tipos comunes, `inline` con contratos).
 - Diferencias en la resolución de sobrecargas y en la inferencia de builders.
 - Las opciones `-language-version 1.9` / `-api-version` en un compilador 2.x y su límite de versiones hacia atrás.

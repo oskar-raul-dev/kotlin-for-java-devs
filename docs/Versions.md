@@ -17,13 +17,14 @@ services.gradle.org; lo marcado con ⚠️ está por verificar al desarrollar.
 | Gradle (wrapper) | **9.9.1** | Un solo wrapper en la raíz para todo el composite |
 | kotlinx-serialization-json | 1.13.0 | `explicitNulls` y `prettyPrintIndent` ya son estables (en 1.6.2 pedían `@OptIn`) |
 | Kermit (logging) | 2.2.0 | Compilado con Kotlin 2.3 |
+| JSpecify | 1.0.1 | Anotaciones de nulabilidad del Java de `interop` (`src/main/java`); Kotlin 2.4 las trata como errores sin opciones |
 | JUnit (BOM) | 5.14.4 | Última de la línea 5; `kotlin-test-junit5` 2.4.21 trae 5.10.1 y el BOM la sube |
 
 ## Por sección
 
 | Sección | Librerías |
 |---|---|
-| `01-language` | kotlinx-serialization-json 1.13.0, Kermit 2.2.0 |
+| `01-language` | kotlinx-serialization-json 1.13.0, Kermit 2.2.0, JSpecify 1.0.1 (`org.jspecify:jspecify`); `javac` con `-Xlint:all -Werror` |
 | `02-coroutines` | kotlinx-coroutines-core 1.11.0; en pruebas, kotlinx-coroutines-test 1.11.0 y Turbine 1.2.1; atomicfu 0.33.0 (plugin de Gradle `org.jetbrains.kotlinx.atomicfu`, para `sync`) |
 | `03-reactive` | El BOM de Reactor 2026.0.0 (reactor-core y reactor-test 3.9.0), reactor-kotlin-extensions 1.3.3, kotlinx-coroutines-reactor y -rx3 1.11.0, RxJava 3.1.12, RxKotlin 3.0.1 |
 | `04-data` | sqlite-jdbc 3.54.1.0, PostgreSQL JDBC 42.7.14, mysql-connector-j 26.10.0, Hibernate ORM 7.4.15.Final, H2 2.5.252, slf4j-simple 2.0.20 |
@@ -32,6 +33,8 @@ Bases de datos en Docker: PostgreSQL 17.2 y MySQL 8.4.3 (sin cambios en A7).
 
 ## Por qué estas versiones
 
+- **JSpecify (B4).** Fijada el 25 de noviembre de 2026 en la última estable de Maven Central (1.0.1). Solo la usa el
+  Java de `01-language`; en `03-reactive` llega la misma 1.0.1 como dependencia transitiva de reactor-core 3.9.0 (medido con `dependencyInsight`).
 - **Corrutinas y reactivo (B3).** Fijadas el 22 de noviembre de 2026 en lo último estable de Maven Central. Reactor va
   en la línea 2026.0 aunque Spring Boot (B6) traiga otra: cada sección fija la suya, sin parent común.
 

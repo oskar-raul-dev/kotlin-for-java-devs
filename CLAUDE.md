@@ -56,7 +56,7 @@ its plan was deleted (tag `migration-closed`). Phase B (new content) continues; 
 
 | Where | Kotlin | Gradle | JDK | Notable libraries |
 |---|---|---|---|---|
-| Base: `01-language`, `04-data` | 2.4.21 | 9.9.1 (root wrapper) | 21 (toolchain, `.sdkmanrc`) | kotlinx-serialization 1.13.0, Kermit 2.2.0, Hibernate 7.4.15, H2 2.5.252, JUnit BOM 5.14.4 |
+| Base: `01-language`, `04-data` | 2.4.21 | 9.9.1 (root wrapper) | 21 (toolchain, `.sdkmanrc`) | kotlinx-serialization 1.13.0, Kermit 2.2.0, JSpecify 1.0.1, Hibernate 7.4.15, H2 2.5.252, JUnit BOM 5.14.4 |
 | `tutorials/` (no build) | 2.4.21 CLI (`.sdkmanrc`: `kotlin=2.4.21`) | — | 21 | Folders are numbered in reading order (`01-install` … `05-debug`; Kotlin packages keep the bare name, `…tutorials.cli`). Each tutorial has a `check.sh` that re-runs every command in its README; keep them in sync |
 | `02-coroutines` | 2.4.21 | 9.9.1 (root wrapper) | 21 | kotlinx-coroutines 1.11.0 (core, test), Turbine 1.2.1, atomicfu 0.33.0 (Gradle plugin) |
 | `03-reactive` | 2.4.21 | 9.9.1 (root wrapper) | 21 | Reactor BOM 2026.0.0, reactor-kotlin-extensions 1.3.3, kotlinx-coroutines-reactor/-rx3 1.11.0, RxJava 3.1.12, RxKotlin 3.0.1 |
@@ -120,7 +120,7 @@ all tests with both databases up** (no SKIPPED).
   `07`, `25`) · 2 Gradle + libraries/Docker (`03`–`06`) · 3 framework (`09`, `10`) · 4 multi-module/platforms
   (`11`, `12`) · 5 build tooling (`08`) · 6 legacy in a container (`20`–`22`).
 - Lessons: `01-language` has `basics`, `control`, `strings`, `oop`, `collections`, `functional`, `exceptions`, `io`,
-  `datetime`, `json`, `generics`, `inline`, `delegation`, `dsl` (phase B4 continues; plus `datagen`, the data generator, which is not a lesson); `02-coroutines` has `fundamentals`,
+  `datetime`, `json`, `generics`, `inline`, `interop`, `delegation`, `dsl`, `kotlin2` (plus `datagen`, the data generator, which is not a lesson); `02-coroutines` has `fundamentals`,
   `cancellation`, `dispatchers`, `channels`, `flow`, `hotflows`, `sync`, `internals`, `testing`, `loom`; `03-reactive` has
   `reactor`, `rxjava`, `bridges`, `backpressure`; `04-data` has `jdbc.*` and `jpa`. Each lesson has a `Main.kt` (demo only), logic in separate
   `.kt` files so it is testable, an `Exercises.md`, and a mirrored `src/test/.../<lesson>/<Lesson>Test.kt` using
@@ -129,6 +129,9 @@ all tests with both databases up** (no SKIPPED).
   of the cases (`Money`, the five tickers with reference prices and latencies, `suspend` Bank clients) and generates
   its data in code (`cases/Feed.kt`: `tickFeed(seed)` random walk, `withFlaws` for duplicates and late ticks); `dispatchers` simulates the JDBC repository with `Thread.sleep`. Tests use `runTest` (virtual
   time) except where real threads are the point (`DispatchersTest` uses `runBlocking`).
+- `01-language` mixes Java and Kotlin for `interop`: Java in `src/main/java` and `src/test/java` (a JUnit test in Java,
+  `InteropJavaTest`), compiled by `javac` after `kotlinc`. `javac` runs with `-Xlint:all -Werror`; Kotlin does **not**
+  get `allWarningsAsErrors` (the module has warnings on purpose). JSpecify is strict by default in 2.4 (no flag).
 - `basics/Money.kt` is the one `Money` type of `01-language` (data class, scale validated in `init` and normalized by
   `Money.of`/`ofCents`, `HALF_EVEN`); `oop`, `exceptions` and `json` import it instead of redefining it.
 - `jdbc/` root holds shared code: the Bank ledger (`LedgerRepository`, rows in `Ledger.kt`), the `Dialect` interface

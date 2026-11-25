@@ -666,7 +666,7 @@ guardada se puede invocar después.
 
 **Objetivo:** llamar a Java desde Kotlin sin NPE escondidos y escribir APIs Kotlin que Java use con naturalidad, en un
 módulo que mezcla los dos lenguajes.
-**Sección:** `01-language` · **Build:** nivel 1 · **Caso:** Banco · **Estado:** nueva
+**Sección:** `01-language` · **Build:** nivel 1 · **Caso:** Banco · **Estado:** existe (B4, tanda 3)
 
 | Java | Kotlin | Nota |
 |---|---|---|
@@ -680,8 +680,9 @@ módulo que mezcla los dos lenguajes.
 | Método `default` en una interfaz | Método con cuerpo en una interfaz Kotlin → `default` de Java `[2.2]` | Medido con `javap`: hasta 2.1 era abstracto con el cuerpo en `DefaultImpls` |
 
 **Trampas:**
-- Asignar un platform type a un `String` no comprueba nada: el NPE salta en el primer uso, lejos de la llamada a
-  Java; se declara el tipo (`String?`) en el borde.
+- Un platform type que no se declara viaja sin comprobar: `fun name(c: String) = table.currencyName(c)` devuelve un
+  `String!`, y el NPE salta en el primer uso, lejos de la llamada a Java. Declarar `String` en el borde sí comprueba
+  (NPE ahí mismo: "currencyName(...) must not be null", medido); lo correcto es declarar `String?`.
 - Subir de compilador puede romper el build: el mismo `Rates.find(code).length` sobre un `@Nullable` de JSpecify pasa
   de aviso (2.0) a error (2.1).
 - Renombrar `Rates.kt` cambia la clase `RatesKt` que ven los llamadores Java; `@file:JvmName("Rates")` fija el nombre.
@@ -781,7 +782,7 @@ con escape de texto y atributos tipados · **Se verifica con:** la salida idént
 
 **Objetivo:** saber qué trajo cada versión de 2.0 a 2.4 (lenguaje, stdlib y compilador), qué cambió de
 comportamiento al pasar de K1 a K2 y cómo se nota en código que se migra.
-**Sección:** `01-language` · **Build:** nivel 1 · **Caso:** Ambos · **Estado:** nueva
+**Sección:** `01-language` · **Build:** nivel 1 · **Caso:** Ambos · **Estado:** existe (B4, tanda 3)
 
 | Java 21 | Kotlin | Nota |
 |---|---|---|

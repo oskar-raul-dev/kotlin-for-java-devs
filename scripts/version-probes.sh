@@ -80,6 +80,10 @@ dsl-marker|@DslMarker annotation class Html\n@Html class Tag
 jvm-overloads|class C @JvmOverloads constructor(val a: Int = 1, val b: Int = 2)
 smartcast-or|interface A { fun a() = 1 }\nclass B : A\nclass C : A\nfun f(x: Any) = if (!(x !is B && x !is C)) x.a() else 0
 jvm-serializable-lambda|fun f(): () -> Unit = @JvmSerializableLambda { }
+smartcast-bool-val|fun f(x: Any): Int { val isText = x is String; return if (isText) x.length else 0 }
+smartcast-fun-property|class P(val process: (() -> Int)?)\nfun f(p: P): Int = if (p.process != null) p.process() else 0
+smartcast-inline-lambda|fun f(): Int { var s: String? = null; run { s = "ACME" }; return if (s != null) s.length else 0 }
+when-dataflow-exhaustive|sealed interface S\nclass A : S\nclass B : S\nfun f(s: S): Int { if (s is A) return 1; return when (s) { is B -> 2 } }
 '
 
 java11="${JAVA11_HOME:-$(ls -d "${SDKMAN_DIR:-$HOME/.sdkman}"/candidates/java/11* 2>/dev/null | head -1)}"
