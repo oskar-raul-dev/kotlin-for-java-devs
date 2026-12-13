@@ -3545,13 +3545,16 @@ Radar de la siguiente versión. **Build:** 1 (fuera del composite) · **Caso:** 
 
 **Objetivo:** seguir lo que trae Kotlin 2.5 cuando salga estable (lenguaje, stdlib, compilador) y medirlo con la
 misma referencia que el resto del curso.
-**Sección:** `26-kotlin-next` · **Build:** nivel 1 (fuera del composite) · **Caso:** — · **Estado:** nueva
+**Sección:** `26-kotlin-next` · **Build:** nivel 1 (fuera del composite) · **Caso:** — · **Estado:** existe (B10, tanda 1; Kotlin 2.5.0)
 
 | Kotlin 2.4 (base) | Kotlin 2.5 | Nota |
 |---|---|---|
 | `-language-version 2.5` en `kotlinc` 2.4.21 | Medido: aviso "experimental, no backwards compatibility guarantees" | Se puede probar antes de que salga |
-| Lo experimental en 2.4 (`[exp 2.4]`: contratos, atómicos, `deleteRecursively`…) | ⚠️ por medir en 2.5 | La referencia se amplía con su columna |
-| Clases `expect`/`actual` en Beta | ⚠️ | |
+| Lo experimental en 2.4 (`[exp 2.4]`: contratos, atómicos, `deleteRecursively`…) | Por medir construcción a construcción (ejercicio 40) | La referencia se amplía con su columna |
+| `val (a, b) = t` (por posición); `(val a, val b) = t` pedía `-language-version 2.5` | Desestructuración por nombre estable (medido) | La de siempre sigue siendo por posición |
+| `companion object` + `@JvmStatic` | Bloques `companion { }` y extensiones `companion` (experimental; ya estaban tras una opción en 2.4.21) | En la JVM salen `static`, sin clase `Companion` (medido) |
+| `@JvmInline value class` de una propiedad | Clases `value` completas y objetos `value` (experimental, `-Xfull-value-classes`) | Sin `copy()` ni `componentN()`; Valhalla en el horizonte |
+| `2 * PI`, castear un `KProperty` a clases internas | `TAU` y `KCallable.container` (estables, medidos) | |
 
 **Trampas:**
 - Lo experimental de una versión puede cambiar o desaparecer en la siguiente (como los *context receivers*).

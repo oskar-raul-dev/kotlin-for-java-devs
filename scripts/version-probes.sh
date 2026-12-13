@@ -84,6 +84,16 @@ smartcast-bool-val|fun f(x: Any): Int { val isText = x is String; return if (isT
 smartcast-fun-property|class P(val process: (() -> Int)?)\nfun f(p: P): Int = if (p.process != null) p.process() else 0
 smartcast-inline-lambda|fun f(): Int { var s: String? = null; run { s = "ACME" }; return if (s != null) s.length else 0 }
 when-dataflow-exhaustive|sealed interface S\nclass A : S\nclass B : S\nfun f(s: S): Int { if (s is A) return 1; return when (s) { is B -> 2 } }
+companion-block|data class Money(val cents: Long) { companion { val Zero: Money get() = Money(0) } }\nfun f() = Money.Zero
+companion-extension|data class Money(val cents: Long)\ncompanion val Money.Zero get() = Money(0)\nfun f() = Money.Zero
+full-value-class|value class Quote(val bid: Long, val ask: Long)\nfun f() = Quote(1, 2) == Quote(1, 2)
+value-object|sealed interface Lookup\nvalue class Found(val id: String) : Lookup\nvalue object Unknown : Lookup
+name-destructuring|data class Tick(val ticker: String, val price: Long)\nfun f(t: Tick): String { (val price, val ticker) = t; return ticker + price }
+tau|fun f() = kotlin.math.TAU / 4
+on-true|fun f(s: MutableSet<String>) = s.add("ACME").onTrue { println("nuevo") }
+if-or-null|fun f(open: Boolean) = ifOrNull(open) { "abierto" }
+code-point|fun f(s: String) = kotlin.text.unicode.CodePoint(0x1F4B8).charCount
+callable-container|class Account(val id: String)\nfun f() = Account::id.container
 '
 
 java11="${JAVA11_HOME:-$(ls -d "${SDKMAN_DIR:-$HOME/.sdkman}"/candidates/java/11* 2>/dev/null | head -1)}"

@@ -19,6 +19,7 @@
     - [`09-spring` (un subproyecto por lección)](#09-spring-un-subproyecto-por-lección)
     - [`10-ktor`](#10-ktor)
     - [`13-spring-api` (dos sabores con el mismo contrato)](#13-spring-api-dos-sabores-con-el-mismo-contrato)
+    - [`26-kotlin-next` (Kotlin 2.5.0, fuera del composite)](#26-kotlin-next-kotlin-250-fuera-del-composite)
     - [`20-legacy-kotlin14` (Kotlin 1.4.32, fuera del composite)](#20-legacy-kotlin14-kotlin-1432-fuera-del-composite)
     - [`21-legacy-kotlin16` (Kotlin 1.6.21, fuera del composite)](#21-legacy-kotlin16-kotlin-1621-fuera-del-composite)
     - [`22-legacy-kotlin19` (Kotlin 1.9.22, fuera del composite)](#22-legacy-kotlin19-kotlin-1922-fuera-del-composite)
@@ -245,6 +246,14 @@ solución para los ejercicios y los ⚡.
 | 02 | [`reactive`](13-spring-api/02-reactive.md) — La misma API con WebFlux, corrutinas, R2DBC y caché asíncrona | Banco | 15 (11 del contrato) | 40 + ⚡ |
 
 `contract` no tiene guía propia: es la clase `TransferApiContract`, presentada en la guía de `mvc`.
+
+[↑ Volver al índice](#índice)
+
+### `26-kotlin-next` (Kotlin 2.5.0, fuera del composite)
+
+| # | Guía | Caso | Pruebas | Ejercicios |
+|---|---|---|---|---|
+| 01 | [`kotlin25`](26-kotlin-next/01-kotlin25.md) — Lo nuevo de 2.5 cuando salga estable | — | 11 | 40 (sin ⚡: es un radar) |
 
 [↑ Volver al índice](#índice)
 

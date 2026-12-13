@@ -75,6 +75,7 @@ its plan was deleted (tag `migration-closed`). Phase B (new content) continues; 
 | `09-spring` | 2.4.21 | 9.9.1 (root wrapper) | 21 | Spring Boot 4.2.0 BOM (`platform(SpringBootPlugin.BOM_COORDINATES)`: Spring 7.1, Jackson 3 + `jackson-module-kotlin`, JUnit 6.1.3), `kotlin-spring`; one subproject per lesson (`boot`, `springdata`, `webflux`, `springtesting`), root registers aggregate `build`/`test`/`check`/`clean`; Testcontainers 2.0.5 (`testcontainers-postgresql`, `postgres:17.2`) with `@ServiceConnection`, SpringMockK 5.0.1; `springtesting` has only tests, in two JVM test suites (`test` → `:boot`, `dataTest` → `:springdata`) because both apps on one classpath clash |
 | `10-ktor` | 2.4.21 | 9.9.1 (root wrapper) | 21 | Ktor 3.6.2 BOM (server Netty, content negotiation, status pages, auth-jwt, websockets; client CIO, content negotiation, websockets; test-host, client-mock), kotlinx-serialization plugin, slf4j-simple 2.0.20; one module with packages `server`, `client`, `ktortesting` and `cases` (the shared `@Serializable` model) |
 | `13-spring-api` | 2.4.21 | 9.9.1 (root wrapper) | 21 | Spring Boot 4.2.0 BOM; modules `contract` (abstract HTTP tests in `src/main`, WebTestClient bound to a real port), `mvc` (JPA + Flyway `validate`, Security resource server with HMAC JWT issued by `/auth/token`, springdoc 3.3.0, Actuator, Resilience4j 2.4.0 `spring-boot4` + `spring-boot-starter-aspectj`, EhCache 3.12 via JCache (`ehcache.xml`, off-heap) + Valkey via `RedisCacheManager`) and `reactive` (WebFlux, R2DBC, Flyway over JDBC, Caffeine async cache, `ReactiveStringRedisTemplate`, `resilience4j-kotlin`); tests use Testcontainers PostgreSQL + Valkey (`valkey/valkey:9.2.2-alpine`, wait for its log line) |
+| `26-kotlin-next` | 2.5.0 | 9.9.1 (root wrapper, outside the composite) | 21 | kotlin-reflect 2.5.0; experimental flags `-Xcompanion-blocks-and-extensions`, `-Xfull-value-classes`, opt-in `ExperimentalStdlibApi`/`ExperimentalUnicodeApi`; `kotlinc` 2.5.0 installed with SDKMAN (not the default) for `scripts/version-probes.sh` |
 | `22-legacy-kotlin19` | 1.9.22 | 9.2.1 (own wrapper) | 21 | JUnit BOM 5.10.3; lessons `language19`, `k2migration`, `compat` plus the `legacy19` smoke test (default `-Plesson`) |
 | `20-legacy-kotlin14` | 1.4.32 | 6.8.3 (own wrapper) | 11 (no toolchain: `.sdkmanrc` or container `k14`) | kotlinx-coroutines 1.4.3 (+ `-test`), `kotlin-test-junit5` 1.4.32 + jupiter-engine 5.6.3; `-Xopt-in=kotlin.RequiresOptIn`; default `jvmTarget` 1.6 on purpose |
 | `21-legacy-kotlin16` | 1.6.21 | 7.6.4 (own wrapper) | 17 (`jvmToolchain`, `.sdkmanrc`, container `k16`) | kotlinx-coroutines 1.6.4 (+ `-test`), `kotlin-test-junit5` 1.6.21 + jupiter-engine 5.8.2 (the versions Spring Boot 2.7.18 manages); subproject `boot27`: Spring Boot 2.7.18 with `io.spring.dependency-management` 1.0.15, `javax`, Hibernate 5.6, PostgreSQL (`PG_URL`; in `k16` it points to `host.docker.internal`), contract tests skip via `@EnabledIf` if the DB is down |
@@ -98,6 +99,7 @@ of study (`Legacy19SmokeTest` fails on purpose if track 19 stops running Kotlin 
 ./gradlew -p 07-design run -Plesson=fp                         # default in 07-design: idioms
 ./gradlew -p 08-build :packaging:verifyNative                 # GraalVM native image of the reconciler (~30 s; not in check)
 ./gradlew -p 08-build/build-logic test                         # TestKit tests of the convention plugins
+./gradlew -p 26-kotlin-next test                               # Kotlin 2.5.0 radar (outside the composite)
 ./gradlew -p 06-compiler :bytecode:run --console=plain         # 06 lessons are subprojects (:reflection, :ksp:app, :compilerplugins)
 ./gradlew -p 03-reactive run -Plesson=bridges                 # default in 03-reactive: reactor
 ./gradlew -p 04-data run -Plesson=jdbc.postgres               # default in 04-data: jdbc.sqlite
@@ -144,7 +146,8 @@ all tests with both databases up** (no SKIPPED).
   `build`/`test`/`check`/`clean`. Each section has its own `settings.gradle.kts` and `build.gradle.kts`, no shared
   parent; versions are repeated on purpose. Empty sections hold a `.gitkeep`.
 - **Outside the composite:** legacy tracks `20`–`22` (own wrapper, Kotlin version and `.sdkmanrc`; open them as
-  separate IntelliJ projects), `12-android` (AGP needs its own wrapper) and `26-kotlin-next` until 2.5 is stable.
+  separate IntelliJ projects), `12-android` and `11-multiplatform` (AGP needs its own wrapper) and `26-kotlin-next`
+  (Kotlin 2.5.0 only there; root wrapper with `-p`; the base stays on 2.4.21).
 - **Legacy containers:** `docker/legacy-kotlin/compose.yaml` has services `k14`/`k16`/`k19` (Temurin 11/17/21,
   pinned by multi-arch digest, native arm64), the repo mounted at `/work` and a `gradle-home` volume.
   `scripts/legacy.sh <14|16|19>` wraps `docker compose run --rm`. Only the JDK is containerized.

@@ -99,7 +99,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue: B7** (móvil), después B10. B9 cerrada (tag `phase-b9`, [detalle](#b9-en-detalle)); el orden B8 → B9 → B7 → B10 lo pidió el usuario (el orden lo pidió el 13 de diciembre de 2026. B8 cerrada (tag `phase-b8`, [detalle](#b8-en-detalle)). B5 (tag `phase-b5`), B6 (tag `phase-b6`, [detalle](#b6-en-detalle)) y B6′ (tag `phase-b6-prime`) cerradas. B0, B0′, B0″ y B1 están cerrados (tag `phase-b0`); B2 (tag `phase-b2`), B3 (tag `phase-b3`, [detalle](#b3-en-detalle)) y B4 (tag `phase-b4`, [detalle](#b4-en-detalle)), también. El orden va primero por lo pedido explícitamente (corrutinas, reactivo,
+👉 **Sigue: B7** (móvil), después B10. B9 cerrada (tag `phase-b9`, [detalle](#b9-en-detalle)); el orden B8 → B9 → B7 → B10 lo pidió el usuario el 13 de diciembre de 2026. `26-kotlin-next` (B10, tanda 1) ya está hecha. B8 cerrada (tag `phase-b8`, [detalle](#b8-en-detalle)). B5 (tag `phase-b5`), B6 (tag `phase-b6`, [detalle](#b6-en-detalle)) y B6′ (tag `phase-b6-prime`) cerradas. B0, B0′, B0″ y B1 están cerrados (tag `phase-b0`); B2 (tag `phase-b2`), B3 (tag `phase-b3`, [detalle](#b3-en-detalle)) y B4 (tag `phase-b4`, [detalle](#b4-en-detalle)), también. El orden va primero por lo pedido explícitamente (corrutinas, reactivo,
 legacy, web y móvil) y deja lo transversal al final; las decisiones, en [`docs/Decisions.md`](docs/Decisions.md); el contenido de cada lección, en
 [`docs/Temario.md`](docs/Temario.md) (su trazabilidad dice caso, ⚡ y ejercicios de cada una).
 
@@ -118,7 +118,7 @@ legacy, web y móvil) y deja lo transversal al final; las decisiones, en [`docs/
 | B7 · Móvil | `11-multiplatform` y `12-android` (con iOS: Android SDK y Xcode instalados) | 11 | B3 | AGP, Compose Multiplatform, kotlinx-datetime, AndroidX (Room, Navigation, WorkManager), Hilt, Koin | ⬜️ |
 | B8 · Datos, pruebas y compilador | `04-data` nuevas (`exposed`, `jooq`, `sqldelight`), `05-testing`, `06-compiler` | 11 | — | Exposed 1.6.1, jOOQ 3.21.10, SQLDelight 2.4.1, Kotest 6.2.7, MockK 1.14.13, AssertK 0.28.1, Testcontainers 2.0.5, KSP 2.3.15, KotlinPoet 2.4.0, kctfork 0.15.0 (fijadas) | ✅ |
 | B9 · Diseño, build y entrevistas | `07-design`, `08-build`, `25-interview` y `docs/EffectiveKotlin.md` | 10 | — | Arrow 2.3.0, detekt 1.23.8, ktlint-gradle 15.0.1 (ktlint 1.8.0), Kover 0.9.11, Dokka 2.3.1, Shadow 9.6.1, GraalVM Native Build Tools 1.1.21, GraalVM CE 21.0.2 (fijadas) | ✅ |
-| B10 · Cierre | Los dos 🐉 y `26-kotlin-next` cuando Kotlin 2.5 salga estable | 1 + 2 🐉 | B2–B9 | Kotlin 2.5 | ⬜️ |
+| B10 · Cierre | Los dos 🐉 y `26-kotlin-next` cuando Kotlin 2.5 salga estable | 1 + 2 🐉 | B2–B9 | Kotlin 2.5.0 (solo en `26-kotlin-next`; estable desde el 2 de diciembre de 2026) | 🟡 |
 
 **Total:** 12 lecciones que rehacer (B2), 71 nuevas (B3–B10) y los dos sabores de `13-spring-api`, más los dos 🐉. Las versiones se fijan en
 [`docs/Versions.md`](docs/Versions.md) al empezar cada fase, sin subir nada que ya esté fijado. Del orden de 2,500
@@ -286,14 +286,14 @@ en el enunciado y sin prueba provista; 🎤 como etiqueta (unos 6 por lección);
 | Sección | Estructura | Build base | Código | Pruebas | Ejercicios | Tutorial / docs | Estado |
 |---|---|---|---|---|---|---|---|
 | [`tutorials`](#tutorials) | ✅ | ➖ | ➖ | ➖ | ✅ 72 | ✅ 5 de 5 | `LISTO` |
-| [`01-language`](#01-language) | ✅ | ✅ Gradle (2.4.21) | 🟡 | 🟡 | 🟡 | ➖ | `EN CREACIÓN` |
+| [`01-language`](#01-language) | ✅ | ✅ Gradle (2.4.21) | ✅ 16 de 16 | ✅ 178 | ✅ 656 | ➖ | `LISTO` |
 | [`02-coroutines`](#02-coroutines) | ✅ | ✅ Gradle (2.4.21) | ✅ 10 de 10 | ✅ 109 | ✅ 410 | ➖ | `LISTO` |
 | [`03-reactive`](#03-reactive) | ✅ | ✅ Gradle (2.4.21) | ✅ 4 de 4 | ✅ 39 | ✅ 164 | ➖ | `LISTO` |
-| [`04-data`](#04-data) | ✅ | ✅ Gradle (2.4.21) | 🟡 3 de 6 | 🟡 80 | 🟡 123 | ➖ | `EN CREACIÓN` |
-| [`05-testing`](#05-testing) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
-| [`06-compiler`](#06-compiler) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
-| [`07-design`](#07-design) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
-| [`08-build`](#08-build) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
+| [`04-data`](#04-data) | ✅ | ✅ Gradle (2.4.21; jOOQ y SQLDelight generan código) | ✅ 6 de 6 | ✅ 142 | ✅ 246 | ➖ | `LISTO` |
+| [`05-testing`](#05-testing) | ✅ | ✅ Gradle (2.4.21) | ✅ 4 de 4 | ✅ 63 | ✅ 164 | ➖ | `LISTO` |
+| [`06-compiler`](#06-compiler) | ✅ | ✅ Gradle (2.4.21, un subproyecto por lección) | ✅ 4 de 4 | ✅ 53 | ✅ 164 | ➖ | `LISTO` |
+| [`07-design`](#07-design) | ✅ | ✅ Gradle (2.4.21, Java en `gof`) | ✅ 4 de 4 | ✅ 45 | ✅ 164 | ➖ | `LISTO` |
+| [`08-build`](#08-build) | ✅ | ✅ Gradle (catálogo + `build-logic`) | ✅ 4 de 4 | ✅ 35 | ✅ 164 | ➖ | `LISTO` |
 | [`09-spring`](#09-spring) | ✅ | ✅ Gradle (Boot 4.2.0, un módulo por lección) | ✅ 4 de 4 | ✅ 41 | ✅ 164 | ➖ | `LISTO` |
 | [`10-ktor`](#10-ktor) | ✅ | ✅ Gradle (2.4.21, Ktor 3.6.2) | ✅ 3 de 3 | ✅ 18 | ✅ 123 | ➖ | `LISTO` |
 | [`11-multiplatform`](#11-multiplatform) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
@@ -302,8 +302,8 @@ en el enunciado y sin prueba provista; 🎤 como etiqueta (unos 6 por lección);
 | [`20-legacy-kotlin14`](#20-legacy-kotlin14) | ✅ | ✅ Gradle 6.8.3 (1.4.32) | ✅ 4 de 4 | ✅ 28 | ✅ 164 | ➖ | `LISTO` |
 | [`21-legacy-kotlin16`](#21-legacy-kotlin16) | ✅ | ✅ Gradle 7.6.4 (1.6.21) | ✅ 3 de 3 | ✅ 25 | ✅ 123 | ➖ | `LISTO` |
 | [`22-legacy-kotlin19`](#22-legacy-kotlin19) | ✅ | ✅ Gradle 9.2.1 (1.9.22) | ✅ 3 de 3 + humo | ✅ 22 | ✅ 123 | ✅ `k2-notes.md` | `LISTO` |
-| [`25-interview`](#25-interview) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
-| [`26-kotlin-next`](#26-kotlin-next) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
+| [`25-interview`](#25-interview) | ✅ | ✅ Gradle (2.4.21) | ✅ 2 de 2 | ✅ 19 | ✅ 82 | ✅ `docs/EffectiveKotlin.md` | `LISTO` |
+| [`26-kotlin-next`](#26-kotlin-next) | ✅ | ✅ Gradle (2.5.0, fuera del composite) | ✅ 1 de 1 | ✅ 11 | ✅ 40 | ➖ | `LISTO` |
 
 [↑ Volver al índice](#índice)
 
@@ -540,7 +540,7 @@ contrato (`contract`) lo pasan los dos sabores.
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| — | `kotlin25` | ⬜️ | ⬜️ | ⬜️ | ➖ | ⬜️ | B10 | `PENDIENTE` |
+| 87 | `kotlin25` | ✅ | ✅ 11 | ✅ 40 | ➖ | ✅ | B10 | `LISTO` |
 
 [↑ Volver al índice](#índice)
 
@@ -1055,5 +1055,15 @@ contrato (`contract`) lo pasan los dos sabores.
   `data class` con `var` cambiada dentro de un `HashSet` deja de encontrarse. README: 2993 ejercicios y 773 pruebas en
   la base. `scripts/toc.py` deja fuera los `Module.md`/`Package.md` de Dokka (deben empezar con `# Module …`). Tags
   `b9-batch3` y `phase-b9`.
+- **2026-12-13** · **B10, tanda 1 (`26-kotlin-next`):** con Kotlin 2.5.0 estable (2 de diciembre de 2026) y `kotlinc`
+  2.5.0 instalado por SDKMAN (no es el predeterminado), la sección nace fuera del composite con el wrapper de la raíz y
+  `kotlin("jvm") version "2.5.0"` solo para ella: `kotlin25` con lo estable (desestructuración por nombre, `TAU`,
+  `KCallable.container`) y lo experimental (bloques y extensiones de `companion`, clases y objetos `value`, `onTrue`/
+  `ifOrNull`, `CodePoint`), 11 pruebas, 40 ejercicios sin ⚡ (es un radar) y guía. `scripts/version-probes.sh` suma 10
+  construcciones. Medido: los bloques de `companion` y las clases `value` completas ya estaban en 2.4.21 tras una opción;
+  un miembro de un bloque `companion` sale `static` en la clase, sin `Money$Companion`; la propiedad de `CodePoint` es
+  `size`. Mientras, los forks de B7 escriben `11-multiplatform` y `12-android`. La tabla de secciones del checklist se
+  puso al día (`01-language`, `04-data` y las de B8 y B9 seguían como pendientes). Decisión 33. README: 3033
+  ejercicios. Tag `b10-batch1`.
 
 [↑ Volver al índice](#índice)

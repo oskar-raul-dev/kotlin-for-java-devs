@@ -46,6 +46,7 @@ services.gradle.org; lo marcado con ⚠️ está por verificar al desarrollar.
 | `07-design` | Arrow 2.3.0 (`arrow-core`, `arrow-optics`, y `arrow-optics-ksp-plugin` con el plugin `com.google.devtools.ksp` 2.3.15), kotlinx-coroutines-core y -test 1.11.0, H2 2.5.252 (adaptador JDBC de `architecture`), JUnit (BOM) 5.14.4 con `junit-jupiter-params`; `javac` con `-Xlint:all -Werror` para el Java de `gof` |
 | `08-build` | Catálogo `gradle/libs.versions.toml` (la única sección con uno) y `build-logic` incluido; detekt 1.23.8 (su configuración resuelve kotlin-compiler 2.0.21), plugin `org.jlleitschuh.gradle.ktlint` 15.0.1 con ktlint 1.8.0, Kover 0.9.11, Dokka 2.3.1 (modo v2), Shadow 9.6.1 (`com.gradleup.shadow`), GraalVM Native Build Tools 1.1.21 (`org.graalvm.buildtools.native`) con GraalVM CE 21.0.2 (`21.0.2-graalce` por SDKMAN, toolchain con vendor `GRAAL_VM`; no es la JDK por defecto), kotlinx-serialization-json 1.13.0, H2 2.5.252 y PostgreSQL JDBC 42.7.14 (solo para la trampa de `META-INF/services`); JUnit (BOM) 5.14.4 |
 | `25-interview` | kotlinx-coroutines-core 1.11.0 (solo el PR 01 de `prreview`); JUnit (BOM) 5.14.4 |
+| `26-kotlin-next` | Kotlin 2.5.0 (plugin `kotlin("jvm")` y `kotlin-reflect`; solo esta sección, fuera del composite), opciones experimentales `-Xcompanion-blocks-and-extensions` y `-Xfull-value-classes`, opt-in de `ExperimentalStdlibApi` y `ExperimentalUnicodeApi`; JUnit (BOM) 5.14.4. `kotlinc` 2.5.0 instalado con SDKMAN para `scripts/version-probes.sh` (no es el predeterminado) |
 | `10-ktor` | Ktor 3.6.2 (BOM `io.ktor:ktor-bom`; compilado con Kotlin 2.3.21 y kotlinx-coroutines 1.11.0, compatible con la base): servidor Netty, `ContentNegotiation` con kotlinx-serialization, `StatusPages`, `auth-jwt` (java-jwt transitivo), WebSockets; cliente CIO; en pruebas, `ktor-server-test-host` y `ktor-client-mock`; slf4j-simple 2.0.20 |
 | `13-spring-api` | El BOM de Spring Boot 4.2.0 (como `09-spring`), más springdoc-openapi 3.3.0 (`webmvc-ui`/`webflux-ui`), Resilience4j 2.4.0 (`resilience4j-spring-boot4`, `resilience4j-kotlin`), y del BOM: EhCache 3.12.0 (variante `jakarta`) con `javax.cache:cache-api` 1.1.1, Caffeine 3.3.1, Lettuce 7.8.0, r2dbc-postgresql 1.1.3, Flyway con `flyway-database-postgresql`; en pruebas, Testcontainers 2.0.5 (`postgresql`, `r2dbc`, `junit-jupiter`) |
 | `09-spring` | Spring Boot 4.2.0 (plugin y BOM): Spring Framework 7.1.0, Spring Security 7.2.0, Spring Data 2026.1.0, Jackson 3.1.8 (`tools.jackson`, con `jackson-module-kotlin`), JUnit 6.1.3, Testcontainers 2.0.5 (módulos `testcontainers-postgresql` y `testcontainers-junit-jupiter`, imagen `postgres:17.2`), Flyway 12.11.0; SpringMockK 5.0.1 (fuera del BOM); coincide con la base en Kotlin 2.4.21, kotlinx-coroutines 1.11.0, Hibernate 7.4.15, Reactor 2026.0.0, H2 y drivers JDBC |
@@ -56,6 +57,10 @@ B6′) para la caché distribuida de `13-spring-api`.
 [↑ Volver al índice](#índice)
 
 ## Por qué estas versiones
+
+- **Kotlin 2.5.0 en `26-kotlin-next` (B10).** Salió estable el 2 de diciembre de 2026; se usa solo en esa sección, que
+  vive fuera del composite. Subir la base sigue siendo una decisión aparte (todos los `build.gradle.kts`, este archivo,
+  el README y `CLAUDE.md` a la vez).
 
 - **Diseño, build y entrevistas (B9).** Fijadas el 13 de diciembre de 2026 en lo último estable compatible con Kotlin
   2.4.21, confirmadas con el usuario: Arrow 2.3.0 (la 2.4 está en alpha), detekt 1.23.8, ktlint-gradle 15.0.1 (motor

@@ -103,7 +103,7 @@ cd 22-legacy-kotlin19 && ./gradlew test                         # track legacy K
 
 Estado actual: **773 pruebas** en la base (178 en `01-language`, 109 en `02-coroutines`, 39 en `03-reactive`, 142 en
 `04-data`, 63 en `05-testing`, 53 en `06-compiler`, 45 en `07-design`, 35 en `08-build`, 41 en `09-spring`, 18 en `10-ktor`, 31 en `13-spring-api` y 19 en `25-interview`), todas en verde, más las de los tracks legacy, que van aparte:
-**28** en `20-legacy-kotlin14`, **25** en `21-legacy-kotlin16` (5 contra PostgreSQL) y **22** en `22-legacy-kotlin19` (4 de ellas, la prueba de humo). Las 74 de PostgreSQL y MySQL (JDBC, R2DBC, Exposed y jOOQ) salen `SKIPPED` si sus contenedores no están arriba, y las 62 con
+**28** en `20-legacy-kotlin14`, **25** en `21-legacy-kotlin16` (5 contra PostgreSQL) y **22** en `22-legacy-kotlin19` (4 de ellas, la prueba de humo), y **11** en `26-kotlin-next` (Kotlin 2.5.0, fuera del composite). Las 74 de PostgreSQL y MySQL (JDBC, R2DBC, Exposed y jOOQ) salen `SKIPPED` si sus contenedores no están arriba, y las 62 con
 Testcontainers (`05-testing`, `09-spring` y `13-spring-api`), si no hay Docker.
 
 [↑ Volver al índice](#índice)
@@ -135,7 +135,7 @@ El número del directorio es el orden de estudio. El nivel indica qué tan compl
 | [`21-legacy-kotlin16/`](21-legacy-kotlin16/) | Legacy: Spring Boot 2.7 con `javax` | 1.6.21 | 6 | `language16`, `boot27`, `migration16` | ✅ 3 lecciones (B5; Gradle 7.6.4, JDK 17, `boot27` en Boot 2.7.18) |
 | [`22-legacy-kotlin19/`](22-legacy-kotlin19/) | Legacy: el último K1 y la migración a K2 | 1.9.22 | 6 | `language19`, `k2migration`, `compat` | ✅ 3 lecciones (B5), humo y notas |
 | [`25-interview/`](25-interview/) | Simulacros y revisión de PRs | 2.4 | 1 | `livecoding`, `prreview` | ✅ 2 lecciones (B9) |
-| [`26-kotlin-next/`](26-kotlin-next/) | Radar de la siguiente versión | 2.5 | 1 (fuera del composite) | `kotlin25` | Fase B10 |
+| [`26-kotlin-next/`](26-kotlin-next/) | Radar de la siguiente versión | 2.5 | 1 (fuera del composite) | `kotlin25` | ✅ 1 lección (B10) |
 
 Las secciones sin build tienen solo un `.gitkeep`. La numeración y los cortes legacy siguen abiertos a revisión
 (sección 10 del plan).
@@ -269,6 +269,7 @@ no van en un archivo: las pruebas las piden al vuelo con `orderStream(seed, coun
 | 73 | `packaging` | El conciliador del Banco como fat jar (Shadow, `META-INF/services` fusionados), distribución de `application`, imagen de jlink (solo `java.base`) y binario nativo de GraalVM (recursos, `kotlin.DeprecationLevel`, metadatos), con tamaños y arranque medidos (6,5 MB / 37 MB / 14,4 MiB) | [40 + ⚡](08-build/packaging/src/main/kotlin/dev/raul/oskar/learning/kotlin/packaging/Exercises.md) | — |
 | 74 | `livecoding` | Simulacros de entrevista técnica en Kotlin sobre los casos: ventana de precios (directa O(n·k) frente a colas monótonas O(n), comparadas con datos al azar), top-k por volumen con `PriorityQueue` y el desborde de `Int`, conciliación del extracto como multiconjunto con `getOrPut`, `requireNotNull` frente a `!!`, y la rúbrica con el registro del intento | [40 + ⚡](25-interview/src/main/kotlin/dev/raul/oskar/learning/kotlin/livecoding/Exercises.md) | — |
 | 75 | `prreview` | Revisar un PR de Kotlin: seis PRs con errores sembrados (diffs en `resources/prreview`), comentarios anclados con riesgo y pedido, y el PR 01 resuelto: `runCatching` que se traga la cancelación, demostrado con una prueba sobre el código original y sobre la corrección; `data class` con `var` en un `HashSet`, `lateinit` opcional, `!!` | [40 + ⚡](25-interview/src/main/kotlin/dev/raul/oskar/learning/kotlin/prreview/Exercises.md) | — |
+| 87 | `kotlin25` | Kotlin 2.5.0 medido sin subir la base (sección fuera del composite): estable la desestructuración por nombre, `TAU` y `KCallable.container`; experimentales los bloques y extensiones de `companion` (estáticos en la JVM), las clases y objetos `value` completos, `onTrue`/`ifOrNull` y `CodePoint`; diez construcciones nuevas en `version-probes.sh` | [40](26-kotlin-next/src/main/kotlin/dev/raul/oskar/learning/kotlin/kotlin25/Exercises.md) | — |
 
 `jdbc/` (sin subpaquete) tiene lo compartido: el ledger del Banco (`LedgerRepository`), la interfaz `Dialect`, las extensiones
 `mapRows` e `inTransaction`, y el recorrido `runDemo`. Las tres bases pasan **la misma batería de pruebas**
@@ -280,7 +281,7 @@ los tres motores comparten un solo `jdbc/Exercises.md`, con cada ejercicio etiqu
 
 ## Ejercicios
 
-**2993 ejercicios** en 73 archivos `Exercises.md`, 40 por lección más su ⚡ (fases B2 a B8), sin soluciones.
+**3033 ejercicios** en 74 archivos `Exercises.md`, 40 por lección más su ⚡ (fases B2 a B10; `kotlin25`, el radar de 2.5, no lleva ⚡), sin soluciones.
 
 **Semáforo:**
 
@@ -520,7 +521,7 @@ kotlin-for-java-devs/
 ├── 21-legacy-kotlin16/         # Kotlin 1.6.21: wrapper propio (Gradle 7.6.4), .sdkmanrc (JDK 17), language16, migration16 y boot27/ (Boot 2.7)
 ├── 22-legacy-kotlin19/         # Kotlin 1.9.22: wrapper propio (Gradle 9.2.1), .sdkmanrc, 3 lecciones, prueba de humo, docs/k2-notes.md
 ├── tutorials/                  # 01-install … 05-debug: README, Exercises.md y check.sh cada uno
-└── 05-testing/ … 13-spring-api/, 25-interview/, 26-kotlin-next/   # (vacías) fase B
+└── 05-testing/ … 13-spring-api/, 25-interview/, 26-kotlin-next/
 ```
 
 [↑ Volver al índice](#índice)
