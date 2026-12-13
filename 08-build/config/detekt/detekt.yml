@@ -1,0 +1,9 @@
+# Ajustes de detekt para 08-build, sobre las reglas por defecto (buildUponDefaultConfig en learning.quality).
+# Solo lo que la lección decide a propósito; todo lo demás queda como viene.
+style:
+  MagicNumber:
+    # Las demos (Main.kt) y los ejemplos de @sample muestran valores concretos: ahí un número literal es el punto.
+    excludes:
+      - '**/test/**'
+      - '**/samples/**'
+      - '**/Main.kt'

@@ -55,7 +55,7 @@ Las lecciones de un paso se hacen en el orden en que aparecen. En `jdbc`, los ej
 | [2 · Lenguaje completo](#2--lenguaje-completo) | La base de todas las demás | `tutorials`, `01-language` | ✅ completa |
 | [3 · Backend sin Spring Boot](#3--backend-sin-spring-boot-ktor) | Servicios con Ktor y librerías sueltas | `01`, `02`, `04`, `05`, `10`, `07`, `08` | 🟡 lenguaje, JDBC, corrutinas y Ktor (faltan `05`, `07`, `08`) |
 | [4 · Spring reactivo](#4--spring-reactivo) | WebFlux con corrutinas y R2DBC | `01`, `02`, `03`, `04`, `05`, `09`, `13` | ✅ todo |
-| [5 · Spring MVC clásico](#5--spring-mvc-clásico) | Spring Boot bloqueante con JPA | `01`, `04`, `05`, `09`, `13` | 🟡 todo salvo `08 · quality` (B9) |
+| [5 · Spring MVC clásico](#5--spring-mvc-clásico) | Spring Boot bloqueante con JPA | `01`, `04`, `05`, `09`, `13` | ✅ todo |
 | [6 · Móvil](#6--móvil-android-y-multiplataforma) | Android y Kotlin Multiplatform | `01`, `02`, `04`, `05`, `11`, `12` | 🟡 lenguaje y corrutinas |
 | [7 · Concurrencia a fondo](#7--concurrencia-a-fondo) | Corrutinas, `Flow`, reactivo y el JMM | `01`, `02`, `03`, `06` | 🟡 lenguaje, corrutinas y reactivo |
 | [8 · Mantener código legacy](#8--mantener-código-legacy) | Proyectos en Kotlin 1.4 a 1.9 o con Java mezclado | `01`, `06`, `20`–`22` | ✅ todo |
@@ -125,7 +125,7 @@ Un servicio HTTP con Ktor, corrutinas y acceso a datos con librerías de Kotlin,
 | 5 | `05 · kotest`, `mockk`, `testcontainers` | Núcleo |
 | 6 | `10 · server`, `client`, `ktortesting` | Núcleo + ⚡ |
 | 7 | `07 · architecture` (hexagonal sobre el Mercado) | Núcleo |
-| 8 | `08 · gradle` y `packaging` (fat jar, GraalVM) **(B9)** | Núcleo |
+| 8 | `08 · gradle` y `packaging` (fat jar, GraalVM) | Núcleo |
 
 **Al terminar:** un servicio del Mercado con Ktor, probado con contenedores y empaquetado. **Sigue con:** el 🐉 2
 (producto full-stack) con Ktor de backend.
@@ -163,7 +163,7 @@ Spring Boot bloqueante con JPA: lo más común en servicios que vienen de Java.
 | 3 | `05 · mockk`, `assertions`, `testcontainers` | Núcleo |
 | 4 | `09 · boot`, `springdata`, `springtesting` | Núcleo + ⚡ |
 | 5 | `13-spring-api`, sabor `mvc` | Todo |
-| 6 | `08 · quality` (detekt, ktlint, Kover) **(B9)** | Núcleo |
+| 6 | `08 · quality` (detekt, ktlint, Kover) | Núcleo |
 
 **Al terminar:** la API de transferencias en Spring MVC con JPA, EhCache y pruebas con contenedores. **Sigue con:**
 la [ruta 4](#4--spring-reactivo) para el sabor reactivo, o la [ruta 8](#8--mantener-código-legacy) si el proyecto
@@ -250,7 +250,7 @@ Todo el curso, en un orden que respeta las dependencias entre secciones (no el n
 | 3 | `02-coroutines` y `03-reactive` | Todo |
 | 4 | `04-data`: `jdbc`, `jpa`, `exposed`, `jooq`, `r2dbc`, `sqldelight` | Todo |
 | 5 | `06-compiler` y `07-design` | Todo |
-| 6 | `08-build` **(B9)** | Todo |
+| 6 | `08-build` | Todo |
 | 7 | `09-spring` y `10-ktor`, y `13-spring-api` en sus dos sabores | Todo |
 | 8 | `11-multiplatform` y `12-android` **(B7)** | Todo |
 | 9 | Tracks legacy `22`, `21` y `20` | Todo |

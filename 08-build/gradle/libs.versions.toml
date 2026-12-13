@@ -1,0 +1,38 @@
+# Catálogo de versiones de 08-build: el único lugar con versiones de esta sección. Gradle lo lee solo (gradle/libs.versions.toml)
+# y genera los accesores tipados `libs.…`: un alias con guiones (`kotlinx-serialization-json`) se escribe con puntos
+# (`libs.kotlinx.serialization.json`). El resto del repo repite sus versiones en cada build a propósito (decisión 22).
+
+[versions]
+jdk = "21"
+kotlin = "2.4.21"
+kotlinx-serialization = "1.13.0"
+junit = "5.14.4"
+detekt = "1.23.8"
+ktlint-plugin = "15.0.1"
+ktlint = "1.8.0"
+kover = "0.9.11"
+dokka = "2.3.1"
+shadow = "9.6.1"
+graalvm-buildtools = "1.1.21"
+h2 = "2.5.252"
+postgresql = "42.7.14"
+
+[libraries]
+# Plugins de Gradle como librerías: build-logic los pone en su classpath para aplicarlos desde los plugins de convención.
+kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+kotlin-serialization-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-serialization", version.ref = "kotlin" }
+detekt-gradle-plugin = { module = "io.gitlab.arturbosch.detekt:detekt-gradle-plugin", version.ref = "detekt" }
+ktlint-gradle-plugin = { module = "org.jlleitschuh.gradle:ktlint-gradle", version.ref = "ktlint-plugin" }
+kover-gradle-plugin = { module = "org.jetbrains.kotlinx:kover-gradle-plugin", version.ref = "kover" }
+dokka-gradle-plugin = { module = "org.jetbrains.dokka:dokka-gradle-plugin", version.ref = "dokka" }
+
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+# Dos drivers JDBC solo para la trampa de META-INF/services en el fat jar (lección packaging): ninguno se usa.
+h2 = { module = "com.h2database:h2", version.ref = "h2" }
+postgresql = { module = "org.postgresql:postgresql", version.ref = "postgresql" }
+
+[plugins]
+shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
+graalvm-native = { id = "org.graalvm.buildtools.native", version.ref = "graalvm-buildtools" }

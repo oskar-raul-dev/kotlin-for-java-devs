@@ -2241,7 +2241,7 @@ Gradle, calidad, docs y empaquetado. **Build:** 5 · **Caso:** —.
 
 **Objetivo:** leer y escribir builds de Gradle en Kotlin DSL, centralizar versiones con un catálogo y compartir
 configuración entre módulos con plugins de convención en vez de copiar bloques.
-**Sección:** `08-build` · **Build:** nivel 5 · **Caso:** — · **Estado:** nueva
+**Sección:** `08-build` · **Build:** nivel 5 · **Caso:** — · **Estado:** existe (B9, tanda 2)
 
 | Java 21 (Maven / Gradle Groovy) | Kotlin DSL (Gradle 9.9.1) | Nota |
 |---|---|---|
@@ -2279,9 +2279,9 @@ con Gradle TestKit, y una tarea `check` que falla si el README no coincide con l
 
 **Objetivo:** automatizar el análisis estático, el formato y la cobertura de un proyecto Kotlin, y hacer que fallen
 el build y no la revisión de código.
-**Sección:** `08-build` · **Build:** nivel 5 · **Caso:** — · **Estado:** nueva
+**Sección:** `08-build` · **Build:** nivel 5 · **Caso:** — · **Estado:** existe (B9, tanda 2)
 
-| Java 21 | Kotlin (detekt, ktlint, Kover ⚠️ se fijan al escribir la sección) | Nota |
+| Java 21 | Kotlin (detekt 1.23.8, ktlint 1.8.0 por ktlint-gradle 15.0.1, Kover 0.9.11) | Nota |
 |---|---|---|
 | Checkstyle, PMD, SpotBugs | detekt | Reglas pensadas para Kotlin (complejidad, `!!`, estilo) |
 | google-java-format, Spotless | ktlint (solo o con Spotless) | Formato según `.editorconfig` |
@@ -2312,9 +2312,9 @@ un archivo mal formateado y una función sin pruebas) que hacen fallar `check` c
 ### 08 · `docs` — Dokka
 
 **Objetivo:** documentar APIs con KDoc y generar la documentación con Dokka, incluidos ejemplos que compilan.
-**Sección:** `08-build` · **Build:** nivel 5 · **Caso:** — · **Estado:** nueva
+**Sección:** `08-build` · **Build:** nivel 5 · **Caso:** — · **Estado:** existe (B9, tanda 2)
 
-| Java 21 | Kotlin (Dokka ⚠️) | Nota |
+| Java 21 | Kotlin (Dokka 2.3.1) | Nota |
 |---|---|---|
 | Javadoc con HTML | KDoc con Markdown | `**negrita**`, listas y bloques de código |
 | `{@link Money#of}` | `[Money.of]` | Enlaces con corchetes |
@@ -2323,7 +2323,8 @@ un archivo mal formateado y una función sin pruebas) que hacen fallar `check` c
 | `javadoc` | Dokka (HTML, y Javadoc para publicar en Maven Central) | Un formato por salida |
 
 **Trampas:**
-- KDoc no interpreta etiquetas HTML como Javadoc: `<p>` sale tal cual.
+- KDoc es Markdown, no HTML: las etiquetas HTML de un Javadoc portado pasan sin escapar al sitio de Dokka 2.3.1
+  (medido), con el formato que el navegador decida. Se reescriben en Markdown.
 - Un `@sample` que apunta a una función que no existe solo da un aviso: el ejemplo desaparece sin romper el build
   (salvo que los avisos fallen).
 - Las declaraciones `internal` y `private` no aparecen: lo que se documenta es la API pública.
@@ -2345,9 +2346,9 @@ prueba de que cada declaración pública de `basics` y `jdbc` tiene KDoc.
 
 **Objetivo:** empaquetar una aplicación Kotlin para distribuirla (jar con dependencias, runtime propio con jlink,
 binario nativo con GraalVM) y medir qué cambia en tamaño y arranque.
-**Sección:** `08-build` · **Build:** nivel 5 · **Caso:** Banco · **Estado:** nueva
+**Sección:** `08-build` · **Build:** nivel 5 · **Caso:** Banco · **Estado:** existe (B9, tanda 2)
 
-| Java 21 | Kotlin (plugins ⚠️ se fijan al escribir la sección) | Nota |
+| Java 21 | Kotlin (Shadow 9.6.1, Native Build Tools 1.1.21, GraalVM CE 21.0.2) | Nota |
 |---|---|---|
 | `maven-shade-plugin` | Plugin Shadow (fat jar) | La stdlib de Kotlin va adentro |
 | `maven-assembly`, scripts de arranque | Plugin `application` (`installDist`, `distZip`) | Lo que usa este repo para `run` |
@@ -2357,12 +2358,18 @@ binario nativo con GraalVM) y medir qué cambia en tamaño y arranque.
 
 **Trampas:**
 - Un fat jar que junta varias librerías pisa los archivos de `META-INF/services`: hay que fusionarlos o el
-  `ServiceLoader` (por ejemplo, los drivers JDBC) no encuentra nada.
+  `ServiceLoader` (por ejemplo, los drivers JDBC) no encuentra nada. En Shadow 9.6.1, `mergeServiceFiles()` solo no
+  alcanza: la estrategia de duplicados por defecto descarta el segundo archivo antes; hace falta `INCLUDE` para
+  `META-INF/services/**` (medido).
 - `jlink` no acepta módulos automáticos: una dependencia sin `module-info` obliga a otra estrategia.
 - `native-image` necesita conocer de antemano la reflexión: `kotlin-reflect` y librerías basadas en reflexión piden
   configuración; kotlinx-serialization no, porque genera el código al compilar.
 - Un binario nativo arranca rápido pero puede rendir menos en un proceso largo (sin JIT): depende de la carga.
 - El binario nativo es por plataforma: hay que construirlo en cada sistema operativo y arquitectura.
+- Con GraalVM 21, leer anotaciones al construir inicializa `kotlin.DeprecationLevel` y el build falla: se pide
+  `--initialize-at-build-time=kotlin.DeprecationLevel`. Los recursos del classpath entran al binario solo si se
+  incluyen (`-H:IncludeResources`), y el repositorio de metadatos de alcanzabilidad de Native Build Tools 1.1.21 tiene un
+  esquema demasiado nuevo para GraalVM CE 21.0.2 (se apaga) (medido).
 
 **Caso:** el conciliador de extracto del Banco (el ⚡ de `io`) como herramienta de línea de comandos.
 

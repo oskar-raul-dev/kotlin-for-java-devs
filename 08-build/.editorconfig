@@ -1,0 +1,8 @@
+# Lo comparten ktlint y el IDE (IntelliJ lo lee): si no, el formateo de uno deshace el del otro (lección quality).
+root = true
+
+[*.{kt,kts}]
+indent_style = space
+indent_size = 4
+max_line_length = 120
+ktlint_code_style = intellij_idea

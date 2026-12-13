@@ -68,6 +68,7 @@ its plan was deleted (tag `migration-closed`). Phase B (new content) continues; 
 | `05-testing` | 2.4.21 | 9.9.1 (root wrapper) | 21 | Kotest 6.2.7 (runner-junit5, assertions-core, property), MockK 1.14.13, AssertK 0.28.1, power-assert plugin 2.4.21 (`compilationFilter = ALL`), kotlinx-coroutines 1.11.0 (core, test), Testcontainers 2.0.5 (`testcontainers-postgresql`, `-mysql`, `-junit-jupiter`; `postgres:17.2`, `mysql:8.4.3`); test libraries are `implementation` because lesson logic lives in `src/main`; `test`/`run` get `-XX:+EnableDynamicAgentLoading` (MockK agent on JDK 21) |
 | `06-compiler` | 2.4.21 | 9.9.1 (root wrapper) | 21 | One subproject per lesson (`bytecode`, `reflection`, `ksp:processor` + `ksp:app`, `compilerplugins` + `compilerplugins:fir-plugin`), root registers aggregate `build`/`test`/`check`/`clean`; KSP 2.3.15 (KSP2, own versioning; processor tests pin the KSP artifacts to 2.3.15), KotlinPoet 2.4.0, kctfork 0.15.0 (0.16.0 needs Kotlin 2.5), kotlin-reflect and kotlin-compiler-embeddable 2.4.21, kotlinx-serialization 1.13.0; plugins allopen, noarg, serialization, power-assert 2.4.21; `reflection` has a second JVM test suite (`noReflectTest`) without kotlin-reflect |
 | `07-design` | 2.4.21 | 9.9.1 (root wrapper) | 21 | Arrow 2.3.0 (core, optics + `arrow-optics-ksp-plugin` with KSP 2.3.15), kotlinx-coroutines 1.11.0, H2 2.5.252; `gof` has Java in `src/main/java` (`javac -Xlint:all -Werror`, as `interop`) |
+| `08-build` | 2.4.21 | 9.9.1 (root wrapper) | 21 (+ GraalVM CE 21.0.2 via SDKMAN `21.0.2-graalce`, toolchain vendor `GRAAL_VM`, only for `:packaging:verifyNative`) | The only section with a version catalog (`gradle/libs.versions.toml`) and an included `build-logic` (convention plugins `learning.*`, TestKit tests); detekt 1.23.8, ktlint-gradle 15.0.1 (ktlint 1.8.0), Kover 0.9.11, Dokka 2.3.1, Shadow 9.6.1, Native Build Tools 1.1.21; quality tools apply only inside 08; `verifyNative` stays out of `test`/`check` |
 | `03-reactive` | 2.4.21 | 9.9.1 (root wrapper) | 21 | Reactor BOM 2026.0.0, reactor-kotlin-extensions 1.3.3, kotlinx-coroutines-reactor/-rx3 1.11.0, RxJava 3.1.12, RxKotlin 3.0.1 |
 | `09-spring` | 2.4.21 | 9.9.1 (root wrapper) | 21 | Spring Boot 4.2.0 BOM (`platform(SpringBootPlugin.BOM_COORDINATES)`: Spring 7.1, Jackson 3 + `jackson-module-kotlin`, JUnit 6.1.3), `kotlin-spring`; one subproject per lesson (`boot`, `springdata`, `webflux`, `springtesting`), root registers aggregate `build`/`test`/`check`/`clean`; Testcontainers 2.0.5 (`testcontainers-postgresql`, `postgres:17.2`) with `@ServiceConnection`, SpringMockK 5.0.1; `springtesting` has only tests, in two JVM test suites (`test` → `:boot`, `dataTest` → `:springdata`) because both apps on one classpath clash |
 | `10-ktor` | 2.4.21 | 9.9.1 (root wrapper) | 21 | Ktor 3.6.2 BOM (server Netty, content negotiation, status pages, auth-jwt, websockets; client CIO, content negotiation, websockets; test-host, client-mock), kotlinx-serialization plugin, slf4j-simple 2.0.20; one module with packages `server`, `client`, `ktortesting` and `cases` (the shared `@Serializable` model) |
@@ -93,6 +94,8 @@ of study (`Legacy19SmokeTest` fails on purpose if track 19 stops running Kotlin 
 ./gradlew -p 02-coroutines run -Plesson=cancellation          # default in 02-coroutines: fundamentals
 ./gradlew -p 05-testing run -Plesson=mockk                     # default in 05-testing: kotest
 ./gradlew -p 07-design run -Plesson=fp                         # default in 07-design: idioms
+./gradlew -p 08-build :packaging:verifyNative                 # GraalVM native image of the reconciler (~30 s; not in check)
+./gradlew -p 08-build/build-logic test                         # TestKit tests of the convention plugins
 ./gradlew -p 06-compiler :bytecode:run --console=plain         # 06 lessons are subprojects (:reflection, :ksp:app, :compilerplugins)
 ./gradlew -p 03-reactive run -Plesson=bridges                 # default in 03-reactive: reactor
 ./gradlew -p 04-data run -Plesson=jdbc.postgres               # default in 04-data: jdbc.sqlite
@@ -135,7 +138,7 @@ all tests with both databases up** (no SKIPPED).
 ## Architecture
 
 - **Monorepo of independent projects.** Root `settings.gradle.kts` is a composite build that `includeBuild`s the
-  base sections with a build (today `01-language`, `02-coroutines`, `03-reactive`, `04-data`, `05-testing`, `06-compiler`, `07-design`, `09-spring`, `10-ktor` and `13-spring-api`); root `build.gradle.kts` registers aggregate
+  base sections with a build (today `01-language`, `02-coroutines`, `03-reactive`, `04-data`, `05-testing`, `06-compiler`, `07-design`, `08-build`, `09-spring`, `10-ktor` and `13-spring-api`); root `build.gradle.kts` registers aggregate
   `build`/`test`/`check`/`clean`. Each section has its own `settings.gradle.kts` and `build.gradle.kts`, no shared
   parent; versions are repeated on purpose. Empty sections hold a `.gitkeep`.
 - **Outside the composite:** legacy tracks `20`–`22` (own wrapper, Kotlin version and `.sdkmanrc`; open them as
@@ -155,7 +158,8 @@ all tests with both databases up** (no SKIPPED).
   its own `cases` package; Testcontainers tests SKIPPED without Docker); `06-compiler` has `bytecode`, `reflection`, `ksp`,
   `compilerplugins` (subprojects; `javap` through `ToolProvider`; the FIR plugin is pinned to Kotlin 2.4.21 on purpose);
   `07-design` has `idioms`, `gof`, `fp`, `architecture` (own `cases`; `architecture` keeps hexagonal layers as packages and
-  a test enforces the dependency rule); `09-spring` has `boot`, `springdata`, `webflux`, `springtesting` (subprojects; `webflux` tests use a real Netty port and `runBlocking`; `10-ktor` has `server`, `client`, `ktortesting` (tests run without network: `testApplication` and `MockEngine`); `13-spring-api` has the `mvc` and `reactive` flavors, both extending `contract`'s `TransferApiContract`; DB tests use Testcontainers and are SKIPPED without Docker); track `20-legacy-kotlin14` has
+  a test enforces the dependency rule); `08-build` has `gradle`, `quality`, `docs`, `packaging` (subprojects plus
+  `build-logic`, nested `includeBuild` works inside the root composite); `09-spring` has `boot`, `springdata`, `webflux`, `springtesting` (subprojects; `webflux` tests use a real Netty port and `runBlocking`; `10-ktor` has `server`, `client`, `ktortesting` (tests run without network: `testApplication` and `MockEngine`); `13-spring-api` has the `mvc` and `reactive` flavors, both extending `contract`'s `TransferApiContract`; DB tests use Testcontainers and are SKIPPED without Docker); track `20-legacy-kotlin14` has
   `language14`, `coroutines14`, `android14` (a toy Android on the JVM plus 2020 code as `.txt` resources),
   `migration14` (its own `cases`, written in 1.4 style; default `-Plesson` is `language14`); track `21-legacy-kotlin16`
   has `language16` and `migration16` (own `cases` with the Bank; default `-Plesson` is `language16`) plus the `boot27`
@@ -237,6 +241,10 @@ and update `CHECKLIST.md`.
 - `06-compiler`: the FIR plugin uses internal compiler API (`@OptIn(ExperimentalCompilerApi::class)`, context parameters
   in checkers, `KtDiagnosticsContainer`): bumping Kotlin breaks it by design. `NoReflectTest` keeps the "reflection API
   not found in compilation classpath" warning on purpose. kctfork 0.15.0 pulls KSP 2.3.14, hence the pinned KSP artifacts.
+- `08-build`: Shadow 9.6.1 needs `duplicatesStrategy = INCLUDE` for `META-INF/services/**` besides `mergeServiceFiles()`;
+  GraalVM 21 needs `--initialize-at-build-time=kotlin.DeprecationLevel`, `-H:IncludeResources`, and the reachability
+  metadata repository off (too new for CE 21.0.2); ktlint also lints `.gradle.kts` and rejects multi-space aligned
+  comments (inside 08 only); `project` inside `doLast` breaks the configuration cache (on in 08's `gradle.properties`).
 - SQLDelight: a schema change needs its `.sqm` **and** the old-version snapshot (`generateMainLocalDbSchema` before
   editing the `.sq`); SQLDelight 2.4.1 warns on Gradle 9.9 about `Configuration.setVisible` (plugin side). SQLite's
   `INSERT OR IGNORE` also drops rows that violate a CHECK (tested on purpose).

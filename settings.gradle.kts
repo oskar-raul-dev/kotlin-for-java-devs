@@ -12,6 +12,7 @@ listOf(
     "05-testing",
     "06-compiler",
     "07-design",
+    "08-build",
     "09-spring",
     "10-ktor",
     "13-spring-api",

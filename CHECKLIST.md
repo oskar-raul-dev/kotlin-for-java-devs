@@ -167,7 +167,7 @@ una dueña de su sección) y se integraron en orden. Commit y tag por tanda, sin
 | Tanda | Lecciones | Pruebas | Ejercicios | Estado |
 |---|---|---|---|---|
 | 1 | `07-design`: `idioms`, `gof`, `fp`, `architecture` | 45 (11 + 12 + 9 + 13) | 160 + 4 ⚡ | ✅ |
-| 2 | `08-build`: `gradle`, `quality`, `docs`, `packaging` | — | 160 + 4 ⚡ | ⬜️ |
+| 2 | `08-build`: `gradle`, `quality`, `docs`, `packaging` | 35 (10 + 9 + 8 + 8) | 160 + 4 ⚡ | ✅ |
 | 3 | `25-interview`: `livecoding`, `prreview` + `docs/EffectiveKotlin.md` | — | 80 + 2 ⚡ | ⬜️ |
 
 [↑ Volver al índice](#índice)
@@ -427,10 +427,10 @@ ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o 
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| — | `gradle` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
-| — | `quality` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
-| — | `docs` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
-| — | `packaging` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
+| 70 | `gradle` | ✅ | ✅ 10 | ✅ 40 | ✅ enunciado | ✅ | B9 | `LISTO` |
+| 71 | `quality` | ✅ | ✅ 9 | ✅ 40 | ✅ enunciado | ✅ | B9 | `LISTO` |
+| 72 | `docs` | ✅ | ✅ 8 | ✅ 40 | ✅ enunciado | ✅ | B9 | `LISTO` |
+| 73 | `packaging` | ✅ | ✅ 8 | ✅ 40 | ✅ enunciado | ✅ | B9 | `LISTO` |
 
 [↑ Volver al índice](#índice)
 
@@ -1035,5 +1035,16 @@ contrato (`contract`) lo pasan los dos sabores.
   excepción dentro de `either { }` no se vuelve `Left` (la frontera es `Either.catch`); una Strategy hecha con lambda
   pierde su nombre en `toString()` y un `enum` que delega con `by` lo conserva. Decisión 31. README: 2747 ejercicios y
   719 pruebas en la base. Tag `b9-batch1`.
+- **2026-12-13** · **B9, tanda 2 (`08-build`):** la sección entra al composite (su `includeBuild("build-logic")` anidado
+  funciona) con catálogo de versiones, plugins de convención probados con TestKit y un subproyecto por lección:
+  `gradle` (10 pruebas), `quality` (9; cada puerta fallando a propósito), `docs` (8; Dokka con `failOnWarning` y
+  `@sample` que corren) y `packaging` (8; fat jar, distribución y jlink corridos de verdad, más `verifyNative` aparte).
+  Medido: fat jar 6,5 MB, imagen jlink 37 MB (arranca más lento que el JDK instalado: sin CDS), binario nativo 14,4 MiB
+  en 24–28 s de `native-image` (~11 ms de arranque en caliente); Shadow 9.6.1 necesita `INCLUDE` para fusionar
+  `META-INF/services`; GraalVM 21 pide inicializar `kotlin.DeprecationLevel` al construir; detekt 1.23.8 corre con su
+  compilador 2.0.21 y solo `detektMain` ve el `!!`; ktlint revisa también los `.gradle.kts`; Dokka 2.3.1 no resuelve
+  enlaces cortos en `Module.md` y deja pasar el HTML del KDoc; aplicar plugins versionados en un subproyecto carga el
+  plugin de Kotlin varias veces (`apply false` en la raíz). Decisión 32. README: 2911 ejercicios y 754 pruebas en la
+  base. Tag `b9-batch2`.
 
 [↑ Volver al índice](#índice)

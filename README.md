@@ -94,14 +94,14 @@ cd 22-legacy-kotlin19 && ./gradlew test                         # track legacy K
   a una para filtrar pruebas o correr un `Main`.
 - `-Plesson=<subpaquete>` elige qué `Main.kt` corre: el build arma `dev.raul.oskar.learning.kotlin.<lesson>.MainKt`.
   Sin `-Plesson`, corre `basics` en `01-language`, `fundamentals` en `02-coroutines`, `reactor` en `03-reactive`,
-  `jdbc.sqlite` en `04-data`, `kotest` en `05-testing`, `idioms` en `07-design` y `server` en `10-ktor`. En `09-spring` y `06-compiler` cada
-  lección es un subproyecto: `./gradlew -p 09-spring :boot:bootRun`, `./gradlew -p 06-compiler :bytecode:run`.
+  `jdbc.sqlite` en `04-data`, `kotest` en `05-testing`, `idioms` en `07-design` y `server` en `10-ktor`. En `06-compiler`, `08-build` y `09-spring`
+  cada lección es un subproyecto: `./gradlew -p 06-compiler :bytecode:run`, `./gradlew -p 09-spring :boot:bootRun`.
 - `--tests` filtra por nombre de clase con comodines.
 - `--args` pasa argumentos al `main(args)`.
 - `--console=plain` quita la barra de progreso de Gradle, que se mezcla con lo que se escribe en la consola.
 
-Estado actual: **719 pruebas** en la base (178 en `01-language`, 109 en `02-coroutines`, 39 en `03-reactive`, 142 en
-`04-data`, 63 en `05-testing`, 53 en `06-compiler`, 45 en `07-design`, 41 en `09-spring`, 18 en `10-ktor` y 31 en `13-spring-api`), todas en verde, más las de los tracks legacy, que van aparte:
+Estado actual: **754 pruebas** en la base (178 en `01-language`, 109 en `02-coroutines`, 39 en `03-reactive`, 142 en
+`04-data`, 63 en `05-testing`, 53 en `06-compiler`, 45 en `07-design`, 35 en `08-build`, 41 en `09-spring`, 18 en `10-ktor` y 31 en `13-spring-api`), todas en verde, más las de los tracks legacy, que van aparte:
 **28** en `20-legacy-kotlin14`, **25** en `21-legacy-kotlin16` (5 contra PostgreSQL) y **22** en `22-legacy-kotlin19` (4 de ellas, la prueba de humo). Las 74 de PostgreSQL y MySQL (JDBC, R2DBC, Exposed y jOOQ) salen `SKIPPED` si sus contenedores no están arriba, y las 62 con
 Testcontainers (`05-testing`, `09-spring` y `13-spring-api`), si no hay Docker.
 
@@ -124,7 +124,7 @@ El número del directorio es el orden de estudio. El nivel indica qué tan compl
 | [`05-testing/`](05-testing/) | Pruebas | 2.4 | 2 | `kotest`, `mockk`, `assertions`, `testcontainers` | ✅ 4 lecciones (B8) |
 | [`06-compiler/`](06-compiler/) | Bytecode, reflexión, KSP y plugins del compilador | 2.4 | 2 | `bytecode`, `reflection`, `ksp`, `compilerplugins` | ✅ 4 lecciones (B8) |
 | [`07-design/`](07-design/) | Idioms, patrones, FP y arquitectura | 2.4 | 1 | `idioms`, `gof`, `fp`, `architecture` | ✅ 4 lecciones (B9) |
-| [`08-build/`](08-build/) | Gradle, calidad, docs y empaquetado | 2.4 | 5 | `gradle`, `quality`, `docs`, `packaging` | Fase B9 |
+| [`08-build/`](08-build/) | Gradle, calidad, docs y empaquetado | 2.4 | 5 | `gradle`, `quality`, `docs`, `packaging` | ✅ 4 lecciones (B9) |
 | [`09-spring/`](09-spring/) | Spring Boot y WebFlux | 2.4 | 3 | `boot`, `springdata`, `webflux`, `springtesting` | ✅ 4 lecciones (B6; Spring Boot 4.2, un módulo por lección) |
 | [`10-ktor/`](10-ktor/) | Ktor | 2.4 | 3 | `server`, `client`, `ktortesting` | ✅ 3 lecciones (B6; Ktor 3.6.2, un módulo con paquetes) |
 | [`11-multiplatform/`](11-multiplatform/) | Kotlin Multiplatform y Compose | 2.4 | 4 | `kmp`, `composemp`, `shared`, `web` | Fase B7 |
@@ -168,7 +168,10 @@ Agregado para datos, pruebas y compilador (B8): Exposed 1.6.1, jOOQ 3.21.10 (con
 y Testcontainers 2.0.5 con PostgreSQL 17.2 y MySQL 8.4.3 en `05-testing`; KSP 2.3.15, KotlinPoet 2.4.0,
 kotlin-compile-testing (kctfork) 0.15.0, kotlin-reflect y kotlin-compiler-embeddable 2.4.21 en `06-compiler`.
 
-Agregado para diseño, build y entrevistas (B9): Arrow 2.3.0 (`arrow-core`, `arrow-optics` y su plugin de KSP) en `07-design`.
+Agregado para diseño, build y entrevistas (B9): Arrow 2.3.0 (`arrow-core`, `arrow-optics` y su plugin de KSP) en `07-design`;
+detekt 1.23.8, ktlint 1.8.0 (plugin ktlint-gradle 15.0.1), Kover 0.9.11, Dokka 2.3.1, Shadow 9.6.1, GraalVM Native Build
+Tools 1.1.21 y GraalVM CE 21.0.2 (por SDKMAN, solo para la imagen nativa) en `08-build`, la única sección con catálogo de
+versiones y `build-logic`.
 
 Agregado para corrutinas y reactivo (B3): kotlinx-coroutines 1.11.0 (`-core`, `-test`, `-reactor`, `-rx3`),
 Turbine 1.2.1, atomicfu 0.33.0, el BOM de Reactor 2026.0.0 (reactor-core 3.9.0), reactor-kotlin-extensions 1.3.3,
@@ -180,7 +183,7 @@ RxJava 3.1.12 y RxKotlin 3.0.1.
 
 Paquete raíz: `dev.raul.oskar.learning.kotlin`. Cada subpaquete tiene su `Main.kt` y su `Exercises.md` en
 `<sección>/src/main/kotlin/…/<subpaquete>/`, y sus pruebas en el mismo paquete bajo `<sección>/src/test/kotlin`.
-Las lecciones 1–9, 14 y 29–34 están en `01-language`; la 43 (`r2dbc`) y las 55–57 (`exposed`, `jooq`, `sqldelight`) en `04-data`, con las de bases de datos; las 58–61 (`kotest`, `mockk`, `assertions`, `testcontainers`), en `05-testing`; las 62–65 (`bytecode`, `reflection`, `ksp`, `compilerplugins`), en los subproyectos de `06-compiler`; las 66–69 (`idioms`, `gof`, `fp`, `architecture`), en `07-design`; las 44 y 47–49 (`boot`, `springdata`, `springtesting`, `webflux`) en los módulos de `09-spring`; las 50–52, en `10-ktor`; las 53–54, los dos sabores de `13-spring-api`; las 35–38, en el track `20-legacy-kotlin14` (Kotlin 1.4.32), la 39 y las 45–46, en `21-legacy-kotlin16` (Kotlin 1.6.21), y las 40–42, en `22-legacy-kotlin19` (Kotlin 1.9.22); las de bases de datos (10–13), en `04-data`; las de corrutinas (15–24),
+Las lecciones 1–9, 14 y 29–34 están en `01-language`; la 43 (`r2dbc`) y las 55–57 (`exposed`, `jooq`, `sqldelight`) en `04-data`, con las de bases de datos; las 58–61 (`kotest`, `mockk`, `assertions`, `testcontainers`), en `05-testing`; las 62–65 (`bytecode`, `reflection`, `ksp`, `compilerplugins`), en los subproyectos de `06-compiler`; las 66–69 (`idioms`, `gof`, `fp`, `architecture`), en `07-design`; las 70–73 (`gradle`, `quality`, `docs`, `packaging`), en los subproyectos de `08-build`; las 44 y 47–49 (`boot`, `springdata`, `springtesting`, `webflux`) en los módulos de `09-spring`; las 50–52, en `10-ktor`; las 53–54, los dos sabores de `13-spring-api`; las 35–38, en el track `20-legacy-kotlin14` (Kotlin 1.4.32), la 39 y las 45–46, en `21-legacy-kotlin16` (Kotlin 1.6.21), y las 40–42, en `22-legacy-kotlin19` (Kotlin 1.9.22); las de bases de datos (10–13), en `04-data`; las de corrutinas (15–24),
 en `02-coroutines`, y las de reactivo (25–28), en `03-reactive`; cada una de esas dos secciones trae su propio paquete
 `cases` (copias mínimas de `Money` y de los casos). Cada una tiene su
 **guía** en [`docs/lessons/`](docs/lessons/README.md): por dónde empezar a leer, qué muestra cada archivo y qué prueba
@@ -259,6 +262,10 @@ no van en un archivo: las pruebas las piden al vuelo con `orderStream(seed, coun
 | 67 | `gof` | Qué patrones absorbe Kotlin: Strategy como `fun interface`/lambda (y el `enum` con nombre), Visitor como `sealed` + `when`, Decorator con `by`, Builder con parámetros por defecto; Java (`src/main/java`) y Kotlin con la misma batería parametrizada; `object` como estado global, `operator invoke`, Template method y Observer con `StateFlow` | [40 + ⚡](07-design/src/main/kotlin/dev/raul/oskar/learning/kotlin/gof/Exercises.md) | — |
 | 68 | `fp` | Arrow 2.3: errores del Banco como `sealed`, `Either` y el DSL `Raise` (`either`, `ensure`, `bind`), cortocircuito frente a `zipOrAccumulate`, `Either.catch` en la frontera, la excepción que se escapa de `either`, la traducción a HTTP y optics generadas con KSP | [40 + ⚡](07-design/src/main/kotlin/dev/raul/oskar/learning/kotlin/fp/Exercises.md) | — |
 | 69 | `architecture` | Hexagonal + DDD en paquetes: el agregado `Account` con invariantes y eventos sellados, `value class` como id, puertos con adaptadores en memoria y JDBC (H2) bajo el mismo contrato y bloqueo optimista, la regla de dependencias comprobada, el outbox con consumidor idempotente y el motor de emparejamiento como núcleo puro | [40 + ⚡](07-design/src/main/kotlin/dev/raul/oskar/learning/kotlin/architecture/Exercises.md) | — |
+| 70 | `gradle` | Kotlin DSL frente a Maven y Groovy, catálogo `libs.versions.toml` (guiones → puntos), `build-logic` incluido con plugins de convención (`learning.kotlin-jvm`…), una tarea perezosa y cacheable (`learning.build-info`), la *configuration cache* y lo que la rompe, probado con Gradle TestKit | [40 + ⚡](08-build/gradle/src/main/kotlin/dev/raul/oskar/learning/kotlin/gradle/Exercises.md) | — |
+| 71 | `quality` | detekt (con y sin resolución de tipos: el `!!` solo con `detektMain`), ktlint con `.editorconfig` (también en los scripts), Kover con regla de 80 %, la *baseline* que esconde deuda, cada puerta fallando a propósito en TestKit | [40 + ⚡](08-build/quality/src/main/kotlin/dev/raul/oskar/learning/kotlin/quality/Exercises.md) | — |
+| 72 | `docs` | KDoc frente a Javadoc, Dokka 2 con `failOnWarning`, `@sample` que compilan y corren como prueba, `Module.md` (enlaces con nombre completo), lo `internal` fuera del sitio, y el sitio generado revisado por las pruebas | [40 + ⚡](08-build/docs/src/main/kotlin/dev/raul/oskar/learning/kotlin/docs/Exercises.md) | — |
+| 73 | `packaging` | El conciliador del Banco como fat jar (Shadow, `META-INF/services` fusionados), distribución de `application`, imagen de jlink (solo `java.base`) y binario nativo de GraalVM (recursos, `kotlin.DeprecationLevel`, metadatos), con tamaños y arranque medidos (6,5 MB / 37 MB / 14,4 MiB) | [40 + ⚡](08-build/packaging/src/main/kotlin/dev/raul/oskar/learning/kotlin/packaging/Exercises.md) | — |
 
 `jdbc/` (sin subpaquete) tiene lo compartido: el ledger del Banco (`LedgerRepository`), la interfaz `Dialect`, las extensiones
 `mapRows` e `inTransaction`, y el recorrido `runDemo`. Las tres bases pasan **la misma batería de pruebas**
@@ -270,7 +277,7 @@ los tres motores comparten un solo `jdbc/Exercises.md`, con cada ejercicio etiqu
 
 ## Ejercicios
 
-**2747 ejercicios** en 67 archivos `Exercises.md`, 40 por lección más su ⚡ (fases B2 a B8), sin soluciones.
+**2911 ejercicios** en 71 archivos `Exercises.md`, 40 por lección más su ⚡ (fases B2 a B8), sin soluciones.
 
 **Semáforo:**
 
@@ -549,6 +556,13 @@ kotlin-for-java-devs/
   piezas de KSP en 2.3.15.
 - **Una excepción dentro de `either { }` no se vuelve `Left`:** el DSL `Raise` de Arrow solo convierte lo que se
   levanta con `raise`/`ensure`; la frontera con código que lanza es `Either.catch` (`07-design/fp`).
+- **Shadow 9.6.1 no fusiona `META-INF/services` solo con `mergeServiceFiles()`:** la estrategia de duplicados por defecto
+  descarta el segundo archivo antes; hace falta `duplicatesStrategy = INCLUDE` para esos archivos (`08-build/packaging`).
+- **GraalVM 21 y Kotlin:** `native-image` falla al inicializar `kotlin.DeprecationLevel` (pide
+  `--initialize-at-build-time=kotlin.DeprecationLevel`), los recursos entran solo con `-H:IncludeResources`, y el
+  repositorio de metadatos de Native Build Tools 1.1.21 es demasiado nuevo para GraalVM CE 21.0.2.
+- **detekt 1.23.8 en un proyecto 2.4.21** usa su propio compilador 2.0.21 y analiza bien guardas y *context parameters*;
+  el `!!` (`UnsafeCallOnNullableType`) solo lo ve `detektMain`, con resolución de tipos.
 - **Testcontainers 2.0** movió las clases (`org.testcontainers.postgresql.PostgreSQLContainer`) y renombró los
   artefactos (`testcontainers-postgresql`).
 - **`INSERT OR IGNORE` en SQLite también se traga los CHECK:** una fila inválida desaparece sin error

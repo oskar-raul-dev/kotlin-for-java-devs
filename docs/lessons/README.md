@@ -14,6 +14,7 @@
     - [`05-testing`](#05-testing)
     - [`06-compiler` (un subproyecto por lección)](#06-compiler-un-subproyecto-por-lección)
     - [`07-design`](#07-design)
+    - [`08-build` (catálogo, `build-logic` y un subproyecto por lección)](#08-build-catálogo-build-logic-y-un-subproyecto-por-lección)
     - [`09-spring` (un subproyecto por lección)](#09-spring-un-subproyecto-por-lección)
     - [`10-ktor`](#10-ktor)
     - [`13-spring-api` (dos sabores con el mismo contrato)](#13-spring-api-dos-sabores-con-el-mismo-contrato)
@@ -183,6 +184,20 @@ caso. `ksp` tiene dos subproyectos (`ksp:processor` y `ksp:app`) y `compilerplug
 | 04 | [`architecture`](07-design/04-architecture.md) — Hexagonal + DDD | Ambos | 13 | 40 + ⚡ |
 
 Con su propio paquete `cases`; `gof` mezcla Java (`src/main/java`, `javac -Werror`) y Kotlin como `interop`.
+
+[↑ Volver al índice](#índice)
+
+### `08-build` (catálogo, `build-logic` y un subproyecto por lección)
+
+| # | Guía | Caso | Pruebas | Ejercicios |
+|---|---|---|---|---|
+| 01 | [`gradle`](08-build/01-gradle.md) — Kotlin DSL, version catalogs, convention plugins en `build-logic` | — | 10 (4 + 6 TestKit) | 40 + ⚡ |
+| 02 | [`quality`](08-build/02-quality.md) — detekt, ktlint, Kover | — | 9 (4 + 5 TestKit) | 40 + ⚡ |
+| 03 | [`docs`](08-build/03-docs.md) — Dokka | Ambos | 8 (6 + 2 TestKit) | 40 + ⚡ |
+| 04 | [`packaging`](08-build/04-packaging.md) — Fat jar, jlink, GraalVM native image | Banco | 8 (+ `verifyNative`) | 40 + ⚡ |
+
+La única sección con catálogo de versiones (`gradle/libs.versions.toml`) y plugins de convención: el resto del repo
+repite las versiones a propósito. La imagen nativa se verifica aparte (`:packaging:verifyNative`), fuera de `check`.
 
 [↑ Volver al índice](#índice)
 
