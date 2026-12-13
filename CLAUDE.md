@@ -62,6 +62,7 @@ its plan was deleted (tag `migration-closed`). Phase B (new content) continues; 
 | `03-reactive` | 2.4.21 | 9.9.1 (root wrapper) | 21 | Reactor BOM 2026.0.0, reactor-kotlin-extensions 1.3.3, kotlinx-coroutines-reactor/-rx3 1.11.0, RxJava 3.1.12, RxKotlin 3.0.1 |
 | `09-spring` | 2.4.21 | 9.9.1 (root wrapper) | 21 | Spring Boot 4.2.0 BOM (`platform(SpringBootPlugin.BOM_COORDINATES)`: Spring 7.1, Jackson 3 + `jackson-module-kotlin`, JUnit 6.1.3), `kotlin-spring`; one subproject per lesson (`boot`, `springdata`, `webflux`, `springtesting`), root registers aggregate `build`/`test`/`check`/`clean`; Testcontainers 2.0.5 (`testcontainers-postgresql`, `postgres:17.2`) with `@ServiceConnection`, SpringMockK 5.0.1; `springtesting` has only tests, in two JVM test suites (`test` → `:boot`, `dataTest` → `:springdata`) because both apps on one classpath clash |
 | `10-ktor` | 2.4.21 | 9.9.1 (root wrapper) | 21 | Ktor 3.6.2 BOM (server Netty, content negotiation, status pages, auth-jwt, websockets; client CIO, content negotiation, websockets; test-host, client-mock), kotlinx-serialization plugin, slf4j-simple 2.0.20; one module with packages `server`, `client`, `ktortesting` and `cases` (the shared `@Serializable` model) |
+| `13-spring-api` | 2.4.21 | 9.9.1 (root wrapper) | 21 | Spring Boot 4.2.0 BOM; modules `contract` (abstract HTTP tests in `src/main`, WebTestClient bound to a real port), `mvc` (JPA + Flyway `validate`, Security resource server with HMAC JWT issued by `/auth/token`, springdoc 3.3.0, Actuator, Resilience4j 2.4.0 `spring-boot4` + `spring-boot-starter-aspectj`, EhCache 3.12 via JCache (`ehcache.xml`, off-heap) + Valkey via `RedisCacheManager`) and `reactive` (WebFlux, R2DBC, Flyway over JDBC, Caffeine async cache, `ReactiveStringRedisTemplate`, `resilience4j-kotlin`); tests use Testcontainers PostgreSQL + Valkey (`valkey/valkey:9.2.2-alpine`, wait for its log line) |
 | `22-legacy-kotlin19` | 1.9.22 | 9.2.1 (own wrapper) | 21 | JUnit BOM 5.10.3; lessons `language19`, `k2migration`, `compat` plus the `legacy19` smoke test (default `-Plesson`) |
 | `20-legacy-kotlin14` | 1.4.32 | 6.8.3 (own wrapper) | 11 (no toolchain: `.sdkmanrc` or container `k14`) | kotlinx-coroutines 1.4.3 (+ `-test`), `kotlin-test-junit5` 1.4.32 + jupiter-engine 5.6.3; `-Xopt-in=kotlin.RequiresOptIn`; default `jvmTarget` 1.6 on purpose |
 | `21-legacy-kotlin16` | 1.6.21 | 7.6.4 (own wrapper) | 17 (`jvmToolchain`, `.sdkmanrc`, container `k16`) | kotlinx-coroutines 1.6.4 (+ `-test`), `kotlin-test-junit5` 1.6.21 + jupiter-engine 5.8.2 (the versions Spring Boot 2.7.18 manages); subproject `boot27`: Spring Boot 2.7.18 with `io.spring.dependency-management` 1.0.15, `javax`, Hibernate 5.6, PostgreSQL (`PG_URL`; in `k16` it points to `host.docker.internal`), contract tests skip via `@EnabledIf` if the DB is down |
@@ -107,6 +108,7 @@ Databases (optional):
 ```bash
 docker compose -f docker/postgres/compose.yaml up -d --wait   # PostgreSQL 17.2 on 127.0.0.1:25432
 docker compose -f docker/mysql/compose.yaml up -d --wait      # MySQL 8.4.3 on 127.0.0.1:23306
+docker compose -f docker/valkey/compose.yaml up -d --wait     # Valkey 9.2.2 on 127.0.0.1:26379 (only for 13-spring-api bootRun)
 docker compose -f docker/<db>/compose.yaml down -v            # also wipes the volume
 ```
 
@@ -118,7 +120,7 @@ all tests with both databases up** (no SKIPPED).
 ## Architecture
 
 - **Monorepo of independent projects.** Root `settings.gradle.kts` is a composite build that `includeBuild`s the
-  base sections with a build (today `01-language`, `02-coroutines`, `03-reactive`, `04-data`, `09-spring` and `10-ktor`); root `build.gradle.kts` registers aggregate
+  base sections with a build (today `01-language`, `02-coroutines`, `03-reactive`, `04-data`, `09-spring`, `10-ktor` and `13-spring-api`); root `build.gradle.kts` registers aggregate
   `build`/`test`/`check`/`clean`. Each section has its own `settings.gradle.kts` and `build.gradle.kts`, no shared
   parent; versions are repeated on purpose. Empty sections hold a `.gitkeep`.
 - **Outside the composite:** legacy tracks `20`–`22` (own wrapper, Kotlin version and `.sdkmanrc`; open them as
@@ -132,7 +134,7 @@ all tests with both databases up** (no SKIPPED).
 - Lessons: `01-language` has `basics`, `control`, `strings`, `oop`, `collections`, `functional`, `exceptions`, `io`,
   `datetime`, `json`, `generics`, `inline`, `interop`, `delegation`, `dsl`, `kotlin2` (plus `datagen`, the data generator, which is not a lesson); `02-coroutines` has `fundamentals`,
   `cancellation`, `dispatchers`, `channels`, `flow`, `hotflows`, `sync`, `internals`, `testing`, `loom`; `03-reactive` has
-  `reactor`, `rxjava`, `bridges`, `backpressure`; `04-data` has `jdbc.*`, `jpa` and `r2dbc`; `09-spring` has `boot`, `springdata`, `webflux`, `springtesting` (subprojects; `webflux` tests use a real Netty port and `runBlocking`; `10-ktor` has `server`, `client`, `ktortesting` (tests run without network: `testApplication` and `MockEngine`); DB tests use Testcontainers and are SKIPPED without Docker); track `20-legacy-kotlin14` has
+  `reactor`, `rxjava`, `bridges`, `backpressure`; `04-data` has `jdbc.*`, `jpa` and `r2dbc`; `09-spring` has `boot`, `springdata`, `webflux`, `springtesting` (subprojects; `webflux` tests use a real Netty port and `runBlocking`; `10-ktor` has `server`, `client`, `ktortesting` (tests run without network: `testApplication` and `MockEngine`); `13-spring-api` has the `mvc` and `reactive` flavors, both extending `contract`'s `TransferApiContract`; DB tests use Testcontainers and are SKIPPED without Docker); track `20-legacy-kotlin14` has
   `language14`, `coroutines14`, `android14` (a toy Android on the JVM plus 2020 code as `.txt` resources),
   `migration14` (its own `cases`, written in 1.4 style; default `-Plesson` is `language14`); track `21-legacy-kotlin16`
   has `language16` and `migration16` (own `cases` with the Bank; default `-Plesson` is `language16`) plus the `boot27`

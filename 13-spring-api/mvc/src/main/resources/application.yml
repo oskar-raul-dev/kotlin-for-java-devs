@@ -1,0 +1,53 @@
+bank:
+  max-transfer: "5000.00"
+  currencies: [USD, EUR]
+  security:
+    # Inventado y solo para el curso: en producción el secreto viene del entorno y las contraseñas, hasheadas.
+    jwt-secret: "un-secreto-de-al-menos-32-bytes-para-hs256"
+    token-minutes: 15
+    users:
+      - { username: ana, password: secreto-del-curso, scope: client }
+      - { username: ops, password: secreto-del-curso, scope: ops }
+  fx:
+    mode: fake                 # fake (en memoria) o http (contra base-url)
+    base-url: http://localhost:9999
+    fake-failures: 0           # cuántas llamadas iniciales falla el proveedor falso
+    cache-ttl: 60s
+
+spring:
+  application:
+    name: bank-api-mvc
+  datasource:
+    url: ${PG_URL:jdbc:postgresql://localhost:25432/learning}
+    username: ${PG_USER:learning}
+    password: ${PG_PASSWORD:learning}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  data:
+    redis:
+      host: localhost
+      port: 26379
+  main:
+    banner-mode: off
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics, caches, env, circuitbreakers
+  endpoint:
+    health:
+      show-details: never
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      fx:
+        sliding-window-size: 4
+        minimum-number-of-calls: 4
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+        record-exceptions:
+          - dev.raul.oskar.learning.kotlin.mvc.FxUnavailable

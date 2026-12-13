@@ -1,0 +1,16 @@
+# Valkey (el fork abierto de Redis) para la caché distribuida de 13-spring-api. Puerto 26379 en localhost, como las
+# bases (decisión 19: rango 20000 para no chocar con otros proyectos). Las pruebas no lo necesitan: usan Testcontainers.
+#   docker compose -f docker/valkey/compose.yaml up -d --wait
+#   docker compose -f docker/valkey/compose.yaml down -v
+name: kotlin-learning-valkey
+
+services:
+  valkey:
+    image: valkey/valkey:9.2.2-alpine
+    ports:
+      - "127.0.0.1:26379:6379"
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 15

@@ -16,7 +16,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 |---|---|---|---|
 | Repositorio git | ✅ | `LISTO` | Rama `main`, usuario local; remoto `origin` en GitHub; tags `baseline-1.9.22`, `monorepo-1.9.22`, `monorepo-2.4.21` y `legacy-kotlin19` |
 | `.gitignore` del ecosistema Java/JVM | ✅ | `LISTO` | El de `java-champion-review`, con `.idea/` completo ignorado |
-| Gradle Wrapper 9.9.1 + composite build | ✅ | `LISTO` | `01-language`, `02-coroutines`, `03-reactive`, `04-data`, `09-spring` y `10-ktor`; `./gradlew test` en verde |
+| Gradle Wrapper 9.9.1 + composite build | ✅ | `LISTO` | `01-language`, `02-coroutines`, `03-reactive`, `04-data`, `09-spring`, `10-ktor` y `13-spring-api`; `./gradlew test` en verde |
 | Kotlin 2.x en la base | ✅ | `LISTO` | Kotlin 2.4.21, Gradle 9.9.1 (A7) |
 | `.sdkmanrc` | ✅ | `LISTO` | Raíz, `22-legacy-kotlin19` (Zulu 21.0.8) `20-legacy-kotlin14` (Zulu 11.0.32) y `21-legacy-kotlin16` (Zulu 17.0.16) listos |
 | Proyecto de IntelliJ (`.idea/`) | ✅ | `LISTO` | Ignorado por git; composite importado con `01-language` y `04-data` como builds incluidos |
@@ -33,7 +33,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 | `docs/Rutas.md` | ✅ | `LISTO` | 10 rutas de estudio por objetivo; se actualiza al nacer cada lección (sus marcas **(Bn)**) |
 | `docs/JavaToKotlin.md`, `docs/EffectiveKotlin.md` | ⬜️ | `PENDIENTE` | Fase B |
 | `CLAUDE.md` | ✅ | `LISTO` | Reescrito en A9: documentos y reglas de sincronía, versiones, arquitectura, niveles, leyenda, git |
-| Compose de PostgreSQL 17.2 y MySQL 8.4.3 | ✅ | `LISTO` | `docker/postgres`, `docker/mysql` |
+| Compose de PostgreSQL 17.2, MySQL 8.4.3 y Valkey 9.2.2 | ✅ | `LISTO` | `docker/postgres`, `docker/mysql`, `docker/valkey` (B6′) |
 | Contenedores de los tracks legacy (`docker/legacy-kotlin/`, `scripts/legacy.sh`) | ✅ | `LISTO` | `k14`/`k16`/`k19` con Temurin 11/17/21 por digest; `k19` probado en Apple Silicon |
 
 ## Migración (fase A)
@@ -55,7 +55,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue: B6′** (`13-spring-api`); B5 (tag `phase-b5`) y B6 (tag `phase-b6`, [detalle](#b6-en-detalle)) cerradas. B0, B0′, B0″ y B1 están cerrados (tag `phase-b0`); B2 (tag `phase-b2`), B3 (tag `phase-b3`, [detalle](#b3-en-detalle)) y B4 (tag `phase-b4`, [detalle](#b4-en-detalle)), también. El orden va primero por lo pedido explícitamente (corrutinas, reactivo,
+👉 **Sigue: B7** (móvil). B5 (tag `phase-b5`), B6 (tag `phase-b6`, [detalle](#b6-en-detalle)) y B6′ (tag `phase-b6-prime`) cerradas. B0, B0′, B0″ y B1 están cerrados (tag `phase-b0`); B2 (tag `phase-b2`), B3 (tag `phase-b3`, [detalle](#b3-en-detalle)) y B4 (tag `phase-b4`, [detalle](#b4-en-detalle)), también. El orden va primero por lo pedido explícitamente (corrutinas, reactivo,
 legacy, web y móvil) y deja lo transversal al final; las decisiones, en [`docs/Decisions.md`](docs/Decisions.md); el contenido de cada lección, en
 [`docs/Temario.md`](docs/Temario.md) (su trazabilidad dice caso, ⚡ y ejercicios de cada una).
 
@@ -70,7 +70,7 @@ legacy, web y móvil) y deja lo transversal al final; las decisiones, en [`docs/
 | B4 · `01-language` nuevas | `generics`, `inline`, `interop`, `delegation`, `dsl`, `kotlin2` | 6 | B0 | JSpecify 1.0.1 (fijada; `interop` agrega Java al módulo) | ✅ |
 | B5 · Tracks legacy | `20` y `21` creados y corriendo en sus contenedores; contenido de `22` | 10 | A8 | Track 14: Gradle 6.8.3, JUnit 5, kotlinx-coroutines 1.4.3; track 16: Gradle 7.6.4, Spring Boot 2.7.18 (fijadas) | ✅ |
 | B6 · Backend web | `04 · r2dbc` (adelantado), `09-spring` (con WebFlux) y `10-ktor` | 8 | B3 | Spring Boot 4.2.0, r2dbc 1.0 (pool 1.0.2, h2 1.1.0, postgresql 1.1.3, mysql 1.4.3), SpringMockK 5.0.1, Ktor 3.6.2 (fijadas) | ✅ |
-| B6′ · API Spring (`13-spring-api`) | La API de transferencias del Banco en dos sabores opcionales, `mvc` y `reactive`, con el mismo contrato de pruebas ([detalle](#13-spring-api)) | 2 proyectos | B6 | Spring Boot (y Security, Actuator, Data Redis), springdoc-openapi, Flyway, EhCache 3, Caffeine, Resilience4j o Spring Retry, Valkey (imagen Docker), Testcontainers | ⬜️ |
+| B6′ · API Spring (`13-spring-api`) | La API de transferencias del Banco en dos sabores opcionales, `mvc` y `reactive`, con el mismo contrato de pruebas ([detalle](#13-spring-api)) | 2 proyectos | B6 | Spring Boot 4.2.0, springdoc 3.3.0, Resilience4j 2.4.0, EhCache 3.12.0, Caffeine 3.3.1, Valkey 9.2.2, Testcontainers 2.0.5; `@Retryable` del núcleo de Spring 7 (fijadas) | ✅ |
 | B7 · Móvil | `11-multiplatform` y `12-android` (con iOS: Android SDK y Xcode instalados) | 11 | B3 | AGP, Compose Multiplatform, kotlinx-datetime, AndroidX (Room, Navigation, WorkManager), Hilt, Koin | ⬜️ |
 | B8 · Datos, pruebas y compilador | `04-data` nuevas (`exposed`, `jooq`, `sqldelight`), `05-testing`, `06-compiler` | 11 | — | Exposed, jOOQ, SQLDelight, Kotest, MockK, AssertK, Testcontainers, KSP | ⬜️ |
 | B9 · Diseño, build y entrevistas | `07-design`, `08-build`, `25-interview` y `docs/EffectiveKotlin.md` | 10 | — | Arrow, detekt, ktlint, Kover, Dokka, Shadow, GraalVM Native Build Tools | ⬜️ |
@@ -88,10 +88,9 @@ ejercicios a 30 por lección: por eso va por fases.
   abrir el track como proyecto aparte o trabajarlo solo por CLI y contenedor.
 - **Android** necesita Android SDK y emulador, y su AGP fija la versión de Gradle (AGP 9.0 exige Gradle 9.1+).
   **iOS** necesita Xcode; sin él, KMP se hace con targets desktop y wasm.
-- ⚠️ **Versiones de `13-spring-api` sin fijar**: línea de Spring Boot (se espera la 4, sobre Spring Framework 7), si
-  `@Retryable` ya está en el núcleo de Spring 7 o hace falta Spring Retry, y las versiones de springdoc, EhCache,
-  Caffeine, Resilience4j y la imagen de Valkey. Se fijan al empezar B6′, y se confirma que EhCache por JCache no sirve
-  para la caché asíncrona.
+- ✅ **Versiones de `13-spring-api` fijadas en B6′:** Spring Boot 4.2.0 (Spring 7.1), `@Retryable` en el núcleo (sin
+  Spring Retry), springdoc 3.3.0, EhCache 3.12.0, Caffeine 3.3.1, Resilience4j 2.4.0 y Valkey 9.2.2. La caché asíncrona
+  del sabor `reactive` es Caffeine (EhCache por JCache queda en `mvc`, síncrona).
 - **El composite usa el Gradle de la raíz** para todas las secciones incluidas. Si una sección necesita otro Gradle,
   sale del composite (como `12-android`).
 
@@ -207,7 +206,7 @@ en el enunciado y sin prueba provista; 🎤 como etiqueta (unos 6 por lección);
 | [`10-ktor`](#10-ktor) | ✅ | ✅ Gradle (2.4.21, Ktor 3.6.2) | ✅ 3 de 3 | ✅ 18 | ✅ 123 | ➖ | `LISTO` |
 | [`11-multiplatform`](#11-multiplatform) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 | [`12-android`](#12-android) | ✅ | ⬜️ AGP | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
-| [`13-spring-api`](#13-spring-api) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
+| [`13-spring-api`](#13-spring-api) | ✅ | ✅ Gradle (Boot 4.2.0; `contract`, `mvc`, `reactive`) | ✅ 2 de 2 | ✅ 31 | ✅ 82 | ➖ | `LISTO` |
 | [`20-legacy-kotlin14`](#20-legacy-kotlin14) | ✅ | ✅ Gradle 6.8.3 (1.4.32) | ✅ 4 de 4 | ✅ 28 | ✅ 164 | ➖ | `LISTO` |
 | [`21-legacy-kotlin16`](#21-legacy-kotlin16) | ✅ | ✅ Gradle 7.6.4 (1.6.21) | ✅ 3 de 3 | ✅ 25 | ✅ 123 | ➖ | `LISTO` |
 | [`22-legacy-kotlin19`](#22-legacy-kotlin19) | ✅ | ✅ Gradle 9.2.1 (1.9.22) | ✅ 3 de 3 + humo | ✅ 22 | ✅ 123 | ✅ `k2-notes.md` | `LISTO` |
@@ -366,12 +365,12 @@ opcional: se puede hacer uno, los dos o saltar la sección.
 
 | # | Sabor | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| — | `mvc` (Spring MVC, JPA o JDBC, EhCache 3 + Valkey) | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B6′ | `PENDIENTE` |
-| — | `reactive` (WebFlux, corrutinas, R2DBC, Caffeine + Valkey) | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B6′ | `PENDIENTE` |
+| 53 | `mvc` (Spring MVC, JPA, EhCache 3 + Valkey) | ✅ | ✅ 16 | ✅ 40 | ✅ enunciado | ✅ | B6′ | `LISTO` |
+| 54 | `reactive` (WebFlux, corrutinas, R2DBC, Caffeine + Valkey) | ✅ | ✅ 15 | ✅ 40 | ✅ enunciado | ✅ | B6′ | `LISTO` |
 
 Los dos llevan Spring Security, springdoc-openapi, Actuator, `@ConfigurationProperties`, beans, reintentos contra el
-cliente de tipos de cambio y Testcontainers (PostgreSQL y Valkey). Antes del código: sus entradas en `docs/Temario.md`
-(el ⚡ de `09 · webflux` ya se achicó en B6: la API completa y la prueba de carga pasan aquí).
+cliente de tipos de cambio y Testcontainers (PostgreSQL y Valkey). Sus entradas del temario se escribieron al empezar B6′; el
+contrato (`contract`) lo pasan los dos sabores.
 
 ### 20-legacy-kotlin14
 
@@ -844,3 +843,13 @@ cliente de tipos de cambio y Testcontainers (PostgreSQL y Valkey). Antes del có
   ahora envía en una corrutina hija y consume `incoming`); Ktor envuelve el error de kotlinx-serialization en
   `JsonConvertException`. B6 completo: `r2dbc`, las 4 lecciones de `09-spring` y las 3 de `10-ktor`: 99 pruebas, 328
   ejercicios. README: 2050 ejercicios y 465 pruebas en la base. Tags `b6-batch4` y `phase-b6`.
+- **2026-12-13** · **B6′ (`13-spring-api`) — cerrada:** primero las entradas del temario de los dos sabores. Un build con
+  tres módulos: `contract` (11 pruebas HTTP abstractas con `WebTestClient` contra un puerto real), `mvc` y `reactive`,
+  los dos en verde con el mismo contrato contra PostgreSQL y Valkey en Testcontainers (31 pruebas). `docker/valkey`
+  nuevo (puerto 26379). Medido: Flyway con `validate` no deja arrancar con `CHAR(3)` frente a un `String` (se usa
+  `VARCHAR(3)`); sin esperar su log, el contenedor de Valkey se daba por listo antes de aceptar comandos; en `reactive`,
+  `@Version val version: Long` (primitivo) hace que `save` tome la versión 0 por "nueva" e intente un INSERT
+  (`DuplicateKeyException`), con `Long?` no; `@Retryable` del núcleo de Spring 7.1 no reintenta una función `suspend`
+  (una llamada); `CaffeineCache.nativeCache` es una vista síncrona; el handler reactivo trata la cabecera faltante en
+  `handleMissingRequestValueException`; hace falta `testcontainers-r2dbc` para la conexión R2DBC. Decisiones 24 a 26.
+  README: 2132 ejercicios y 496 pruebas en la base. Tag `phase-b6-prime`.

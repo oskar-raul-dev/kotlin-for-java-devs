@@ -29,9 +29,11 @@ services.gradle.org; lo marcado con ⚠️ está por verificar al desarrollar.
 | `03-reactive` | El BOM de Reactor 2026.0.0 (reactor-core y reactor-test 3.9.0), reactor-kotlin-extensions 1.3.3, kotlinx-coroutines-reactor y -rx3 1.11.0, RxJava 3.1.12, RxKotlin 3.0.1 |
 | `04-data` | sqlite-jdbc 3.54.1.0, PostgreSQL JDBC 42.7.14, mysql-connector-j 26.10.0, Hibernate ORM 7.4.15.Final, H2 2.5.252, slf4j-simple 2.0.20; para `r2dbc`: r2dbc-spi 1.0.0.RELEASE, r2dbc-pool 1.0.2.RELEASE, r2dbc-h2 1.1.0.RELEASE (hecho para H2 2.4.240; corre con 2.5.252, medido), r2dbc-postgresql 1.1.3.RELEASE, r2dbc-mysql 1.4.3 (`io.asyncer`), kotlinx-coroutines-reactor 1.11.0 |
 | `10-ktor` | Ktor 3.6.2 (BOM `io.ktor:ktor-bom`; compilado con Kotlin 2.3.21 y kotlinx-coroutines 1.11.0, compatible con la base): servidor Netty, `ContentNegotiation` con kotlinx-serialization, `StatusPages`, `auth-jwt` (java-jwt transitivo), WebSockets; cliente CIO; en pruebas, `ktor-server-test-host` y `ktor-client-mock`; slf4j-simple 2.0.20 |
+| `13-spring-api` | El BOM de Spring Boot 4.2.0 (como `09-spring`), más springdoc-openapi 3.3.0 (`webmvc-ui`/`webflux-ui`), Resilience4j 2.4.0 (`resilience4j-spring-boot4`, `resilience4j-kotlin`), y del BOM: EhCache 3.12.0 (variante `jakarta`) con `javax.cache:cache-api` 1.1.1, Caffeine 3.3.1, Lettuce 7.8.0, r2dbc-postgresql 1.1.3, Flyway con `flyway-database-postgresql`; en pruebas, Testcontainers 2.0.5 (`postgresql`, `r2dbc`, `junit-jupiter`) |
 | `09-spring` | Spring Boot 4.2.0 (plugin y BOM): Spring Framework 7.1.0, Spring Security 7.2.0, Spring Data 2026.1.0, Jackson 3.1.8 (`tools.jackson`, con `jackson-module-kotlin`), JUnit 6.1.3, Testcontainers 2.0.5 (módulos `testcontainers-postgresql` y `testcontainers-junit-jupiter`, imagen `postgres:17.2`), Flyway 12.11.0; SpringMockK 5.0.1 (fuera del BOM); coincide con la base en Kotlin 2.4.21, kotlinx-coroutines 1.11.0, Hibernate 7.4.15, Reactor 2026.0.0, H2 y drivers JDBC |
 
-Bases de datos en Docker: PostgreSQL 17.2 y MySQL 8.4.3 (sin cambios en A7).
+Bases de datos en Docker: PostgreSQL 17.2 y MySQL 8.4.3 (sin cambios en A7); Valkey 9.2.2 (`valkey/valkey:9.2.2-alpine`,
+B6′) para la caché distribuida de `13-spring-api`.
 
 ## Por qué estas versiones
 

@@ -11,4 +11,5 @@ listOf(
     "04-data",
     "09-spring",
     "10-ktor",
+    "13-spring-api",
 ).forEach { includeBuild(it) }

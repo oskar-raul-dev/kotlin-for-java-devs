@@ -122,6 +122,15 @@ Como en `02-coroutines`, `cases` trae copias mínimas de los casos y las referen
 
 `cases` tiene el modelo `@Serializable` que comparten el servidor y el cliente (el contrato de `ktortesting`).
 
+### `13-spring-api` (dos sabores con el mismo contrato)
+
+| # | Guía | Caso | Pruebas | Ejercicios |
+|---|---|---|---|---|
+| 01 | [`mvc`](13-spring-api/01-mvc.md) — La API de transferencias con Spring MVC, JPA, seguridad y caché | Banco | 16 (11 del contrato) | 40 + ⚡ |
+| 02 | [`reactive`](13-spring-api/02-reactive.md) — La misma API con WebFlux, corrutinas, R2DBC y caché asíncrona | Banco | 15 (11 del contrato) | 40 + ⚡ |
+
+`contract` no tiene guía propia: es la clase `TransferApiContract`, presentada en la guía de `mvc`.
+
 ### `20-legacy-kotlin14` (Kotlin 1.4.32, fuera del composite)
 
 | # | Guía | Caso | Pruebas | Ejercicios |

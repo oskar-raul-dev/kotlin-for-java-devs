@@ -2716,21 +2716,75 @@ por nivel, cada uno atrapado por el nivel que corresponde.
 
 ## 13-spring-api
 
-> **Pendiente:** las entradas se escriben al empezar la fase B6′, con la plantilla de
-> [`archive/Temario-Plan.md`](archive/Temario-Plan.md). Decisiones 12 a 14 de [`Decisions.md`](Decisions.md).
-
 La API de transferencias del Banco como proyecto guiado, en dos sabores opcionales con el mismo contrato de pruebas
-(se puede hacer uno, los dos o saltar la sección):
+(se puede hacer uno, los dos o saltar la sección). Decisiones 12 a 14 de [`Decisions.md`](Decisions.md). Un solo build
+con tres módulos: `contract` (las pruebas HTTP que pasan los dos sabores), `mvc` y `reactive`. El ⚡ de `09 · webflux`
+ya se achicó (B6): la API completa y la prueba de carga frente a MVC pasan aquí.
 
-- **`mvc`:** Spring MVC, Spring Data JPA o JDBC, Flyway, Spring Security con JWT, springdoc-openapi, Actuator,
-  `@ConfigurationProperties`, beans condicionales, `@Retryable` o Resilience4j contra el cliente de tipos de cambio,
-  EhCache 3 por JCache (con nivel *off-heap*), Valkey, MockMvc DSL y Testcontainers. **⚡** La API de transferencias
-  con idempotencia, seguridad y caché, en verde con el contrato.
-- **`reactive`:** lo mismo con WebFlux, `suspend` y `Flow`, `coRouter`, R2DBC, `SecurityWebFilterChain`, Caffeine
-  asíncrona, Valkey con Lettuce reactivo y `WebTestClient`. **⚡** La misma API con el mismo contrato y una prueba de
-  carga frente a `mvc`.
+### 13 · `mvc` — La API de transferencias con Spring MVC, JPA, seguridad y caché
 
-El ⚡ de `09 · webflux` ya se achicó (B6, tanda 3): la API completa y la prueba de carga frente a MVC pasan aquí.
+**Objetivo:** llevar la API de `09 · boot` a algo que se pueda poner en producción: persistencia versionada,
+seguridad con JWT, documentación, observabilidad, configuración tipada, reintentos y caché en dos niveles, todo
+probado con contenedores reales.
+**Sección:** `13-spring-api` (módulo `mvc`) · **Build:** nivel 3 · **Caso:** Banco · **Estado:** existe (B6′)
+
+| Java 21 | Kotlin (Spring Boot 4.2, Spring 7.1) | Nota |
+|---|---|---|
+| Spring Security con `WebSecurityConfigurerAdapter` | `SecurityFilterChain` con el DSL de Kotlin (`http { authorizeHttpRequests { … } }`) | Resource server con JWT HMAC emitido por la propia API |
+| Esquema con `ddl-auto` | Flyway (`V1__ledger.sql`) y `ddl-auto: validate` | La base manda; Hibernate solo comprueba |
+| Spring Retry | `@Retryable` del núcleo de Spring 7 + circuit breaker de Resilience4j | Contra el proveedor de tipos de cambio |
+| EhCache 2 con su API | EhCache 3 por JCache (con nivel *off-heap*) + Valkey | Local para cuentas, distribuida para tasas |
+| Swagger 2 | springdoc-openapi (`/v3/api-docs`, `/swagger-ui.html`) | |
+| H2 en las pruebas | Testcontainers: PostgreSQL y Valkey con `@ServiceConnection` | |
+
+**Trampas:**
+- `@Cacheable` en un método llamado desde la misma clase no pasa por el proxy: no cachea (como `@Transactional`).
+- Cachear una entidad JPA administrada guarda un objeto ligado a una sesión: se cachea una vista inmutable.
+- Un reintento que envuelve una transacción la reintenta entera; uno dentro de la transacción repite sobre un estado ya
+  fallido.
+- Con Flyway y `ddl-auto: validate`, una entidad que no coincide con la migración no deja arrancar: es lo que se quiere.
+- Exponer todos los endpoints de Actuator sin seguridad publica el entorno y la configuración.
+
+**Caso:** la API de transferencias del Banco con idempotencia, cuentas, tipos de cambio y su contrato.
+
+**🎤 Entrevista:** ¿cómo protegerías esta API? · ¿Qué cachearías y dónde? · ¿Cómo reintentas sin duplicar una
+transferencia?
+
+**⚡ La API de transferencias con idempotencia, seguridad y caché:** la API completa en verde con el contrato ·
+**Se verifica con:** el contrato de `contract` en verde contra `mvc` con PostgreSQL y Valkey en Testcontainers, las
+estadísticas de la caché mostrando aciertos, y el circuit breaker abriéndose ante un proveedor caído.
+
+### 13 · `reactive` — La misma API con WebFlux, corrutinas, R2DBC y caché asíncrona
+
+**Objetivo:** escribir la misma API de punta a punta sin bloquear (WebFlux, `suspend`, R2DBC, Valkey reactivo) y
+compararla con medición frente a `mvc`.
+**Sección:** `13-spring-api` (módulo `reactive`) · **Build:** nivel 3 · **Caso:** Banco · **Estado:** existe (B6′)
+
+| Kotlin (`mvc`) | Kotlin (`reactive`) | Nota |
+|---|---|---|
+| `@RestController` con funciones normales | Funciones `suspend` y una ruta `coRouter` | Spring hace el puente con Reactor |
+| Spring Data JPA | Spring Data R2DBC con `CoroutineCrudRepository` | Sin carga perezosa ni contexto de persistencia |
+| `SecurityFilterChain` | `SecurityWebFilterChain` | La seguridad viaja en el contexto de Reactor |
+| EhCache 3 por JCache | Caffeine en modo asíncrono | `@Cacheable` sobre `suspend` necesita una caché asíncrona |
+| Valkey con `RedisTemplate` | Valkey con `ReactiveRedisTemplate` (Lettuce) | |
+| MockMvc / `RestTestClient` | `WebTestClient` | El contrato usa `WebTestClient` contra los dos |
+
+**Trampas:**
+- `@Cacheable` en un `suspend` con una caché síncrona no cachea el valor sino la corrutina (o falla): hace falta el modo
+  asíncrono.
+- Flyway no tiene driver R2DBC: las migraciones van por JDBC (otra URL) y la app por R2DBC.
+- `@Transactional` en un `suspend` funciona con R2DBC (el contexto lleva la transacción); con JPA, no.
+- Una llamada bloqueante (el cliente HTTP síncrono, un `Thread.sleep`) en un handler frena el *event loop*.
+- El contexto de seguridad no está en un `ThreadLocal`: se lee de `ReactiveSecurityContextHolder`.
+
+**Caso:** la misma API de transferencias del Banco, con el mismo contrato.
+
+**🎤 Entrevista:** ¿cuándo vale la pena el sabor reactivo? · ¿Cómo viaja la transacción en R2DBC? · ¿Por qué la caché
+tiene que ser asíncrona?
+
+**⚡ La misma API con el mismo contrato y una prueba de carga frente a `mvc`:** · **Se verifica con:** el contrato en
+verde contra `reactive`, y una prueba de carga (1 000 clientes concurrentes, latencia de base simulada) contra los dos
+sabores con una tabla de *throughput*, p99 y hilos usados.
 
 ---
 

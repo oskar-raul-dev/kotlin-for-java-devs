@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- EhCache 3, usado por JCache. La caché de cuentas tiene dos niveles: heap (rápido, chico) y off-heap (memoria
+     directa, fuera del GC: más grande, pero los valores se serializan, así que tienen que ser Serializable). -->
+<config xmlns="http://www.ehcache.org/v3" xmlns:jsr107="http://www.ehcache.org/v3/jsr107">
+    <service>
+        <jsr107:defaults enable-statistics="true"/>
+    </service>
+    <cache alias="accounts">
+        <key-type>java.lang.String</key-type>
+        <value-type>dev.raul.oskar.learning.kotlin.mvc.AccountDto</value-type>
+        <expiry>
+            <ttl unit="seconds">60</ttl>
+        </expiry>
+        <resources>
+            <heap unit="entries">100</heap>
+            <offheap unit="MB">8</offheap>
+        </resources>
+    </cache>
+</config>
