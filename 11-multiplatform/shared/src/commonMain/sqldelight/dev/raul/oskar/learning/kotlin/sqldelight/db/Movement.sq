@@ -1,0 +1,30 @@
+-- Los movimientos de una cuenta (una línea de un asiento vista desde la cuenta), como en jdbc.MovementRow.
+CREATE TABLE movement (
+    entry_id     INTEGER NOT NULL,
+    account_id   TEXT    NOT NULL REFERENCES account (id),
+    description  TEXT    NOT NULL,
+    direction    TEXT    NOT NULL CHECK (direction IN ('D', 'C')),
+    amount_cents INTEGER NOT NULL CHECK (amount_cents > 0),
+    PRIMARY KEY (entry_id, account_id)
+);
+
+CREATE INDEX movement_by_account ON movement (account_id, entry_id);
+
+insert:
+INSERT OR IGNORE INTO movement (entry_id, account_id, description, direction, amount_cents)
+VALUES ?;
+
+byAccount:
+SELECT * FROM movement WHERE account_id = :accountId ORDER BY entry_id;
+
+-- Paginación por clave (keyset): más estable que OFFSET cuando llegan filas nuevas.
+byAccountAfter:
+SELECT * FROM movement WHERE account_id = :accountId AND entry_id > :afterEntryId ORDER BY entry_id LIMIT :limit;
+
+-- El saldo recalculado desde los movimientos, para compararlo con el guardado en account.
+netCents:
+SELECT COALESCE(SUM(CASE direction WHEN 'D' THEN amount_cents ELSE -amount_cents END), 0) AS net
+FROM movement WHERE account_id = ?;
+
+countAll:
+SELECT COUNT(*) FROM movement;

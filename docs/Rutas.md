@@ -53,14 +53,14 @@ Las lecciones de un paso se hacen en el orden en que aparecen. En `jdbc`, los ej
 |---|---|---|---|
 | [1 · Corta](#1--corta-crash) | Quien necesita leer y escribir Kotlin ya | `tutorials`, `01-language` | ✅ completa |
 | [2 · Lenguaje completo](#2--lenguaje-completo) | La base de todas las demás | `tutorials`, `01-language` | ✅ completa |
-| [3 · Backend sin Spring Boot](#3--backend-sin-spring-boot-ktor) | Servicios con Ktor y librerías sueltas | `01`, `02`, `04`, `05`, `10`, `07`, `08` | 🟡 lenguaje, JDBC, corrutinas y Ktor (faltan `05`, `07`, `08`) |
+| [3 · Backend sin Spring Boot](#3--backend-sin-spring-boot-ktor) | Servicios con Ktor y librerías sueltas | `01`, `02`, `04`, `05`, `10`, `07`, `08` | ✅ todo |
 | [4 · Spring reactivo](#4--spring-reactivo) | WebFlux con corrutinas y R2DBC | `01`, `02`, `03`, `04`, `05`, `09`, `13` | ✅ todo |
 | [5 · Spring MVC clásico](#5--spring-mvc-clásico) | Spring Boot bloqueante con JPA | `01`, `04`, `05`, `09`, `13` | ✅ todo |
-| [6 · Móvil](#6--móvil-android-y-multiplataforma) | Android y Kotlin Multiplatform | `01`, `02`, `04`, `05`, `11`, `12` | 🟡 lenguaje y corrutinas |
-| [7 · Concurrencia a fondo](#7--concurrencia-a-fondo) | Corrutinas, `Flow`, reactivo y el JMM | `01`, `02`, `03`, `06` | 🟡 lenguaje, corrutinas y reactivo |
+| [6 · Móvil](#6--móvil-android-y-multiplataforma) | Android y Kotlin Multiplatform | `01`, `02`, `04`, `05`, `11`, `12` | ✅ todo |
+| [7 · Concurrencia a fondo](#7--concurrencia-a-fondo) | Corrutinas, `Flow`, reactivo y el JMM | `01`, `02`, `03`, `06` | ✅ todo |
 | [8 · Mantener código legacy](#8--mantener-código-legacy) | Proyectos en Kotlin 1.4 a 1.9 o con Java mezclado | `01`, `06`, `20`–`22` | ✅ todo |
-| [9 · Entrevista](#9--entrevista) | Preparar una entrevista de Kotlin | `01`, `02`, `04`, `07`, `25` | 🟡 los 🎤 de 52 lecciones |
-| [10 · Completa](#10--completa-full) | Todo el curso | Todas | 🟡 B2 a B6′ de B10 |
+| [9 · Entrevista](#9--entrevista) | Preparar una entrevista de Kotlin | `01`, `02`, `04`, `07`, `25` | ✅ todo |
+| [10 · Completa](#10--completa-full) | Todo el curso | Todas | ✅ todo (los 🐉, como arneses sin solución) |
 
 Las rutas 3 a 6 comparten el [bloque común](#bloque-común-de-lenguaje); la 2 lo contiene entero.
 
@@ -181,9 +181,9 @@ Android con Compose y una capa compartida con Kotlin Multiplatform.
 | 2 | `02 · fundamentals`, `cancellation`, `dispatchers`, `flow`, `hotflows`, `testing` | Núcleo |
 | 3 | `04 · sqldelight` | Núcleo |
 | 4 | `05 · kotest` y `mockk` | 🟢 y 🎤 |
-| 5 | `11 · kmp`, `shared`, `composemp` **(B7)** | Núcleo + ⚡ |
-| 6 | `12 · android`, `compose`, `architecture`, `androiddata`, `di`, `background`, `androidtesting` **(B7)** | Núcleo + ⚡ de `architecture` |
-| 7 | `11 · web` (Kotlin/JS y Wasm) **(B7)** | Opcional |
+| 5 | `11 · kmp`, `shared`, `composemp` | Núcleo + ⚡ |
+| 6 | `12 · android`, `compose`, `architecture`, `androiddata`, `di`, `background`, `androidtesting` | Núcleo + ⚡ de `architecture` |
+| 7 | `11 · web` (Kotlin/JS y Wasm) | Opcional |
 
 **Al terminar:** una app de los casos en Android y desktop, con la capa de datos compartida y el estado en `StateFlow`. **Sigue con:** el 🐉 2 con el cliente móvil.
 
@@ -252,10 +252,10 @@ Todo el curso, en un orden que respeta las dependencias entre secciones (no el n
 | 5 | `06-compiler` y `07-design` | Todo |
 | 6 | `08-build` | Todo |
 | 7 | `09-spring` y `10-ktor`, y `13-spring-api` en sus dos sabores | Todo |
-| 8 | `11-multiplatform` y `12-android` **(B7)** | Todo |
+| 8 | `11-multiplatform` y `12-android` | Todo |
 | 9 | Tracks legacy `22`, `21` y `20` | Todo |
 | 10 | `25-interview` y `26-kotlin-next` | Todo |
-| 11 | Los dos 🐉: mini `kotlinx.coroutines` y producto full-stack **(B10)** | Todo |
+| 11 | Los dos 🐉: mini `kotlinx.coroutines` y producto full-stack (`27-dragons`) | Todo |
 
 **Al terminar:** el curso completo, de 88 entradas y los dos 🐉.
 

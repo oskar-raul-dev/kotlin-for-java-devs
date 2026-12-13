@@ -77,6 +77,7 @@ its plan was deleted (tag `migration-closed`). Phase B (new content) continues; 
 | `10-ktor` | 2.4.21 | 9.9.1 (root wrapper) | 21 | Ktor 3.6.2 BOM (server Netty, content negotiation, status pages, auth-jwt, websockets; client CIO, content negotiation, websockets; test-host, client-mock), kotlinx-serialization plugin, slf4j-simple 2.0.20; one module with packages `server`, `client`, `ktortesting` and `cases` (the shared `@Serializable` model) |
 | `13-spring-api` | 2.4.21 | 9.9.1 (root wrapper) | 21 | Spring Boot 4.2.0 BOM; modules `contract` (abstract HTTP tests in `src/main`, WebTestClient bound to a real port), `mvc` (JPA + Flyway `validate`, Security resource server with HMAC JWT issued by `/auth/token`, springdoc 3.3.0, Actuator, Resilience4j 2.4.0 `spring-boot4` + `spring-boot-starter-aspectj`, EhCache 3.12 via JCache (`ehcache.xml`, off-heap) + Valkey via `RedisCacheManager`) and `reactive` (WebFlux, R2DBC, Flyway over JDBC, Caffeine async cache, `ReactiveStringRedisTemplate`, `resilience4j-kotlin`); tests use Testcontainers PostgreSQL + Valkey (`valkey/valkey:9.2.2-alpine`, wait for its log line) |
 | `26-kotlin-next` | 2.5.0 | 9.9.1 (root wrapper, outside the composite) | 21 | kotlin-reflect 2.5.0; experimental flags `-Xcompanion-blocks-and-extensions`, `-Xfull-value-classes`, opt-in `ExperimentalStdlibApi`/`ExperimentalUnicodeApi`; `kotlinc` 2.5.0 installed with SDKMAN (not the default) for `scripts/version-probes.sh` |
+| `11-multiplatform` | 2.4.21 | 9.9.1 (own wrapper) | 21 | One subproject per lesson (`kmp`, `composemp`, `shared`, `web`); targets jvm, android (`com.android.kotlin.multiplatform.library` 9.5.3), iosSimulatorArm64 (works with Xcode 27.2), js, wasmJs; Compose MP 1.13.0, JB lifecycle 2.11.0, kotlinx-datetime 0.8.0, Ktor 3.6.2, SQLDelight 2.4.1 (`generateAsync`, web-worker driver), Turbine 1.2.1; Yarn lockfiles committed in `kotlin-js-store/`; Wasm browser tests only with `-PbrowserTests` (6 of 7 red until `shared` exercises 29–30) |
 | `12-android` | 2.4.21 (AGP's built-in Kotlin raised by the compose plugin) | 9.9.1 (own wrapper) | 21 | AGP 9.5.3, compileSdk 37.1 (required by Compose BOM 2026.12.00), targetSdk 36, minSdk 26; one module per lesson + `:cases`; Compose BOM 2026.12.00, lifecycle 2.11.1, navigation 2.10.2, Room 2.8.5 (KSP 2.3.15), DataStore 1.3.0, WorkManager 2.12.0, Hilt 2.61, Koin 4.2.2; tests: Robolectric 4.18.1 on JUnit 4.13.2, Turbine 1.2.1, AndroidX Test 1.7.0; versions declared once as `extra` in 12's root build |
 | `22-legacy-kotlin19` | 1.9.22 | 9.2.1 (own wrapper) | 21 | JUnit BOM 5.10.3; lessons `language19`, `k2migration`, `compat` plus the `legacy19` smoke test (default `-Plesson`) |
 | `20-legacy-kotlin14` | 1.4.32 | 6.8.3 (own wrapper) | 11 (no toolchain: `.sdkmanrc` or container `k14`) | kotlinx-coroutines 1.4.3 (+ `-test`), `kotlin-test-junit5` 1.4.32 + jupiter-engine 5.6.3; `-Xopt-in=kotlin.RequiresOptIn`; default `jvmTarget` 1.6 on purpose |
@@ -102,6 +103,8 @@ of study (`Legacy19SmokeTest` fails on purpose if track 19 stops running Kotlin 
 ./gradlew -p 08-build :packaging:verifyNative                 # GraalVM native image of the reconciler (~30 s; not in check)
 ./gradlew -p 08-build/build-logic test                         # TestKit tests of the convention plugins
 cd 12-android && ./gradlew test                               # Android lessons: JVM + Robolectric (own wrapper)
+cd 11-multiplatform && ./gradlew test                          # KMP lessons: jvm, iOS simulator, js, wasmJs (own wrapper; first iOS run is slow)
+cd 11-multiplatform && ./gradlew :composemp:run                # desktop app; :composemp:wasmJsBrowserDevelopmentRun for the web
 cd 12-android && ./gradlew :android:installDebug               # install a lesson app; :androidtesting:connectedDebugAndroidTest needs an emulator
 ./gradlew -p 26-kotlin-next test                               # Kotlin 2.5.0 radar (outside the composite)
 ./gradlew -p 27-dragons/01-mini-coroutines test                # 🐉 1 harness: red until solved (16 of 18 fail by design)
@@ -173,7 +176,10 @@ all tests with both databases up** (no SKIPPED).
   `07-design` has `idioms`, `gof`, `fp`, `architecture` (own `cases`; `architecture` keeps hexagonal layers as packages and
   a test enforces the dependency rule); `08-build` has `gradle`, `quality`, `docs`, `packaging` (subprojects plus
   `build-logic`, nested `includeBuild` works inside the root composite); `25-interview` has `livecoding` and `prreview`
-  (solved examples plus unsolved material for exercises); `09-spring` has `boot`, `springdata`, `webflux`, `springtesting` (subprojects; `webflux` tests use a real Netty port and `runBlocking`; `10-ktor` has `server`, `client`, `ktortesting` (tests run without network: `testApplication` and `MockEngine`); `13-spring-api` has the `mvc` and `reactive` flavors, both extending `contract`'s `TransferApiContract`; DB tests use Testcontainers and are SKIPPED without Docker); track `20-legacy-kotlin14` has
+  (solved examples plus unsolved material for exercises);
+  outside the composite: `12-android` has `android`, `compose`, `architecture`, `androiddata`, `di`, `background`,
+  `androidtesting` (one module each + `:cases`); `11-multiplatform` has `kmp`, `composemp`, `shared`, `web`; `26-kotlin-next`
+  has `kotlin25`; `27-dragons` has the two final-boss harnesses; `09-spring` has `boot`, `springdata`, `webflux`, `springtesting` (subprojects; `webflux` tests use a real Netty port and `runBlocking`; `10-ktor` has `server`, `client`, `ktortesting` (tests run without network: `testApplication` and `MockEngine`); `13-spring-api` has the `mvc` and `reactive` flavors, both extending `contract`'s `TransferApiContract`; DB tests use Testcontainers and are SKIPPED without Docker); track `20-legacy-kotlin14` has
   `language14`, `coroutines14`, `android14` (a toy Android on the JVM plus 2020 code as `.txt` resources),
   `migration14` (its own `cases`, written in 1.4 style; default `-Plesson` is `language14`); track `21-legacy-kotlin16`
   has `language16` and `migration16` (own `cases` with the Bank; default `-Plesson` is `language16`) plus the `boot27`
@@ -259,6 +265,10 @@ and update `CHECKLIST.md`.
   GraalVM 21 needs `--initialize-at-build-time=kotlin.DeprecationLevel`, `-H:IncludeResources`, and the reachability
   metadata repository off (too new for CE 21.0.2); ktlint also lints `.gradle.kts` and rejects multi-space aligned
   comments (inside 08 only); `project` inside `doLast` breaks the configuration cache (on in 08's `gradle.properties`).
+- `11-multiplatform`: the JS/Wasm plugin applies `base` to the root, so aggregate tasks hook in with `tasks.named`; adding
+  npm dependencies needs `kotlinUpgradeYarnLock`/`kotlinWasmUpgradeYarnLock` (lockfiles in `kotlin-js-store/`); SQLDelight
+  `.sq` files in `commonMain` can't use `java.*` types, and `generateAsync` makes the whole local API `suspend`; Compose
+  tests need `waitUntil` because the ViewModel collects on the Swing thread.
 - `12-android`: Robolectric runs on JUnit 4 — a test method written `= runBlocking { … }` is not `void` and JUnit 4
   rejects the whole class; `TestLifecycleOwner` deadlocks with `runTest`'s `StandardTestDispatcher` (use
   `UnconfinedTestDispatcher`); Room refuses main-thread access in Robolectric; the AVD `Medium_Phone_2` image was

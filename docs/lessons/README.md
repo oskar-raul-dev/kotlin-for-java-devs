@@ -18,6 +18,7 @@
     - [`25-interview`](#25-interview)
     - [`09-spring` (un subproyecto por lección)](#09-spring-un-subproyecto-por-lección)
     - [`10-ktor`](#10-ktor)
+    - [`11-multiplatform` (wrapper propio, fuera del composite; un subproyecto por lección)](#11-multiplatform-wrapper-propio-fuera-del-composite-un-subproyecto-por-lección)
     - [`12-android` (fuera del composite, un módulo por lección)](#12-android-fuera-del-composite-un-módulo-por-lección)
     - [`13-spring-api` (dos sabores con el mismo contrato)](#13-spring-api-dos-sabores-con-el-mismo-contrato)
     - [`26-kotlin-next` (Kotlin 2.5.0, fuera del composite)](#26-kotlin-next-kotlin-250-fuera-del-composite)
@@ -236,6 +237,20 @@ solución para los ejercicios y los ⚡.
 | 03 | [`ktortesting`](10-ktor/03-ktortesting.md) — Pruebas de Ktor | Mercado | 4 | 40 + ⚡ |
 
 `cases` tiene el modelo `@Serializable` que comparten el servidor y el cliente (el contrato de `ktortesting`).
+
+[↑ Volver al índice](#índice)
+
+### `11-multiplatform` (wrapper propio, fuera del composite; un subproyecto por lección)
+
+| # | Guía | Caso | Pruebas | Ejercicios |
+|---|---|---|---|---|
+| 01 | [`kmp`](11-multiplatform/01-kmp.md) — `expect`/`actual`, source sets, targets | Ambos | 10 (8 × jvm, iOS, js y wasmJs + 2 JVM) | 40 + ⚡ |
+| 02 | [`composemp`](11-multiplatform/02-composemp.md) — Compose Multiplatform: desktop, wasm, iOS | Mercado | 5 (UI en la JVM) | 40 + ⚡ |
+| 03 | [`shared`](11-multiplatform/03-shared.md) — Ktor client + SQLDelight + kotlinx-datetime | Ambos | 7 (× JVM e iOS) | 40 + ⚡ |
+| 04 | [`web`](11-multiplatform/04-web.md) — Kotlin/JS y Wasm | Mercado | 5 en JS, 3 en Wasm | 40 + ⚡ |
+
+Las pruebas de Wasm en el navegador (Chrome sin ventana) quedan fuera del agregado: se corren con `-PbrowserTests` y
+6 de 7 fallan a propósito hasta los ejercicios 29 y 30 de `shared`.
 
 [↑ Volver al índice](#índice)
 

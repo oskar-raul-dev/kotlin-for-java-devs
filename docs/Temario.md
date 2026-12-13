@@ -2661,15 +2661,15 @@ Kotlin Multiplatform y Compose. **Build:** 4 · **Caso:** Ambos.
 
 **Objetivo:** compartir código Kotlin entre JVM, Android, iOS y web con Kotlin Multiplatform: *source sets*,
 `expect`/`actual` y qué de la JVM no existe en el código común.
-**Sección:** `11-multiplatform` · **Build:** nivel 4 · **Caso:** Ambos · **Estado:** nueva
+**Sección:** `11-multiplatform` · **Build:** nivel 4 · **Caso:** Ambos · **Estado:** existe (B7, tanda 4)
 
 | Java 21 | Kotlin Multiplatform (plugin `kotlin("multiplatform")` 2.4.21) | Nota |
 |---|---|---|
 | Un módulo por plataforma con interfaces | *Source sets*: `commonMain`, `jvmMain`, `iosMain`, `wasmJsMain` | La jerarquía por defecto los arma sola |
 | `ServiceLoader` para la implementación por plataforma | `expect fun platformName(): String` + `actual` en cada plataforma | Las funciones `expect` son estables |
 | Clase abstracta con una implementación por plataforma | `expect class` / `actual class` | Medido: en Beta todavía en 2.4.21 (aviso; `-Xexpect-actual-classes`) |
-| `java.math.BigDecimal`, `java.time` | No existen en `commonMain` | Montos en centavos `Long` o una librería decimal multiplataforma ⚠️ |
-| `java.time.Instant` | `kotlin.time.Instant` `[2.3]`, kotlinx-datetime ⚠️ | |
+| `java.math.BigDecimal`, `java.time` | No existen en `commonMain` | Montos en centavos `Long` (`Cents`, una `value class`) o una librería decimal multiplataforma |
+| `java.time.Instant` | `kotlin.time.Instant` `[2.3]`, kotlinx-datetime 0.8.0 | |
 | Librería Java para iOS (no hay) | Framework de Kotlin/Native para Swift | `suspend` llega como *completion handler* o `async` |
 
 **Trampas:**
@@ -2697,13 +2697,13 @@ si `commonMain` importa algo de `java.*`.
 
 **Objetivo:** construir una interfaz con Compose Multiplatform que corre en escritorio, iOS y navegador, y entender
 el modelo de estado y recomposición.
-**Sección:** `11-multiplatform` · **Build:** nivel 4 · **Caso:** Mercado · **Estado:** nueva
+**Sección:** `11-multiplatform` · **Build:** nivel 4 · **Caso:** Mercado · **Estado:** existe (B7, tanda 4)
 
-| Java 21 | Kotlin (Compose Multiplatform ⚠️ se fija al escribir la sección) | Nota |
+| Java 21 | Kotlin (Compose Multiplatform 1.13.0) | Nota |
 |---|---|---|
 | Swing, JavaFX | `@Composable fun Portfolio(state: PortfolioState)` | UI como función del estado |
 | `PropertyChangeListener` y repintar | `mutableStateOf`, `remember`, recomposición | Compose vuelve a dibujar solo lo que leyó el estado |
-| Una app por plataforma | Escritorio (JVM), iOS y web (Wasm) desde el mismo código | Madurez distinta por plataforma ⚠️ |
+| Una app por plataforma | Escritorio (JVM), iOS y web (Wasm) desde el mismo código | Madurez distinta por plataforma |
 | `ResourceBundle`, recursos del classpath | Recursos de Compose (`Res.string.…`) | Generados y tipados |
 | Pruebas de Swing con robots | `runComposeUiTest { onNodeWithText(…) }` | Pruebas de UI en la JVM |
 
@@ -2730,14 +2730,14 @@ el precio) y los tres targets compilando en una tarea de verificación.
 
 **Objetivo:** armar el módulo compartido de una app real: red con el cliente de Ktor, base local con SQLDelight y
 fechas con kotlinx-datetime, todo en código común.
-**Sección:** `11-multiplatform` · **Build:** nivel 4 · **Caso:** Ambos · **Estado:** nueva
+**Sección:** `11-multiplatform` · **Build:** nivel 4 · **Caso:** Ambos · **Estado:** existe (B7, tanda 4)
 
-| Java 21 | Kotlin (Ktor client, SQLDelight, kotlinx-datetime ⚠️) | Nota |
+| Java 21 | Kotlin (Ktor client 3.6.2, SQLDelight 2.4.1, kotlinx-datetime 0.8.0) | Nota |
 |---|---|---|
 | `java.net.http.HttpClient` | `HttpClient` de Ktor con un motor por plataforma (`10 · client`) | CIO o OkHttp en Android, Darwin en iOS |
 | JDBC / Room | SQLDelight con un driver por plataforma (`04 · sqldelight`) | El mismo `.sq` en todas |
 | `java.time` | kotlinx-datetime / `kotlin.time.Instant` | El día de mercado en `America/New_York` también en iOS |
-| Inyección con Spring | Koin u objetos armados a mano ⚠️ | Sin reflexión en Kotlin/Native |
+| Inyección con Spring | Objetos armados a mano (Koin, ejercicio 20) | Sin reflexión en Kotlin/Native |
 | Repositorio que oculta red y base | `class PortfolioRepository(api, db)` en `commonMain` | La lógica no sabe de plataformas |
 
 **Trampas:**
@@ -2764,9 +2764,9 @@ dos apps compilando y mostrando los mismos datos de una fuente falsa.
 
 **Objetivo:** llevar Kotlin al navegador con Kotlin/JS y Kotlin/Wasm, interoperar con JavaScript y medir qué cuesta
 cada uno.
-**Sección:** `11-multiplatform` · **Build:** nivel 4 · **Caso:** Mercado · **Estado:** nueva
+**Sección:** `11-multiplatform` · **Build:** nivel 4 · **Caso:** Mercado · **Estado:** existe (B7, tanda 4)
 
-| Java 21 | Kotlin (targets `js` y `wasmJs` de 2.4.21 ⚠️ estado de Wasm) | Nota |
+| Java 21 | Kotlin (targets `js` y `wasmJs` de 2.4.21; Wasm en Beta, estable desde 2.5) | Nota |
 |---|---|---|
 | GWT, TeaVM, J2CL | Kotlin/JS (compilador IR) | Genera JavaScript; usa paquetes npm |
 | — | Kotlin/Wasm (`wasmJs`) | WebAssembly con GC del navegador |

@@ -141,6 +141,7 @@ nbdist/
 *.trace.db
 # Las fotos del esquema de SQLDelight sí van al repo: verifyMigrations las necesita (04-data, lección sqldelight)
 !**/src/main/sqldelight/databases/*.db
+!**/src/commonMain/sqldelight/databases/*.db
 
 # --- Secretos ---
 .env

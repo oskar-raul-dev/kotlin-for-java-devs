@@ -104,7 +104,7 @@ cd 22-legacy-kotlin19 && ./gradlew test                         # track legacy K
 
 Estado actual: **773 pruebas** en la base (178 en `01-language`, 109 en `02-coroutines`, 39 en `03-reactive`, 142 en
 `04-data`, 63 en `05-testing`, 53 en `06-compiler`, 45 en `07-design`, 35 en `08-build`, 41 en `09-spring`, 18 en `10-ktor`, 31 en `13-spring-api` y 19 en `25-interview`), todas en verde, más las de los tracks legacy, que van aparte:
-**28** en `20-legacy-kotlin14`, **25** en `21-legacy-kotlin16` (5 contra PostgreSQL) y **22** en `22-legacy-kotlin19` (4 de ellas, la prueba de humo), **57** en `12-android` (JVM y Robolectric, fuera del composite) y **11** en `26-kotlin-next` (Kotlin 2.5.0, fuera del composite). Las 74 de PostgreSQL y MySQL (JDBC, R2DBC, Exposed y jOOQ) salen `SKIPPED` si sus contenedores no están arriba, y las 62 con
+**28** en `20-legacy-kotlin14`, **25** en `21-legacy-kotlin16` (5 contra PostgreSQL) y **22** en `22-legacy-kotlin19` (4 de ellas, la prueba de humo), **57** en `12-android` (JVM y Robolectric, fuera del composite), **61** en `11-multiplatform` (JVM, simulador de iOS, JS y Wasm, fuera del composite) y **11** en `26-kotlin-next` (Kotlin 2.5.0, fuera del composite). Las 74 de PostgreSQL y MySQL (JDBC, R2DBC, Exposed y jOOQ) salen `SKIPPED` si sus contenedores no están arriba, y las 62 con
 Testcontainers (`05-testing`, `09-spring` y `13-spring-api`), si no hay Docker.
 
 [↑ Volver al índice](#índice)
@@ -129,7 +129,7 @@ El número del directorio es el orden de estudio. El nivel indica qué tan compl
 | [`08-build/`](08-build/) | Gradle, calidad, docs y empaquetado | 2.4 | 5 | `gradle`, `quality`, `docs`, `packaging` | ✅ 4 lecciones (B9) |
 | [`09-spring/`](09-spring/) | Spring Boot y WebFlux | 2.4 | 3 | `boot`, `springdata`, `webflux`, `springtesting` | ✅ 4 lecciones (B6; Spring Boot 4.2, un módulo por lección) |
 | [`10-ktor/`](10-ktor/) | Ktor | 2.4 | 3 | `server`, `client`, `ktortesting` | ✅ 3 lecciones (B6; Ktor 3.6.2, un módulo con paquetes) |
-| [`11-multiplatform/`](11-multiplatform/) | Kotlin Multiplatform y Compose | 2.4 | 4 | `kmp`, `composemp`, `shared`, `web` | Fase B7 |
+| [`11-multiplatform/`](11-multiplatform/) | Kotlin Multiplatform y Compose | 2.4 | 4 | `kmp`, `composemp`, `shared`, `web` | ✅ 4 lecciones (B7) |
 | [`12-android/`](12-android/) | Android | 2.4 | 4 (fuera del composite) | `android`, `compose`, `architecture`, `androiddata`, `di`, `background`, `androidtesting` | ✅ 7 lecciones (B7) |
 | [`13-spring-api/`](13-spring-api/) | API Spring de punta a punta (MVC y reactiva) | 2.4 | 3 | `mvc`, `reactive` (sabores opcionales) | ✅ 2 sabores con el mismo contrato (B6′) |
 | [`20-legacy-kotlin14/`](20-legacy-kotlin14/) | Legacy: Android clásico y Boot 2.3–2.4 | 1.4.32 | 6 | `language14`, `coroutines14`, `android14`, `migration14` | ✅ 4 lecciones (B5; Gradle 6.8.3, JDK 11) |
@@ -186,7 +186,7 @@ RxJava 3.1.12 y RxKotlin 3.0.1.
 
 Paquete raíz: `dev.raul.oskar.learning.kotlin`. Cada subpaquete tiene su `Main.kt` y su `Exercises.md` en
 `<sección>/src/main/kotlin/…/<subpaquete>/`, y sus pruebas en el mismo paquete bajo `<sección>/src/test/kotlin`.
-Las lecciones 1–9, 14 y 29–34 están en `01-language`; la 43 (`r2dbc`) y las 55–57 (`exposed`, `jooq`, `sqldelight`) en `04-data`, con las de bases de datos; las 58–61 (`kotest`, `mockk`, `assertions`, `testcontainers`), en `05-testing`; las 62–65 (`bytecode`, `reflection`, `ksp`, `compilerplugins`), en los subproyectos de `06-compiler`; las 66–69 (`idioms`, `gof`, `fp`, `architecture`), en `07-design`; las 70–73 (`gradle`, `quality`, `docs`, `packaging`), en los subproyectos de `08-build`; las 74–75 (`livecoding`, `prreview`), en `25-interview`; las 76–82, en los módulos de `12-android` (fuera del composite, con su propio wrapper); las 44 y 47–49 (`boot`, `springdata`, `springtesting`, `webflux`) en los módulos de `09-spring`; las 50–52, en `10-ktor`; las 53–54, los dos sabores de `13-spring-api`; las 35–38, en el track `20-legacy-kotlin14` (Kotlin 1.4.32), la 39 y las 45–46, en `21-legacy-kotlin16` (Kotlin 1.6.21), y las 40–42, en `22-legacy-kotlin19` (Kotlin 1.9.22); las de bases de datos (10–13), en `04-data`; las de corrutinas (15–24),
+Las lecciones 1–9, 14 y 29–34 están en `01-language`; la 43 (`r2dbc`) y las 55–57 (`exposed`, `jooq`, `sqldelight`) en `04-data`, con las de bases de datos; las 58–61 (`kotest`, `mockk`, `assertions`, `testcontainers`), en `05-testing`; las 62–65 (`bytecode`, `reflection`, `ksp`, `compilerplugins`), en los subproyectos de `06-compiler`; las 66–69 (`idioms`, `gof`, `fp`, `architecture`), en `07-design`; las 70–73 (`gradle`, `quality`, `docs`, `packaging`), en los subproyectos de `08-build`; las 74–75 (`livecoding`, `prreview`), en `25-interview`; las 76–82, en los módulos de `12-android`, y las 83–86, en los de `11-multiplatform` (las dos fuera del composite, con su propio wrapper); las 44 y 47–49 (`boot`, `springdata`, `springtesting`, `webflux`) en los módulos de `09-spring`; las 50–52, en `10-ktor`; las 53–54, los dos sabores de `13-spring-api`; las 35–38, en el track `20-legacy-kotlin14` (Kotlin 1.4.32), la 39 y las 45–46, en `21-legacy-kotlin16` (Kotlin 1.6.21), y las 40–42, en `22-legacy-kotlin19` (Kotlin 1.9.22); las de bases de datos (10–13), en `04-data`; las de corrutinas (15–24),
 en `02-coroutines`, y las de reactivo (25–28), en `03-reactive`; cada una de esas dos secciones trae su propio paquete
 `cases` (copias mínimas de `Money` y de los casos). Cada una tiene su
 **guía** en [`docs/lessons/`](docs/lessons/README.md): por dónde empezar a leer, qué muestra cada archivo y qué prueba
@@ -278,6 +278,10 @@ no van en un archivo: las pruebas las piden al vuelo con `orderStream(seed, coun
 | 80 | `di` | El mismo `TransferService` con Hilt (`@HiltAndroidApp`, `@HiltViewModel`, `@BindValue` en Robolectric), con Koin (la dependencia faltante que falla al ejecutar, `verify()`, el *scope* equivocado) y a mano | [40 + ⚡](12-android/di/src/main/kotlin/dev/raul/oskar/learning/kotlin/di/Exercises.md) | — |
 | 81 | `background` | WorkManager: `CoroutineWorker` con `success`/`retry`/`failure`, la excepción que no se reintenta, `WorkerFactory` con dependencias, restricciones, espera exponencial, el mínimo de 15 minutos y el trabajo único, con `TestDriver` y `TestListenableWorkerBuilder` | [40 + ⚡](12-android/background/src/main/kotlin/dev/raul/oskar/learning/kotlin/background/Exercises.md) | — |
 | 82 | `androidtesting` | La pirámide de pruebas de la pantalla de saldo: unidad, Robolectric (la pantalla con ViewBinding del ⚡ de `android14`), UI de Compose (`testTag` frente a texto traducido, `waitUntil` en vez de `sleep`) e instrumentada en el emulador | [40 + ⚡](12-android/androidtesting/src/main/kotlin/dev/raul/oskar/learning/kotlin/androidtesting/Exercises.md) | — |
+| 83 | `kmp` | El dominio común del Banco y el Mercado en `commonMain`: centavos en una `value class` (sin `BigDecimal`), `ACC-…` con mod 97, libro de órdenes sin `TreeMap`, `kotlin.time.Instant`, `expect fun` y `expect class` (Beta) frente a una interfaz inyectada, y la diferencia de `Double.toString` en JS; pruebas en jvm, iOS, js y wasmJs | [40 + ⚡](11-multiplatform/kmp/src/commonMain/kotlin/dev/raul/oskar/learning/kotlin/kmp/Exercises.md) | — |
+| 84 | `composemp` | El tablero del portafolio con Compose Multiplatform 1.13.0 en escritorio, Wasm e iOS: estado inmutable, recomposición contada fila por fila, `LaunchedEffect` frente a un efecto en el cuerpo, `ViewModel` multiplataforma, recursos tipados y `runComposeUiTest` | [40 + ⚡](11-multiplatform/composemp/src/commonMain/kotlin/dev/raul/oskar/learning/kotlin/composemp/Exercises.md) | — |
+| 85 | `shared` | El módulo compartido: Ktor client con un motor por plataforma y `MockEngine`, los `.sq` de `04 · sqldelight` en `commonMain` (solo `Watchlist.sq` cambia: `AS Cents`) con `generateAsync`, `distinctUntilChanged` sobre un `Flow` de SQLDelight, el día de mercado en Nueva York con kotlinx-datetime, y lo que falla en el navegador | [40 + ⚡](11-multiplatform/shared/src/commonMain/kotlin/dev/raul/oskar/learning/kotlin/shared/Exercises.md) | — |
+| 86 | `web` | El motor de comisiones en Kotlin/JS y Kotlin/Wasm: `@JsExport` con `Int` en la frontera, `Long` emulado en JS (medido), `external` y `dynamic` frente a `js(...)` en Wasm, y el tamaño de cada salida (44 KiB / 56 KiB) | [40 + ⚡](11-multiplatform/web/src/commonMain/kotlin/dev/raul/oskar/learning/kotlin/web/Exercises.md) | — |
 | 87 | `kotlin25` | Kotlin 2.5.0 medido sin subir la base (sección fuera del composite): estable la desestructuración por nombre, `TAU` y `KCallable.container`; experimentales los bloques y extensiones de `companion` (estáticos en la JVM), las clases y objetos `value` completos, `onTrue`/`ifOrNull` y `CodePoint`; diez construcciones nuevas en `version-probes.sh` | [40](26-kotlin-next/src/main/kotlin/dev/raul/oskar/learning/kotlin/kotlin25/Exercises.md) | — |
 
 `jdbc/` (sin subpaquete) tiene lo compartido: el ledger del Banco (`LedgerRepository`), la interfaz `Dialect`, las extensiones
@@ -290,7 +294,7 @@ los tres motores comparten un solo `jdbc/Exercises.md`, con cada ejercicio etiqu
 
 ## Ejercicios
 
-**3320 ejercicios** en 81 archivos `Exercises.md`, 40 por lección más su ⚡ (fases B2 a B10; `kotlin25`, el radar de 2.5, no lleva ⚡), sin soluciones.
+**3484 ejercicios** en 85 archivos `Exercises.md`, 40 por lección más su ⚡ (fases B2 a B10; `kotlin25`, el radar de 2.5, no lleva ⚡), sin soluciones.
 
 **Semáforo:**
 
@@ -579,6 +583,11 @@ kotlin-for-java-devs/
   repositorio de metadatos de Native Build Tools 1.1.21 es demasiado nuevo para GraalVM CE 21.0.2.
 - **detekt 1.23.8 en un proyecto 2.4.21** usa su propio compilador 2.0.21 y analiza bien guardas y *context parameters*;
   el `!!` (`UnsafeCallOnNullableType`) solo lo ve `detektMain`, con resolución de tipos.
+- **SQLDelight en `commonMain`:** un `.sq` con `AS java.math.BigDecimal` no compila fuera de la JVM (`Unresolved
+  reference 'java'`), y el driver web es solo asíncrono: con `generateAsync` toda la API pasa a `suspend`
+  (`11-multiplatform/shared`).
+- **Kotlin/JS no es la JVM:** `1.0.toString()` da `"1"` y `Long` se emula (`jsTypeOf(42L)` es `"object"`)
+  (`11-multiplatform/kmp`, `web`).
 - **Testcontainers 2.0** movió las clases (`org.testcontainers.postgresql.PostgreSQLContainer`) y renombró los
   artefactos (`testcontainers-postgresql`).
 - **`INSERT OR IGNORE` en SQLite también se traga los CHECK:** una fila inválida desaparece sin error

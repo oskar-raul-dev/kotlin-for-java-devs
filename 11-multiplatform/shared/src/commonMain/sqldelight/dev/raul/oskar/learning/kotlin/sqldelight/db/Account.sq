@@ -1,0 +1,30 @@
+-- Saldos de las cuentas del Banco tal como los guarda la app (la capa local de 11-multiplatform).
+-- SQLite no tiene decimal exacto: los montos van en centavos (INTEGER) y la app los convierte a BigDecimal.
+CREATE TABLE account (
+    id            TEXT    NOT NULL PRIMARY KEY,
+    currency      TEXT    NOT NULL,
+    balance_cents INTEGER NOT NULL
+);
+
+upsert:
+INSERT INTO account (id, currency, balance_cents) VALUES (:id, :currency, :balanceCents)
+ON CONFLICT (id) DO UPDATE SET currency = excluded.currency, balance_cents = excluded.balance_cents;
+
+selectAll:
+SELECT * FROM account ORDER BY id;
+
+selectById:
+SELECT * FROM account WHERE id = ?;
+
+-- Una proyección: SQLDelight genera un tipo propio (TotalByCurrency) con columnas que pueden ser nulas.
+totalByCurrency:
+SELECT currency, SUM(balance_cents) AS total_cents FROM account GROUP BY currency ORDER BY currency;
+
+addToBalance:
+UPDATE account SET balance_cents = balance_cents + :deltaCents WHERE id = :id;
+
+changes:
+SELECT changes();
+
+deleteAll:
+DELETE FROM account;

@@ -1,0 +1,24 @@
+-- La lista de seguimiento de tickers del Mercado. Versión 2 del esquema: alert_price llegó con migrations/1.sqm.
+-- Copia de 04-data con UN cambio: allá la columna era "AS java.math.BigDecimal", que no existe en código común (el
+-- código generado no compila: "Unresolved reference 'java'"). Aquí es Cents, la value class de :kmp, con su
+-- ColumnAdapter en LocalStore.kt. La columna sigue siendo TEXT: el esquema en SQLite no cambia.
+import dev.raul.oskar.learning.kotlin.kmp.Cents;
+
+CREATE TABLE watchlist (
+    symbol      TEXT    NOT NULL PRIMARY KEY,
+    position    INTEGER NOT NULL,
+    alert_price TEXT AS Cents
+);
+
+add:
+INSERT INTO watchlist (symbol, position, alert_price)
+VALUES (:symbol, (SELECT COALESCE(MAX(position), 0) + 1 FROM watchlist), :alertPrice);
+
+selectAll:
+SELECT * FROM watchlist ORDER BY position;
+
+setAlert:
+UPDATE watchlist SET alert_price = :alertPrice WHERE symbol = :symbol;
+
+remove:
+DELETE FROM watchlist WHERE symbol = ?;

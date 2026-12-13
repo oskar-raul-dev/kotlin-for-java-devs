@@ -100,7 +100,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **En curso: B7** (móvil; [detalle](#b7-en-detalle)), después el 🐉 2 para cerrar B10. B9 cerrada (tag `phase-b9`, [detalle](#b9-en-detalle)); el orden B8 → B9 → B7 → B10 lo pidió el usuario el 13 de diciembre de 2026. `26-kotlin-next` (B10, tanda 1) ya está hecha. B8 cerrada (tag `phase-b8`, [detalle](#b8-en-detalle)). B5 (tag `phase-b5`), B6 (tag `phase-b6`, [detalle](#b6-en-detalle)) y B6′ (tag `phase-b6-prime`) cerradas. B0, B0′, B0″ y B1 están cerrados (tag `phase-b0`); B2 (tag `phase-b2`), B3 (tag `phase-b3`, [detalle](#b3-en-detalle)) y B4 (tag `phase-b4`, [detalle](#b4-en-detalle)), también. El orden va primero por lo pedido explícitamente (corrutinas, reactivo,
+👉 **Fase B completa** (13 de diciembre de 2026): B7 (tag `phase-b7`, [detalle](#b7-en-detalle)) y B10 (tag `phase-b10`) cerradas; los dos 🐉 quedan como arneses sin solución en `27-dragons/`. El orden B8 → B9 → B7 → B10 lo pidió el usuario el 13 de diciembre de 2026. B9 (tag `phase-b9`, [detalle](#b9-en-detalle)) y B8 (tag `phase-b8`, [detalle](#b8-en-detalle)) cerradas. B5 (tag `phase-b5`), B6 (tag `phase-b6`, [detalle](#b6-en-detalle)) y B6′ (tag `phase-b6-prime`) cerradas. B0, B0′, B0″ y B1 están cerrados (tag `phase-b0`); B2 (tag `phase-b2`), B3 (tag `phase-b3`, [detalle](#b3-en-detalle)) y B4 (tag `phase-b4`, [detalle](#b4-en-detalle)), también. El orden va primero por lo pedido explícitamente (corrutinas, reactivo,
 legacy, web y móvil) y deja lo transversal al final; las decisiones, en [`docs/Decisions.md`](docs/Decisions.md); el contenido de cada lección, en
 [`docs/Temario.md`](docs/Temario.md) (su trazabilidad dice caso, ⚡ y ejercicios de cada una).
 
@@ -116,10 +116,10 @@ legacy, web y móvil) y deja lo transversal al final; las decisiones, en [`docs/
 | B5 · Tracks legacy | `20` y `21` creados y corriendo en sus contenedores; contenido de `22` | 10 | A8 | Track 14: Gradle 6.8.3, JUnit 5, kotlinx-coroutines 1.4.3; track 16: Gradle 7.6.4, Spring Boot 2.7.18 (fijadas) | ✅ |
 | B6 · Backend web | `04 · r2dbc` (adelantado), `09-spring` (con WebFlux) y `10-ktor` | 8 | B3 | Spring Boot 4.2.0, r2dbc 1.0 (pool 1.0.2, h2 1.1.0, postgresql 1.1.3, mysql 1.4.3), SpringMockK 5.0.1, Ktor 3.6.2 (fijadas) | ✅ |
 | B6′ · API Spring (`13-spring-api`) | La API de transferencias del Banco en dos sabores opcionales, `mvc` y `reactive`, con el mismo contrato de pruebas ([detalle](#13-spring-api)) | 2 proyectos | B6 | Spring Boot 4.2.0, springdoc 3.3.0, Resilience4j 2.4.0, EhCache 3.12.0, Caffeine 3.3.1, Valkey 9.2.2, Testcontainers 2.0.5; `@Retryable` del núcleo de Spring 7 (fijadas) | ✅ |
-| B7 · Móvil | `11-multiplatform` y `12-android` (con iOS: Android SDK y Xcode instalados) | 11 | B3 | AGP 9.5.3, compileSdk 37.1 (lo pide la Compose BOM 2026.12.00), Compose Multiplatform 1.13.0, kotlinx-datetime 0.8.0, AndroidX (Room 2.8.5, Navigation 2.10.2, WorkManager 2.12.0, Lifecycle 2.11.1, DataStore 1.3.0), Hilt 2.61, Koin 4.2.2, Robolectric 4.18.1 (fijadas) | 🟡 |
+| B7 · Móvil | `11-multiplatform` y `12-android` (con iOS: Android SDK y Xcode instalados) | 11 | B3 | AGP 9.5.3, compileSdk 37.1 (lo pide la Compose BOM 2026.12.00), Compose Multiplatform 1.13.0, kotlinx-datetime 0.8.0, AndroidX (Room 2.8.5, Navigation 2.10.2, WorkManager 2.12.0, Lifecycle 2.11.1, DataStore 1.3.0), Hilt 2.61, Koin 4.2.2, Robolectric 4.18.1 (fijadas) | ✅ |
 | B8 · Datos, pruebas y compilador | `04-data` nuevas (`exposed`, `jooq`, `sqldelight`), `05-testing`, `06-compiler` | 11 | — | Exposed 1.6.1, jOOQ 3.21.10, SQLDelight 2.4.1, Kotest 6.2.7, MockK 1.14.13, AssertK 0.28.1, Testcontainers 2.0.5, KSP 2.3.15, KotlinPoet 2.4.0, kctfork 0.15.0 (fijadas) | ✅ |
 | B9 · Diseño, build y entrevistas | `07-design`, `08-build`, `25-interview` y `docs/EffectiveKotlin.md` | 10 | — | Arrow 2.3.0, detekt 1.23.8, ktlint-gradle 15.0.1 (ktlint 1.8.0), Kover 0.9.11, Dokka 2.3.1, Shadow 9.6.1, GraalVM Native Build Tools 1.1.21, GraalVM CE 21.0.2 (fijadas) | ✅ |
-| B10 · Cierre | Los dos 🐉 y `26-kotlin-next` cuando Kotlin 2.5 salga estable | 1 + 2 🐉 | B2–B9 | Kotlin 2.5.0 (solo en `26-kotlin-next`; estable desde el 2 de diciembre de 2026) | 🟡 |
+| B10 · Cierre | Los dos 🐉 y `26-kotlin-next` cuando Kotlin 2.5 salga estable | 1 + 2 🐉 | B2–B9 | Kotlin 2.5.0 (solo en `26-kotlin-next`; estable desde el 2 de diciembre de 2026) | ✅ |
 
 **Total:** 12 lecciones que rehacer (B2), 71 nuevas (B3–B10) y los dos sabores de `13-spring-api`, más los dos 🐉. Las versiones se fijan en
 [`docs/Versions.md`](docs/Versions.md) al empezar cada fase, sin subir nada que ya esté fijado. Del orden de 2,500
@@ -171,7 +171,7 @@ paralelo y se integraron por tanda. Commit y tag por tanda, sin push.
 | 1 | Build de `12-android` (+ `:cases`), `android`, `compose` | 22 (3 + 8 + 11) | 80 + 2 ⚡ | ✅ |
 | 2 | `architecture`, `androiddata`, `di` | 22 (7 + 8 + 7) | 120 + 3 ⚡ | ✅ |
 | 3 | `background`, `androidtesting` + el ⚡ de `android14` | 13 (8 + 5) | 80 + 2 ⚡ | ✅ |
-| 4 | `11-multiplatform`: `kmp`, `composemp`, `shared`, `web` | — | 160 + 4 ⚡ | ⬜️ |
+| 4 | `11-multiplatform`: `kmp`, `composemp`, `shared`, `web` | 61 (18 + 5 + 14 + 8 ejecuciones por target) | 160 + 4 ⚡ | ✅ |
 
 [↑ Volver al índice](#índice)
 
@@ -315,7 +315,7 @@ en el enunciado y sin prueba provista; 🎤 como etiqueta (unos 6 por lección);
 | [`08-build`](#08-build) | ✅ | ✅ Gradle (catálogo + `build-logic`) | ✅ 4 de 4 | ✅ 35 | ✅ 164 | ➖ | `LISTO` |
 | [`09-spring`](#09-spring) | ✅ | ✅ Gradle (Boot 4.2.0, un módulo por lección) | ✅ 4 de 4 | ✅ 41 | ✅ 164 | ➖ | `LISTO` |
 | [`10-ktor`](#10-ktor) | ✅ | ✅ Gradle (2.4.21, Ktor 3.6.2) | ✅ 3 de 3 | ✅ 18 | ✅ 123 | ➖ | `LISTO` |
-| [`11-multiplatform`](#11-multiplatform) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
+| [`11-multiplatform`](#11-multiplatform) | ✅ | ✅ Gradle 9.9.1 propio (KMP 2.4.21, AGP 9.5.3, Compose MP 1.13.0) | ✅ 4 de 4 | ✅ 61 | ✅ 164 | ➖ | `LISTO` |
 | [`12-android`](#12-android) | ✅ | ✅ AGP 9.5.3 (wrapper propio 9.9.1, un módulo por lección) | ✅ 7 de 7 | ✅ 57 | ✅ 287 | ➖ | `LISTO` |
 | [`13-spring-api`](#13-spring-api) | ✅ | ✅ Gradle (Boot 4.2.0; `contract`, `mvc`, `reactive`) | ✅ 2 de 2 | ✅ 31 | ✅ 82 | ➖ | `LISTO` |
 | [`20-legacy-kotlin14`](#20-legacy-kotlin14) | ✅ | ✅ Gradle 6.8.3 (1.4.32) | ✅ 4 de 4 | ✅ 28 | ✅ 164 | ➖ | `LISTO` |
@@ -478,10 +478,10 @@ ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o 
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| — | `kmp` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B7 | `PENDIENTE` |
-| — | `composemp` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B7 | `PENDIENTE` |
-| — | `shared` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B7 | `PENDIENTE` |
-| — | `web` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B7 | `PENDIENTE` |
+| 83 | `kmp` | ✅ | ✅ 10 | ✅ 40 | ✅ enunciado | ✅ | B7 | `LISTO` |
+| 84 | `composemp` | ✅ | ✅ 5 | ✅ 40 | ✅ enunciado | ✅ | B7 | `LISTO` |
+| 85 | `shared` | ✅ | ✅ 7 | ✅ 40 | ✅ enunciado | ✅ | B7 | `LISTO` |
+| 86 | `web` | ✅ | ✅ 8 | ✅ 40 | ✅ enunciado | ✅ | B7 | `LISTO` |
 
 [↑ Volver al índice](#índice)
 
@@ -1116,6 +1116,16 @@ contrato (`contract`) lo pasan los dos sabores.
   red y el cliente *offline-first*) y `verification` (8 pruebas: liquidación, idempotencia, carga con conservación,
   sincronización exactamente una vez, punta a punta con PostgreSQL en Testcontainers y el pipeline de CI en
   `ci/workflow.yml`), todas en rojo a propósito. Tag `b10-batch3`.
+- **2026-12-13** · **B7, tanda 4 (`11-multiplatform`) — B7 y B10 cerradas:** la sección nace fuera del composite con su
+  wrapper (Gradle 9.9.1) y un subproyecto por lección: `kmp` (pruebas comunes en jvm, simulador de iOS, js y wasmJs),
+  `composemp` (UI en la JVM; compilan escritorio, Wasm e iOS), `shared` (Ktor + los `.sq` de `04 · sqldelight` + kotlinx-
+  datetime, en JVM e iOS) y `web` (JS y Wasm): 61 ejecuciones. iOS funciona con Kotlin 2.4.21 y Xcode 27.2 (la primera
+  corrida tardó ~56 minutos en bajar Kotlin/Native y el simulador). Medido: los `.sq` de `04-data` compilan en
+  `commonMain` salvo `AS java.math.BigDecimal` (pasa a `AS Cents`); el driver web es solo asíncrono (`generateAsync`
+  vuelve `suspend` toda la API); `1.0.toString()` da `"1"` en JS; la web de Compose pesa ~10 MiB (7,1 de Skiko) y la de
+  `web`, 44 KiB en JS y 56 KiB en Wasm; las pruebas de Wasm en el navegador quedan detrás de `-PbrowserTests`. El
+  `.gitignore` deja pasar las fotos de SQLDelight de `commonMain`. Con esto la fase B queda completa: 88 lecciones con
+  código, los dos 🐉 como arneses. README: 3484 ejercicios. Tags `b7-batch4`, `phase-b7` y `phase-b10`.
 - **2026-12-13** · Borrador [`docs/Propuesta-14-19.md`](docs/Propuesta-14-19.md): seis secciones para los números
   libres (`14-messaging`, `15-distributed`, `16-performance`, `17-native`, `18-ai`, `19-concurrency-lab`; 23
   lecciones y 2 🐉) con orden propuesto como fase B11, código por lección e ideas de ejercicios. Sin aprobar: no
