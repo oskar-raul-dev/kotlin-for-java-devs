@@ -112,6 +112,16 @@ Como en `02-coroutines`, `cases` trae copias mínimas de los casos y las referen
 | 03 | [`webflux`](09-spring/03-webflux.md) — Corrutinas, `Flow`, `coRouter`, `WebClient` | Ambos | 10 | 40 + ⚡ |
 | 04 | [`springtesting`](09-spring/04-springtesting.md) — MockMvc DSL, `RestTestClient`, SpringMockK | Banco | 10 (7 + 3 con Testcontainers) | 40 + ⚡ |
 
+### `10-ktor`
+
+| # | Guía | Caso | Pruebas | Ejercicios |
+|---|---|---|---|---|
+| 01 | [`server`](10-ktor/01-server.md) — Routing, plugins, auth, WebSockets | Mercado | 6 | 40 + ⚡ |
+| 02 | [`client`](10-ktor/02-client.md) — Cliente HTTP de Ktor | Ambos | 8 | 40 + ⚡ |
+| 03 | [`ktortesting`](10-ktor/03-ktortesting.md) — Pruebas de Ktor | Mercado | 4 | 40 + ⚡ |
+
+`cases` tiene el modelo `@Serializable` que comparten el servidor y el cliente (el contrato de `ktortesting`).
+
 ### `20-legacy-kotlin14` (Kotlin 1.4.32, fuera del composite)
 
 | # | Guía | Caso | Pruebas | Ejercicios |

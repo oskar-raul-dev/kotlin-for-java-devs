@@ -2271,11 +2271,11 @@ Ktor. **Build:** 3 · **Caso:** Mercado.
 
 **Objetivo:** escribir un servidor HTTP y WebSocket con Ktor: rutas con DSL, plugins, autenticación y streaming con
 corrutinas, sin la magia de Spring.
-**Sección:** `10-ktor` · **Build:** nivel 3 · **Caso:** Mercado · **Estado:** nueva
+**Sección:** `10-ktor` · **Build:** nivel 3 · **Caso:** Mercado · **Estado:** existe (B6, tanda 4)
 
 | Java 21 | Kotlin (Ktor ⚠️ se fija al escribir la sección) | Nota |
 |---|---|---|
-| Javalin, Spark, Servlets | `embeddedServer(Netty) { routing { get("/quotes/{ticker}") { … } } }` | Todo es código: sin escaneo de clases |
+| Javalin, Spark, Servlets | `embeddedServer(Netty) { routing { get("/quotes/{ticker}") { … } } }` | Todo es código: sin escaneo de clases (Ktor 3.6.2) |
 | Filtros, interceptores | Plugins: `install(ContentNegotiation) { json() }` | `StatusPages`, `CallLogging`, `Authentication` |
 | `@RequestBody` | `call.receive<OrderRequest>()` | Con kotlinx-serialization |
 | Spring Security con JWT | `install(Authentication) { jwt { … } }` + `authenticate { }` | Rutas protegidas por bloque |
@@ -2287,7 +2287,8 @@ corrutinas, sin la magia de Spring.
 - `call.receive` se puede llamar una sola vez: el cuerpo ya se consumió en la segunda.
 - Sin `StatusPages`, una excepción en una ruta sale como 500 sin cuerpo útil.
 - El orden en que se instalan los plugins importa (por ejemplo, autenticación antes de las rutas que la usan).
-- Una sesión de WebSocket que termina deja corriendo las corrutinas que lanzó si no se lanzaron en su scope.
+- Una sesión de WebSocket que termina deja corriendo las corrutinas que lanzó si no se lanzaron en su scope, y una
+  que solo hace `collect` sin leer `incoming` no se entera del cierre (medido: el colector seguía suscrito).
 
 **Caso:** el servidor de precios del Mercado: REST para cotizaciones y un WebSocket donde cada cliente se suscribe a
 tickers y recibe precios y alertas.
@@ -2304,7 +2305,7 @@ corrutinas vivas.
 
 **Objetivo:** consumir APIs HTTP con el cliente de Ktor (en la JVM y en multiplataforma), con serialización,
 reintentos y tiempos límite.
-**Sección:** `10-ktor` · **Build:** nivel 3 · **Caso:** Ambos · **Estado:** nueva
+**Sección:** `10-ktor` · **Build:** nivel 3 · **Caso:** Ambos · **Estado:** existe (B6, tanda 4)
 
 | Java 21 | Kotlin (Ktor client ⚠️) | Nota |
 |---|---|---|
@@ -2334,7 +2335,7 @@ y que un `POST` reintentado lleva siempre la misma clave de idempotencia.
 ### 10 · `ktortesting` — Pruebas de Ktor
 
 **Objetivo:** probar un servidor Ktor sin abrir puertos y un cliente sin red, de forma rápida y determinista.
-**Sección:** `10-ktor` · **Build:** nivel 3 · **Caso:** Mercado · **Estado:** nueva
+**Sección:** `10-ktor` · **Build:** nivel 3 · **Caso:** Mercado · **Estado:** existe (B6, tanda 4)
 
 | Java 21 | Kotlin (ktor-server-test-host ⚠️) | Nota |
 |---|---|---|

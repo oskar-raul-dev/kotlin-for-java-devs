@@ -36,14 +36,14 @@ Las lecciones de un paso se hacen en el orden en que aparecen. En `jdbc`, los ej
 |---|---|---|---|
 | [1 · Corta](#1--corta-crash) | Quien necesita leer y escribir Kotlin ya | `tutorials`, `01-language` | ✅ completa |
 | [2 · Lenguaje completo](#2--lenguaje-completo) | La base de todas las demás | `tutorials`, `01-language` | ✅ completa |
-| [3 · Backend sin Spring Boot](#3--backend-sin-spring-boot-ktor) | Servicios con Ktor y librerías sueltas | `01`, `02`, `04`, `05`, `10`, `07`, `08` | 🟡 lenguaje, JDBC y corrutinas |
+| [3 · Backend sin Spring Boot](#3--backend-sin-spring-boot-ktor) | Servicios con Ktor y librerías sueltas | `01`, `02`, `04`, `05`, `10`, `07`, `08` | 🟡 lenguaje, JDBC, corrutinas y Ktor (faltan `05`, `07`, `08`) |
 | [4 · Spring reactivo](#4--spring-reactivo) | WebFlux con corrutinas y R2DBC | `01`, `02`, `03`, `04`, `05`, `09`, `13` | 🟡 lenguaje, JDBC, R2DBC, corrutinas, reactivo y `09-spring` (falta `13-spring-api`) |
 | [5 · Spring MVC clásico](#5--spring-mvc-clásico) | Spring Boot bloqueante con JPA | `01`, `04`, `05`, `09`, `13` | 🟡 lenguaje, JDBC, JPA, `boot`, `springdata` y `springtesting` |
 | [6 · Móvil](#6--móvil-android-y-multiplataforma) | Android y Kotlin Multiplatform | `01`, `02`, `04`, `05`, `11`, `12` | 🟡 lenguaje y corrutinas |
 | [7 · Concurrencia a fondo](#7--concurrencia-a-fondo) | Corrutinas, `Flow`, reactivo y el JMM | `01`, `02`, `03`, `06` | 🟡 lenguaje, corrutinas y reactivo |
 | [8 · Mantener código legacy](#8--mantener-código-legacy) | Proyectos en Kotlin 1.4 a 1.9 o con Java mezclado | `01`, `06`, `20`–`22` | 🟡 lenguaje y los tres tracks (falta `06-compiler`, B8) |
-| [9 · Entrevista](#9--entrevista) | Preparar una entrevista de Kotlin | `01`, `02`, `04`, `07`, `25` | 🟡 los 🎤 de 47 lecciones |
-| [10 · Completa](#10--completa-full) | Todo el curso | Todas | 🟡 B2 a B5 y parte de B6 de B10 |
+| [9 · Entrevista](#9--entrevista) | Preparar una entrevista de Kotlin | `01`, `02`, `04`, `07`, `25` | 🟡 los 🎤 de 50 lecciones |
+| [10 · Completa](#10--completa-full) | Todo el curso | Todas | 🟡 B2 a B6 de B10 |
 
 Las rutas 3 a 6 comparten el [bloque común](#bloque-común-de-lenguaje); la 2 lo contiene entero.
 
@@ -98,7 +98,7 @@ Un servicio HTTP con Ktor, corrutinas y acceso a datos con librerías de Kotlin,
 | 3 | `04 · jdbc` | Núcleo + ⚡ (el ledger concurrente) |
 | 4 | `04 · exposed` y `jooq` **(B8)** | Núcleo + ⚡ de una de las dos |
 | 5 | `05 · kotest`, `mockk`, `testcontainers` **(B8)** | Núcleo |
-| 6 | `10 · server`, `client`, `ktortesting` **(B6)** | Núcleo + ⚡ |
+| 6 | `10 · server`, `client`, `ktortesting` | Núcleo + ⚡ |
 | 7 | `07 · architecture` (hexagonal sobre el Mercado) **(B9)** | Núcleo |
 | 8 | `08 · gradle` y `packaging` (fat jar, GraalVM) **(B9)** | Núcleo |
 
@@ -192,7 +192,7 @@ Las preguntas típicas, los algoritmos de pizarra y la revisión de PRs.
 | Paso | Qué | Medida |
 |---|---|---|
 | 1 | [Ruta 1](#1--corta-crash) | 🎯 |
-| 2 | Los 🎤 de las 47 lecciones con código (cada `Exercises.md` los lista al inicio) | 🎤 (282) |
+| 2 | Los 🎤 de las 50 lecciones con código (cada `Exercises.md` los lista al inicio) | 🎤 (300) |
 | 3 | `control`: los algoritmos de pizarra (búsqueda binaria, ventana deslizante, Kadane, comprar y vender) | 🟡 y 🟠 |
 | 4 | `02 · fundamentals`, `cancellation`, `sync` | 🎤 |
 | 5 | `07 · idioms` y `gof` **(B9)** | 🎤 |
@@ -212,7 +212,7 @@ Todo el curso, en un orden que respeta las dependencias entre secciones (no el n
 | 4 | `04-data`: `jdbc`, `jpa`, `exposed`, `jooq`, `r2dbc`, `sqldelight` | Todo |
 | 5 | `06-compiler` **(B8)** y `07-design` **(B9)** | Todo |
 | 6 | `08-build` **(B9)** | Todo |
-| 7 | `09-spring` y `10-ktor` **(B6)**, y `13-spring-api` en sus dos sabores **(B6′)** | Todo |
+| 7 | `09-spring` y `10-ktor`, y `13-spring-api` en sus dos sabores **(B6′)** | Todo |
 | 8 | `11-multiplatform` y `12-android` **(B7)** | Todo |
 | 9 | Tracks legacy `22`, `21` y `20` | Todo |
 | 10 | `25-interview` **(B9)** y `26-kotlin-next` **(B10)** | Todo |

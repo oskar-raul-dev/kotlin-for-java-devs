@@ -16,7 +16,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 |---|---|---|---|
 | Repositorio git | ✅ | `LISTO` | Rama `main`, usuario local; remoto `origin` en GitHub; tags `baseline-1.9.22`, `monorepo-1.9.22`, `monorepo-2.4.21` y `legacy-kotlin19` |
 | `.gitignore` del ecosistema Java/JVM | ✅ | `LISTO` | El de `java-champion-review`, con `.idea/` completo ignorado |
-| Gradle Wrapper 9.9.1 + composite build | ✅ | `LISTO` | `01-language`, `02-coroutines`, `03-reactive`, `04-data` y `09-spring`; `./gradlew test` en verde |
+| Gradle Wrapper 9.9.1 + composite build | ✅ | `LISTO` | `01-language`, `02-coroutines`, `03-reactive`, `04-data`, `09-spring` y `10-ktor`; `./gradlew test` en verde |
 | Kotlin 2.x en la base | ✅ | `LISTO` | Kotlin 2.4.21, Gradle 9.9.1 (A7) |
 | `.sdkmanrc` | ✅ | `LISTO` | Raíz, `22-legacy-kotlin19` (Zulu 21.0.8) `20-legacy-kotlin14` (Zulu 11.0.32) y `21-legacy-kotlin16` (Zulu 17.0.16) listos |
 | Proyecto de IntelliJ (`.idea/`) | ✅ | `LISTO` | Ignorado por git; composite importado con `01-language` y `04-data` como builds incluidos |
@@ -55,7 +55,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **En curso: B6** ([detalle](#b6-en-detalle)); B5 cerrada (tag `phase-b5`). B0, B0′, B0″ y B1 están cerrados (tag `phase-b0`); B2 (tag `phase-b2`), B3 (tag `phase-b3`, [detalle](#b3-en-detalle)) y B4 (tag `phase-b4`, [detalle](#b4-en-detalle)), también. El orden va primero por lo pedido explícitamente (corrutinas, reactivo,
+👉 **Sigue: B6′** (`13-spring-api`); B5 (tag `phase-b5`) y B6 (tag `phase-b6`, [detalle](#b6-en-detalle)) cerradas. B0, B0′, B0″ y B1 están cerrados (tag `phase-b0`); B2 (tag `phase-b2`), B3 (tag `phase-b3`, [detalle](#b3-en-detalle)) y B4 (tag `phase-b4`, [detalle](#b4-en-detalle)), también. El orden va primero por lo pedido explícitamente (corrutinas, reactivo,
 legacy, web y móvil) y deja lo transversal al final; las decisiones, en [`docs/Decisions.md`](docs/Decisions.md); el contenido de cada lección, en
 [`docs/Temario.md`](docs/Temario.md) (su trazabilidad dice caso, ⚡ y ejercicios de cada una).
 
@@ -69,7 +69,7 @@ legacy, web y móvil) y deja lo transversal al final; las decisiones, en [`docs/
 | **B3 · Corrutinas y reactivo** | `02-coroutines` y `03-reactive`, con su build (y en el `includeBuild` del composite) | 14 | B0 | kotlinx-coroutines 1.11.0 (y `-test`, `-reactor`, `-rx3`), Turbine 1.2.1, atomicfu 0.33.0, Reactor BOM 2026.0.0, reactor-kotlin-extensions 1.3.3, RxJava 3.1.12, RxKotlin 3.0.1 (fijadas) | ✅ |
 | B4 · `01-language` nuevas | `generics`, `inline`, `interop`, `delegation`, `dsl`, `kotlin2` | 6 | B0 | JSpecify 1.0.1 (fijada; `interop` agrega Java al módulo) | ✅ |
 | B5 · Tracks legacy | `20` y `21` creados y corriendo en sus contenedores; contenido de `22` | 10 | A8 | Track 14: Gradle 6.8.3, JUnit 5, kotlinx-coroutines 1.4.3; track 16: Gradle 7.6.4, Spring Boot 2.7.18 (fijadas) | ✅ |
-| B6 · Backend web | `04 · r2dbc` (adelantado), `09-spring` (con WebFlux) y `10-ktor` | 8 | B3 | Spring Boot 4.2.0, r2dbc 1.0 (pool 1.0.2, h2 1.1.0, postgresql 1.1.3, mysql 1.4.3), SpringMockK 5.0.1, Ktor 3.6.2 (fijadas) | 🟡 |
+| B6 · Backend web | `04 · r2dbc` (adelantado), `09-spring` (con WebFlux) y `10-ktor` | 8 | B3 | Spring Boot 4.2.0, r2dbc 1.0 (pool 1.0.2, h2 1.1.0, postgresql 1.1.3, mysql 1.4.3), SpringMockK 5.0.1, Ktor 3.6.2 (fijadas) | ✅ |
 | B6′ · API Spring (`13-spring-api`) | La API de transferencias del Banco en dos sabores opcionales, `mvc` y `reactive`, con el mismo contrato de pruebas ([detalle](#13-spring-api)) | 2 proyectos | B6 | Spring Boot (y Security, Actuator, Data Redis), springdoc-openapi, Flyway, EhCache 3, Caffeine, Resilience4j o Spring Retry, Valkey (imagen Docker), Testcontainers | ⬜️ |
 | B7 · Móvil | `11-multiplatform` y `12-android` (con iOS: Android SDK y Xcode instalados) | 11 | B3 | AGP, Compose Multiplatform, kotlinx-datetime, AndroidX (Room, Navigation, WorkManager), Hilt, Koin | ⬜️ |
 | B8 · Datos, pruebas y compilador | `04-data` nuevas (`exposed`, `jooq`, `sqldelight`), `05-testing`, `06-compiler` | 11 | — | Exposed, jOOQ, SQLDelight, Kotest, MockK, AssertK, Testcontainers, KSP | ⬜️ |
@@ -120,7 +120,7 @@ tanda 4 de B5 (`boot27`, `migration16`) va justo después de la tanda 1 de B6, p
 | 1 | `04 · r2dbc`, build de `09-spring`, `boot` | 40 (30 + 10) | 80 + 2 ⚡ | ✅ |
 | 2 | `springdata` (Testcontainers), `springtesting` (dos *test suites*) | 21 | 80 + 2 ⚡ | ✅ |
 | 3 | `webflux` (Netty, SSE, `coRouter`, `WebClient`; ⚡ achicado) | 10 | 40 + ⚡ | ✅ |
-| 4 | `10-ktor`: `server`, `client`, `ktortesting` | — | — | ⬜️ |
+| 4 | `10-ktor`: `server`, `client`, `ktortesting` (sin red: `testApplication` y `MockEngine`) | 18 | 120 + 3 ⚡ | ✅ |
 
 ### B5 en detalle
 
@@ -204,7 +204,7 @@ en el enunciado y sin prueba provista; 🎤 como etiqueta (unos 6 por lección);
 | [`07-design`](#07-design) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 | [`08-build`](#08-build) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 | [`09-spring`](#09-spring) | ✅ | ✅ Gradle (Boot 4.2.0, un módulo por lección) | ✅ 4 de 4 | ✅ 41 | ✅ 164 | ➖ | `LISTO` |
-| [`10-ktor`](#10-ktor) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
+| [`10-ktor`](#10-ktor) | ✅ | ✅ Gradle (2.4.21, Ktor 3.6.2) | ✅ 3 de 3 | ✅ 18 | ✅ 123 | ➖ | `LISTO` |
 | [`11-multiplatform`](#11-multiplatform) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 | [`12-android`](#12-android) | ✅ | ⬜️ AGP | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 | [`13-spring-api`](#13-spring-api) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
@@ -334,9 +334,9 @@ ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o 
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| — | `server` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B6 | `PENDIENTE` |
-| — | `client` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B6 | `PENDIENTE` |
-| — | `ktortesting` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B6 | `PENDIENTE` |
+| 50 | `server` | ✅ | ✅ 6 | ✅ 40 | ✅ enunciado | ✅ | B6 | `LISTO` |
+| 51 | `client` | ✅ | ✅ 8 | ✅ 40 | ✅ enunciado | ✅ | B6 | `LISTO` |
+| 52 | `ktortesting` | ✅ | ✅ 4 | ✅ 40 | ✅ enunciado | ✅ | B6 | `LISTO` |
 
 ### 11-multiplatform
 
@@ -835,3 +835,12 @@ cliente de tipos de cambio y Testcontainers (PostgreSQL y Valkey). Antes del có
   solo, con `runTest`. Medido: en Boot 4.2 el *event loop* se llama `webflux-http-nio-N`. El ⚡ se achicó (feed
   compartido, cancelación y `WebClient` con tiempo límite); la API completa y la prueba de carga frente a MVC pasan a
   `13-spring-api`, como estaba previsto. README: 1927 ejercicios y 447 pruebas en la base. Tag `b6-batch3`.
+- **2026-12-13** · **B6, tanda 4 (`10-ktor`) — B6 cerrada:** la sección entra al composite con Ktor 3.6.2 (BOM) en un solo
+  módulo: `server` (el servidor de precios del Mercado: módulo, `StatusPages`, JWT con rol, WebSocket por suscriptor sobre
+  un `SharedFlow` con `DROP_OLDEST`, alertas por cruce), `client` (CIO, `expectSuccess`, reintentos exponenciales solo
+  para GET o POST con clave de idempotencia, tiempos límite) y `ktortesting` (el cliente real sobre `client.engine` contra
+  el módulo real en `testApplication`, el modelo `@Serializable` de `cases` como contrato). 18 pruebas, todas sin red.
+  Medido: una ruta WebSocket que solo hace `collect` no se entera del cierre del cliente (el colector seguía suscrito;
+  ahora envía en una corrutina hija y consume `incoming`); Ktor envuelve el error de kotlinx-serialization en
+  `JsonConvertException`. B6 completo: `r2dbc`, las 4 lecciones de `09-spring` y las 3 de `10-ktor`: 99 pruebas, 328
+  ejercicios. README: 2050 ejercicios y 465 pruebas en la base. Tags `b6-batch4` y `phase-b6`.

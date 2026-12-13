@@ -73,15 +73,17 @@ cd 22-legacy-kotlin19 && ./gradlew test                         # track legacy K
   raíz es un *composite build* que solo las agrega; `./gradlew test` en la raíz corre todas, y `-p <sección>` entra
   a una para filtrar pruebas o correr un `Main`.
 - `-Plesson=<subpaquete>` elige qué `Main.kt` corre: el build arma `dev.raul.oskar.learning.kotlin.<lesson>.MainKt`.
-  Sin `-Plesson`, corre `basics` en `01-language`, `fundamentals` en `02-coroutines`, `reactor` en `03-reactive` y
-  `jdbc.sqlite` en `04-data`.
+  Sin `-Plesson`, corre `basics` en `01-language`, `fundamentals` en `02-coroutines`, `reactor` en `03-reactive`,
+  `jdbc.sqlite` en `04-data` y `server` en `10-ktor`. En `09-spring` cada lección es un subproyecto:
+  `./gradlew -p 09-spring :boot:bootRun`.
 - `--tests` filtra por nombre de clase con comodines.
 - `--args` pasa argumentos al `main(args)`.
 - `--console=plain` quita la barra de progreso de Gradle, que se mezcla con lo que se escribe en la consola.
 
-Estado actual: **447 pruebas** en la base (178 en `01-language`, 109 en `02-coroutines`, 39 en `03-reactive`, 80 en
-`04-data` y 41 en `09-spring`), todas en verde, más las de los tracks legacy, que van aparte:
-**28** en `20-legacy-kotlin14`, **25** en `21-legacy-kotlin16` (5 contra PostgreSQL) y **22** en `22-legacy-kotlin19` (4 de ellas, la prueba de humo). Las 26 de PostgreSQL y MySQL salen `SKIPPED` si sus contenedores no están arriba.
+Estado actual: **465 pruebas** en la base (178 en `01-language`, 109 en `02-coroutines`, 39 en `03-reactive`, 80 en
+`04-data`, 41 en `09-spring` y 18 en `10-ktor`), todas en verde, más las de los tracks legacy, que van aparte:
+**28** en `20-legacy-kotlin14`, **25** en `21-legacy-kotlin16` (5 contra PostgreSQL) y **22** en `22-legacy-kotlin19` (4 de ellas, la prueba de humo). Las 46 de PostgreSQL y MySQL (JDBC y R2DBC) salen `SKIPPED` si sus contenedores no están arriba, y las 14 con
+Testcontainers (`09-spring`), si no hay Docker.
 
 ## Índice de secciones
 
@@ -102,7 +104,7 @@ El número del directorio es el orden de estudio. El nivel indica qué tan compl
 | [`07-design/`](07-design/) | Idioms, patrones, FP y arquitectura | 2.4 | 1 | `idioms`, `gof`, `fp`, `architecture` | Fase B9 |
 | [`08-build/`](08-build/) | Gradle, calidad, docs y empaquetado | 2.4 | 5 | `gradle`, `quality`, `docs`, `packaging` | Fase B9 |
 | [`09-spring/`](09-spring/) | Spring Boot y WebFlux | 2.4 | 3 | `boot`, `springdata`, `webflux`, `springtesting` | ✅ 4 lecciones (B6; Spring Boot 4.2, un módulo por lección) |
-| [`10-ktor/`](10-ktor/) | Ktor | 2.4 | 3 | `server`, `client`, `ktortesting` | Fase B6 |
+| [`10-ktor/`](10-ktor/) | Ktor | 2.4 | 3 | `server`, `client`, `ktortesting` | ✅ 3 lecciones (B6; Ktor 3.6.2, un módulo con paquetes) |
 | [`11-multiplatform/`](11-multiplatform/) | Kotlin Multiplatform y Compose | 2.4 | 4 | `kmp`, `composemp`, `shared`, `web` | Fase B7 |
 | [`12-android/`](12-android/) | Android | 2.4 | 4 (fuera del composite) | `android`, `compose`, `architecture`, `androiddata`, `di`, `background`, `androidtesting` | Fase B7 |
 | [`13-spring-api/`](13-spring-api/) | API Spring de punta a punta (MVC y reactiva) | 2.4 | 3 | `mvc`, `reactive` (sabores opcionales) | Fase B6′ |
@@ -133,7 +135,8 @@ mysql-connector-j 26.10.0, Hibernate ORM 7.4.15.Final, H2 2.5.252, slf4j-simple 
 
 Agregado para backend web (B6): Spring Boot 4.2.0 (su BOM fija Spring Framework 7.1, Jackson 3, JUnit 6.1.3 en
 `09-spring` y coincide con la base en Kotlin, coroutines, Hibernate, Reactor y drivers), r2dbc-spi 1.0.0, r2dbc-pool
-1.0.2, r2dbc-h2 1.1.0, r2dbc-postgresql 1.1.3 y r2dbc-mysql (io.asyncer) 1.4.3.
+1.0.2, r2dbc-h2 1.1.0, r2dbc-postgresql 1.1.3, r2dbc-mysql (io.asyncer) 1.4.3, Testcontainers 2.0.5, SpringMockK 5.0.1 y
+Ktor 3.6.2 (BOM).
 
 Agregado para corrutinas y reactivo (B3): kotlinx-coroutines 1.11.0 (`-core`, `-test`, `-reactor`, `-rx3`),
 Turbine 1.2.1, atomicfu 0.33.0, el BOM de Reactor 2026.0.0 (reactor-core 3.9.0), reactor-kotlin-extensions 1.3.3,
@@ -143,7 +146,7 @@ RxJava 3.1.12 y RxKotlin 3.0.1.
 
 Paquete raíz: `dev.raul.oskar.learning.kotlin`. Cada subpaquete tiene su `Main.kt` y su `Exercises.md` en
 `<sección>/src/main/kotlin/…/<subpaquete>/`, y sus pruebas en el mismo paquete bajo `<sección>/src/test/kotlin`.
-Las lecciones 1–9, 14 y 29–34 están en `01-language`; la 43 (`r2dbc`) en `04-data`, con las de bases de datos; las 44 y 47–49 (`boot`, `springdata`, `springtesting`, `webflux`) en los módulos de `09-spring`; las 35–38, en el track `20-legacy-kotlin14` (Kotlin 1.4.32), la 39 y las 45–46, en `21-legacy-kotlin16` (Kotlin 1.6.21), y las 40–42, en `22-legacy-kotlin19` (Kotlin 1.9.22); las de bases de datos (10–13), en `04-data`; las de corrutinas (15–24),
+Las lecciones 1–9, 14 y 29–34 están en `01-language`; la 43 (`r2dbc`) en `04-data`, con las de bases de datos; las 44 y 47–49 (`boot`, `springdata`, `springtesting`, `webflux`) en los módulos de `09-spring`; las 50–52, en `10-ktor`; las 35–38, en el track `20-legacy-kotlin14` (Kotlin 1.4.32), la 39 y las 45–46, en `21-legacy-kotlin16` (Kotlin 1.6.21), y las 40–42, en `22-legacy-kotlin19` (Kotlin 1.9.22); las de bases de datos (10–13), en `04-data`; las de corrutinas (15–24),
 en `02-coroutines`, y las de reactivo (25–28), en `03-reactive`; cada una de esas dos secciones trae su propio paquete
 `cases` (copias mínimas de `Money` y de los casos). Cada una tiene su
 **guía** en [`docs/lessons/`](docs/lessons/README.md): por dónde empezar a leer, qué muestra cada archivo y qué prueba
@@ -202,6 +205,9 @@ no van en un archivo: las pruebas las piden al vuelo con `orderStream(seed, coun
 | 47 | `springdata` | El ledger con Spring Data JPA contra PostgreSQL en Testcontainers (`@ServiceConnection`): `findByIdOrNull`, consultas derivadas que fallan al arrancar, proyecciones, N+1 contado (6 sentencias frente a 1 con `@EntityGraph`), OSIV apagado, `@Transactional` y la llamada interna, `@Retryable` del núcleo de Spring 7 contra `@Version`, `save()` y el `SELECT` previo, `JdbcClient` | [40 + ⚡](09-spring/springdata/src/main/kotlin/dev/raul/oskar/learning/kotlin/springdata/Exercises.md) | — |
 | 48 | `springtesting` | Probar las apps de `boot` y `springdata` a cada nivel: dos *test suites* porque juntas se pisan (medido), `@WebMvcTest` con `@MockkBean` (SpringMockK), `RestTestClient` de Spring 7 con `expectBody<T>()`, la caché de contextos medida, `@DataJpaTest` con Testcontainers y rollback | [40 + ⚡](09-spring/springtesting/src/test/kotlin/dev/raul/oskar/learning/kotlin/springtesting/Exercises.md) | — |
 | 49 | `webflux` | WebFlux con corrutinas sobre Netty: handlers `suspend` y `Flow`, el feed del Mercado por SSE (llega de a uno) frente al mismo `Flow` como JSON (se junta), el *event loop* que no se bloquea (`webflux-http-nio-N`, medido) y `withContext(Dispatchers.IO)`, el contexto de Reactor que llega a la corrutina, `coRouter` y `WebClient` con `awaitBody` | [40 + ⚡](09-spring/webflux/src/main/kotlin/dev/raul/oskar/learning/kotlin/webflux/Exercises.md) | — |
+| 50 | `server` | El servidor de precios del Mercado con Ktor: módulo como función de extensión, rutas con DSL, plugins (`ContentNegotiation`, `StatusPages`, JWT, WebSockets) y su orden, `call.receive` una sola vez, un WebSocket por suscriptor sobre un `SharedFlow` con `DROP_OLDEST`, alertas por cruce y la sesión que no se enteraba del cierre (medido) | [40 + ⚡](10-ktor/src/main/kotlin/dev/raul/oskar/learning/kotlin/server/Exercises.md) | — |
+| 51 | `client` | El cliente de Ktor (CIO): un `HttpClient` reutilizado, `expectSuccess`, reintentos con espera exponencial solo para lo seguro (GET o POST con clave de idempotencia, que viaja igual en cada reintento), tiempos límite y su producto con los reintentos, todo contado con `MockEngine` | [40 + ⚡](10-ktor/src/main/kotlin/dev/raul/oskar/learning/kotlin/client/Exercises.md) | — |
+| 52 | `ktortesting` | `testApplication` sin puertos, el cliente real sobre `client.engine` (servidor y cliente juntos en memoria), el modelo `@Serializable` como contrato (un campo renombrado falla con `JsonConvertException`), `MockEngine` frente a WireMock, WebSockets que se cierran y no dejan colectores | [40 + ⚡](10-ktor/src/main/kotlin/dev/raul/oskar/learning/kotlin/ktortesting/Exercises.md) | — |
 
 `jdbc/` (sin subpaquete) tiene lo compartido: el ledger del Banco (`LedgerRepository`), la interfaz `Dialect`, las extensiones
 `mapRows` e `inTransaction`, y el recorrido `runDemo`. Las tres bases pasan **la misma batería de pruebas**
@@ -211,7 +217,7 @@ los tres motores comparten un solo `jdbc/Exercises.md`, con cada ejercicio etiqu
 
 ## Ejercicios
 
-**1927 ejercicios** en 47 archivos `Exercises.md`, 40 por lección más su ⚡ (fases B2 a B5), sin soluciones.
+**2050 ejercicios** en 50 archivos `Exercises.md`, 40 por lección más su ⚡ (fases B2 a B5), sin soluciones.
 
 **Semáforo:**
 
@@ -436,6 +442,7 @@ kotlin-for-java-devs/
 │   ├── settings.gradle.kts, build.gradle.kts   # Kotlin jvm, BOM de Reactor, reactor-kotlin-extensions, RxJava 3, RxKotlin, puentes de corrutinas
 │   └── src/main/kotlin/…/<lección>/, src/test/kotlin/…/<lección>/
 ├── 09-spring/                  # Spring Boot 4.2: un subproyecto por lección (boot, springdata, webflux, springtesting); BOM de Boot
+├── 10-ktor/                    # Ktor 3.6.2: server (Netty, JWT, WebSockets), client (CIO), ktortesting; cases/ con el modelo compartido
 ├── 20-legacy-kotlin14/         # Kotlin 1.4.32: wrapper propio (Gradle 6.8.3), .sdkmanrc (JDK 11), 4 lecciones
 ├── 21-legacy-kotlin16/         # Kotlin 1.6.21: wrapper propio (Gradle 7.6.4), .sdkmanrc (JDK 17), language16, migration16 y boot27/ (Boot 2.7)
 ├── 22-legacy-kotlin19/         # Kotlin 1.9.22: wrapper propio (Gradle 9.2.1), .sdkmanrc, 3 lecciones, prueba de humo, docs/k2-notes.md

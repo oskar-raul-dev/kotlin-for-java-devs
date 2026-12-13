@@ -10,4 +10,5 @@ listOf(
     "03-reactive",
     "04-data",
     "09-spring",
+    "10-ktor",
 ).forEach { includeBuild(it) }
