@@ -1,0 +1,24 @@
+PR 05 · Recordar qué cuentas ya se notificaron hoy
+Autor: (ficticio) · Archivos: 1 · Material de ejercicios (sin resolver)
+
+diff --git a/src/main/kotlin/bank/notify/Notifier.kt b/src/main/kotlin/bank/notify/Notifier.kt
+index 77aa001..77aa002 100644
+--- a/src/main/kotlin/bank/notify/Notifier.kt
++++ b/src/main/kotlin/bank/notify/Notifier.kt
+@@ -3,10 +3,19 @@ package bank.notify
+-data class AccountRef(val id: String, val currency: String)
++data class AccountRef(val id: String, var currency: String, var lastBalance: java.math.BigDecimal)
+ 
+ class Notifier(private val sender: Sender) {
++    private val notifiedToday = HashSet<AccountRef>()
+ 
+     fun onMovement(ref: AccountRef, newBalance: java.math.BigDecimal) {
+-        sender.send(ref.id, "Nuevo saldo: $newBalance")
++        ref.lastBalance = newBalance
++        if (ref in notifiedToday) return
++        sender.send(ref.id, "Nuevo saldo: $newBalance ${ref.currency}")
++        notifiedToday += ref
+     }
++
++    fun resetDay() = notifiedToday.clear()
+ }

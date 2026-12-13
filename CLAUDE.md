@@ -27,6 +27,7 @@ its plan was deleted (tag `migration-closed`). Phase B (new content) continues; 
 | `docs/LegacyKotlin.md` | What changed from Kotlin 1.0 to 2.x, the three legacy tracks, how to run them |
 | `docs/Casos.md` | The two case studies (Bank: ledger/transfers/reconciliation; Market: ticks/candles/order book/P&L) and which lesson uses which |
 | `docs/Rutas.md` | Study paths by goal (short = the 🎯 route, language, backend without Spring, Spring reactive, Spring MVC, mobile, concurrency, legacy, interview, full): lessons, order and how much of each |
+| `docs/EffectiveKotlin.md` | Effective Java items mapped to Kotlin idioms, traps and the course lessons that show them |
 | `docs/Temario.md` | Per-lesson syllabus (Java → Kotlin mapping, traps); rewritten in phase B0 |
 | `docs/archive/` | Closed material: syllabus v1, the B0 batch plan `Temario-Plan.md` (lesson template, measured version tags from `scripts/version-probes.sh`) and its prompt |
 | `docs/lessons/` | One guide per lesson with code (`<section>/NN-<subpackage>.md`): reading order, file → symbols → test map, how to run, status. Index and rules in `docs/lessons/README.md`, template in `_template.md` |
@@ -46,7 +47,7 @@ its plan was deleted (tag `migration-closed`). Phase B (new content) continues; 
   sources (official first; only English or Spanish, or reliable English subtitles; English first, Spanish marked
   *(es)*; long or hard topics get deeper theory); run `scripts/check-guide-links.sh` after editing.
 
-- Every `.md` (except `CLAUDE.md` and `docs/archive/`) starts with a table of contents of all its headings (`#`,
+- Every `.md` (except `CLAUDE.md`, `docs/archive/` and Dokka's `Module.md`/`Package.md`) starts with a table of contents of all its headings (`#`,
   `##`, `###`…) and ends each section with `[↑ Volver al índice](#índice)`. Never write them by hand: after editing
   or creating any Markdown file run `scripts/toc.py` (regenerates, idempotent; the TOC sits between `<!-- toc -->`
   and `<!-- /toc -->` right after the `# title`); `scripts/toc.py --check` fails on a stale document or a broken
@@ -69,6 +70,7 @@ its plan was deleted (tag `migration-closed`). Phase B (new content) continues; 
 | `06-compiler` | 2.4.21 | 9.9.1 (root wrapper) | 21 | One subproject per lesson (`bytecode`, `reflection`, `ksp:processor` + `ksp:app`, `compilerplugins` + `compilerplugins:fir-plugin`), root registers aggregate `build`/`test`/`check`/`clean`; KSP 2.3.15 (KSP2, own versioning; processor tests pin the KSP artifacts to 2.3.15), KotlinPoet 2.4.0, kctfork 0.15.0 (0.16.0 needs Kotlin 2.5), kotlin-reflect and kotlin-compiler-embeddable 2.4.21, kotlinx-serialization 1.13.0; plugins allopen, noarg, serialization, power-assert 2.4.21; `reflection` has a second JVM test suite (`noReflectTest`) without kotlin-reflect |
 | `07-design` | 2.4.21 | 9.9.1 (root wrapper) | 21 | Arrow 2.3.0 (core, optics + `arrow-optics-ksp-plugin` with KSP 2.3.15), kotlinx-coroutines 1.11.0, H2 2.5.252; `gof` has Java in `src/main/java` (`javac -Xlint:all -Werror`, as `interop`) |
 | `08-build` | 2.4.21 | 9.9.1 (root wrapper) | 21 (+ GraalVM CE 21.0.2 via SDKMAN `21.0.2-graalce`, toolchain vendor `GRAAL_VM`, only for `:packaging:verifyNative`) | The only section with a version catalog (`gradle/libs.versions.toml`) and an included `build-logic` (convention plugins `learning.*`, TestKit tests); detekt 1.23.8, ktlint-gradle 15.0.1 (ktlint 1.8.0), Kover 0.9.11, Dokka 2.3.1, Shadow 9.6.1, Native Build Tools 1.1.21; quality tools apply only inside 08; `verifyNative` stays out of `test`/`check` |
+| `25-interview` | 2.4.21 | 9.9.1 (root wrapper) | 21 | kotlinx-coroutines-core 1.11.0 (only `prreview`'s PR 01); sample PRs as `.diff` files in `src/main/resources/prreview/` |
 | `03-reactive` | 2.4.21 | 9.9.1 (root wrapper) | 21 | Reactor BOM 2026.0.0, reactor-kotlin-extensions 1.3.3, kotlinx-coroutines-reactor/-rx3 1.11.0, RxJava 3.1.12, RxKotlin 3.0.1 |
 | `09-spring` | 2.4.21 | 9.9.1 (root wrapper) | 21 | Spring Boot 4.2.0 BOM (`platform(SpringBootPlugin.BOM_COORDINATES)`: Spring 7.1, Jackson 3 + `jackson-module-kotlin`, JUnit 6.1.3), `kotlin-spring`; one subproject per lesson (`boot`, `springdata`, `webflux`, `springtesting`), root registers aggregate `build`/`test`/`check`/`clean`; Testcontainers 2.0.5 (`testcontainers-postgresql`, `postgres:17.2`) with `@ServiceConnection`, SpringMockK 5.0.1; `springtesting` has only tests, in two JVM test suites (`test` → `:boot`, `dataTest` → `:springdata`) because both apps on one classpath clash |
 | `10-ktor` | 2.4.21 | 9.9.1 (root wrapper) | 21 | Ktor 3.6.2 BOM (server Netty, content negotiation, status pages, auth-jwt, websockets; client CIO, content negotiation, websockets; test-host, client-mock), kotlinx-serialization plugin, slf4j-simple 2.0.20; one module with packages `server`, `client`, `ktortesting` and `cases` (the shared `@Serializable` model) |
@@ -138,7 +140,7 @@ all tests with both databases up** (no SKIPPED).
 ## Architecture
 
 - **Monorepo of independent projects.** Root `settings.gradle.kts` is a composite build that `includeBuild`s the
-  base sections with a build (today `01-language`, `02-coroutines`, `03-reactive`, `04-data`, `05-testing`, `06-compiler`, `07-design`, `08-build`, `09-spring`, `10-ktor` and `13-spring-api`); root `build.gradle.kts` registers aggregate
+  base sections with a build (today `01-language`, `02-coroutines`, `03-reactive`, `04-data`, `05-testing`, `06-compiler`, `07-design`, `08-build`, `09-spring`, `10-ktor`, `13-spring-api` and `25-interview`); root `build.gradle.kts` registers aggregate
   `build`/`test`/`check`/`clean`. Each section has its own `settings.gradle.kts` and `build.gradle.kts`, no shared
   parent; versions are repeated on purpose. Empty sections hold a `.gitkeep`.
 - **Outside the composite:** legacy tracks `20`–`22` (own wrapper, Kotlin version and `.sdkmanrc`; open them as
@@ -159,7 +161,8 @@ all tests with both databases up** (no SKIPPED).
   `compilerplugins` (subprojects; `javap` through `ToolProvider`; the FIR plugin is pinned to Kotlin 2.4.21 on purpose);
   `07-design` has `idioms`, `gof`, `fp`, `architecture` (own `cases`; `architecture` keeps hexagonal layers as packages and
   a test enforces the dependency rule); `08-build` has `gradle`, `quality`, `docs`, `packaging` (subprojects plus
-  `build-logic`, nested `includeBuild` works inside the root composite); `09-spring` has `boot`, `springdata`, `webflux`, `springtesting` (subprojects; `webflux` tests use a real Netty port and `runBlocking`; `10-ktor` has `server`, `client`, `ktortesting` (tests run without network: `testApplication` and `MockEngine`); `13-spring-api` has the `mvc` and `reactive` flavors, both extending `contract`'s `TransferApiContract`; DB tests use Testcontainers and are SKIPPED without Docker); track `20-legacy-kotlin14` has
+  `build-logic`, nested `includeBuild` works inside the root composite); `25-interview` has `livecoding` and `prreview`
+  (solved examples plus unsolved material for exercises); `09-spring` has `boot`, `springdata`, `webflux`, `springtesting` (subprojects; `webflux` tests use a real Netty port and `runBlocking`; `10-ktor` has `server`, `client`, `ktortesting` (tests run without network: `testApplication` and `MockEngine`); `13-spring-api` has the `mvc` and `reactive` flavors, both extending `contract`'s `TransferApiContract`; DB tests use Testcontainers and are SKIPPED without Docker); track `20-legacy-kotlin14` has
   `language14`, `coroutines14`, `android14` (a toy Android on the JVM plus 2020 code as `.txt` resources),
   `migration14` (its own `cases`, written in 1.4 style; default `-Plesson` is `language14`); track `21-legacy-kotlin16`
   has `language16` and `migration16` (own `cases` with the Bank; default `-Plesson` is `language16`) plus the `boot27`

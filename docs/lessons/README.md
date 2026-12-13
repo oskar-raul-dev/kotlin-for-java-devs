@@ -15,6 +15,7 @@
     - [`06-compiler` (un subproyecto por lección)](#06-compiler-un-subproyecto-por-lección)
     - [`07-design`](#07-design)
     - [`08-build` (catálogo, `build-logic` y un subproyecto por lección)](#08-build-catálogo-build-logic-y-un-subproyecto-por-lección)
+    - [`25-interview`](#25-interview)
     - [`09-spring` (un subproyecto por lección)](#09-spring-un-subproyecto-por-lección)
     - [`10-ktor`](#10-ktor)
     - [`13-spring-api` (dos sabores con el mismo contrato)](#13-spring-api-dos-sabores-con-el-mismo-contrato)
@@ -198,6 +199,18 @@ Con su propio paquete `cases`; `gof` mezcla Java (`src/main/java`, `javac -Werro
 
 La única sección con catálogo de versiones (`gradle/libs.versions.toml`) y plugins de convención: el resto del repo
 repite las versiones a propósito. La imagen nativa se verifica aparte (`:packaging:verifyNative`), fuera de `check`.
+
+[↑ Volver al índice](#índice)
+
+### `25-interview`
+
+| # | Guía | Caso | Pruebas | Ejercicios |
+|---|---|---|---|---|
+| 01 | [`livecoding`](25-interview/01-livecoding.md) — Simulacros en Kotlin | Ambos | 9 | 40 + ⚡ |
+| 02 | [`prreview`](25-interview/02-prreview.md) — Leer un PR: `!!`, `lateinit` abusado, scope functions anidadas, `data class` mutables, `runCatching` | Ambos | 10 | 40 + ⚡ |
+
+Los problemas resueltos de `livecoding` y el PR 01 de `prreview` muestran la técnica; el resto es material sin
+solución para los ejercicios y los ⚡.
 
 [↑ Volver al índice](#índice)
 

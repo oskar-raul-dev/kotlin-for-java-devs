@@ -1,0 +1,23 @@
+PR 06 · Pasar la entidad de cuenta a Kotlin
+Autor: (ficticio) · Archivos: 1 · Material de ejercicios (sin resolver)
+
+diff --git a/src/main/kotlin/bank/persistence/AccountEntity.kt b/src/main/kotlin/bank/persistence/AccountEntity.kt
+new file mode 100644
+--- /dev/null
++++ b/src/main/kotlin/bank/persistence/AccountEntity.kt
+@@ -0,0 +1,17 @@
++package bank.persistence
++
++import jakarta.persistence.*
++
++@Entity
++data class AccountEntity(
++    @Id @GeneratedValue var id: Long? = null,
++    var number: String = "",
++    var balance: java.math.BigDecimal = java.math.BigDecimal.ZERO,
++    @OneToMany(mappedBy = "account", fetch = FetchType.LAZY)
++    var postings: MutableList<PostingEntity> = mutableListOf(),
++)
++
++@Entity
++data class PostingEntity(@Id @GeneratedValue var id: Long? = null, @ManyToOne var account: AccountEntity? = null)

@@ -233,7 +233,7 @@ Las preguntas típicas, los algoritmos de pizarra y la revisión de PRs.
 | 3 | `control`: los algoritmos de pizarra (búsqueda binaria, ventana deslizante, Kadane, comprar y vender) | 🟡 y 🟠 |
 | 4 | `02 · fundamentals`, `cancellation`, `sync` | 🎤 |
 | 5 | `07 · idioms` y `gof` | 🎤 |
-| 6 | `25 · livecoding` y `prreview` **(B9)** | Todo |
+| 6 | `25 · livecoding` y `prreview` | Todo |
 
 **Al terminar:** respuestas con código detrás para las preguntas de Kotlin que más salen.
 
@@ -254,7 +254,7 @@ Todo el curso, en un orden que respeta las dependencias entre secciones (no el n
 | 7 | `09-spring` y `10-ktor`, y `13-spring-api` en sus dos sabores | Todo |
 | 8 | `11-multiplatform` y `12-android` **(B7)** | Todo |
 | 9 | Tracks legacy `22`, `21` y `20` | Todo |
-| 10 | `25-interview` **(B9)** y `26-kotlin-next` **(B10)** | Todo |
+| 10 | `25-interview` y `26-kotlin-next` **(B10)** | Todo |
 | 11 | Los dos 🐉: mini `kotlinx.coroutines` y producto full-stack **(B10)** | Todo |
 
 **Al terminar:** el curso completo, de 88 entradas y los dos 🐉.

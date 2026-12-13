@@ -1,0 +1,21 @@
+PR 02 · Mostrar el saldo del titular en el resumen
+Autor: (ficticio) · Archivos: 1 · Material de ejercicios (sin resolver)
+
+diff --git a/src/main/kotlin/bank/summary/SummaryService.kt b/src/main/kotlin/bank/summary/SummaryService.kt
+index 3f1a2c4..9b7d0e1 100644
+--- a/src/main/kotlin/bank/summary/SummaryService.kt
++++ b/src/main/kotlin/bank/summary/SummaryService.kt
+@@ -8,9 +8,14 @@ class SummaryService(private val customers: CustomerRepository, private val accounts: AccountRepository) {
+ 
+     fun summary(customerId: String): String {
+-        val customer = customers.find(customerId) ?: return "cliente desconocido"
+-        return "Cliente ${customer.name}"
++        val customer = customers.find(customerId)
++        val account = accounts.find(customer!!.mainAccountId!!)
++        val balance = account!!.balance!!.setScale(2)
++        return "Cliente ${customer.name}: saldo $balance ${account.currency!!}"
+     }
++
++    fun total(customerIds: List<String>) =
++        customerIds.map { accounts.find(customers.find(it)!!.mainAccountId!!)!!.balance!! }.reduce { a, b -> a + b }
+ }

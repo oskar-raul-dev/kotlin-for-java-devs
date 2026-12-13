@@ -99,7 +99,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **En curso: B9** (diseño, build y entrevistas; [detalle](#b9-en-detalle)), después B7 y B10 (el orden lo pidió el usuario el 13 de diciembre de 2026). B8 cerrada (tag `phase-b8`, [detalle](#b8-en-detalle)). B5 (tag `phase-b5`), B6 (tag `phase-b6`, [detalle](#b6-en-detalle)) y B6′ (tag `phase-b6-prime`) cerradas. B0, B0′, B0″ y B1 están cerrados (tag `phase-b0`); B2 (tag `phase-b2`), B3 (tag `phase-b3`, [detalle](#b3-en-detalle)) y B4 (tag `phase-b4`, [detalle](#b4-en-detalle)), también. El orden va primero por lo pedido explícitamente (corrutinas, reactivo,
+👉 **Sigue: B7** (móvil), después B10. B9 cerrada (tag `phase-b9`, [detalle](#b9-en-detalle)); el orden B8 → B9 → B7 → B10 lo pidió el usuario (el orden lo pidió el 13 de diciembre de 2026. B8 cerrada (tag `phase-b8`, [detalle](#b8-en-detalle)). B5 (tag `phase-b5`), B6 (tag `phase-b6`, [detalle](#b6-en-detalle)) y B6′ (tag `phase-b6-prime`) cerradas. B0, B0′, B0″ y B1 están cerrados (tag `phase-b0`); B2 (tag `phase-b2`), B3 (tag `phase-b3`, [detalle](#b3-en-detalle)) y B4 (tag `phase-b4`, [detalle](#b4-en-detalle)), también. El orden va primero por lo pedido explícitamente (corrutinas, reactivo,
 legacy, web y móvil) y deja lo transversal al final; las decisiones, en [`docs/Decisions.md`](docs/Decisions.md); el contenido de cada lección, en
 [`docs/Temario.md`](docs/Temario.md) (su trazabilidad dice caso, ⚡ y ejercicios de cada una).
 
@@ -117,7 +117,7 @@ legacy, web y móvil) y deja lo transversal al final; las decisiones, en [`docs/
 | B6′ · API Spring (`13-spring-api`) | La API de transferencias del Banco en dos sabores opcionales, `mvc` y `reactive`, con el mismo contrato de pruebas ([detalle](#13-spring-api)) | 2 proyectos | B6 | Spring Boot 4.2.0, springdoc 3.3.0, Resilience4j 2.4.0, EhCache 3.12.0, Caffeine 3.3.1, Valkey 9.2.2, Testcontainers 2.0.5; `@Retryable` del núcleo de Spring 7 (fijadas) | ✅ |
 | B7 · Móvil | `11-multiplatform` y `12-android` (con iOS: Android SDK y Xcode instalados) | 11 | B3 | AGP, Compose Multiplatform, kotlinx-datetime, AndroidX (Room, Navigation, WorkManager), Hilt, Koin | ⬜️ |
 | B8 · Datos, pruebas y compilador | `04-data` nuevas (`exposed`, `jooq`, `sqldelight`), `05-testing`, `06-compiler` | 11 | — | Exposed 1.6.1, jOOQ 3.21.10, SQLDelight 2.4.1, Kotest 6.2.7, MockK 1.14.13, AssertK 0.28.1, Testcontainers 2.0.5, KSP 2.3.15, KotlinPoet 2.4.0, kctfork 0.15.0 (fijadas) | ✅ |
-| B9 · Diseño, build y entrevistas | `07-design`, `08-build`, `25-interview` y `docs/EffectiveKotlin.md` | 10 | — | Arrow 2.3.0, detekt 1.23.8, ktlint-gradle 15.0.1 (ktlint 1.8.0), Kover 0.9.11, Dokka 2.3.1, Shadow 9.6.1, GraalVM Native Build Tools 1.1.21, GraalVM CE 21.0.2 (fijadas) | 🟡 |
+| B9 · Diseño, build y entrevistas | `07-design`, `08-build`, `25-interview` y `docs/EffectiveKotlin.md` | 10 | — | Arrow 2.3.0, detekt 1.23.8, ktlint-gradle 15.0.1 (ktlint 1.8.0), Kover 0.9.11, Dokka 2.3.1, Shadow 9.6.1, GraalVM Native Build Tools 1.1.21, GraalVM CE 21.0.2 (fijadas) | ✅ |
 | B10 · Cierre | Los dos 🐉 y `26-kotlin-next` cuando Kotlin 2.5 salga estable | 1 + 2 🐉 | B2–B9 | Kotlin 2.5 | ⬜️ |
 
 **Total:** 12 lecciones que rehacer (B2), 71 nuevas (B3–B10) y los dos sabores de `13-spring-api`, más los dos 🐉. Las versiones se fijan en
@@ -168,7 +168,7 @@ una dueña de su sección) y se integraron en orden. Commit y tag por tanda, sin
 |---|---|---|---|---|
 | 1 | `07-design`: `idioms`, `gof`, `fp`, `architecture` | 45 (11 + 12 + 9 + 13) | 160 + 4 ⚡ | ✅ |
 | 2 | `08-build`: `gradle`, `quality`, `docs`, `packaging` | 35 (10 + 9 + 8 + 8) | 160 + 4 ⚡ | ✅ |
-| 3 | `25-interview`: `livecoding`, `prreview` + `docs/EffectiveKotlin.md` | — | 80 + 2 ⚡ | ⬜️ |
+| 3 | `25-interview`: `livecoding`, `prreview` + `docs/EffectiveKotlin.md` | 19 (9 + 10) | 80 + 2 ⚡ | ✅ |
 
 [↑ Volver al índice](#índice)
 
@@ -531,8 +531,8 @@ contrato (`contract`) lo pasan los dos sabores.
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| — | `livecoding` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
-| — | `prreview` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
+| 74 | `livecoding` | ✅ | ✅ 9 | ✅ 40 | ✅ enunciado | ✅ | B9 | `LISTO` |
+| 75 | `prreview` | ✅ | ✅ 10 | ✅ 40 | ✅ enunciado | ✅ | B9 | `LISTO` |
 
 [↑ Volver al índice](#índice)
 
@@ -1046,5 +1046,14 @@ contrato (`contract`) lo pasan los dos sabores.
   enlaces cortos en `Module.md` y deja pasar el HTML del KDoc; aplicar plugins versionados en un subproyecto carga el
   plugin de Kotlin varias veces (`apply false` en la raíz). Decisión 32. README: 2911 ejercicios y 754 pruebas en la
   base. Tag `b9-batch2`.
+- **2026-12-13** · **B9, tanda 3 (`25-interview` y `docs/EffectiveKotlin.md`) — B9 cerrada:** `25-interview` entra al
+  composite con su paquete `cases`: `livecoding` (9 pruebas; tres problemas resueltos como demostración y una rúbrica) y
+  `prreview` (10; seis PRs con errores sembrados como diffs y el PR 01 resuelto, con una prueba que falla sobre el código
+  original). `docs/EffectiveKotlin.md` revisa los consejos de *Effective Java* en Kotlin con enlaces a las lecciones.
+  Medido: `runCatching` alrededor de un `delay` se traga la cancelación y el bucle sigue sin pausa (1000 llamadas
+  frente a 2); el `!!` lanza una `NullPointerException` con mensaje `null` y `requireNotNull` dice qué faltó; una
+  `data class` con `var` cambiada dentro de un `HashSet` deja de encontrarse. README: 2993 ejercicios y 773 pruebas en
+  la base. `scripts/toc.py` deja fuera los `Module.md`/`Package.md` de Dokka (deben empezar con `# Module …`). Tags
+  `b9-batch3` y `phase-b9`.
 
 [↑ Volver al índice](#índice)

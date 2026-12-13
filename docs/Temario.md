@@ -132,7 +132,7 @@ lecciones, más `13-spring-api` (pendiente, fase B6′).
 depuración (`tutorials`) · metaprogramación → `06-compiler` · `16-testing` → `05-testing` · `17-quality`,
 `19-gradle`, `21-docs` y `06-packaging` → `08-build` · `15-design` → `07-design` · `03-concurrency` → `02-coroutines`
 (JMM, sincronización, problemas clásicos) · `23-legacy-jdks` → tracks `20`–`22` · `25-interview` → `25-interview` ·
-*Effective Java* → `docs/EffectiveKotlin.md`. **No se trae**: GUI (AWT, Swing, JavaFX), sonido, imágenes, Ant,
+*Effective Java* → [`docs/EffectiveKotlin.md`](EffectiveKotlin.md). **No se trae**: GUI (AWT, Swing, JavaFX), sonido, imágenes, Ant,
 Jenkins, JPMS y JVM internals a fondo (GC, JIT): ya están en el repo de Java y no cambian con Kotlin.
 
 > **Estado:** completo y revisado (22 de noviembre de 2026); cierra el paso B0 según [`Temario-Plan.md`](archive/Temario-Plan.md). La [trazabilidad](#trazabilidad) resume cada lección. El temario
@@ -3471,7 +3471,7 @@ Simulacros y revisión de PRs. **Build:** 1 · **Caso:** Ambos.
 
 **Objetivo:** resolver problemas en vivo en Kotlin con soltura (estructura, casos borde, explicación en voz alta) en
 el tiempo de una entrevista.
-**Sección:** `25-interview` · **Build:** nivel 1 · **Caso:** Ambos · **Estado:** nueva
+**Sección:** `25-interview` · **Build:** nivel 1 · **Caso:** Ambos · **Estado:** existe (B9, tanda 3)
 
 | Java 21 | Kotlin | Nota |
 |---|---|---|
@@ -3491,7 +3491,7 @@ el tiempo de una entrevista.
 **Caso:** problemas con los datos de los casos (emparejar órdenes, conciliar movimientos, ventanas de precios, validar
 cuentas).
 
-**🎤 Entrevista:** — (la lección entera es práctica de entrevista).
+**🎤 Entrevista:** la lección entera es práctica de entrevista; `Exercises.md` marca 6 🎤 (cómo narrar, complejidad, casos borde, `!!` frente a `requireNotNull`).
 
 **⚡ Cinco simulacros cronometrados:** cinco problemas de 35 minutos cada uno, con enunciado, pruebas ocultas y una
 rúbrica · **Se verifica con:** las pruebas de cada simulacro (casos normales y borde) y el tiempo registrado de cada
@@ -3503,7 +3503,7 @@ intento.
 
 **Objetivo:** revisar un PR de Kotlin y encontrar lo que un revisor con experiencia marca: `!!`, `lateinit` abusado,
 scope functions anidadas, `data class` mutables y `runCatching` que se traga la cancelación.
-**Sección:** `25-interview` · **Build:** nivel 1 · **Caso:** Ambos · **Estado:** nueva
+**Sección:** `25-interview` · **Build:** nivel 1 · **Caso:** Ambos · **Estado:** existe (B9, tanda 3)
 
 | Lo que aparece en el PR | Lo que se pide | Lección |
 |---|---|---|

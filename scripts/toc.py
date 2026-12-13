@@ -9,7 +9,8 @@
 El índice va justo después del título (`# …`), entre `<!-- toc -->` y `<!-- /toc -->`, con todos los encabezados
 (#, ##, ###…) salvo el propio «Índice». El enlace de vuelta va antes de cada encabezado que cierra una sección con
 contenido y al final del archivo. Las anclas siguen el algoritmo de GitHub (github-slugger). Quedan fuera
-`CLAUDE.md` (instrucciones para el agente) y `docs/archive/` (material cerrado).
+`CLAUDE.md` (instrucciones para el agente), `docs/archive/` (material cerrado) y los `Module.md`/`Package.md` que
+lee Dokka (deben empezar con `# Module …`: un índice ahí saldría en el sitio con enlaces rotos).
 """
 import re
 import subprocess
@@ -22,6 +23,7 @@ TOC_START, TOC_END = "<!-- toc -->", "<!-- /toc -->"
 TOC_TITLE = "## Índice"
 BACK = "[↑ Volver al índice](#índice)"
 EXCLUDED = ("CLAUDE.md", "docs/archive/")
+DOKKA = ("Module.md", "Package.md")
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 FENCE = re.compile(r"^\s*(```|~~~)")
 LINK = re.compile(r"!?\[([^\]]*)\]\([^)]*\)")
@@ -29,7 +31,7 @@ LINK = re.compile(r"!?\[([^\]]*)\]\([^)]*\)")
 
 def documents():
     out = subprocess.run(["git", "ls-files", "*.md"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
-    return [p for p in out.split() if not p.startswith(EXCLUDED)]
+    return [p for p in out.split() if not p.startswith(EXCLUDED) and Path(p).name not in DOKKA]
 
 
 def slug(text):

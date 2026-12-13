@@ -1,0 +1,27 @@
+PR 04 · Armar la vela de un minuto desde los ticks
+Autor: (ficticio) · Archivos: 1 · Material de ejercicios (sin resolver)
+
+diff --git a/src/main/kotlin/market/candles/CandleBuilder.kt b/src/main/kotlin/market/candles/CandleBuilder.kt
+new file mode 100644
+--- /dev/null
++++ b/src/main/kotlin/market/candles/CandleBuilder.kt
+@@ -0,0 +1,19 @@
++package market.candles
++
++fun buildCandle(ticks: List<Tick>?): Candle? =
++    ticks?.takeIf { it.isNotEmpty() }?.let { list ->
++        Candle().apply {
++            list.first().also { open = it.price }.let { first ->
++                list.run {
++                    high = maxOf { it.price }
++                    low = minOf { it.price }
++                    last().let { close = it.price; volume = sumOf { t -> t.qty } }
++                }
++                symbol = first.symbol.also { require(it.isNotBlank()) }
++            }
++        }.also { candle ->
++            candle.takeIf { it.high < it.low }?.let { throw IllegalStateException("vela inválida") }
++        }
++    }
++
++class Candle { var symbol = ""; var open = 0.0.toBigDecimal(); var high = open; var low = open; var close = open; var volume = 0 }

@@ -1,0 +1,30 @@
+PR 01 · Sondear la tasa EUR cada cierto tiempo y no caerse si el proveedor falla
+Autor: (ficticio) · Archivos: 1 · Resuelto y comentado en la lección (prreview/Pr01.kt)
+
+diff --git a/src/main/kotlin/bank/fx/RatePoller.kt b/src/main/kotlin/bank/fx/RatePoller.kt
+new file mode 100644
+--- /dev/null
++++ b/src/main/kotlin/bank/fx/RatePoller.kt
+@@ -0,0 +1,22 @@
++package bank.fx
++
++import kotlinx.coroutines.delay
++import java.math.BigDecimal
++
++class RatePoller(private val client: FxClient, private val intervalMillis: Long) {
++
++    /** Pide la tasa [times] veces; si el proveedor falla, sigue con la próxima. */
++    suspend fun poll(currency: String, times: Int, onRate: (BigDecimal) -> Unit) {
++        repeat(times) {
++            val rate = runCatching {
++                val r = client.rate(currency)
++                delay(intervalMillis)
++                r
++            }.getOrNull()
++            if (rate != null) onRate(rate)
++        }
++    }
++
++    /** La última tasa, o null si el proveedor no respondió. */
++    suspend fun latestOrNull(currency: String): BigDecimal? = runCatching { client.rate(currency) }.getOrNull()
++}

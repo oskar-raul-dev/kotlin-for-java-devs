@@ -1,0 +1,33 @@
+PR 03 · Configurar el servicio de transferencias desde un archivo
+Autor: (ficticio) · Archivos: 1 · Material de ejercicios (sin resolver)
+
+diff --git a/src/main/kotlin/bank/transfer/TransferService.kt b/src/main/kotlin/bank/transfer/TransferService.kt
+index 1c0ffee..4d2a9f3 100644
+--- a/src/main/kotlin/bank/transfer/TransferService.kt
++++ b/src/main/kotlin/bank/transfer/TransferService.kt
+@@ -1,12 +1,24 @@
+ package bank.transfer
+ 
+-class TransferService(private val ledger: Ledger, private val limits: Limits) {
++class TransferService {
++    lateinit var ledger: Ledger
++    lateinit var limits: Limits
++    lateinit var lastError: String
++    lateinit var feePolicy: FeePolicy
++
++    fun configure(file: java.nio.file.Path) {
++        val props = java.util.Properties().apply { load(file.toFile().reader()) }
++        limits = Limits(props.getProperty("daily.max").toBigDecimal())
++        if (props.getProperty("fees.enabled") == "true") feePolicy = FeePolicy.standard()
++    }
+ 
+     fun transfer(from: String, to: String, amount: java.math.BigDecimal): Long {
+-        limits.check(from, amount)
+-        return ledger.post(from, to, amount)
++        if (!limits.allows(from, amount)) { lastError = "límite"; return -1 }
++        val fee = feePolicy.feeFor(amount)
++        return ledger.post(from, to, amount + fee)
+     }
++
++    fun describeLastError() = "Último error: $lastError"
+ }
