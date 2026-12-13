@@ -94,14 +94,14 @@ cd 22-legacy-kotlin19 && ./gradlew test                         # track legacy K
   a una para filtrar pruebas o correr un `Main`.
 - `-Plesson=<subpaquete>` elige qué `Main.kt` corre: el build arma `dev.raul.oskar.learning.kotlin.<lesson>.MainKt`.
   Sin `-Plesson`, corre `basics` en `01-language`, `fundamentals` en `02-coroutines`, `reactor` en `03-reactive`,
-  `jdbc.sqlite` en `04-data`, `kotest` en `05-testing` y `server` en `10-ktor`. En `09-spring` cada lección es un subproyecto:
-  `./gradlew -p 09-spring :boot:bootRun`.
+  `jdbc.sqlite` en `04-data`, `kotest` en `05-testing` y `server` en `10-ktor`. En `09-spring` y `06-compiler` cada
+  lección es un subproyecto: `./gradlew -p 09-spring :boot:bootRun`, `./gradlew -p 06-compiler :bytecode:run`.
 - `--tests` filtra por nombre de clase con comodines.
 - `--args` pasa argumentos al `main(args)`.
 - `--console=plain` quita la barra de progreso de Gradle, que se mezcla con lo que se escribe en la consola.
 
-Estado actual: **621 pruebas** en la base (178 en `01-language`, 109 en `02-coroutines`, 39 en `03-reactive`, 142 en
-`04-data`, 63 en `05-testing`, 41 en `09-spring`, 18 en `10-ktor` y 31 en `13-spring-api`), todas en verde, más las de los tracks legacy, que van aparte:
+Estado actual: **674 pruebas** en la base (178 en `01-language`, 109 en `02-coroutines`, 39 en `03-reactive`, 142 en
+`04-data`, 63 en `05-testing`, 53 en `06-compiler`, 41 en `09-spring`, 18 en `10-ktor` y 31 en `13-spring-api`), todas en verde, más las de los tracks legacy, que van aparte:
 **28** en `20-legacy-kotlin14`, **25** en `21-legacy-kotlin16` (5 contra PostgreSQL) y **22** en `22-legacy-kotlin19` (4 de ellas, la prueba de humo). Las 74 de PostgreSQL y MySQL (JDBC, R2DBC, Exposed y jOOQ) salen `SKIPPED` si sus contenedores no están arriba, y las 62 con
 Testcontainers (`05-testing`, `09-spring` y `13-spring-api`), si no hay Docker.
 
@@ -122,7 +122,7 @@ El número del directorio es el orden de estudio. El nivel indica qué tan compl
 | [`03-reactive/`](03-reactive/) | Reactor, RxJava y puentes con corrutinas | 2.4 | 2 | `reactor`, `rxjava`, `bridges`, `backpressure` | ✅ 4 lecciones (B3) |
 | [`04-data/`](04-data/) | Bases de datos relacionales | 2.4 | 2 | `jdbc` (SQLite, PostgreSQL, MySQL), `jpa`, `exposed`, `jooq`, `r2dbc`, `sqldelight` | ✅ 8 lecciones (B8) |
 | [`05-testing/`](05-testing/) | Pruebas | 2.4 | 2 | `kotest`, `mockk`, `assertions`, `testcontainers` | ✅ 4 lecciones (B8) |
-| [`06-compiler/`](06-compiler/) | Bytecode, reflexión, KSP y plugins del compilador | 2.4 | 2 | `bytecode`, `reflection`, `ksp`, `compilerplugins` | Fase B8 |
+| [`06-compiler/`](06-compiler/) | Bytecode, reflexión, KSP y plugins del compilador | 2.4 | 2 | `bytecode`, `reflection`, `ksp`, `compilerplugins` | ✅ 4 lecciones (B8) |
 | [`07-design/`](07-design/) | Idioms, patrones, FP y arquitectura | 2.4 | 1 | `idioms`, `gof`, `fp`, `architecture` | Fase B9 |
 | [`08-build/`](08-build/) | Gradle, calidad, docs y empaquetado | 2.4 | 5 | `gradle`, `quality`, `docs`, `packaging` | Fase B9 |
 | [`09-spring/`](09-spring/) | Spring Boot y WebFlux | 2.4 | 3 | `boot`, `springdata`, `webflux`, `springtesting` | ✅ 4 lecciones (B6; Spring Boot 4.2, un módulo por lección) |
@@ -165,7 +165,8 @@ Ktor 3.6.2 (BOM), springdoc-openapi 3.3.0, Resilience4j 2.4.0, EhCache 3.12.0, C
 
 Agregado para datos, pruebas y compilador (B8): Exposed 1.6.1, jOOQ 3.21.10 (con su plugin de Gradle y
 `jooq-meta-extensions` para generar desde DDL) y SQLDelight 2.4.1 en `04-data`; Kotest 6.2.7, MockK 1.14.13, AssertK 0.28.1, power-assert (plugin de Kotlin 2.4.21)
-y Testcontainers 2.0.5 con PostgreSQL 17.2 y MySQL 8.4.3 en `05-testing`.
+y Testcontainers 2.0.5 con PostgreSQL 17.2 y MySQL 8.4.3 en `05-testing`; KSP 2.3.15, KotlinPoet 2.4.0,
+kotlin-compile-testing (kctfork) 0.15.0, kotlin-reflect y kotlin-compiler-embeddable 2.4.21 en `06-compiler`.
 
 Agregado para corrutinas y reactivo (B3): kotlinx-coroutines 1.11.0 (`-core`, `-test`, `-reactor`, `-rx3`),
 Turbine 1.2.1, atomicfu 0.33.0, el BOM de Reactor 2026.0.0 (reactor-core 3.9.0), reactor-kotlin-extensions 1.3.3,
@@ -177,7 +178,7 @@ RxJava 3.1.12 y RxKotlin 3.0.1.
 
 Paquete raíz: `dev.raul.oskar.learning.kotlin`. Cada subpaquete tiene su `Main.kt` y su `Exercises.md` en
 `<sección>/src/main/kotlin/…/<subpaquete>/`, y sus pruebas en el mismo paquete bajo `<sección>/src/test/kotlin`.
-Las lecciones 1–9, 14 y 29–34 están en `01-language`; la 43 (`r2dbc`) y las 55–57 (`exposed`, `jooq`, `sqldelight`) en `04-data`, con las de bases de datos; las 58–61 (`kotest`, `mockk`, `assertions`, `testcontainers`), en `05-testing`; las 44 y 47–49 (`boot`, `springdata`, `springtesting`, `webflux`) en los módulos de `09-spring`; las 50–52, en `10-ktor`; las 53–54, los dos sabores de `13-spring-api`; las 35–38, en el track `20-legacy-kotlin14` (Kotlin 1.4.32), la 39 y las 45–46, en `21-legacy-kotlin16` (Kotlin 1.6.21), y las 40–42, en `22-legacy-kotlin19` (Kotlin 1.9.22); las de bases de datos (10–13), en `04-data`; las de corrutinas (15–24),
+Las lecciones 1–9, 14 y 29–34 están en `01-language`; la 43 (`r2dbc`) y las 55–57 (`exposed`, `jooq`, `sqldelight`) en `04-data`, con las de bases de datos; las 58–61 (`kotest`, `mockk`, `assertions`, `testcontainers`), en `05-testing`; las 62–65 (`bytecode`, `reflection`, `ksp`, `compilerplugins`), en los subproyectos de `06-compiler`; las 44 y 47–49 (`boot`, `springdata`, `springtesting`, `webflux`) en los módulos de `09-spring`; las 50–52, en `10-ktor`; las 53–54, los dos sabores de `13-spring-api`; las 35–38, en el track `20-legacy-kotlin14` (Kotlin 1.4.32), la 39 y las 45–46, en `21-legacy-kotlin16` (Kotlin 1.6.21), y las 40–42, en `22-legacy-kotlin19` (Kotlin 1.9.22); las de bases de datos (10–13), en `04-data`; las de corrutinas (15–24),
 en `02-coroutines`, y las de reactivo (25–28), en `03-reactive`; cada una de esas dos secciones trae su propio paquete
 `cases` (copias mínimas de `Money` y de los casos). Cada una tiene su
 **guía** en [`docs/lessons/`](docs/lessons/README.md): por dónde empezar a leer, qué muestra cada archivo y qué prueba
@@ -248,6 +249,10 @@ no van en un archivo: las pruebas las piden al vuelo con `orderStream(seed, coun
 | 59 | `mockk` | El `TransferService` del Banco aislado con MockK: `coEvery`/`coVerify` para `suspend`, `slot`, `confirmVerified`, `mockkObject` y la JVM contaminada, `mockkStatic` y el nombre `FeesKt`, el mock relajado que acredita 0.00, el NPE del `any()` de Mockito desde Kotlin, y *fakes* que prueban estado | [40 + ⚡](05-testing/src/main/kotlin/dev/raul/oskar/learning/kotlin/mockk/Exercises.md) | — |
 | 60 | `assertions` | El mismo error contado por `kotlin.test`, Kotest, AssertK y power-assert: el mensaje que cambia según el `Asserter`, el diff por campo, `prop`, `assertSoftly`/`assertAll`, power-assert solo en las funciones configuradas, escala de `BigDecimal` y tolerancia de `Double` | [40 + ⚡](05-testing/src/main/kotlin/dev/raul/oskar/learning/kotlin/assertions/Exercises.md) | — |
 | 61 | `testcontainers` | PostgreSQL 17.2 y MySQL 8.4.3 desechables desde la prueba: puerto aleatorio, un contenedor por prueba, por clase (`companion` + `@JvmField`) o para la suite, el contrato del ledger en los dos motores, la actualización perdida y `SELECT … FOR UPDATE`, y el aislamiento por defecto que difiere entre motores | [40 + ⚡](05-testing/src/main/kotlin/dev/raul/oskar/learning/kotlin/testcontainers/Exercises.md) | — |
+| 62 | `bytecode` | Lo que genera Kotlin leído con `javap` desde la prueba (`ToolProvider`): propiedades y sus accesores, `const`/`companion`/`@JvmStatic`, `$default`, `data class` y `@JvmRecord`, `value class` y los nombres alterados (`deposit-dL3Y59s`), lambdas con `invokedynamic`, `inline` (cuántas instrucciones cuesta), `access$` y `@Metadata` | [40 + ⚡](06-compiler/bytecode/src/main/kotlin/dev/raul/oskar/learning/kotlin/bytecode/Exercises.md) | — |
+| 63 | `reflection` | `KClass` frente a `Class`, qué funciona sin `kotlin-reflect` (una *test suite* sin la librería), un mapper genérico con `callBy` y parámetros por defecto, `typeOf`, y el costo medido (a mano ~50 ns por fila frente a ~400 con reflexión) | [40 + ⚡](06-compiler/reflection/src/main/kotlin/dev/raul/oskar/learning/kotlin/reflection/Exercises.md) | — |
+| 64 | `ksp` | Un procesador KSP2 con KotlinPoet que genera builders, con errores que señalan el símbolo, aislado frente a agregado, probado en memoria con kotlin-compile-testing y usado por una app consumidora; por qué kapt es lento | [40 + ⚡](06-compiler/ksp/app/src/main/kotlin/dev/raul/oskar/learning/kotlin/ksp/Exercises.md) | — |
+| 65 | `compilerplugins` | all-open, no-arg, kotlinx-serialization y power-assert medidos en las pruebas, y un plugin propio de K2 (un *checker* FIR que avisa de una entidad JPA declarada `data class`) atado a 2.4.21 | [40 + ⚡](06-compiler/compilerplugins/src/main/kotlin/dev/raul/oskar/learning/kotlin/compilerplugins/Exercises.md) | — |
 
 `jdbc/` (sin subpaquete) tiene lo compartido: el ledger del Banco (`LedgerRepository`), la interfaz `Dialect`, las extensiones
 `mapRows` e `inTransaction`, y el recorrido `runDemo`. Las tres bases pasan **la misma batería de pruebas**
@@ -259,7 +264,7 @@ los tres motores comparten un solo `jdbc/Exercises.md`, con cada ejercicio etiqu
 
 ## Ejercicios
 
-**2419 ejercicios** en 59 archivos `Exercises.md`, 40 por lección más su ⚡ (fases B2 a B8), sin soluciones.
+**2583 ejercicios** en 63 archivos `Exercises.md`, 40 por lección más su ⚡ (fases B2 a B8), sin soluciones.
 
 **Semáforo:**
 
@@ -531,6 +536,11 @@ kotlin-for-java-devs/
 - **MockK en JDK 21** avisa por la carga dinámica de su agente (JEP 451): `05-testing` agrega
   `-XX:+EnableDynamicAgentLoading` a `test` y `run`. Un mock relajado devuelve `0` para un `BigDecimal`: la
   transferencia acredita 0.00 sin error.
+- **Un plugin de K2 (FIR) está atado a una versión exacta de Kotlin:** la API de `kotlin-compiler-embeddable` 2.4.21
+  pide `@OptIn(ExperimentalCompilerApi::class)`, *context parameters* en los *checkers* y contenedores de diagnósticos
+  propios (`06-compiler/compilerplugins/fir-plugin`). kotlin-compile-testing 0.16.0 ya pide Kotlin 2.5: se queda en 0.15.0.
+- **KSP 2.3.x ya no sigue la versión de Kotlin** (KSP2); kctfork 0.15.0 arrastra 2.3.14, así que `06-compiler` fija las
+  piezas de KSP en 2.3.15.
 - **Testcontainers 2.0** movió las clases (`org.testcontainers.postgresql.PostgreSQLContainer`) y renombró los
   artefactos (`testcontainers-postgresql`).
 - **`INSERT OR IGNORE` en SQLite también se traga los CHECK:** una fila inválida desaparece sin error

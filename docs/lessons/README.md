@@ -12,6 +12,7 @@
     - [`03-reactive`](#03-reactive)
     - [`04-data`](#04-data)
     - [`05-testing`](#05-testing)
+    - [`06-compiler` (un subproyecto por lección)](#06-compiler-un-subproyecto-por-lección)
     - [`09-spring` (un subproyecto por lección)](#09-spring-un-subproyecto-por-lección)
     - [`10-ktor`](#10-ktor)
     - [`13-spring-api` (dos sabores con el mismo contrato)](#13-spring-api-dos-sabores-con-el-mismo-contrato)
@@ -154,6 +155,20 @@ Como en `02-coroutines`, `cases` trae copias mínimas de los casos y las referen
 Como `02-coroutines`, la sección trae su paquete `cases` (copias mínimas de `Money`, del `TransferService` del Banco y
 del libro de órdenes del Mercado). Las librerías de prueba van en `implementation`: la lógica de cada lección (generadores,
 *fakes*, contenedores) vive en `src/main`.
+
+[↑ Volver al índice](#índice)
+
+### `06-compiler` (un subproyecto por lección)
+
+| # | Guía | Caso | Pruebas | Ejercicios |
+|---|---|---|---|---|
+| 01 | [`bytecode`](06-compiler/01-bytecode.md) — Lambdas, `companion`, `value class`, propiedades | — | 14 | 40 + ⚡ |
+| 02 | [`reflection`](06-compiler/02-reflection.md) — `KClass`, `KProperty`, `kotlin-reflect` y su costo | — | 15 (10 + 5 sin `kotlin-reflect`) | 40 + ⚡ |
+| 03 | [`ksp`](06-compiler/03-ksp.md) — KSP frente a kapt | — | 11 (5 del procesador + 6 de la app) | 40 + ⚡ |
+| 04 | [`compilerplugins`](06-compiler/04-compilerplugins.md) — all-open, no-arg, serialization, power-assert, uno propio con FIR | — | 13 (8 + 5 del plugin FIR) | 40 + ⚡ |
+
+Los ejemplos usan el vocabulario de los casos (`Money` como `value class`, cuentas, ticks) aunque la lección no tenga
+caso. `ksp` tiene dos subproyectos (`ksp:processor` y `ksp:app`) y `compilerplugins`, uno más (`compilerplugins:fir-plugin`).
 
 [↑ Volver al índice](#índice)
 

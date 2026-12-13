@@ -98,7 +98,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **En curso: B8** (datos, pruebas y compilador; [detalle](#b8-en-detalle)), después B9 y B7 (el orden lo pidió el usuario el 13 de diciembre de 2026). B5 (tag `phase-b5`), B6 (tag `phase-b6`, [detalle](#b6-en-detalle)) y B6′ (tag `phase-b6-prime`) cerradas. B0, B0′, B0″ y B1 están cerrados (tag `phase-b0`); B2 (tag `phase-b2`), B3 (tag `phase-b3`, [detalle](#b3-en-detalle)) y B4 (tag `phase-b4`, [detalle](#b4-en-detalle)), también. El orden va primero por lo pedido explícitamente (corrutinas, reactivo,
+👉 **Sigue: B9** (diseño, build y entrevistas), después B7 y B10 (el orden lo pidió el usuario el 13 de diciembre de 2026). B8 cerrada (tag `phase-b8`, [detalle](#b8-en-detalle)). B5 (tag `phase-b5`), B6 (tag `phase-b6`, [detalle](#b6-en-detalle)) y B6′ (tag `phase-b6-prime`) cerradas. B0, B0′, B0″ y B1 están cerrados (tag `phase-b0`); B2 (tag `phase-b2`), B3 (tag `phase-b3`, [detalle](#b3-en-detalle)) y B4 (tag `phase-b4`, [detalle](#b4-en-detalle)), también. El orden va primero por lo pedido explícitamente (corrutinas, reactivo,
 legacy, web y móvil) y deja lo transversal al final; las decisiones, en [`docs/Decisions.md`](docs/Decisions.md); el contenido de cada lección, en
 [`docs/Temario.md`](docs/Temario.md) (su trazabilidad dice caso, ⚡ y ejercicios de cada una).
 
@@ -115,7 +115,7 @@ legacy, web y móvil) y deja lo transversal al final; las decisiones, en [`docs/
 | B6 · Backend web | `04 · r2dbc` (adelantado), `09-spring` (con WebFlux) y `10-ktor` | 8 | B3 | Spring Boot 4.2.0, r2dbc 1.0 (pool 1.0.2, h2 1.1.0, postgresql 1.1.3, mysql 1.4.3), SpringMockK 5.0.1, Ktor 3.6.2 (fijadas) | ✅ |
 | B6′ · API Spring (`13-spring-api`) | La API de transferencias del Banco en dos sabores opcionales, `mvc` y `reactive`, con el mismo contrato de pruebas ([detalle](#13-spring-api)) | 2 proyectos | B6 | Spring Boot 4.2.0, springdoc 3.3.0, Resilience4j 2.4.0, EhCache 3.12.0, Caffeine 3.3.1, Valkey 9.2.2, Testcontainers 2.0.5; `@Retryable` del núcleo de Spring 7 (fijadas) | ✅ |
 | B7 · Móvil | `11-multiplatform` y `12-android` (con iOS: Android SDK y Xcode instalados) | 11 | B3 | AGP, Compose Multiplatform, kotlinx-datetime, AndroidX (Room, Navigation, WorkManager), Hilt, Koin | ⬜️ |
-| B8 · Datos, pruebas y compilador | `04-data` nuevas (`exposed`, `jooq`, `sqldelight`), `05-testing`, `06-compiler` | 11 | — | Exposed 1.6.1, jOOQ 3.21.10, SQLDelight 2.4.1, Kotest 6.2.7, MockK 1.14.13, AssertK 0.28.1, Testcontainers 2.0.5, KSP 2.3.15, KotlinPoet 2.4.0, kctfork 0.15.0 (fijadas) | 🟡 |
+| B8 · Datos, pruebas y compilador | `04-data` nuevas (`exposed`, `jooq`, `sqldelight`), `05-testing`, `06-compiler` | 11 | — | Exposed 1.6.1, jOOQ 3.21.10, SQLDelight 2.4.1, Kotest 6.2.7, MockK 1.14.13, AssertK 0.28.1, Testcontainers 2.0.5, KSP 2.3.15, KotlinPoet 2.4.0, kctfork 0.15.0 (fijadas) | ✅ |
 | B9 · Diseño, build y entrevistas | `07-design`, `08-build`, `25-interview` y `docs/EffectiveKotlin.md` | 10 | — | Arrow, detekt, ktlint, Kover, Dokka, Shadow, GraalVM Native Build Tools | ⬜️ |
 | B10 · Cierre | Los dos 🐉 y `26-kotlin-next` cuando Kotlin 2.5 salga estable | 1 + 2 🐉 | B2–B9 | Kotlin 2.5 | ⬜️ |
 
@@ -167,7 +167,7 @@ tanda, sin push.
 |---|---|---|---|---|
 | 1 | `04-data`: `exposed`, `jooq`, `sqldelight` | 62 (27 + 25 + 10) | 120 + 3 ⚡ | ✅ |
 | 2 | `05-testing`: `kotest`, `mockk`, `assertions`, `testcontainers` | 63 (23 + 12 + 11 + 17) | 160 + 4 ⚡ | ✅ |
-| 3 | `06-compiler`: `bytecode`, `reflection`, `ksp`, `compilerplugins` | — | 160 + 4 ⚡ | ⬜️ |
+| 3 | `06-compiler`: `bytecode`, `reflection`, `ksp`, `compilerplugins` | 53 (14 + 15 + 11 + 13) | 160 + 4 ⚡ | ✅ |
 
 [↑ Volver al índice](#índice)
 
@@ -388,10 +388,10 @@ ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o 
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| — | `bytecode` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B8 | `PENDIENTE` |
-| — | `reflection` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B8 | `PENDIENTE` |
-| — | `ksp` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B8 | `PENDIENTE` |
-| — | `compilerplugins` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B8 | `PENDIENTE` |
+| 62 | `bytecode` | ✅ | ✅ 14 | ✅ 40 | ✅ enunciado | ✅ | B8 | `LISTO` |
+| 63 | `reflection` | ✅ | ✅ 15 | ✅ 40 | ✅ enunciado | ✅ | B8 | `LISTO` |
+| 64 | `ksp` | ✅ | ✅ 11 | ✅ 40 | ✅ enunciado | ✅ | B8 | `LISTO` |
+| 65 | `compilerplugins` | ✅ | ✅ 13 | ✅ 40 | ✅ enunciado | ✅ | B8 | `LISTO` |
 
 [↑ Volver al índice](#índice)
 
@@ -1000,5 +1000,14 @@ contrato (`contract`) lo pasan los dos sabores.
   relajado devuelve 0 para un `BigDecimal`; Testcontainers 2.0 movió sus clases de paquete; con el aislamiento por
   defecto ni PostgreSQL ni MySQL impiden la actualización perdida (`FOR UPDATE` sí). Decisión 29. README: 2419 ejercicios
   y 621 pruebas en la base. Tag `b8-batch2`.
+- **2026-12-13** · **B8, tanda 3 (`06-compiler`) — B8 cerrada:** la sección entra al composite con un subproyecto por
+  lección: `bytecode` (14 pruebas con `javap`), `reflection` (15, cinco en una *suite* sin `kotlin-reflect`), `ksp` (un
+  procesador de builders con KotlinPoet probado en memoria y una app que lo usa, 11) y `compilerplugins` (los cuatro
+  plugins oficiales medidos y un *checker* FIR propio, 13). Medido con kotlinc 2.4.21: el campo de un `lateinit` es
+  público; `deposit(Money, Money)` con `value class` compila a `deposit-dL3Y59s(long, long)`; tres llamadas `inline`
+  ocupan 86 instrucciones frente a 18; reflexión ~400 ns por fila frente a ~50 a mano, y la primera llamada en una JVM
+  nueva tarda 220–300 ms; sin `kotlin-reflect`, `KClass.members` compila con un aviso y lanza al correr; power-assert no
+  transforma `main` por defecto; KSP 2.3.15 depreca `validate()` sin `apiFeatures`. Decisión 30. README: 2583
+  ejercicios y 674 pruebas en la base. Tags `b8-batch3` y `phase-b8`.
 
 [↑ Volver al índice](#índice)

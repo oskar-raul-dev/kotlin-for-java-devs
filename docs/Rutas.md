@@ -58,7 +58,7 @@ Las lecciones de un paso se hacen en el orden en que aparecen. En `jdbc`, los ej
 | [5 · Spring MVC clásico](#5--spring-mvc-clásico) | Spring Boot bloqueante con JPA | `01`, `04`, `05`, `09`, `13` | 🟡 todo salvo `08 · quality` (B9) |
 | [6 · Móvil](#6--móvil-android-y-multiplataforma) | Android y Kotlin Multiplatform | `01`, `02`, `04`, `05`, `11`, `12` | 🟡 lenguaje y corrutinas |
 | [7 · Concurrencia a fondo](#7--concurrencia-a-fondo) | Corrutinas, `Flow`, reactivo y el JMM | `01`, `02`, `03`, `06` | 🟡 lenguaje, corrutinas y reactivo |
-| [8 · Mantener código legacy](#8--mantener-código-legacy) | Proyectos en Kotlin 1.4 a 1.9 o con Java mezclado | `01`, `06`, `20`–`22` | 🟡 lenguaje y los tres tracks (falta `06-compiler`, B8) |
+| [8 · Mantener código legacy](#8--mantener-código-legacy) | Proyectos en Kotlin 1.4 a 1.9 o con Java mezclado | `01`, `06`, `20`–`22` | ✅ todo |
 | [9 · Entrevista](#9--entrevista) | Preparar una entrevista de Kotlin | `01`, `02`, `04`, `07`, `25` | 🟡 los 🎤 de 52 lecciones |
 | [10 · Completa](#10--completa-full) | Todo el curso | Todas | 🟡 B2 a B6′ de B10 |
 
@@ -198,7 +198,7 @@ Para quien escribe código concurrente: corrutinas por dentro, reactivo, el mode
 | 1 | [Ruta 2](#2--lenguaje-completo) hasta `inline` | Núcleo |
 | 2 | Las 10 lecciones de `02-coroutines`, en orden | Todo |
 | 3 | Las 4 lecciones de `03-reactive` | Núcleo + ⚡ |
-| 4 | `06 · bytecode` (la máquina de estados decompilada) **(B8)** | Núcleo |
+| 4 | `06 · bytecode` (la máquina de estados decompilada) | Núcleo |
 | 5 | `04 · jdbc`, ejercicios de concurrencia (16, 17, 18, 37 y el ⚡) | Esos |
 
 **Al terminar:** el 🐉 1 (un mini `kotlinx.coroutines`) está a tu alcance.
@@ -216,7 +216,7 @@ Para proyectos que siguen en Kotlin 1.4, 1.6 o 1.9, o que mezclan Java y Kotlin.
 | 3 | `22-legacy-kotlin19`: `language19`, `k2migration`, `compat`, con [`k2-notes.md`](../22-legacy-kotlin19/docs/k2-notes.md) | Núcleo |
 | 4 | `21-legacy-kotlin16`: `language16`, `boot27`, `migration16` | Núcleo |
 | 5 | `20-legacy-kotlin14`: `language14`, `coroutines14`, `android14`, `migration14` | Núcleo |
-| 6 | `06 · bytecode` y `compilerplugins` **(B8)** | 🟢 y 🎤 |
+| 6 | `06 · bytecode` y `compilerplugins` | 🟢 y 🎤 |
 
 **Al terminar:** sabes migrar un proyecto de 1.4 a 2.4 (y de Boot 2.7 a 3) paso a paso, con los compiladores reales.
 
@@ -249,7 +249,7 @@ Todo el curso, en un orden que respeta las dependencias entre secciones (no el n
 | 2 | `05-testing`: conviene temprano, para escribir mejores pruebas en lo que sigue | Todo |
 | 3 | `02-coroutines` y `03-reactive` | Todo |
 | 4 | `04-data`: `jdbc`, `jpa`, `exposed`, `jooq`, `r2dbc`, `sqldelight` | Todo |
-| 5 | `06-compiler` **(B8)** y `07-design` **(B9)** | Todo |
+| 5 | `06-compiler` y `07-design` **(B9)** | Todo |
 | 6 | `08-build` **(B9)** | Todo |
 | 7 | `09-spring` y `10-ktor`, y `13-spring-api` en sus dos sabores | Todo |
 | 8 | `11-multiplatform` y `12-android` **(B7)** | Todo |

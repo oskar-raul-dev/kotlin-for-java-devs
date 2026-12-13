@@ -1929,7 +1929,7 @@ Bytecode, reflexión, KSP y plugins del compilador. **Build:** 2 · **Caso:** �
 
 **Objetivo:** leer el bytecode que genera Kotlin para sus construcciones y saber qué cuesta cada una y cómo la ve
 Java.
-**Sección:** `06-compiler` · **Build:** nivel 2 · **Caso:** — · **Estado:** nueva
+**Sección:** `06-compiler` · **Build:** nivel 2 · **Caso:** — · **Estado:** existe (B8, tanda 3)
 
 | Java 21 | Lo que genera Kotlin | Nota |
 |---|---|---|
@@ -1969,7 +1969,7 @@ prueba y obliga a documentarlo.
 
 **Objetivo:** usar reflexión de Kotlin cuando hace falta (mappers, serialización, frameworks), saber qué funciona sin
 `kotlin-reflect` y medir cuánto cuesta.
-**Sección:** `06-compiler` · **Build:** nivel 2 · **Caso:** — · **Estado:** nueva
+**Sección:** `06-compiler` · **Build:** nivel 2 · **Caso:** — · **Estado:** existe (B8, tanda 3)
 
 | Java 21 | Kotlin | Nota |
 |---|---|---|
@@ -2006,12 +2006,12 @@ la metadata.
 
 **Objetivo:** generar código en tiempo de compilación con KSP (el reemplazo de kapt), entender por qué kapt es lento y
 escribir un procesador con errores propios.
-**Sección:** `06-compiler` · **Build:** nivel 2 · **Caso:** — · **Estado:** nueva
+**Sección:** `06-compiler` · **Build:** nivel 2 · **Caso:** — · **Estado:** existe (B8, tanda 3)
 
-| Java 21 | Kotlin (KSP ⚠️ se fija al escribir la sección) | Nota |
+| Java 21 | Kotlin (KSP 2.3.15, KSP2 con versión propia; KotlinPoet 2.4.0) | Nota |
 |---|---|---|
 | `javax.annotation.processing.Processor` | `SymbolProcessor` + `SymbolProcessorProvider` | Lee símbolos de Kotlin, no stubs de Java |
-| Procesadores de Java desde Kotlin | kapt: genera stubs Java de todo el módulo y corre APT | Lento; en mantenimiento |
+| Procesadores de Java desde Kotlin | kapt: genera stubs Java de todo el módulo y corre APT | Lento; la documentación recomienda KSP cuando la librería lo soporta |
 | Registro con `@AutoService` / `META-INF/services` | `META-INF/services/…SymbolProcessorProvider` | Mismo mecanismo de `ServiceLoader` |
 | `Messager.printMessage(ERROR, …, element)` | `logger.error("…", symbol)` | El error apunta al símbolo en el código del usuario |
 | MapStruct, Dagger, Room con APT | Sus versiones KSP (Room, Moshi, Dagger) | Hay que confirmar soporte KSP por librería |
@@ -2041,7 +2041,7 @@ exactamente el error esperado, apuntando al símbolo.
 
 **Objetivo:** saber qué plugins del compilador usa todo proyecto Kotlin de backend (y por qué), cuáles vienen con
 `kotlinc`, y escribir uno propio sobre el frontend K2 (FIR).
-**Sección:** `06-compiler` · **Build:** nivel 2 · **Caso:** — · **Estado:** nueva
+**Sección:** `06-compiler` · **Build:** nivel 2 · **Caso:** — · **Estado:** existe (B8, tanda 3)
 
 | Java 21 | Kotlin (plugins de `kotlinc` 2.4.21) | Nota |
 |---|---|---|
@@ -2051,7 +2051,7 @@ exactamente el error esperado, apuntando al símbolo.
 | `assert` con mensaje plano | `power-assert` | En `kotlinc/lib` desde 2.0 (medido) |
 | Lombok | Plugin `lombok` de Kotlin | Para que Kotlin vea lo que Lombok genera en clases Java del mismo módulo |
 | — | `compose-compiler` | En `kotlinc/lib` desde 2.0 (medido); se ve en `11-multiplatform` |
-| Procesador que modifica el AST (truco de Lombok) | Plugin propio con FIR (análisis) e IR (generación) | API inestable: atado a una versión exacta de Kotlin ⚠️ |
+| Procesador que modifica el AST (truco de Lombok) | Plugin propio con FIR (análisis) e IR (generación) | API inestable: atado a una versión exacta de Kotlin (medido con 2.4.21: `@OptIn(ExperimentalCompilerApi::class)`, *context parameters*) |
 
 **Trampas:**
 - Sin `kotlin-spring`, un `@Service` con `@Transactional` es `final` y Spring falla al crear el proxy (o, en algunos
