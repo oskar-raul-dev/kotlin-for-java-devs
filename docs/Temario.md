@@ -3601,6 +3601,10 @@ librería comentada en la lección.
 
 ### 🐉 2 · Producto full-stack (`04` + `09`/`10` + `11`/`12` + `08`)
 
+**Estado:** arnés listo (B10, tanda 3): enunciado, módulos `domain`, `backend` (Ktor), `client` y `verification` con
+`TODO("🐉 2")` y 8 pruebas de verificación en [`27-dragons/02-fullstack`](../27-dragons/02-fullstack/README.md), fuera
+del composite, en rojo hasta resolverlo.
+
 **Qué es:** el producto de los dos casos unidos por el [puente de liquidación](Casos.md#el-puente-liquidación): un
 backend (WebFlux o Ktor) que recibe órdenes del Mercado, las empareja y liquida cada ejecución como asiento en el
 ledger del Banco, y un cliente KMP (Android, escritorio y web) que opera, ve su saldo y su portafolio, funciona sin red

@@ -105,6 +105,7 @@ cd 12-android && ./gradlew test                               # Android lessons:
 cd 12-android && ./gradlew :android:installDebug               # install a lesson app; :androidtesting:connectedDebugAndroidTest needs an emulator
 ./gradlew -p 26-kotlin-next test                               # Kotlin 2.5.0 radar (outside the composite)
 ./gradlew -p 27-dragons/01-mini-coroutines test                # 🐉 1 harness: red until solved (16 of 18 fail by design)
+./gradlew -p 27-dragons/02-fullstack test                      # 🐉 2 harness: red until solved (8 of 8; end-to-end needs Docker)
 ./gradlew -p 06-compiler :bytecode:run --console=plain         # 06 lessons are subprojects (:reflection, :ksp:app, :compilerplugins)
 ./gradlew -p 03-reactive run -Plesson=bridges                 # default in 03-reactive: reactor
 ./gradlew -p 04-data run -Plesson=jdbc.postgres               # default in 04-data: jdbc.sqlite

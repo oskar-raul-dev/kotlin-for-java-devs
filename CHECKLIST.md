@@ -568,7 +568,7 @@ contrato (`contract`) lo pasan los dos sabores.
 | Proyecto | Fase | Estado |
 |---|---|---|
 | Mini `kotlinx.coroutines` (`02` + `06`) — arnés en `27-dragons/01-mini-coroutines` (18 pruebas en rojo a propósito) | B10 | `LISTO` (sin solución, como todo ejercicio) |
-| Producto full-stack de finanzas: backend + cliente KMP (`04` + `09`/`10` + `11`/`12` + `08`) | B10 | `PENDIENTE` |
+| Producto full-stack de finanzas: backend + cliente KMP (`04` + `09`/`10` + `11`/`12` + `08`) — arnés en `27-dragons/02-fullstack` (8 pruebas en rojo a propósito) | B10 | `LISTO` (sin solución, como todo ejercicio) |
 
 [↑ Volver al índice](#índice)
 
@@ -1111,6 +1111,11 @@ contrato (`contract`) lo pasan los dos sabores.
   Medido: tras un `retry` hay que volver a marcar las restricciones en el `TestDriver`; un período de 5 minutos queda en
   15 sin aviso; la imagen del AVD `Medium_Phone_2` estaba incompleta, así que la instrumentada no se corrió. `12-android`
   completa: 57 pruebas. README: 3320 ejercicios. Tag `b7-batch3`.
+- **2026-12-13** · **B10, tanda 3 (🐉 2):** `27-dragons/02-fullstack` con cuatro módulos: `domain` (el modelo compartido
+  en centavos y las interfaces `LedgerStore` y `Exchange`), `backend` (la firma de las rutas Ktor), `client` (la cola sin
+  red y el cliente *offline-first*) y `verification` (8 pruebas: liquidación, idempotencia, carga con conservación,
+  sincronización exactamente una vez, punta a punta con PostgreSQL en Testcontainers y el pipeline de CI en
+  `ci/workflow.yml`), todas en rojo a propósito. Tag `b10-batch3`.
 - **2026-12-13** · Borrador [`docs/Propuesta-14-19.md`](docs/Propuesta-14-19.md): seis secciones para los números
   libres (`14-messaging`, `15-distributed`, `16-performance`, `17-native`, `18-ai`, `19-concurrency-lab`; 23
   lecciones y 2 🐉) con orden propuesto como fase B11, código por lección e ideas de ejercicios. Sin aprobar: no

@@ -14,7 +14,7 @@ construye con `-p`.
 | 🐉 | Proyecto | Cruza | Cómo se verifica |
 |---|---|---|---|
 | 1 | [Mini `kotlinx.coroutines`](01-mini-coroutines/README.md) | `02-coroutines` + `06-compiler` | `./gradlew -p 27-dragons/01-mini-coroutines test` |
-| 2 | Producto full-stack de finanzas | `04` + `09`/`10` + `11`/`12` + `08` | Llega con B7 (necesita el cliente KMP) |
+| 2 | [Producto full-stack de finanzas](02-fullstack/README.md) | `04` + `09`/`10` + `11`/`12` + `08` | `./gradlew -p 27-dragons/02-fullstack test` (la de punta a punta pide Docker) |
 
 Mientras un 🐉 no esté resuelto, sus pruebas en rojo son la lista de lo que falta, como las de los ejercicios
 (`NotImplementedError`).
