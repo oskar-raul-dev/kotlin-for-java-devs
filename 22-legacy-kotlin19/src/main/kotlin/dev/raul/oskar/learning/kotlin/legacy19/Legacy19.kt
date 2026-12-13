@@ -1,7 +1,7 @@
 package dev.raul.oskar.learning.kotlin.legacy19
 
 // Prueba de humo del track: lo justo para demostrar que esto compila y corre con el compilador K1 de Kotlin 1.9.22.
-// Las lecciones del track (language19, k2migration, compat) se escriben en la fase B5.
+// Las lecciones del track (language19, k2migration, compat) están en sus propios paquetes (fase B5).
 
 /** Versión de la biblioteca estándar con la que se corre (en este track, 1.9.22). */
 fun kotlinVersion(): String = KotlinVersion.CURRENT.toString()

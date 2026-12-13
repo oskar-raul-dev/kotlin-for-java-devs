@@ -29,6 +29,12 @@ Por subpasos, con todas las pruebas (PostgreSQL y MySQL arriba) después de cada
 Verificado sobre el tag `monorepo-1.9.22` con `compileTestKotlin --rerun-tasks`: con 1.9.22 ninguno de los tres
 aparece. Es código que compila en ambos, pero que K2 marca.
 
+**Medición posterior (B5, 2026-12-12), con `scripts/migration-hops.sh` sobre `k2migration/Warnings.kt`:** los tres
+avisos **no** aparecen con 2.0.21, 2.1.21 ni 2.2.21; aparecen desde **2.3.21**. No son "de K2" desde 2.0, sino
+diagnósticos que llegaron en 2.3 (A7 saltó de 1.9.22 a 2.4.21 de una vez, así que no podía verlo). Y el `!!` depende
+del módulo: en el mismo módulo, K1 1.9.22 ya avisa que sobra; entre módulos, K1 no puede hacer el smart cast ("public
+API property declared in different module") y el `!!` es necesario. La lección `k2migration` lo reproduce.
+
 ## Plugin de Gradle 1.9.22 en Gradle 9.9
 
 Funciona, pero con `--warning-mode=all` emite 4 deprecaciones que vienen del plugin, no de los scripts:

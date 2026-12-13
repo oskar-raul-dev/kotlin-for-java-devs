@@ -119,7 +119,7 @@ de B6; el track 16 llega a PostgreSQL por `host.docker.internal:25432`. Commit y
 |---|---|---|---|---|
 | 1 | Build del track 20 (Gradle 6.8.3, JDK 11), `language14`, `coroutines14` | 15 | 80 + 2 ⚡ | ✅ |
 | 2 | `android14`, `migration14` (con `scripts/migration-hops.sh`), build del track 21 (Gradle 7.6.4, JDK 17), `language16` | 23 | 120 + 3 ⚡ | ✅ |
-| 3 | Track 22: `language19`, `k2migration`, `compat` | — | — | ⬜️ |
+| 3 | Track 22: `language19`, `k2migration`, `compat` | 18 | 120 + 3 ⚡ | ✅ |
 | 4 | `boot27`, `migration16` (después de `09 · boot`) | — | — | ⬜️ |
 
 ### B4 en detalle
@@ -195,7 +195,7 @@ en el enunciado y sin prueba provista; 🎤 como etiqueta (unos 6 por lección);
 | [`13-spring-api`](#13-spring-api) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 | [`20-legacy-kotlin14`](#20-legacy-kotlin14) | ✅ | ✅ Gradle 6.8.3 (1.4.32) | ✅ 4 de 4 | ✅ 28 | ✅ 164 | ➖ | `LISTO` |
 | [`21-legacy-kotlin16`](#21-legacy-kotlin16) | ✅ | ✅ Gradle 7.6.4 (1.6.21) | 🟡 1 de 3 | 🟡 10 | 🟡 41 | ➖ | `EN CREACIÓN` |
-| [`22-legacy-kotlin19`](#22-legacy-kotlin19) | ✅ | ✅ Gradle 9.2.1 (1.9.22) | 🟡 humo | 🟡 4 | ⬜️ | 🟡 `k2-notes.md` | `EN CREACIÓN` |
+| [`22-legacy-kotlin19`](#22-legacy-kotlin19) | ✅ | ✅ Gradle 9.2.1 (1.9.22) | ✅ 3 de 3 + humo | ✅ 22 | ✅ 123 | ✅ `k2-notes.md` | `LISTO` |
 | [`25-interview`](#25-interview) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 | [`26-kotlin-next`](#26-kotlin-next) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 
@@ -379,9 +379,9 @@ y el ⚡ de `09 · webflux` achicado (la API completa y la prueba de carga pasan
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| — | `language19` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B5 | `PENDIENTE` |
-| — | `k2migration` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B5 | `PENDIENTE` |
-| — | `compat` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B5 | `PENDIENTE` |
+| 40 | `language19` | ✅ | ✅ 6 | ✅ 40 | ✅ enunciado | ✅ | B5 | `LISTO` |
+| 41 | `k2migration` | ✅ | ✅ 5 | ✅ 40 | ✅ enunciado | ✅ | B5 | `LISTO` |
+| 42 | `compat` | ✅ | ✅ 7 | ✅ 40 | ✅ enunciado | ✅ | B5 | `LISTO` |
 
 ### 25-interview
 
@@ -773,3 +773,12 @@ y el ⚡ de `09 · webflux` achicado (la API completa y la prueba de carga pasan
   17.0.21). `language16` mide en 1.6.21 el aviso del `when` sin rama, `T & Any`/`measureTime`/`matchAt`/*context
   receivers* experimentales y los smart casts de K1. 23 pruebas, 120 ejercicios + 3 ⚡, tres guías. README: 1517
   ejercicios. Tag `b5-batch2`.
+- **2026-12-12** · **B5, tanda 3 (track 22: `language19`, `k2migration`, `compat`):** las tres lecciones del último K1,
+  con 18 pruebas nuevas (22 con la de humo) y 120 ejercicios + 3 ⚡. `language19` separa lo que es "de K2" (smart
+  casts, lambdas `invokedynamic`) de lo que es "de 2.1 a 2.4" (guardas, `$$`, `Uuid`). `k2migration` reproduce los tres
+  avisos de A7 en `Warnings.kt` y los mide con `scripts/migration-hops.sh`: **aparecen desde 2.3.21**, no en 2.0.21–2.2.21
+  (A7 saltó de una vez y no podía verlo); el `!!` depende del módulo (en el mismo módulo, 1.9.22 ya avisa; entre
+  módulos, K1 no puede hacer el smart cast). Anotado en `k2-notes.md` como medición posterior. `compat` lee `@Metadata`
+  y `.kotlin_module` sin `kotlin-reflect` (metadata 1.9.0 en el track y en la stdlib) y muestra en la fachada
+  `QuotesApi` el `quote$default` sintético y las sobrecargas de `@JvmOverloads`. Corre en nativo y en `k19`. README:
+  1640 ejercicios. Tag `b5-batch3`.

@@ -81,7 +81,7 @@ cd 22-legacy-kotlin19 && ./gradlew test                         # track legacy K
 
 Estado actual: **376 pruebas** en la base (178 en `01-language`, 109 en `02-coroutines`, 39 en `03-reactive` y 50 en
 `04-data`), todas en verde, más las de los tracks legacy, que van aparte:
-**28** en `20-legacy-kotlin14`, **10** en `21-legacy-kotlin16` y **4 de humo** en `22-legacy-kotlin19`. Las 26 de PostgreSQL y MySQL salen `SKIPPED` si sus contenedores no están arriba.
+**28** en `20-legacy-kotlin14`, **10** en `21-legacy-kotlin16` y **22** en `22-legacy-kotlin19` (4 de ellas, la prueba de humo). Las 26 de PostgreSQL y MySQL salen `SKIPPED` si sus contenedores no están arriba.
 
 ## Índice de secciones
 
@@ -108,7 +108,7 @@ El número del directorio es el orden de estudio. El nivel indica qué tan compl
 | [`13-spring-api/`](13-spring-api/) | API Spring de punta a punta (MVC y reactiva) | 2.4 | 3 | `mvc`, `reactive` (sabores opcionales) | Fase B6′ |
 | [`20-legacy-kotlin14/`](20-legacy-kotlin14/) | Legacy: Android clásico y Boot 2.3–2.4 | 1.4.32 | 6 | `language14`, `coroutines14`, `android14`, `migration14` | ✅ 4 lecciones (B5; Gradle 6.8.3, JDK 11) |
 | [`21-legacy-kotlin16/`](21-legacy-kotlin16/) | Legacy: Spring Boot 2.7 con `javax` | 1.6.21 | 6 | `language16`, `boot27`, `migration16` | 🟡 build (Gradle 7.6.4, JDK 17) y 1 lección (B5) |
-| [`22-legacy-kotlin19/`](22-legacy-kotlin19/) | Legacy: el último K1 y la migración a K2 | 1.9.22 | 6 | `language19`, `k2migration`, `compat` | 🟡 build, humo y notas |
+| [`22-legacy-kotlin19/`](22-legacy-kotlin19/) | Legacy: el último K1 y la migración a K2 | 1.9.22 | 6 | `language19`, `k2migration`, `compat` | ✅ 3 lecciones (B5), humo y notas |
 | [`25-interview/`](25-interview/) | Simulacros y revisión de PRs | 2.4 | 1 | `livecoding`, `prreview` | Fase B9 |
 | [`26-kotlin-next/`](26-kotlin-next/) | Radar de la siguiente versión | 2.5 | 1 (fuera del composite) | `kotlin25` | Fase B10 |
 
@@ -139,7 +139,7 @@ RxJava 3.1.12 y RxKotlin 3.0.1.
 
 Paquete raíz: `dev.raul.oskar.learning.kotlin`. Cada subpaquete tiene su `Main.kt` y su `Exercises.md` en
 `<sección>/src/main/kotlin/…/<subpaquete>/`, y sus pruebas en el mismo paquete bajo `<sección>/src/test/kotlin`.
-Las lecciones 1–9, 14 y 29–34 están en `01-language`; las 35–38, en el track `20-legacy-kotlin14` (Kotlin 1.4.32), y la 39, en `21-legacy-kotlin16` (Kotlin 1.6.21); las de bases de datos (10–13), en `04-data`; las de corrutinas (15–24),
+Las lecciones 1–9, 14 y 29–34 están en `01-language`; las 35–38, en el track `20-legacy-kotlin14` (Kotlin 1.4.32), la 39, en `21-legacy-kotlin16` (Kotlin 1.6.21), y las 40–42, en `22-legacy-kotlin19` (Kotlin 1.9.22); las de bases de datos (10–13), en `04-data`; las de corrutinas (15–24),
 en `02-coroutines`, y las de reactivo (25–28), en `03-reactive`; cada una de esas dos secciones trae su propio paquete
 `cases` (copias mínimas de `Money` y de los casos). Cada una tiene su
 **guía** en [`docs/lessons/`](docs/lessons/README.md): por dónde empezar a leer, qué muestra cada archivo y qué prueba
@@ -188,6 +188,9 @@ no van en un archivo: las pruebas las piden al vuelo con `orderStream(seed, coun
 | 37 | `android14` | Android de 2020 leído y simulado en la JVM: fragmentos con synthetics, kapt, `@Parcelize` viejo y `AsyncTask`; un Android de juguete que reproduce la vista nula después de `onDestroyView`, los ids repetidos entre layouts y el resultado entregado a una pantalla destruida; ViewBinding y su patrón `_binding` | [40 + ⚡](20-legacy-kotlin14/src/main/kotlin/dev/raul/oskar/learning/kotlin/android14/Exercises.md) | — |
 | 38 | `migration14` | De 1.4 a 1.6 (y a 2.4) por saltos chicos, medidos con `scripts/migration-hops.sh` (cada `kotlinc` de SDKMAN): el catálogo de lo que rompe cada salto, lo que el compilador no avisa y la mini app en el subconjunto que compila sin avisos de 1.4.31 a 2.4.21 (con la diferencia de la "ß") | [40 + ⚡](20-legacy-kotlin14/src/main/kotlin/dev/raul/oskar/learning/kotlin/migration14/Exercises.md) | — |
 | 39 | `language16` | Kotlin 1.6.21 (el de Spring Boot 2.7) sobre el dominio de transferencias: lo que ya tiene (`value class`, `sealed interface`, `Result`, `buildList`, `Duration`), lo que falta (`min()` no nulo, `T & Any`, `data object`, smart casts de K2), el `when` sin rama que avisa y en 1.7 falla, la toolchain que fija el `jvmTarget` | [40 + ⚡](21-legacy-kotlin16/src/main/kotlin/dev/raul/oskar/learning/kotlin/language16/Exercises.md) | — |
+| 40 | `language19` | Kotlin 1.9.22, el último K1: lo que ya tiene (`data object`, `entries`, `..<`, `T & Any`, `value class` genérica) y lo que no, separado en "de K2" (smart casts, lambdas `invokedynamic`) y "de 2.1 a 2.4" (guardas, `$$`, `Uuid`, context parameters), escrito como lo exige K1 | [40 + ⚡](22-legacy-kotlin19/src/main/kotlin/dev/raul/oskar/learning/kotlin/language19/Exercises.md) | — |
+| 41 | `k2migration` | El paso A7 (1.9.22 → 2.4.21) como método: subpasos, pruebas en cada uno, los tres avisos nuevos reproducidos y medidos versión por versión (llegaron en 2.3, no en 2.0), el `!!` que depende del módulo y el `toString()` de las lambdas que cambia sin aviso | [40 + ⚡](22-legacy-kotlin19/src/main/kotlin/dev/raul/oskar/learning/kotlin/k2migration/Exercises.md) | — |
+| 42 | `compat` | `@Metadata` y `.kotlin_module` leídos sin `kotlin-reflect`, la metadata de una versión hacia adelante, `-language-version` y `-api-version` con su piso, y lo que rompe binarios sin romper el código fuente (`$default`, `@JvmOverloads`, `inline`, `const`) | [40 + ⚡](22-legacy-kotlin19/src/main/kotlin/dev/raul/oskar/learning/kotlin/compat/Exercises.md) | — |
 
 `jdbc/` (sin subpaquete) tiene lo compartido: el ledger del Banco (`LedgerRepository`), la interfaz `Dialect`, las extensiones
 `mapRows` e `inTransaction`, y el recorrido `runDemo`. Las tres bases pasan **la misma batería de pruebas**
@@ -197,7 +200,7 @@ los tres motores comparten un solo `jdbc/Exercises.md`, con cada ejercicio etiqu
 
 ## Ejercicios
 
-**1517 ejercicios** en 37 archivos `Exercises.md`, 40 por lección más su ⚡ (fases B2 a B5), sin soluciones.
+**1640 ejercicios** en 40 archivos `Exercises.md`, 40 por lección más su ⚡ (fases B2 a B5), sin soluciones.
 
 **Semáforo:**
 
@@ -423,7 +426,7 @@ kotlin-for-java-devs/
 │   └── src/main/kotlin/…/<lección>/, src/test/kotlin/…/<lección>/
 ├── 20-legacy-kotlin14/         # Kotlin 1.4.32: wrapper propio (Gradle 6.8.3), .sdkmanrc (JDK 11), 4 lecciones
 ├── 21-legacy-kotlin16/         # Kotlin 1.6.21: wrapper propio (Gradle 7.6.4), .sdkmanrc (JDK 17), language16
-├── 22-legacy-kotlin19/         # Kotlin 1.9.22: wrapper propio (Gradle 9.2.1), .sdkmanrc, prueba de humo, docs/k2-notes.md
+├── 22-legacy-kotlin19/         # Kotlin 1.9.22: wrapper propio (Gradle 9.2.1), .sdkmanrc, 3 lecciones, prueba de humo, docs/k2-notes.md
 ├── tutorials/                  # 01-install … 05-debug: README, Exercises.md y check.sh cada uno
 └── 05-testing/ … 13-spring-api/, 25-interview/, 26-kotlin-next/   # (vacías) fase B
 ```

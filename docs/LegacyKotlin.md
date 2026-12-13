@@ -41,7 +41,7 @@ opt-ins que desaparecieron) está medido en [`22-legacy-kotlin19/docs/k2-notes.m
 |---|---|---|---|---|---|---|
 | `20-legacy-kotlin14` | 1.4.32 | Android clásico y Boot 2.3–2.4 | 6.8.3 | 11 | `k14` (Temurin 11) | ✅ Build y sus 4 lecciones (B5) |
 | `21-legacy-kotlin16` | 1.6.21 | Spring Boot 2.7 con `javax` | 7.6.4 | 17 | `k16` (Temurin 17) | 🟡 Build y `language16` (B5) |
-| `22-legacy-kotlin19` | 1.9.22 | Último K1 | 9.2.1 | 21 | `k19` (Temurin 21) | ✅ Build y prueba de humo (A6), contenedor (A8) |
+| `22-legacy-kotlin19` | 1.9.22 | Último K1 | 9.2.1 | 21 | `k19` (Temurin 21) | ✅ Build y prueba de humo (A6), contenedor (A8), sus 3 lecciones (B5) |
 
 Fuera, a propósito: 1.0–1.3 (se cuentan en la tabla de arriba) y 1.5, 1.7 y 1.8 (los cubren los tracks vecinos con
 etiquetas de versión; un track por versión menor sería repetir casi todo).
@@ -97,5 +97,5 @@ del 9.2.1 del track, con avisos de deprecación del plugin 1.9.22.
 - [x] Track 14: Gradle 6.8.3, JUnit 5 (`kotlin-test-junit5` 1.4.32), probado en `k14` (Temurin 11.0.33, arm64).
 - [x] Track 16: Gradle 7.6.4, JDK 17 por `jvmToolchain`, probado en `k16` (Temurin 17.0.21).
 - [ ] Track 16: Spring Boot 2.7.18 con `javax` (`boot27`) y acceso a PostgreSQL desde `k16`.
-- [ ] Lecciones del track 19 (`language19`, `k2migration`, `compat`) a partir de `k2-notes.md`.
+- [x] Lecciones del track 19 (`language19`, `k2migration`, `compat`) a partir de `k2-notes.md` (B5).
 - [ ] Probar `scripts/legacy.sh` en Linux (permisos de `build/` y del volumen `gradle-home`).

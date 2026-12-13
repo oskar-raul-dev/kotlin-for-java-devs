@@ -119,5 +119,15 @@ Como en las demás secciones, `cases` trae una copia mínima del Mercado, aquí 
 |---|---|---|---|---|
 | 01 | [`language16`](21-legacy-kotlin16/01-language16.md) — Kotlin 1.6 frente a 2.4 | Banco | 10 | 40 + ⚡ |
 
+### `22-legacy-kotlin19` (Kotlin 1.9.22, fuera del composite)
+
+| # | Guía | Caso | Pruebas | Ejercicios |
+|---|---|---|---|---|
+| 01 | [`language19`](22-legacy-kotlin19/01-language19.md) — Kotlin 1.9 frente a 2.4 | Mercado | 6 | 40 + ⚡ |
+| 02 | [`k2migration`](22-legacy-kotlin19/02-k2migration.md) — Lo que cambió en el paso A7 y por qué | — | 5 | 40 + ⚡ |
+| 03 | [`compat`](22-legacy-kotlin19/03-compat.md) — `apiVersion`, `languageVersion`, compatibilidad binaria y `@Metadata` | Mercado | 7 | 40 + ⚡ |
+
+`legacy19` no es una lección: es la prueba de humo del track (4 pruebas), que falla si deja de correr Kotlin 1.9.22.
+
 El caso es el **destino** según [`Casos.md`](../Casos.md); mientras dure el reemplazo (paso B0′), cada guía dice en
 "Estado" si su código ya pasó al caso o sigue con el dominio provisional de pedidos.

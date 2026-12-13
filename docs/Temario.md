@@ -2959,7 +2959,7 @@ Legacy: el último K1 y la migración a K2 (Kotlin 1.9.22). **Build:** 6 · **Ca
 
 **Objetivo:** trabajar en código Kotlin 1.9 (el último K1) sabiendo qué trae ya de lo moderno y qué cambia al pasar a
 K2.
-**Sección:** `22-legacy-kotlin19` · **Build:** nivel 6 · **Caso:** — · **Estado:** existe (track con prueba de humo)
+**Sección:** `22-legacy-kotlin19` · **Build:** nivel 6 · **Caso:** Mercado · **Estado:** existe (B5, tanda 3; con la prueba de humo)
 
 | Kotlin 2.4 (base) | Kotlin 1.9.22 | Nota |
 |---|---|---|
@@ -2989,11 +2989,11 @@ ejemplo de 2.x fallando al compilar en el track (prueba que espera el error) y s
 
 **Objetivo:** entender qué cambió de verdad al pasar este repo de Kotlin 1.9.22 a 2.4.21 y aplicar lo aprendido a otro
 proyecto.
-**Sección:** `22-legacy-kotlin19` · **Build:** nivel 6 · **Caso:** — · **Estado:** nueva
+**Sección:** `22-legacy-kotlin19` · **Build:** nivel 6 · **Caso:** — · **Estado:** existe (B5, tanda 3)
 
 | Kotlin 2.4.21 (después) | Kotlin 1.9.22 (antes) | Nota ([`k2-notes.md`](../22-legacy-kotlin19/docs/k2-notes.md)) |
 |---|---|---|
-| Aviso "Unnecessary non-null assertion" | Sin aviso | K2 hace smart cast después de `assertNotNull` |
+| Aviso "Unnecessary non-null assertion" | Sin aviso (entre módulos; en el mismo módulo 1.9.22 ya avisa) | Medido en B5: los tres avisos aparecen desde 2.3.21, no en 2.0–2.2 |
 | Aviso sobre `java.lang.Long::class.java` | Sin aviso | Se usa `Long::class.javaObjectType` |
 | Aviso de `==` entre arreglos | Sin aviso | La prueba de `collections` lo suprime a propósito |
 | `…$$Lambda/0x…` | `Function1<…>` | `toString()` de las lambdas |
@@ -3018,7 +3018,7 @@ la de `k2-notes.md`, y la salida de los `Main` comparada antes y después.
 
 **Objetivo:** controlar la compatibilidad entre versiones de Kotlin (`-language-version`, `-api-version`, versión de
 metadata) para publicar y consumir librerías sin romper a nadie.
-**Sección:** `22-legacy-kotlin19` · **Build:** nivel 6 · **Caso:** — · **Estado:** nueva
+**Sección:** `22-legacy-kotlin19` · **Build:** nivel 6 · **Caso:** — · **Estado:** existe (B5, tanda 3)
 
 | Situación | Resultado (medido) | Nota |
 |---|---|---|
