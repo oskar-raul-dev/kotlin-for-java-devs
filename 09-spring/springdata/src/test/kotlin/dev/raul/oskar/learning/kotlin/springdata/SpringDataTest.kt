@@ -29,7 +29,8 @@ import kotlin.test.assertTrue
  * Contra PostgreSQL de verdad en Testcontainers (la misma imagen que docker/postgres). `@ServiceConnection` arma el
  * `DataSource` desde el contenedor: no hace falta `@DynamicPropertySource`. Sin Docker, la clase queda SKIPPED.
  */
-@SpringBootTest
+// ddl-auto=create (no create-drop): el contenedor se detiene antes que el contexto, y el DROP del cierre fallaría.
+@SpringBootTest(properties = ["spring.jpa.hibernate.ddl-auto=create"])
 @Testcontainers(disabledWithoutDocker = true)
 class SpringDataTest {
 

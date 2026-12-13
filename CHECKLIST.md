@@ -119,7 +119,7 @@ tanda 4 de B5 (`boot27`, `migration16`) va justo después de la tanda 1 de B6, p
 |---|---|---|---|---|
 | 1 | `04 · r2dbc`, build de `09-spring`, `boot` | 40 (30 + 10) | 80 + 2 ⚡ | ✅ |
 | 2 | `springdata` (Testcontainers), `springtesting` (dos *test suites*) | 21 | 80 + 2 ⚡ | ✅ |
-| 3 | `webflux` | — | — | ⬜️ |
+| 3 | `webflux` (Netty, SSE, `coRouter`, `WebClient`; ⚡ achicado) | 10 | 40 + ⚡ | ✅ |
 | 4 | `10-ktor`: `server`, `client`, `ktortesting` | — | — | ⬜️ |
 
 ### B5 en detalle
@@ -203,7 +203,7 @@ en el enunciado y sin prueba provista; 🎤 como etiqueta (unos 6 por lección);
 | [`06-compiler`](#06-compiler) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 | [`07-design`](#07-design) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 | [`08-build`](#08-build) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
-| [`09-spring`](#09-spring) | ✅ | ✅ Gradle (Boot 4.2.0, un módulo por lección) | 🟡 3 de 4 | 🟡 31 | 🟡 123 | ➖ | `EN CREACIÓN` |
+| [`09-spring`](#09-spring) | ✅ | ✅ Gradle (Boot 4.2.0, un módulo por lección) | ✅ 4 de 4 | ✅ 41 | ✅ 164 | ➖ | `LISTO` |
 | [`10-ktor`](#10-ktor) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 | [`11-multiplatform`](#11-multiplatform) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 | [`12-android`](#12-android) | ✅ | ⬜️ AGP | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
@@ -327,7 +327,7 @@ ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o 
 |---|---|---|---|---|---|---|---|---|
 | 44 | `boot` | ✅ | ✅ 10 | ✅ 40 | ✅ enunciado | ✅ | B6 | `LISTO` |
 | 47 | `springdata` | ✅ | ✅ 11 | ✅ 40 | ✅ enunciado | ✅ | B6 | `LISTO` |
-| — | `webflux` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B6 | `PENDIENTE` |
+| 49 | `webflux` | ✅ | ✅ 10 | ✅ 40 | ✅ enunciado | ✅ | B6 | `LISTO` |
 | 48 | `springtesting` | ✅ | ✅ 10 | ✅ 40 | ✅ enunciado | ✅ | B6 | `LISTO` |
 
 ### 10-ktor
@@ -371,7 +371,7 @@ opcional: se puede hacer uno, los dos o saltar la sección.
 
 Los dos llevan Spring Security, springdoc-openapi, Actuator, `@ConfigurationProperties`, beans, reintentos contra el
 cliente de tipos de cambio y Testcontainers (PostgreSQL y Valkey). Antes del código: sus entradas en `docs/Temario.md`
-y el ⚡ de `09 · webflux` achicado (la API completa y la prueba de carga pasan aquí).
+(el ⚡ de `09 · webflux` ya se achicó en B6: la API completa y la prueba de carga pasan aquí).
 
 ### 20-legacy-kotlin14
 
@@ -828,3 +828,10 @@ y el ⚡ de `09 · webflux` achicado (la API completa y la prueba de carga pasan
   Suites; `@WebMvcTest` no corre `@ConfigurationPropertiesScan`; `RestTestClient` de Spring 7 con `expectBody<T>()`;
   la caché de contextos medida con `TestContextManager`. README: 1886 ejercicios y 437 pruebas en la base. Tag
   `b6-batch2`.
+- **2026-12-13** · **B6, tanda 3 (`webflux`) — `09-spring` completa:** WebFlux con corrutinas sobre Netty (10 pruebas):
+  handlers `suspend` y `Flow`, el feed del Mercado por SSE frente al mismo `Flow` como JSON (que Spring junta entero),
+  `coRouter`, `WebClient` con `awaitBody` y el contexto de Reactor (escrito por un `WebFilter`) que llega a la corrutina
+  como `ReactorContext`. Pruebas con `WebTestClient` contra el servidor real (`RANDOM_PORT`) y `runBlocking`; el feed
+  solo, con `runTest`. Medido: en Boot 4.2 el *event loop* se llama `webflux-http-nio-N`. El ⚡ se achicó (feed
+  compartido, cancelación y `WebClient` con tiempo límite); la API completa y la prueba de carga frente a MVC pasan a
+  `13-spring-api`, como estaba previsto. README: 1927 ejercicios y 447 pruebas en la base. Tag `b6-batch3`.

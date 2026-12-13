@@ -25,7 +25,7 @@ import kotlin.test.assertTrue
  * revierte al final (los datos no se filtran entre pruebas). Contra PostgreSQL en Testcontainers: con
  * `replace = NONE`, el slice no cambia la base por una embebida.
  */
-@DataJpaTest
+@DataJpaTest(properties = ["spring.jpa.hibernate.ddl-auto=create", "spring.jpa.show-sql=false"])
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
 @ContextConfiguration(classes = [LedgerApp::class])
 @Testcontainers(disabledWithoutDocker = true)

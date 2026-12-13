@@ -2195,7 +2195,7 @@ sin N+1 · **Se verifica con:** pruebas con Testcontainers donde cada endpoint e
 
 **Objetivo:** escribir un backend reactivo con Spring WebFlux usando corrutinas (`suspend` y `Flow`) en vez de
 `Mono`/`Flux`, y saber cuándo conviene frente a Spring MVC.
-**Sección:** `09-spring` · **Build:** nivel 3 · **Caso:** Ambos · **Estado:** nueva
+**Sección:** `09-spring` · **Build:** nivel 3 · **Caso:** Ambos · **Estado:** existe (B6, tanda 3)
 
 | Java 21 | Kotlin (Spring WebFlux ⚠️) | Nota |
 |---|---|---|
@@ -2219,9 +2219,11 @@ sin N+1 · **Se verifica con:** pruebas con Testcontainers donde cada endpoint e
 **🎤 Entrevista:** WebFlux con corrutinas frente a MVC con hilos virtuales · ¿Qué pasa si bloqueas en WebFlux? ·
 ¿Cómo devuelves un *stream* de precios?
 
-**⚡ API reactiva de punta a punta:** WebFlux + R2DBC + corrutinas para el ledger y el feed, y la misma API en MVC
-con JDBC · **Se verifica con:** el mismo conjunto de pruebas de contrato en las dos versiones, y una prueba de carga
-(1 000 clientes concurrentes, latencia de base simulada) con una tabla de throughput, p99 y hilos usados.
+**⚡ Feed de precios y transferencias reactivos** (achicado en B6: la API completa con R2DBC y la prueba de carga frente
+a MVC pasaron a `13-spring-api`): SSE con varios suscriptores sobre un feed compartido, cancelación cuando el cliente se
+va y un `WebClient` con tiempo límite · **Se verifica con:** pruebas `WebTestClient` de que cada suscriptor recibe el
+feed, de que al cancelar el cliente el `Flow` del servidor se cancela (contado), y de que el `WebClient` falla dentro de
+su tiempo límite contra un servidor lento.
 
 ### 09 · `springtesting` — MockMvc DSL, `WebTestClient`, SpringMockK
 
@@ -2727,7 +2729,7 @@ La API de transferencias del Banco como proyecto guiado, en dos sabores opcional
   asíncrona, Valkey con Lettuce reactivo y `WebTestClient`. **⚡** La misma API con el mismo contrato y una prueba de
   carga frente a `mvc`.
 
-Al escribirla, el ⚡ de `09 · webflux` se achica: la API completa y la prueba de carga frente a MVC pasan aquí.
+El ⚡ de `09 · webflux` ya se achicó (B6, tanda 3): la API completa y la prueba de carga frente a MVC pasan aquí.
 
 ---
 

@@ -109,6 +109,7 @@ Como en `02-coroutines`, `cases` trae copias mínimas de los casos y las referen
 |---|---|---|---|---|
 | 01 | [`boot`](09-spring/01-boot.md) — Plugin `kotlin-spring`, constructor injection, `@ConfigurationProperties`, validación | Banco | 10 | 40 + ⚡ |
 | 02 | [`springdata`](09-spring/02-springdata.md) — Spring Data desde Kotlin | Banco | 11 (Testcontainers) | 40 + ⚡ |
+| 03 | [`webflux`](09-spring/03-webflux.md) — Corrutinas, `Flow`, `coRouter`, `WebClient` | Ambos | 10 | 40 + ⚡ |
 | 04 | [`springtesting`](09-spring/04-springtesting.md) — MockMvc DSL, `RestTestClient`, SpringMockK | Banco | 10 (7 + 3 con Testcontainers) | 40 + ⚡ |
 
 ### `20-legacy-kotlin14` (Kotlin 1.4.32, fuera del composite)

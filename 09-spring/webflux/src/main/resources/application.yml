@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: bank-webflux
+  main:
+    banner-mode: off
