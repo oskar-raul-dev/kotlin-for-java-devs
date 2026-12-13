@@ -29,6 +29,7 @@ its plan was deleted (tag `migration-closed`). Phase B (new content) continues; 
 | `docs/Rutas.md` | Study paths by goal (short = the 🎯 route, language, backend without Spring, Spring reactive, Spring MVC, mobile, concurrency, legacy, interview, full): lessons, order and how much of each |
 | `docs/EffectiveKotlin.md` | Effective Java items mapped to Kotlin idioms, traps and the course lessons that show them |
 | `docs/Temario.md` | Per-lesson syllabus (Java → Kotlin mapping, traps); rewritten in phase B0 |
+| `docs/Propuesta-14-19.md` | Draft (not approved) of sections 14–19: planning (phase B11), code per lesson, exercise and project ideas. Once approved it moves into `Temario.md`/`CHECKLIST.md`/`Rutas.md` and this file goes to `docs/archive/` |
 | `docs/archive/` | Closed material: syllabus v1, the B0 batch plan `Temario-Plan.md` (lesson template, measured version tags from `scripts/version-probes.sh`) and its prompt |
 | `docs/lessons/` | One guide per lesson with code (`<section>/NN-<subpackage>.md`): reading order, file → symbols → test map, how to run, status. Index and rules in `docs/lessons/README.md`, template in `_template.md` |
 | `22-legacy-kotlin19/docs/k2-notes.md` | What actually changed when the base moved from 1.9.22 (K1) to 2.4.21 (K2) |
@@ -76,6 +77,7 @@ its plan was deleted (tag `migration-closed`). Phase B (new content) continues; 
 | `10-ktor` | 2.4.21 | 9.9.1 (root wrapper) | 21 | Ktor 3.6.2 BOM (server Netty, content negotiation, status pages, auth-jwt, websockets; client CIO, content negotiation, websockets; test-host, client-mock), kotlinx-serialization plugin, slf4j-simple 2.0.20; one module with packages `server`, `client`, `ktortesting` and `cases` (the shared `@Serializable` model) |
 | `13-spring-api` | 2.4.21 | 9.9.1 (root wrapper) | 21 | Spring Boot 4.2.0 BOM; modules `contract` (abstract HTTP tests in `src/main`, WebTestClient bound to a real port), `mvc` (JPA + Flyway `validate`, Security resource server with HMAC JWT issued by `/auth/token`, springdoc 3.3.0, Actuator, Resilience4j 2.4.0 `spring-boot4` + `spring-boot-starter-aspectj`, EhCache 3.12 via JCache (`ehcache.xml`, off-heap) + Valkey via `RedisCacheManager`) and `reactive` (WebFlux, R2DBC, Flyway over JDBC, Caffeine async cache, `ReactiveStringRedisTemplate`, `resilience4j-kotlin`); tests use Testcontainers PostgreSQL + Valkey (`valkey/valkey:9.2.2-alpine`, wait for its log line) |
 | `26-kotlin-next` | 2.5.0 | 9.9.1 (root wrapper, outside the composite) | 21 | kotlin-reflect 2.5.0; experimental flags `-Xcompanion-blocks-and-extensions`, `-Xfull-value-classes`, opt-in `ExperimentalStdlibApi`/`ExperimentalUnicodeApi`; `kotlinc` 2.5.0 installed with SDKMAN (not the default) for `scripts/version-probes.sh` |
+| `12-android` | 2.4.21 (AGP's built-in Kotlin raised by the compose plugin) | 9.9.1 (own wrapper) | 21 | AGP 9.5.3, compileSdk 37.1 (required by Compose BOM 2026.12.00), targetSdk 36, minSdk 26; one module per lesson + `:cases`; Compose BOM 2026.12.00, lifecycle 2.11.1, navigation 2.10.2, Room 2.8.5 (KSP 2.3.15), DataStore 1.3.0, WorkManager 2.12.0, Hilt 2.61, Koin 4.2.2; tests: Robolectric 4.18.1 on JUnit 4.13.2, Turbine 1.2.1, AndroidX Test 1.7.0; versions declared once as `extra` in 12's root build |
 | `22-legacy-kotlin19` | 1.9.22 | 9.2.1 (own wrapper) | 21 | JUnit BOM 5.10.3; lessons `language19`, `k2migration`, `compat` plus the `legacy19` smoke test (default `-Plesson`) |
 | `20-legacy-kotlin14` | 1.4.32 | 6.8.3 (own wrapper) | 11 (no toolchain: `.sdkmanrc` or container `k14`) | kotlinx-coroutines 1.4.3 (+ `-test`), `kotlin-test-junit5` 1.4.32 + jupiter-engine 5.6.3; `-Xopt-in=kotlin.RequiresOptIn`; default `jvmTarget` 1.6 on purpose |
 | `21-legacy-kotlin16` | 1.6.21 | 7.6.4 (own wrapper) | 17 (`jvmToolchain`, `.sdkmanrc`, container `k16`) | kotlinx-coroutines 1.6.4 (+ `-test`), `kotlin-test-junit5` 1.6.21 + jupiter-engine 5.8.2 (the versions Spring Boot 2.7.18 manages); subproject `boot27`: Spring Boot 2.7.18 with `io.spring.dependency-management` 1.0.15, `javax`, Hibernate 5.6, PostgreSQL (`PG_URL`; in `k16` it points to `host.docker.internal`), contract tests skip via `@EnabledIf` if the DB is down |
@@ -99,6 +101,8 @@ of study (`Legacy19SmokeTest` fails on purpose if track 19 stops running Kotlin 
 ./gradlew -p 07-design run -Plesson=fp                         # default in 07-design: idioms
 ./gradlew -p 08-build :packaging:verifyNative                 # GraalVM native image of the reconciler (~30 s; not in check)
 ./gradlew -p 08-build/build-logic test                         # TestKit tests of the convention plugins
+cd 12-android && ./gradlew test                               # Android lessons: JVM + Robolectric (own wrapper)
+cd 12-android && ./gradlew :android:installDebug               # install a lesson app; :androidtesting:connectedDebugAndroidTest needs an emulator
 ./gradlew -p 26-kotlin-next test                               # Kotlin 2.5.0 radar (outside the composite)
 ./gradlew -p 27-dragons/01-mini-coroutines test                # 🐉 1 harness: red until solved (16 of 18 fail by design)
 ./gradlew -p 06-compiler :bytecode:run --console=plain         # 06 lessons are subprojects (:reflection, :ksp:app, :compilerplugins)
@@ -254,6 +258,10 @@ and update `CHECKLIST.md`.
   GraalVM 21 needs `--initialize-at-build-time=kotlin.DeprecationLevel`, `-H:IncludeResources`, and the reachability
   metadata repository off (too new for CE 21.0.2); ktlint also lints `.gradle.kts` and rejects multi-space aligned
   comments (inside 08 only); `project` inside `doLast` breaks the configuration cache (on in 08's `gradle.properties`).
+- `12-android`: Robolectric runs on JUnit 4 — a test method written `= runBlocking { … }` is not `void` and JUnit 4
+  rejects the whole class; `TestLifecycleOwner` deadlocks with `runTest`'s `StandardTestDispatcher` (use
+  `UnconfinedTestDispatcher`); Room refuses main-thread access in Robolectric; the AVD `Medium_Phone_2` image was
+  incomplete when measured, so instrumented tests were compiled (`assembleDebugAndroidTest`) but not run.
 - SQLDelight: a schema change needs its `.sqm` **and** the old-version snapshot (`generateMainLocalDbSchema` before
   editing the `.sq`); SQLDelight 2.4.1 warns on Gradle 9.9 about `Configuration.setVisible` (plugin side). SQLite's
   `INSERT OR IGNORE` also drops rows that violate a CHECK (tested on purpose).

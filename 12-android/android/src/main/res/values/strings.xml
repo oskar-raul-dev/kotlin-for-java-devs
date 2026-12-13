@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Banco · cuenta</string>
+    <string name="balance">Saldo: %1$s</string>
+    <string name="selected_ticker">Ticker elegido: %1$s</string>
+    <string name="loading">Cargando…</string>
+</resources>

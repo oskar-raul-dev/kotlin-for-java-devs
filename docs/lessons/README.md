@@ -18,6 +18,7 @@
     - [`25-interview`](#25-interview)
     - [`09-spring` (un subproyecto por lección)](#09-spring-un-subproyecto-por-lección)
     - [`10-ktor`](#10-ktor)
+    - [`12-android` (fuera del composite, un módulo por lección)](#12-android-fuera-del-composite-un-módulo-por-lección)
     - [`13-spring-api` (dos sabores con el mismo contrato)](#13-spring-api-dos-sabores-con-el-mismo-contrato)
     - [`26-kotlin-next` (Kotlin 2.5.0, fuera del composite)](#26-kotlin-next-kotlin-250-fuera-del-composite)
     - [`20-legacy-kotlin14` (Kotlin 1.4.32, fuera del composite)](#20-legacy-kotlin14-kotlin-1432-fuera-del-composite)
@@ -235,6 +236,19 @@ solución para los ejercicios y los ⚡.
 | 03 | [`ktortesting`](10-ktor/03-ktortesting.md) — Pruebas de Ktor | Mercado | 4 | 40 + ⚡ |
 
 `cases` tiene el modelo `@Serializable` que comparten el servidor y el cliente (el contrato de `ktortesting`).
+
+[↑ Volver al índice](#índice)
+
+### `12-android` (fuera del composite, un módulo por lección)
+
+| # | Guía | Caso | Pruebas | Ejercicios |
+|---|---|---|---|---|
+| 01 | [`android`](12-android/01-android.md) — Activity, ciclo de vida | Ambos | 8 | 40 + ⚡ |
+| 02 | [`compose`](12-android/02-compose.md) — Jetpack Compose | Mercado | 11 | 40 + ⚡ |
+__ROWS12__
+
+Un módulo por lección más `:cases` (copias mínimas de los casos, 3 pruebas). Las pruebas de `test` corren en la JVM
+(unidad y Robolectric, sobre JUnit 4); las instrumentadas (`androidTest`) se corren a mano con el emulador.
 
 [↑ Volver al índice](#índice)
 

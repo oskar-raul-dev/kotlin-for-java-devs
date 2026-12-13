@@ -46,6 +46,7 @@ ejercicios graduados **sin soluciones**. Los ejemplos y los ejercicios siguen do
 | [`docs/Versions.md`](docs/Versions.md) | Todas las versiones fijadas (base, secciones, tracks, imágenes) y cómo actualizarlas |
 | [`docs/LegacyKotlin.md`](docs/LegacyKotlin.md) | Qué trajo cada versión de 1.0 a 2.x, los tres tracks legacy y cómo correrlos |
 | [`docs/Casos.md`](docs/Casos.md) | Los dos casos de estudio, Banco y Mercado: entidades, datos y qué lección usa cada uno |
+| [`docs/Propuesta-14-19.md`](docs/Propuesta-14-19.md) | Borrador para discutir: seis secciones nuevas (14 a 19: mensajería, servicios distribuidos, rendimiento, Kotlin nativo y Wasm, LLMs, laboratorio de concurrencia) con planificación, código e ideas de ejercicios y proyectos |
 | [`docs/Rutas.md`](docs/Rutas.md) | Rutas de estudio según el objetivo: corta (los 🎯), lenguaje, backend sin Spring, Spring reactivo, Spring MVC, móvil, concurrencia, legacy, entrevista y completa |
 | [`docs/EffectiveKotlin.md`](docs/EffectiveKotlin.md) | Los consejos de *Effective Java* (3.ª ed.) revisados en Kotlin, por capítulo: qué resuelve el lenguaje, qué cambia de forma, la trampa nueva y la lección del curso que lo muestra |
 | [`docs/Temario.md`](docs/Temario.md) | Temario por lección: mapeo Java → Kotlin, trampas, versión, caso y ⚡ (completo y revisado; el anterior, en [`docs/archive/`](docs/archive/Temario-v1.md)) |
@@ -103,7 +104,7 @@ cd 22-legacy-kotlin19 && ./gradlew test                         # track legacy K
 
 Estado actual: **773 pruebas** en la base (178 en `01-language`, 109 en `02-coroutines`, 39 en `03-reactive`, 142 en
 `04-data`, 63 en `05-testing`, 53 en `06-compiler`, 45 en `07-design`, 35 en `08-build`, 41 en `09-spring`, 18 en `10-ktor`, 31 en `13-spring-api` y 19 en `25-interview`), todas en verde, más las de los tracks legacy, que van aparte:
-**28** en `20-legacy-kotlin14`, **25** en `21-legacy-kotlin16` (5 contra PostgreSQL) y **22** en `22-legacy-kotlin19` (4 de ellas, la prueba de humo), y **11** en `26-kotlin-next` (Kotlin 2.5.0, fuera del composite). Las 74 de PostgreSQL y MySQL (JDBC, R2DBC, Exposed y jOOQ) salen `SKIPPED` si sus contenedores no están arriba, y las 62 con
+**28** en `20-legacy-kotlin14`, **25** en `21-legacy-kotlin16` (5 contra PostgreSQL) y **22** en `22-legacy-kotlin19` (4 de ellas, la prueba de humo), **22** en `12-android` (JVM y Robolectric, fuera del composite) y **11** en `26-kotlin-next` (Kotlin 2.5.0, fuera del composite). Las 74 de PostgreSQL y MySQL (JDBC, R2DBC, Exposed y jOOQ) salen `SKIPPED` si sus contenedores no están arriba, y las 62 con
 Testcontainers (`05-testing`, `09-spring` y `13-spring-api`), si no hay Docker.
 
 [↑ Volver al índice](#índice)
@@ -129,7 +130,7 @@ El número del directorio es el orden de estudio. El nivel indica qué tan compl
 | [`09-spring/`](09-spring/) | Spring Boot y WebFlux | 2.4 | 3 | `boot`, `springdata`, `webflux`, `springtesting` | ✅ 4 lecciones (B6; Spring Boot 4.2, un módulo por lección) |
 | [`10-ktor/`](10-ktor/) | Ktor | 2.4 | 3 | `server`, `client`, `ktortesting` | ✅ 3 lecciones (B6; Ktor 3.6.2, un módulo con paquetes) |
 | [`11-multiplatform/`](11-multiplatform/) | Kotlin Multiplatform y Compose | 2.4 | 4 | `kmp`, `composemp`, `shared`, `web` | Fase B7 |
-| [`12-android/`](12-android/) | Android | 2.4 | 4 (fuera del composite) | `android`, `compose`, `architecture`, `androiddata`, `di`, `background`, `androidtesting` | Fase B7 |
+| [`12-android/`](12-android/) | Android | 2.4 | 4 (fuera del composite) | `android`, `compose`, `architecture`, `androiddata`, `di`, `background`, `androidtesting` | 🟡 2 de 7 (B7) |
 | [`13-spring-api/`](13-spring-api/) | API Spring de punta a punta (MVC y reactiva) | 2.4 | 3 | `mvc`, `reactive` (sabores opcionales) | ✅ 2 sabores con el mismo contrato (B6′) |
 | [`20-legacy-kotlin14/`](20-legacy-kotlin14/) | Legacy: Android clásico y Boot 2.3–2.4 | 1.4.32 | 6 | `language14`, `coroutines14`, `android14`, `migration14` | ✅ 4 lecciones (B5; Gradle 6.8.3, JDK 11) |
 | [`21-legacy-kotlin16/`](21-legacy-kotlin16/) | Legacy: Spring Boot 2.7 con `javax` | 1.6.21 | 6 | `language16`, `boot27`, `migration16` | ✅ 3 lecciones (B5; Gradle 7.6.4, JDK 17, `boot27` en Boot 2.7.18) |
@@ -185,7 +186,7 @@ RxJava 3.1.12 y RxKotlin 3.0.1.
 
 Paquete raíz: `dev.raul.oskar.learning.kotlin`. Cada subpaquete tiene su `Main.kt` y su `Exercises.md` en
 `<sección>/src/main/kotlin/…/<subpaquete>/`, y sus pruebas en el mismo paquete bajo `<sección>/src/test/kotlin`.
-Las lecciones 1–9, 14 y 29–34 están en `01-language`; la 43 (`r2dbc`) y las 55–57 (`exposed`, `jooq`, `sqldelight`) en `04-data`, con las de bases de datos; las 58–61 (`kotest`, `mockk`, `assertions`, `testcontainers`), en `05-testing`; las 62–65 (`bytecode`, `reflection`, `ksp`, `compilerplugins`), en los subproyectos de `06-compiler`; las 66–69 (`idioms`, `gof`, `fp`, `architecture`), en `07-design`; las 70–73 (`gradle`, `quality`, `docs`, `packaging`), en los subproyectos de `08-build`; las 74–75 (`livecoding`, `prreview`), en `25-interview`; las 44 y 47–49 (`boot`, `springdata`, `springtesting`, `webflux`) en los módulos de `09-spring`; las 50–52, en `10-ktor`; las 53–54, los dos sabores de `13-spring-api`; las 35–38, en el track `20-legacy-kotlin14` (Kotlin 1.4.32), la 39 y las 45–46, en `21-legacy-kotlin16` (Kotlin 1.6.21), y las 40–42, en `22-legacy-kotlin19` (Kotlin 1.9.22); las de bases de datos (10–13), en `04-data`; las de corrutinas (15–24),
+Las lecciones 1–9, 14 y 29–34 están en `01-language`; la 43 (`r2dbc`) y las 55–57 (`exposed`, `jooq`, `sqldelight`) en `04-data`, con las de bases de datos; las 58–61 (`kotest`, `mockk`, `assertions`, `testcontainers`), en `05-testing`; las 62–65 (`bytecode`, `reflection`, `ksp`, `compilerplugins`), en los subproyectos de `06-compiler`; las 66–69 (`idioms`, `gof`, `fp`, `architecture`), en `07-design`; las 70–73 (`gradle`, `quality`, `docs`, `packaging`), en los subproyectos de `08-build`; las 74–75 (`livecoding`, `prreview`), en `25-interview`; las 76–82, en los módulos de `12-android` (fuera del composite, con su propio wrapper); las 44 y 47–49 (`boot`, `springdata`, `springtesting`, `webflux`) en los módulos de `09-spring`; las 50–52, en `10-ktor`; las 53–54, los dos sabores de `13-spring-api`; las 35–38, en el track `20-legacy-kotlin14` (Kotlin 1.4.32), la 39 y las 45–46, en `21-legacy-kotlin16` (Kotlin 1.6.21), y las 40–42, en `22-legacy-kotlin19` (Kotlin 1.9.22); las de bases de datos (10–13), en `04-data`; las de corrutinas (15–24),
 en `02-coroutines`, y las de reactivo (25–28), en `03-reactive`; cada una de esas dos secciones trae su propio paquete
 `cases` (copias mínimas de `Money` y de los casos). Cada una tiene su
 **guía** en [`docs/lessons/`](docs/lessons/README.md): por dónde empezar a leer, qué muestra cada archivo y qué prueba
@@ -270,6 +271,8 @@ no van en un archivo: las pruebas las piden al vuelo con `orderStream(seed, coun
 | 73 | `packaging` | El conciliador del Banco como fat jar (Shadow, `META-INF/services` fusionados), distribución de `application`, imagen de jlink (solo `java.base`) y binario nativo de GraalVM (recursos, `kotlin.DeprecationLevel`, metadatos), con tamaños y arranque medidos (6,5 MB / 37 MB / 14,4 MiB) | [40 + ⚡](08-build/packaging/src/main/kotlin/dev/raul/oskar/learning/kotlin/packaging/Exercises.md) | — |
 | 74 | `livecoding` | Simulacros de entrevista técnica en Kotlin sobre los casos: ventana de precios (directa O(n·k) frente a colas monótonas O(n), comparadas con datos al azar), top-k por volumen con `PriorityQueue` y el desborde de `Int`, conciliación del extracto como multiconjunto con `getOrPut`, `requireNotNull` frente a `!!`, y la rúbrica con el registro del intento | [40 + ⚡](25-interview/src/main/kotlin/dev/raul/oskar/learning/kotlin/livecoding/Exercises.md) | — |
 | 75 | `prreview` | Revisar un PR de Kotlin: seis PRs con errores sembrados (diffs en `resources/prreview`), comentarios anclados con riesgo y pedido, y el PR 01 resuelto: `runCatching` que se traga la cancelación, demostrado con una prueba sobre el código original y sobre la corrección; `data class` con `var` en un `HashSet`, `lateinit` opcional, `!!` | [40 + ⚡](25-interview/src/main/kotlin/dev/raul/oskar/learning/kotlin/prreview/Exercises.md) | — |
+| 76 | `android` | Activity y ciclo de vida en Robolectric: la rotación que recrea (un campo se pierde, el `ViewModel` sobrevive), la muerte del proceso (vuelve el `SavedStateHandle`, no la memoria), la fuga de un `Context` en un *singleton*, el hilo principal y el ANR, recursos y permisos (Robolectric niega hasta `INTERNET`), AGP 9 con su Kotlin integrado | [40 + ⚡](12-android/android/src/main/kotlin/dev/raul/oskar/learning/kotlin/android/Exercises.md) | — |
+| 77 | `compose` | Compose sobre la lista de tickers: *state hoisting*, `LazyColumn` con y sin `key` (el estado pegado a la posición), recomposiciones contadas (solo la fila del precio; `Quote` estable, una clase con `var` por identidad), `LaunchedEffect` con clave, orden de `Modifier` medido y `remember` | [40 + ⚡](12-android/compose/src/main/kotlin/dev/raul/oskar/learning/kotlin/compose/Exercises.md) | — |
 | 87 | `kotlin25` | Kotlin 2.5.0 medido sin subir la base (sección fuera del composite): estable la desestructuración por nombre, `TAU` y `KCallable.container`; experimentales los bloques y extensiones de `companion` (estáticos en la JVM), las clases y objetos `value` completos, `onTrue`/`ifOrNull` y `CodePoint`; diez construcciones nuevas en `version-probes.sh` | [40](26-kotlin-next/src/main/kotlin/dev/raul/oskar/learning/kotlin/kotlin25/Exercises.md) | — |
 
 `jdbc/` (sin subpaquete) tiene lo compartido: el ledger del Banco (`LedgerRepository`), la interfaz `Dialect`, las extensiones
@@ -282,7 +285,7 @@ los tres motores comparten un solo `jdbc/Exercises.md`, con cada ejercicio etiqu
 
 ## Ejercicios
 
-**3033 ejercicios** en 74 archivos `Exercises.md`, 40 por lección más su ⚡ (fases B2 a B10; `kotlin25`, el radar de 2.5, no lleva ⚡), sin soluciones.
+**3115 ejercicios** en 76 archivos `Exercises.md`, 40 por lección más su ⚡ (fases B2 a B10; `kotlin25`, el radar de 2.5, no lleva ⚡), sin soluciones.
 
 **Semáforo:**
 

@@ -9,6 +9,7 @@
   - [Fase B](#fase-b)
     - [Riesgos](#riesgos)
     - [Cuándo una lección está lista (B2 en adelante)](#cuándo-una-lección-está-lista-b2-en-adelante)
+    - [B7 en detalle](#b7-en-detalle)
     - [B9 en detalle](#b9-en-detalle)
     - [B8 en detalle](#b8-en-detalle)
     - [B6 en detalle](#b6-en-detalle)
@@ -99,7 +100,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue: B7** (móvil), después B10. B9 cerrada (tag `phase-b9`, [detalle](#b9-en-detalle)); el orden B8 → B9 → B7 → B10 lo pidió el usuario el 13 de diciembre de 2026. `26-kotlin-next` (B10, tanda 1) ya está hecha. B8 cerrada (tag `phase-b8`, [detalle](#b8-en-detalle)). B5 (tag `phase-b5`), B6 (tag `phase-b6`, [detalle](#b6-en-detalle)) y B6′ (tag `phase-b6-prime`) cerradas. B0, B0′, B0″ y B1 están cerrados (tag `phase-b0`); B2 (tag `phase-b2`), B3 (tag `phase-b3`, [detalle](#b3-en-detalle)) y B4 (tag `phase-b4`, [detalle](#b4-en-detalle)), también. El orden va primero por lo pedido explícitamente (corrutinas, reactivo,
+👉 **En curso: B7** (móvil; [detalle](#b7-en-detalle)), después el 🐉 2 para cerrar B10. B9 cerrada (tag `phase-b9`, [detalle](#b9-en-detalle)); el orden B8 → B9 → B7 → B10 lo pidió el usuario el 13 de diciembre de 2026. `26-kotlin-next` (B10, tanda 1) ya está hecha. B8 cerrada (tag `phase-b8`, [detalle](#b8-en-detalle)). B5 (tag `phase-b5`), B6 (tag `phase-b6`, [detalle](#b6-en-detalle)) y B6′ (tag `phase-b6-prime`) cerradas. B0, B0′, B0″ y B1 están cerrados (tag `phase-b0`); B2 (tag `phase-b2`), B3 (tag `phase-b3`, [detalle](#b3-en-detalle)) y B4 (tag `phase-b4`, [detalle](#b4-en-detalle)), también. El orden va primero por lo pedido explícitamente (corrutinas, reactivo,
 legacy, web y móvil) y deja lo transversal al final; las decisiones, en [`docs/Decisions.md`](docs/Decisions.md); el contenido de cada lección, en
 [`docs/Temario.md`](docs/Temario.md) (su trazabilidad dice caso, ⚡ y ejercicios de cada una).
 
@@ -115,7 +116,7 @@ legacy, web y móvil) y deja lo transversal al final; las decisiones, en [`docs/
 | B5 · Tracks legacy | `20` y `21` creados y corriendo en sus contenedores; contenido de `22` | 10 | A8 | Track 14: Gradle 6.8.3, JUnit 5, kotlinx-coroutines 1.4.3; track 16: Gradle 7.6.4, Spring Boot 2.7.18 (fijadas) | ✅ |
 | B6 · Backend web | `04 · r2dbc` (adelantado), `09-spring` (con WebFlux) y `10-ktor` | 8 | B3 | Spring Boot 4.2.0, r2dbc 1.0 (pool 1.0.2, h2 1.1.0, postgresql 1.1.3, mysql 1.4.3), SpringMockK 5.0.1, Ktor 3.6.2 (fijadas) | ✅ |
 | B6′ · API Spring (`13-spring-api`) | La API de transferencias del Banco en dos sabores opcionales, `mvc` y `reactive`, con el mismo contrato de pruebas ([detalle](#13-spring-api)) | 2 proyectos | B6 | Spring Boot 4.2.0, springdoc 3.3.0, Resilience4j 2.4.0, EhCache 3.12.0, Caffeine 3.3.1, Valkey 9.2.2, Testcontainers 2.0.5; `@Retryable` del núcleo de Spring 7 (fijadas) | ✅ |
-| B7 · Móvil | `11-multiplatform` y `12-android` (con iOS: Android SDK y Xcode instalados) | 11 | B3 | AGP, Compose Multiplatform, kotlinx-datetime, AndroidX (Room, Navigation, WorkManager), Hilt, Koin | ⬜️ |
+| B7 · Móvil | `11-multiplatform` y `12-android` (con iOS: Android SDK y Xcode instalados) | 11 | B3 | AGP 9.5.3, compileSdk 37.1 (lo pide la Compose BOM 2026.12.00), Compose Multiplatform 1.13.0, kotlinx-datetime 0.8.0, AndroidX (Room 2.8.5, Navigation 2.10.2, WorkManager 2.12.0, Lifecycle 2.11.1, DataStore 1.3.0), Hilt 2.61, Koin 4.2.2, Robolectric 4.18.1 (fijadas) | 🟡 |
 | B8 · Datos, pruebas y compilador | `04-data` nuevas (`exposed`, `jooq`, `sqldelight`), `05-testing`, `06-compiler` | 11 | — | Exposed 1.6.1, jOOQ 3.21.10, SQLDelight 2.4.1, Kotest 6.2.7, MockK 1.14.13, AssertK 0.28.1, Testcontainers 2.0.5, KSP 2.3.15, KotlinPoet 2.4.0, kctfork 0.15.0 (fijadas) | ✅ |
 | B9 · Diseño, build y entrevistas | `07-design`, `08-build`, `25-interview` y `docs/EffectiveKotlin.md` | 10 | — | Arrow 2.3.0, detekt 1.23.8, ktlint-gradle 15.0.1 (ktlint 1.8.0), Kover 0.9.11, Dokka 2.3.1, Shadow 9.6.1, GraalVM Native Build Tools 1.1.21, GraalVM CE 21.0.2 (fijadas) | ✅ |
 | B10 · Cierre | Los dos 🐉 y `26-kotlin-next` cuando Kotlin 2.5 salga estable | 1 + 2 🐉 | B2–B9 | Kotlin 2.5.0 (solo en `26-kotlin-next`; estable desde el 2 de diciembre de 2026) | 🟡 |
@@ -153,6 +154,24 @@ ejercicios a 30 por lección: por eso va por fases.
 - [ ] **Documentos al día en el mismo cambio:** estado de la entrada del temario, tabla y conteos del README, esta
       fila del checklist y su bitácora, el plan y, si hay versiones nuevas, `docs/Versions.md`.
 - [ ] **Commit** por tanda con el escaneo de referencias externas vacío; tag al cerrar cada fase.
+
+[↑ Volver al índice](#índice)
+
+### B7 en detalle
+
+Las siete lecciones de `12-android` y las cuatro de `11-multiplatform`, más la verificación del ⚡ de `android14`.
+Decidido con el usuario (2026-12-13): 11 y 12 fuera del composite con su propio wrapper (Gradle 9.9.1, que AGP 9.5.3
+acepta); pruebas en la JVM y Robolectric (las instrumentadas se corren a mano con el emulador); KMP con targets jvm,
+android, iosSimulatorArm64 y wasmJs; compileSdk 37.1 en vez de 36 (lo exige la Compose BOM confirmada) y cinco
+librerías de prueba de JUnit 4 y AndroidX Test agregadas, aceptadas por el usuario. Las dos secciones se escribieron en
+paralelo y se integraron por tanda. Commit y tag por tanda, sin push.
+
+| Tanda | Lecciones | Pruebas | Ejercicios | Estado |
+|---|---|---|---|---|
+| 1 | Build de `12-android` (+ `:cases`), `android`, `compose` | 22 (3 + 8 + 11) | 80 + 2 ⚡ | ✅ |
+| 2 | `architecture`, `androiddata`, `di` | 22 (7 + 8 + 7) | 120 + 3 ⚡ | ⬜️ |
+| 3 | `background`, `androidtesting` + el ⚡ de `android14` | 13 (8 + 5) | 80 + 2 ⚡ | ⬜️ |
+| 4 | `11-multiplatform`: `kmp`, `composemp`, `shared`, `web` | — | 160 + 4 ⚡ | ⬜️ |
 
 [↑ Volver al índice](#índice)
 
@@ -297,7 +316,7 @@ en el enunciado y sin prueba provista; 🎤 como etiqueta (unos 6 por lección);
 | [`09-spring`](#09-spring) | ✅ | ✅ Gradle (Boot 4.2.0, un módulo por lección) | ✅ 4 de 4 | ✅ 41 | ✅ 164 | ➖ | `LISTO` |
 | [`10-ktor`](#10-ktor) | ✅ | ✅ Gradle (2.4.21, Ktor 3.6.2) | ✅ 3 de 3 | ✅ 18 | ✅ 123 | ➖ | `LISTO` |
 | [`11-multiplatform`](#11-multiplatform) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
-| [`12-android`](#12-android) | ✅ | ⬜️ AGP | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
+| [`12-android`](#12-android) | ✅ | ✅ AGP 9.5.3 (wrapper propio 9.9.1, un módulo por lección) | 🟡 2 de 7 | 🟡 22 | 🟡 82 | ➖ | `EN CREACIÓN` |
 | [`13-spring-api`](#13-spring-api) | ✅ | ✅ Gradle (Boot 4.2.0; `contract`, `mvc`, `reactive`) | ✅ 2 de 2 | ✅ 31 | ✅ 82 | ➖ | `LISTO` |
 | [`20-legacy-kotlin14`](#20-legacy-kotlin14) | ✅ | ✅ Gradle 6.8.3 (1.4.32) | ✅ 4 de 4 | ✅ 28 | ✅ 164 | ➖ | `LISTO` |
 | [`21-legacy-kotlin16`](#21-legacy-kotlin16) | ✅ | ✅ Gradle 7.6.4 (1.6.21) | ✅ 3 de 3 | ✅ 25 | ✅ 123 | ➖ | `LISTO` |
@@ -470,8 +489,8 @@ ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o 
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| — | `android` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B7 | `PENDIENTE` |
-| — | `compose` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B7 | `PENDIENTE` |
+| 76 | `android` | ✅ | ✅ 8 | ✅ 40 | ✅ enunciado | ✅ | B7 | `LISTO` |
+| 77 | `compose` | ✅ | ✅ 11 | ✅ 40 | ✅ enunciado | ✅ | B7 | `LISTO` |
 | — | `architecture` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B7 | `PENDIENTE` |
 | — | `androiddata` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B7 | `PENDIENTE` |
 | — | `di` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B7 | `PENDIENTE` |
@@ -1071,5 +1090,16 @@ contrato (`contract`) lo pasan los dos sabores.
   verificación: 16 fallan a propósito hasta resolverlo (incluida la que pide `STATE-MACHINE.md` con la máquina de estados
   comentada) y 2 pasan (la referencia contra kotlinx y la regla de no usar kotlinx en `main`). Decisión 34. Tag
   `b10-batch2`.
+- **2026-12-13** · **B7, tanda 1 (build de `12-android`, `android`, `compose`):** la sección nace fuera del composite con
+  su wrapper (Gradle 9.9.1, que AGP 9.5.3 acepta), un módulo por lección y `:cases`. `android` (8 pruebas en
+  Robolectric) y `compose` (11 de UI de Compose). El usuario aceptó compileSdk 37.1 (la Compose BOM 2026.12.00 lo exige)
+  y cinco librerías de prueba sobre JUnit 4. Medido: AGP 9.5.3 trae su Kotlin (2.2.10) y el plugin de Compose 2.4.21
+  lo sube; los módulos ya no aplican `kotlin-android`; Robolectric niega hasta `INTERNET`; el compilador de Compose
+  2.4.21 trata `BigDecimal` como estable (instancias nuevas con datos iguales no recomponen); `TestLifecycleOwner` con
+  el `StandardTestDispatcher` de `runTest` se traba. Decisión 35. README: 3115 ejercicios. Tag `b7-batch1`.
+- **2026-12-13** · Borrador [`docs/Propuesta-14-19.md`](docs/Propuesta-14-19.md): seis secciones para los números
+  libres (`14-messaging`, `15-distributed`, `16-performance`, `17-native`, `18-ai`, `19-concurrency-lab`; 23
+  lecciones y 2 🐉) con orden propuesto como fase B11, código por lección e ideas de ejercicios. Sin aprobar: no
+  entra todavía al temario, la checklist ni las rutas.
 
 [↑ Volver al índice](#índice)

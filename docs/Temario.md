@@ -2805,9 +2805,9 @@ Android. **Build:** 4 (fuera del composite) · **Caso:** Ambos.
 
 **Objetivo:** entender las piezas base de una app Android (Activity, ciclo de vida, `Context`) y los problemas que
 vienen de ellas: rotaciones, muerte del proceso y trabajo en el hilo principal.
-**Sección:** `12-android` · **Build:** nivel 4 (fuera del composite) · **Caso:** Ambos · **Estado:** nueva
+**Sección:** `12-android` · **Build:** nivel 4 (fuera del composite) · **Caso:** Ambos · **Estado:** existe (B7, tanda 1)
 
-| Java 21 | Kotlin (Android Gradle Plugin ⚠️; Android SDK instalado) | Nota |
+| Java 21 | Kotlin (AGP 9.5.3 con Gradle 9.9.1, compileSdk 37.1, targetSdk 36, minSdk 26) | Nota |
 |---|---|---|
 | `main` y un proceso que vive lo que uno quiere | `ComponentActivity` con `onCreate`, `onStart`, `onStop`… | El sistema decide cuándo crear y destruir |
 | Estado en campos | `SavedStateHandle`, `rememberSaveable` | Sobrevive a la rotación y a la muerte del proceso |
@@ -2838,9 +2838,9 @@ formulario y el ticker elegido sobreviven.
 
 **Objetivo:** construir pantallas con Jetpack Compose: estado elevado, listas perezosas, modificadores y efectos, sin
 caer en recomposiciones de más.
-**Sección:** `12-android` · **Build:** nivel 4 (fuera del composite) · **Caso:** Mercado · **Estado:** nueva
+**Sección:** `12-android` · **Build:** nivel 4 (fuera del composite) · **Caso:** Mercado · **Estado:** existe (B7, tanda 1)
 
-| Java 21 | Kotlin (Jetpack Compose ⚠️) | Nota |
+| Java 21 | Kotlin (Jetpack Compose, BOM 2026.12.00) | Nota |
 |---|---|---|
 | Layouts XML + `findViewById` | `@Composable fun TickerRow(tick: Tick, onClick: () -> Unit)` | UI declarativa en Kotlin |
 | `RecyclerView` + `Adapter` | `LazyColumn { items(ticks, key = { it.ticker }) { … } }` | La `key` evita recomponer y animar de más |
