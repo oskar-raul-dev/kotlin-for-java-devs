@@ -2870,9 +2870,9 @@ contador de recomposiciones que muestra que al cambiar un precio solo se recompo
 
 **Objetivo:** organizar una app Android con flujo de datos unidireccional: `ViewModel` con `StateFlow`, eventos de UI y
 navegación, sin fugas ni estado duplicado.
-**Sección:** `12-android` · **Build:** nivel 4 (fuera del composite) · **Caso:** Banco · **Estado:** nueva
+**Sección:** `12-android` · **Build:** nivel 4 (fuera del composite) · **Caso:** Banco · **Estado:** existe (B7, tanda 2)
 
-| Java 21 | Kotlin (AndroidX Lifecycle, Navigation ⚠️) | Nota |
+| Java 21 | Kotlin (AndroidX Lifecycle 2.11.1, Navigation 2.10.2) | Nota |
 |---|---|---|
 | Presentador con referencia a la vista (MVP) | `ViewModel` que expone `StateFlow<UiState>` | La vista observa; el `ViewModel` no conoce la vista |
 | `LiveData` | `StateFlow` + `collectAsStateWithLifecycle()` | Deja de recolectar cuando la pantalla no se ve |
@@ -2903,9 +2903,9 @@ error de red) y una prueba de navegación.
 
 **Objetivo:** guardar datos locales en Android con Room y DataStore, y hacer de la base local la fuente de verdad de
 una app que funciona sin red.
-**Sección:** `12-android` · **Build:** nivel 4 (fuera del composite) · **Caso:** Banco · **Estado:** nueva
+**Sección:** `12-android` · **Build:** nivel 4 (fuera del composite) · **Caso:** Banco · **Estado:** existe (B7, tanda 2)
 
-| Java 21 | Kotlin (Room, DataStore ⚠️) | Nota |
+| Java 21 | Kotlin (Room 2.8.5 con KSP, DataStore 1.3.0) | Nota |
 |---|---|---|
 | `SQLiteOpenHelper` | Room: `@Entity`, `@Dao` con `suspend` y `Flow` | Generado con KSP (`06 · ksp`) |
 | `SharedPreferences` | DataStore (Preferences o con tipo) | Asíncrono, con `Flow` |
@@ -2935,9 +2935,9 @@ migración de esquema con datos.
 
 **Objetivo:** inyectar dependencias en una app Android con Hilt (en compilación) y con Koin (en runtime), y elegir
 según lo que cuesta cada uno.
-**Sección:** `12-android` · **Build:** nivel 4 (fuera del composite) · **Caso:** Banco · **Estado:** nueva
+**Sección:** `12-android` · **Build:** nivel 4 (fuera del composite) · **Caso:** Banco · **Estado:** existe (B7, tanda 2)
 
-| Java 21 | Kotlin (Hilt, Koin ⚠️) | Nota |
+| Java 21 | Kotlin (Hilt 2.61 con KSP, Koin 4.2.2) | Nota |
 |---|---|---|
 | Dagger | Hilt (`@HiltAndroidApp`, `@Inject constructor`, `@Module`) | El grafo se valida al compilar |
 | Spring con escaneo | Koin: `module { single { Ledger(get()) } }` | DSL en runtime; sin generación de código |
@@ -2946,7 +2946,7 @@ según lo que cuesta cada uno.
 
 **Trampas:**
 - Una dependencia que falta en Koin explota al ejecutar, no al compilar.
-- Hilt con kapt alarga mucho el build; con KSP mejora ⚠️.
+- Hilt con kapt alarga mucho el build; Hilt 2.61 ya corre con KSP (medido con AGP 9.5.3).
 - Un scope equivocado (algo de pantalla como singleton) retiene objetos que deberían morir con la pantalla.
 - Inyectar un `Context` de `Activity` en algo de vida más larga es una fuga.
 - Para una app chica, armar el grafo a mano puede ser más claro que cualquier framework.

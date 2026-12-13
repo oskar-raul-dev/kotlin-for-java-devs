@@ -245,6 +245,9 @@ solución para los ejercicios y los ⚡.
 |---|---|---|---|---|
 | 01 | [`android`](12-android/01-android.md) — Activity, ciclo de vida | Ambos | 8 | 40 + ⚡ |
 | 02 | [`compose`](12-android/02-compose.md) — Jetpack Compose | Mercado | 11 | 40 + ⚡ |
+| 03 | [`architecture`](12-android/03-architecture.md) — ViewModel, `StateFlow`, navegación | Banco | 7 | 40 + ⚡ |
+| 04 | [`androiddata`](12-android/04-androiddata.md) — Room, DataStore | Banco | 8 | 40 + ⚡ |
+| 05 | [`di`](12-android/05-di.md) — Hilt frente a Koin | Banco | 7 | 40 + ⚡ |
 __ROWS12__
 
 Un módulo por lección más `:cases` (copias mínimas de los casos, 3 pruebas). Las pruebas de `test` corren en la JVM
