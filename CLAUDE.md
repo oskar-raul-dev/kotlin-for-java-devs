@@ -100,6 +100,7 @@ of study (`Legacy19SmokeTest` fails on purpose if track 19 stops running Kotlin 
 ./gradlew -p 08-build :packaging:verifyNative                 # GraalVM native image of the reconciler (~30 s; not in check)
 ./gradlew -p 08-build/build-logic test                         # TestKit tests of the convention plugins
 ./gradlew -p 26-kotlin-next test                               # Kotlin 2.5.0 radar (outside the composite)
+./gradlew -p 27-dragons/01-mini-coroutines test                # 🐉 1 harness: red until solved (16 of 18 fail by design)
 ./gradlew -p 06-compiler :bytecode:run --console=plain         # 06 lessons are subprojects (:reflection, :ksp:app, :compilerplugins)
 ./gradlew -p 03-reactive run -Plesson=bridges                 # default in 03-reactive: reactor
 ./gradlew -p 04-data run -Plesson=jdbc.postgres               # default in 04-data: jdbc.sqlite
@@ -147,7 +148,9 @@ all tests with both databases up** (no SKIPPED).
   parent; versions are repeated on purpose. Empty sections hold a `.gitkeep`.
 - **Outside the composite:** legacy tracks `20`–`22` (own wrapper, Kotlin version and `.sdkmanrc`; open them as
   separate IntelliJ projects), `12-android` and `11-multiplatform` (AGP needs its own wrapper) and `26-kotlin-next`
-  (Kotlin 2.5.0 only there; root wrapper with `-p`; the base stays on 2.4.21).
+  (Kotlin 2.5.0 only there; root wrapper with `-p`; the base stays on 2.4.21), and `27-dragons/` (one Gradle project per
+  final boss; their verification tests FAIL ON PURPOSE until the user solves them — never "fix" them, never add them to
+  the composite).
 - **Legacy containers:** `docker/legacy-kotlin/compose.yaml` has services `k14`/`k16`/`k19` (Temurin 11/17/21,
   pinned by multi-arch digest, native arm64), the repo mounted at `/work` and a `gradle-home` volume.
   `scripts/legacy.sh <14|16|19>` wraps `docker compose run --rm`. Only the JDK is containerized.

@@ -548,7 +548,7 @@ contrato (`contract`) lo pasan los dos sabores.
 
 | Proyecto | Fase | Estado |
 |---|---|---|
-| Mini `kotlinx.coroutines` (`02` + `06`) | B10 | `PENDIENTE` |
+| Mini `kotlinx.coroutines` (`02` + `06`) — arnés en `27-dragons/01-mini-coroutines` (18 pruebas en rojo a propósito) | B10 | `LISTO` (sin solución, como todo ejercicio) |
 | Producto full-stack de finanzas: backend + cliente KMP (`04` + `09`/`10` + `11`/`12` + `08`) | B10 | `PENDIENTE` |
 
 [↑ Volver al índice](#índice)
@@ -1065,5 +1065,11 @@ contrato (`contract`) lo pasan los dos sabores.
   `size`. Mientras, los forks de B7 escriben `11-multiplatform` y `12-android`. La tabla de secciones del checklist se
   puso al día (`01-language`, `04-data` y las de B8 y B9 seguían como pendientes). Decisión 33. README: 3033
   ejercicios. Tag `b10-batch1`.
+- **2026-12-13** · **B10, tanda 2 (🐉 1):** `27-dragons/` nace fuera del composite, con su README. El 🐉 1 trae enunciado
+  (reglas, criterio, pistas), la API de la mini librería (`runMini`, `MiniJob`, `MiniScope`, `delay`, `yieldNow`,
+  `MiniChannel`, `MiniFlow`) con `TODO("🐉 1")`, el feed con semilla y la referencia de velas, y 18 pruebas de
+  verificación: 16 fallan a propósito hasta resolverlo (incluida la que pide `STATE-MACHINE.md` con la máquina de estados
+  comentada) y 2 pasan (la referencia contra kotlinx y la regla de no usar kotlinx en `main`). Decisión 34. Tag
+  `b10-batch2`.
 
 [↑ Volver al índice](#índice)

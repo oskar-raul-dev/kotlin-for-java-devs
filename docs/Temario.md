@@ -3581,6 +3581,9 @@ Proyectos que cruzan secciones; se hacen al final, cuando las lecciones que comb
 
 ### 🐉 1 · Mini `kotlinx.coroutines` (`02` + `06`)
 
+**Estado:** arnés listo (B10, tanda 2): enunciado, API con `TODO("🐉 1")` y 18 pruebas de verificación en
+[`27-dragons/01-mini-coroutines`](../27-dragons/01-mini-coroutines/README.md), fuera del composite, en rojo hasta resolverlo.
+
 **Qué es:** una librería de corrutinas propia sobre la stdlib (`createCoroutine`, `Continuation`), sin kotlinx:
 dispatcher, `Job` con jerarquía padre-hijo, cancelación cooperativa, `Channel` y un `Flow` frío. Extiende el ⚡ de
 `02 · internals` (scheduler propio) y usa lo de `06 · bytecode` para mostrar la máquina de estados que genera.

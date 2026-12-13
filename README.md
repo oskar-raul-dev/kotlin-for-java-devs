@@ -136,6 +136,7 @@ El número del directorio es el orden de estudio. El nivel indica qué tan compl
 | [`22-legacy-kotlin19/`](22-legacy-kotlin19/) | Legacy: el último K1 y la migración a K2 | 1.9.22 | 6 | `language19`, `k2migration`, `compat` | ✅ 3 lecciones (B5), humo y notas |
 | [`25-interview/`](25-interview/) | Simulacros y revisión de PRs | 2.4 | 1 | `livecoding`, `prreview` | ✅ 2 lecciones (B9) |
 | [`26-kotlin-next/`](26-kotlin-next/) | Radar de la siguiente versión | 2.5 | 1 (fuera del composite) | `kotlin25` | ✅ 1 lección (B10) |
+| [`27-dragons/`](27-dragons/README.md) | Los dos jefes finales 🐉 | 2.4 | 1 (fuera del composite; pruebas en rojo hasta resolverlos) | `01-mini-coroutines` · luego `02-fullstack` (con B7) | 🟡 1 de 2 arneses (B10) |
 
 Las secciones sin build tienen solo un `.gitkeep`. La numeración y los cortes legacy siguen abiertos a revisión
 (sección 10 del plan).
