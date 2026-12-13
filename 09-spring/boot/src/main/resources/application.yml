@@ -1,0 +1,16 @@
+# Los límites del Banco (BankProperties) y las cuentas de ejemplo (inventadas, formato ACC-XXXXXXXX-YY del caso).
+bank:
+  # Entre comillas a propósito: sin ellas, YAML lee 5000.00 como número de punto flotante y llega 5000.0 (escala 1)
+  # al BigDecimal (prueba `an unquoted decimal in YAML loses its scale`).
+  max-transfer: "5000.00"
+  currencies: [USD, EUR]
+  accounts:
+    - { id: ACC-00001234-82, currency: USD, balance: 1000.00 }
+    - { id: ACC-00005678-39, currency: USD, balance: 250.00 }
+    - { id: ACC-00009012-28, currency: EUR, balance: 500.00 }
+
+spring:
+  application:
+    name: bank-boot
+  main:
+    banner-mode: off

@@ -16,7 +16,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 |---|---|---|---|
 | Repositorio git | ✅ | `LISTO` | Rama `main`, usuario local; remoto `origin` en GitHub; tags `baseline-1.9.22`, `monorepo-1.9.22`, `monorepo-2.4.21` y `legacy-kotlin19` |
 | `.gitignore` del ecosistema Java/JVM | ✅ | `LISTO` | El de `java-champion-review`, con `.idea/` completo ignorado |
-| Gradle Wrapper 9.9.1 + composite build | ✅ | `LISTO` | `01-language`, `02-coroutines`, `03-reactive` y `04-data`; `./gradlew test` en verde |
+| Gradle Wrapper 9.9.1 + composite build | ✅ | `LISTO` | `01-language`, `02-coroutines`, `03-reactive`, `04-data` y `09-spring`; `./gradlew test` en verde |
 | Kotlin 2.x en la base | ✅ | `LISTO` | Kotlin 2.4.21, Gradle 9.9.1 (A7) |
 | `.sdkmanrc` | ✅ | `LISTO` | Raíz, `22-legacy-kotlin19` (Zulu 21.0.8) `20-legacy-kotlin14` (Zulu 11.0.32) y `21-legacy-kotlin16` (Zulu 17.0.16) listos |
 | Proyecto de IntelliJ (`.idea/`) | ✅ | `LISTO` | Ignorado por git; composite importado con `01-language` y `04-data` como builds incluidos |
@@ -69,7 +69,7 @@ legacy, web y móvil) y deja lo transversal al final; las decisiones, en [`docs/
 | **B3 · Corrutinas y reactivo** | `02-coroutines` y `03-reactive`, con su build (y en el `includeBuild` del composite) | 14 | B0 | kotlinx-coroutines 1.11.0 (y `-test`, `-reactor`, `-rx3`), Turbine 1.2.1, atomicfu 0.33.0, Reactor BOM 2026.0.0, reactor-kotlin-extensions 1.3.3, RxJava 3.1.12, RxKotlin 3.0.1 (fijadas) | ✅ |
 | B4 · `01-language` nuevas | `generics`, `inline`, `interop`, `delegation`, `dsl`, `kotlin2` | 6 | B0 | JSpecify 1.0.1 (fijada; `interop` agrega Java al módulo) | ✅ |
 | B5 · Tracks legacy | `20` y `21` creados y corriendo en sus contenedores; contenido de `22` | 10 | A8 | Track 14: Gradle 6.8.3, JUnit 5, kotlinx-coroutines 1.4.3 (fijadas); track 16: Gradle 7.6.x, Spring Boot 2.7.18 | 🟡 |
-| B6 · Backend web | `04 · r2dbc` (adelantado), `09-spring` (con WebFlux) y `10-ktor` | 8 | B3 | R2DBC, Spring Boot, SpringMockK, Ktor | ⬜️ |
+| B6 · Backend web | `04 · r2dbc` (adelantado), `09-spring` (con WebFlux) y `10-ktor` | 8 | B3 | Spring Boot 4.2.0, r2dbc 1.0 (pool 1.0.2, h2 1.1.0, postgresql 1.1.3, mysql 1.4.3), SpringMockK 5.0.1, Ktor 3.6.2 (fijadas) | 🟡 |
 | B6′ · API Spring (`13-spring-api`) | La API de transferencias del Banco en dos sabores opcionales, `mvc` y `reactive`, con el mismo contrato de pruebas ([detalle](#13-spring-api)) | 2 proyectos | B6 | Spring Boot (y Security, Actuator, Data Redis), springdoc-openapi, Flyway, EhCache 3, Caffeine, Resilience4j o Spring Retry, Valkey (imagen Docker), Testcontainers | ⬜️ |
 | B7 · Móvil | `11-multiplatform` y `12-android` (con iOS: Android SDK y Xcode instalados) | 11 | B3 | AGP, Compose Multiplatform, kotlinx-datetime, AndroidX (Room, Navigation, WorkManager), Hilt, Koin | ⬜️ |
 | B8 · Datos, pruebas y compilador | `04-data` nuevas (`exposed`, `jooq`, `sqldelight`), `05-testing`, `06-compiler` | 11 | — | Exposed, jOOQ, SQLDelight, Kotest, MockK, AssertK, Testcontainers, KSP | ⬜️ |
@@ -106,6 +106,21 @@ ejercicios a 30 por lección: por eso va por fases.
 - [ ] **Documentos al día en el mismo cambio:** estado de la entrada del temario, tabla y conteos del README, esta
       fila del checklist y su bitácora, el plan y, si hay versiones nuevas, `docs/Versions.md`.
 - [ ] **Commit** por tanda con el escaneo de referencias externas vacío; tag al cerrar cada fase.
+
+### B6 en detalle
+
+`04 · r2dbc`, las cuatro lecciones de `09-spring` y las tres de `10-ktor`, con código, pruebas, ejercicios, ⚡ y guía.
+Decidido con el usuario (2026-12-12): versiones en lo último estable, confirmadas (fila de B6); `09-spring` con un
+subproyecto por lección y Testcontainers con `@ServiceConnection` donde haya base; `10-ktor` en un módulo (Netty en el
+servidor, CIO en el cliente, `MockEngine` en pruebas); `r2dbc` con H2, PostgreSQL y MySQL y el mismo contrato. La
+tanda 4 de B5 (`boot27`, `migration16`) va justo después de la tanda 1 de B6, porque porta su API.
+
+| Tanda | Lecciones | Pruebas | Ejercicios | Estado |
+|---|---|---|---|---|
+| 1 | `04 · r2dbc`, build de `09-spring`, `boot` | 40 (30 + 10) | 80 + 2 ⚡ | ✅ |
+| 2 | `springdata`, `springtesting` | — | — | ⬜️ |
+| 3 | `webflux` | — | — | ⬜️ |
+| 4 | `10-ktor`: `server`, `client`, `ktortesting` | — | — | ⬜️ |
 
 ### B5 en detalle
 
@@ -183,12 +198,12 @@ en el enunciado y sin prueba provista; 🎤 como etiqueta (unos 6 por lección);
 | [`01-language`](#01-language) | ✅ | ✅ Gradle (2.4.21) | 🟡 | 🟡 | 🟡 | ➖ | `EN CREACIÓN` |
 | [`02-coroutines`](#02-coroutines) | ✅ | ✅ Gradle (2.4.21) | ✅ 10 de 10 | ✅ 109 | ✅ 410 | ➖ | `LISTO` |
 | [`03-reactive`](#03-reactive) | ✅ | ✅ Gradle (2.4.21) | ✅ 4 de 4 | ✅ 39 | ✅ 164 | ➖ | `LISTO` |
-| [`04-data`](#04-data) | ✅ | ✅ Gradle (2.4.21) | 🟡 | 🟡 | 🟡 | ➖ | `EN CREACIÓN` |
+| [`04-data`](#04-data) | ✅ | ✅ Gradle (2.4.21) | 🟡 3 de 6 | 🟡 80 | 🟡 123 | ➖ | `EN CREACIÓN` |
 | [`05-testing`](#05-testing) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 | [`06-compiler`](#06-compiler) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 | [`07-design`](#07-design) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 | [`08-build`](#08-build) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
-| [`09-spring`](#09-spring) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
+| [`09-spring`](#09-spring) | ✅ | ✅ Gradle (Boot 4.2.0, un módulo por lección) | 🟡 1 de 4 | 🟡 10 | 🟡 41 | ➖ | `EN CREACIÓN` |
 | [`10-ktor`](#10-ktor) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 | [`11-multiplatform`](#11-multiplatform) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 | [`12-android`](#12-android) | ✅ | ⬜️ AGP | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
@@ -267,7 +282,7 @@ ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o 
 | 13 | `jpa` | ✅ | ✅ | ✅ 40 | ✅ enunciado | ✅ | B2 | `LISTO` |
 | — | `exposed` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B8 | `PENDIENTE` |
 | — | `jooq` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B8 | `PENDIENTE` |
-| — | `r2dbc` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B6 | `PENDIENTE` |
+| 43 | `r2dbc` | ✅ | ✅ 30 | ✅ 40 | ✅ enunciado | ✅ | B6 | `LISTO` |
 | — | `sqldelight` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B8 | `PENDIENTE` |
 
 ### 05-testing
@@ -310,7 +325,7 @@ ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o 
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| — | `boot` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B6 | `PENDIENTE` |
+| 44 | `boot` | ✅ | ✅ 10 | ✅ 40 | ✅ enunciado | ✅ | B6 | `LISTO` |
 | — | `springdata` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B6 | `PENDIENTE` |
 | — | `webflux` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B6 | `PENDIENTE` |
 | — | `springtesting` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B6 | `PENDIENTE` |
@@ -782,3 +797,14 @@ y el ⚡ de `09 · webflux` achicado (la API completa y la prueba de carga pasan
   y `.kotlin_module` sin `kotlin-reflect` (metadata 1.9.0 en el track y en la stdlib) y muestra en la fachada
   `QuotesApi` el `quote$default` sintético y las sobrecargas de `@JvmOverloads`. Corre en nativo y en `k19`. README:
   1640 ejercicios. Tag `b5-batch3`.
+- **2026-12-13** · **B6, tanda 1 (`04 · r2dbc`, build de `09-spring`, `boot`):** versiones de B6 y B6′ medidas en Maven
+  Central y confirmadas con el usuario (Spring Boot 4.2.0, cuyo BOM coincide con la base en Kotlin, coroutines,
+  Hibernate, Reactor y drivers; `@Retryable` está en el núcleo de Spring 7.1). `r2dbc`: el ledger con R2DBC y
+  corrutinas en H2, PostgreSQL y MySQL con el mismo contrato (30 pruebas); el marcador de parámetros cambia por driver,
+  la transacción vive en la conexión y `Flux.usingWhen` devuelve la conexión al cancelar un `Flow`; r2dbc-h2 1.1.0
+  corre con H2 2.5.252. `09-spring` entra al composite con un subproyecto por lección y tareas agregadas en su raíz.
+  `boot`: la API de transferencias con `ProblemDetail` (10 pruebas). Medido: en YAML `5000.00` llega como `5000.0` al
+  `BigDecimal`; **sin `@field:`, de Kotlin 2.1.21 a 2.3.21 la anotación queda solo en el parámetro (Bean Validation no
+  valida nada) y desde 2.4.21 va también al campo** (2.4.0 estabilizó las reglas nuevas); Jackson 3 sin
+  `jackson-module-kotlin` construye la `data class` (el plugin de Boot compila con `-java-parameters`) pero ignora los
+  valores por defecto. README: 1722 ejercicios y 416 pruebas en la base. Tag `b6-batch1`.

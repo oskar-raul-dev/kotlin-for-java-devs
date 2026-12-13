@@ -79,8 +79,8 @@ cd 22-legacy-kotlin19 && ./gradlew test                         # track legacy K
 - `--args` pasa argumentos al `main(args)`.
 - `--console=plain` quita la barra de progreso de Gradle, que se mezcla con lo que se escribe en la consola.
 
-Estado actual: **376 pruebas** en la base (178 en `01-language`, 109 en `02-coroutines`, 39 en `03-reactive` y 50 en
-`04-data`), todas en verde, más las de los tracks legacy, que van aparte:
+Estado actual: **416 pruebas** en la base (178 en `01-language`, 109 en `02-coroutines`, 39 en `03-reactive`, 80 en
+`04-data` y 10 en `09-spring`), todas en verde, más las de los tracks legacy, que van aparte:
 **28** en `20-legacy-kotlin14`, **10** en `21-legacy-kotlin16` y **22** en `22-legacy-kotlin19` (4 de ellas, la prueba de humo). Las 26 de PostgreSQL y MySQL salen `SKIPPED` si sus contenedores no están arriba.
 
 ## Índice de secciones
@@ -96,12 +96,12 @@ El número del directorio es el orden de estudio. El nivel indica qué tan compl
 | [`01-language/`](01-language/) | El lenguaje y su stdlib desde Java | 2.4 | 1 | `basics`, `control`, `strings`, `oop`, `io`, `collections`, `functional`, `json`, `datetime`, `exceptions`, `generics`, `inline`, `interop`, `delegation`, `dsl`, `kotlin2` | ✅ 16 lecciones (B4) |
 | [`02-coroutines/`](02-coroutines/) | Corrutinas, `Flow` y concurrencia | 2.4 | 1 | `fundamentals`, `cancellation`, `dispatchers`, `channels`, `flow`, `hotflows`, `sync`, `internals`, `testing`, `loom` | ✅ 10 lecciones (B3) |
 | [`03-reactive/`](03-reactive/) | Reactor, RxJava y puentes con corrutinas | 2.4 | 2 | `reactor`, `rxjava`, `bridges`, `backpressure` | ✅ 4 lecciones (B3) |
-| [`04-data/`](04-data/) | Bases de datos relacionales | 2.4 | 2 | `jdbc` (SQLite, PostgreSQL, MySQL), `jpa` · luego `exposed`, `jooq`, `r2dbc`, `sqldelight` | 🟡 4 lecciones |
+| [`04-data/`](04-data/) | Bases de datos relacionales | 2.4 | 2 | `jdbc` (SQLite, PostgreSQL, MySQL), `jpa`, `r2dbc` · luego `exposed`, `jooq`, `sqldelight` | 🟡 5 lecciones |
 | [`05-testing/`](05-testing/) | Pruebas | 2.4 | 2 | `kotest`, `mockk`, `assertions`, `testcontainers` | Fase B8 |
 | [`06-compiler/`](06-compiler/) | Bytecode, reflexión, KSP y plugins del compilador | 2.4 | 2 | `bytecode`, `reflection`, `ksp`, `compilerplugins` | Fase B8 |
 | [`07-design/`](07-design/) | Idioms, patrones, FP y arquitectura | 2.4 | 1 | `idioms`, `gof`, `fp`, `architecture` | Fase B9 |
 | [`08-build/`](08-build/) | Gradle, calidad, docs y empaquetado | 2.4 | 5 | `gradle`, `quality`, `docs`, `packaging` | Fase B9 |
-| [`09-spring/`](09-spring/) | Spring Boot y WebFlux | 2.4 | 3 | `boot`, `springdata`, `webflux`, `springtesting` | Fase B6 |
+| [`09-spring/`](09-spring/) | Spring Boot y WebFlux | 2.4 | 3 | `boot`, `springdata`, `webflux`, `springtesting` | 🟡 build (Spring Boot 4.2, un módulo por lección) y `boot` (B6) |
 | [`10-ktor/`](10-ktor/) | Ktor | 2.4 | 3 | `server`, `client`, `ktortesting` | Fase B6 |
 | [`11-multiplatform/`](11-multiplatform/) | Kotlin Multiplatform y Compose | 2.4 | 4 | `kmp`, `composemp`, `shared`, `web` | Fase B7 |
 | [`12-android/`](12-android/) | Android | 2.4 | 4 (fuera del composite) | `android`, `compose`, `architecture`, `androiddata`, `di`, `background`, `androidtesting` | Fase B7 |
@@ -131,6 +131,10 @@ Fijadas a propósito; el detalle, los tracks legacy y cómo actualizarlas están
 Agregado para las lecciones de bases de datos y pruebas: sqlite-jdbc 3.54.1.0, PostgreSQL JDBC 42.7.14,
 mysql-connector-j 26.10.0, Hibernate ORM 7.4.15.Final, H2 2.5.252, slf4j-simple 2.0.20 y el BOM de JUnit 5.14.4.
 
+Agregado para backend web (B6): Spring Boot 4.2.0 (su BOM fija Spring Framework 7.1, Jackson 3, JUnit 6.1.3 en
+`09-spring` y coincide con la base en Kotlin, coroutines, Hibernate, Reactor y drivers), r2dbc-spi 1.0.0, r2dbc-pool
+1.0.2, r2dbc-h2 1.1.0, r2dbc-postgresql 1.1.3 y r2dbc-mysql (io.asyncer) 1.4.3.
+
 Agregado para corrutinas y reactivo (B3): kotlinx-coroutines 1.11.0 (`-core`, `-test`, `-reactor`, `-rx3`),
 Turbine 1.2.1, atomicfu 0.33.0, el BOM de Reactor 2026.0.0 (reactor-core 3.9.0), reactor-kotlin-extensions 1.3.3,
 RxJava 3.1.12 y RxKotlin 3.0.1.
@@ -139,7 +143,7 @@ RxJava 3.1.12 y RxKotlin 3.0.1.
 
 Paquete raíz: `dev.raul.oskar.learning.kotlin`. Cada subpaquete tiene su `Main.kt` y su `Exercises.md` en
 `<sección>/src/main/kotlin/…/<subpaquete>/`, y sus pruebas en el mismo paquete bajo `<sección>/src/test/kotlin`.
-Las lecciones 1–9, 14 y 29–34 están en `01-language`; las 35–38, en el track `20-legacy-kotlin14` (Kotlin 1.4.32), la 39, en `21-legacy-kotlin16` (Kotlin 1.6.21), y las 40–42, en `22-legacy-kotlin19` (Kotlin 1.9.22); las de bases de datos (10–13), en `04-data`; las de corrutinas (15–24),
+Las lecciones 1–9, 14 y 29–34 están en `01-language`; la 43 (`r2dbc`) en `04-data`, con las de bases de datos; la 44 (`boot`) en el módulo `boot` de `09-spring`; las 35–38, en el track `20-legacy-kotlin14` (Kotlin 1.4.32), la 39, en `21-legacy-kotlin16` (Kotlin 1.6.21), y las 40–42, en `22-legacy-kotlin19` (Kotlin 1.9.22); las de bases de datos (10–13), en `04-data`; las de corrutinas (15–24),
 en `02-coroutines`, y las de reactivo (25–28), en `03-reactive`; cada una de esas dos secciones trae su propio paquete
 `cases` (copias mínimas de `Money` y de los casos). Cada una tiene su
 **guía** en [`docs/lessons/`](docs/lessons/README.md): por dónde empezar a leer, qué muestra cada archivo y qué prueba
@@ -191,6 +195,8 @@ no van en un archivo: las pruebas las piden al vuelo con `orderStream(seed, coun
 | 40 | `language19` | Kotlin 1.9.22, el último K1: lo que ya tiene (`data object`, `entries`, `..<`, `T & Any`, `value class` genérica) y lo que no, separado en "de K2" (smart casts, lambdas `invokedynamic`) y "de 2.1 a 2.4" (guardas, `$$`, `Uuid`, context parameters), escrito como lo exige K1 | [40 + ⚡](22-legacy-kotlin19/src/main/kotlin/dev/raul/oskar/learning/kotlin/language19/Exercises.md) | — |
 | 41 | `k2migration` | El paso A7 (1.9.22 → 2.4.21) como método: subpasos, pruebas en cada uno, los tres avisos nuevos reproducidos y medidos versión por versión (llegaron en 2.3, no en 2.0), el `!!` que depende del módulo y el `toString()` de las lambdas que cambia sin aviso | [40 + ⚡](22-legacy-kotlin19/src/main/kotlin/dev/raul/oskar/learning/kotlin/k2migration/Exercises.md) | — |
 | 42 | `compat` | `@Metadata` y `.kotlin_module` leídos sin `kotlin-reflect`, la metadata de una versión hacia adelante, `-language-version` y `-api-version` con su piso, y lo que rompe binarios sin romper el código fuente (`$default`, `@JvmOverloads`, `inline`, `const`) | [40 + ⚡](22-legacy-kotlin19/src/main/kotlin/dev/raul/oskar/learning/kotlin/compat/Exercises.md) | — |
+| 43 | `r2dbc` | El ledger del Banco con R2DBC y corrutinas en H2, PostgreSQL y MySQL con el mismo contrato: `suspend` y `Flow` en vez de bloquear, el marcador de parámetros de cada driver, la transacción que vive en la conexión, el `Flow` frío que devuelve la conexión al pool al cancelar, y cuándo R2DBC no gana frente a JDBC con hilos virtuales | [40 + ⚡](04-data/src/main/kotlin/dev/raul/oskar/learning/kotlin/r2dbc/Exercises.md) | — |
+| 44 | `boot` | La API de transferencias con Spring Boot 4: `kotlin-spring` y los proxies, inyección por constructor, `@ConfigurationProperties` inmutables (y el YAML que pierde la escala), `@field:` y el destino por defecto de las anotaciones que cambió en 2.4 (medido), Jackson 3 sin el módulo de Kotlin, `ProblemDetail` y el DSL de MockMvc | [40 + ⚡](09-spring/boot/src/main/kotlin/dev/raul/oskar/learning/kotlin/boot/Exercises.md) | — |
 
 `jdbc/` (sin subpaquete) tiene lo compartido: el ledger del Banco (`LedgerRepository`), la interfaz `Dialect`, las extensiones
 `mapRows` e `inTransaction`, y el recorrido `runDemo`. Las tres bases pasan **la misma batería de pruebas**
@@ -200,7 +206,7 @@ los tres motores comparten un solo `jdbc/Exercises.md`, con cada ejercicio etiqu
 
 ## Ejercicios
 
-**1640 ejercicios** en 40 archivos `Exercises.md`, 40 por lección más su ⚡ (fases B2 a B5), sin soluciones.
+**1722 ejercicios** en 42 archivos `Exercises.md`, 40 por lección más su ⚡ (fases B2 a B5), sin soluciones.
 
 **Semáforo:**
 
@@ -424,6 +430,7 @@ kotlin-for-java-devs/
 ├── 03-reactive/                # reactor, rxjava, bridges, backpressure (B3); cases/ con su copia del feed y las referencias
 │   ├── settings.gradle.kts, build.gradle.kts   # Kotlin jvm, BOM de Reactor, reactor-kotlin-extensions, RxJava 3, RxKotlin, puentes de corrutinas
 │   └── src/main/kotlin/…/<lección>/, src/test/kotlin/…/<lección>/
+├── 09-spring/                  # Spring Boot 4.2: un subproyecto por lección (boot); BOM de Boot, kotlin-spring
 ├── 20-legacy-kotlin14/         # Kotlin 1.4.32: wrapper propio (Gradle 6.8.3), .sdkmanrc (JDK 11), 4 lecciones
 ├── 21-legacy-kotlin16/         # Kotlin 1.6.21: wrapper propio (Gradle 7.6.4), .sdkmanrc (JDK 17), language16
 ├── 22-legacy-kotlin19/         # Kotlin 1.9.22: wrapper propio (Gradle 9.2.1), .sdkmanrc, 3 lecciones, prueba de humo, docs/k2-notes.md

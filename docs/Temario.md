@@ -1480,7 +1480,7 @@ compara uno a uno), en PostgreSQL y MySQL.
 
 **Objetivo:** acceder a la base sin bloquear hilos con R2DBC y corrutinas, y saber cuándo eso mejora algo y cuándo
 solo complica frente a JDBC (o JDBC con hilos virtuales).
-**Sección:** `04-data` · **Build:** nivel 2 · **Caso:** Banco · **Estado:** nueva
+**Sección:** `04-data` · **Build:** nivel 2 · **Caso:** Banco · **Estado:** existe (B6, tanda 1)
 
 | Java 21 | Kotlin (R2DBC ⚠️, drivers de PostgreSQL y MySQL) | Nota |
 |---|---|---|
@@ -2123,7 +2123,7 @@ Spring Boot y WebFlux. **Build:** 3 · **Caso:** Banco.
 
 **Objetivo:** escribir una aplicación Spring Boot en Kotlin idiomático, sabiendo qué hacen los plugins del compilador
 y dónde se rompe la validación y la nulabilidad.
-**Sección:** `09-spring` · **Build:** nivel 3 · **Caso:** Banco · **Estado:** nueva
+**Sección:** `09-spring` · **Build:** nivel 3 · **Caso:** Banco · **Estado:** existe (B6, tanda 1)
 
 | Java 21 | Kotlin (Spring Boot ⚠️ se fija al escribir la sección) | Nota |
 |---|---|---|
@@ -2135,11 +2135,14 @@ y dónde se rompe la validación y la nulabilidad.
 | Jackson con constructor vacío | `jackson-module-kotlin` | Entiende constructores con parámetros y nulabilidad |
 
 **Trampas:**
-- `@NotBlank` en un parámetro del constructor sin `@field:` (o `@param:` según la versión) queda donde Bean
-  Validation no mira: la validación no corre y no hay error.
+- `@NotBlank` en un parámetro del constructor sin `@field:` queda donde Bean Validation no mira **hasta Kotlin 2.3**:
+  la validación no corre y no hay error. Medido en B6: desde 2.4.21 la regla por defecto la pone también en el campo.
+- En YAML, `5000.00` es un número de punto flotante: llega `5000.0` (escala 1) a un `BigDecimal` (medido); con dinero
+  va entre comillas.
 - Sin `kotlin-spring`, un `@Service` con `@Transactional` es `final`: Spring falla al crear el proxy, o la anotación
   no tiene efecto.
-- Sin `jackson-module-kotlin`, deserializar una `data class` falla por falta de constructor vacío.
+- Sin `jackson-module-kotlin`, Jackson no entiende Kotlin: medido en Boot 4 (Jackson 3, `-java-parameters` del plugin de
+  Boot), la `data class` se construye, pero los valores por defecto y la nulabilidad se ignoran.
 - `lateinit var` con `@Value` falla en runtime, no al compilar, si la propiedad no existe.
 - Las APIs de Spring anotadas con nulabilidad se ven como tipos de Kotlin; si están anotadas con JSpecify, desde Kotlin
   2.1 un mal uso es error de compilación (medido en `01 · interop`).

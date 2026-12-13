@@ -101,6 +101,13 @@ Como en `02-coroutines`, `cases` trae copias mínimas de los casos y las referen
 |---|---|---|---|---|
 | 01 | [`jdbc`](04-data/01-jdbc.md) — JDBC idiomático, tres motores | Banco | 39 (13 × 3 motores) | 40 + ⚡ |
 | 02 | [`jpa`](04-data/02-jpa.md) — Hibernate 7 sin Spring | Banco | 11 | 40 + ⚡ |
+| 03 | [`r2dbc`](04-data/03-r2dbc.md) — R2DBC con corrutinas | Banco | 30 (10 × 3 motores) | 40 + ⚡ |
+
+### `09-spring` (un subproyecto por lección)
+
+| # | Guía | Caso | Pruebas | Ejercicios |
+|---|---|---|---|---|
+| 01 | [`boot`](09-spring/01-boot.md) — Plugin `kotlin-spring`, constructor injection, `@ConfigurationProperties`, validación | Banco | 10 | 40 + ⚡ |
 
 ### `20-legacy-kotlin14` (Kotlin 1.4.32, fuera del composite)
 
