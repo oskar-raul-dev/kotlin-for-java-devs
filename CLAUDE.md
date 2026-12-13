@@ -65,6 +65,7 @@ its plan was deleted (tag `migration-closed`). Phase B (new content) continues; 
 | Base: `01-language`, `04-data` | 2.4.21 | 9.9.1 (root wrapper) | 21 (toolchain, `.sdkmanrc`) | kotlinx-serialization 1.13.0, Kermit 2.2.0, JSpecify 1.0.1, Hibernate 7.4.15, H2 2.5.252, JUnit BOM 5.14.4; `04-data` also r2dbc-spi 1.0.0, r2dbc-pool 1.0.2, r2dbc-h2 1.1.0, r2dbc-postgresql 1.1.3, r2dbc-mysql (io.asyncer) 1.4.3, kotlinx-coroutines-reactor 1.11.0, Exposed 1.6.1 (`org.jetbrains.exposed.v1`), jOOQ 3.21.10 (plugin `org.jooq.jooq-codegen-gradle`, generated from `src/main/resources/jooq/schema.sql` with `DDLDatabase`), SQLDelight 2.4.1 (plugin `app.cash.sqldelight`, `sqlite-3-38-dialect`, `verifyMigrations`) |
 | `tutorials/` (no build) | 2.4.21 CLI (`.sdkmanrc`: `kotlin=2.4.21`) | — | 21 | Folders are numbered in reading order (`01-install` … `05-debug`; Kotlin packages keep the bare name, `…tutorials.cli`). Each tutorial has a `check.sh` that re-runs every command in its README; keep them in sync |
 | `02-coroutines` | 2.4.21 | 9.9.1 (root wrapper) | 21 | kotlinx-coroutines 1.11.0 (core, test), Turbine 1.2.1, atomicfu 0.33.0 (Gradle plugin) |
+| `05-testing` | 2.4.21 | 9.9.1 (root wrapper) | 21 | Kotest 6.2.7 (runner-junit5, assertions-core, property), MockK 1.14.13, AssertK 0.28.1, power-assert plugin 2.4.21 (`compilationFilter = ALL`), kotlinx-coroutines 1.11.0 (core, test), Testcontainers 2.0.5 (`testcontainers-postgresql`, `-mysql`, `-junit-jupiter`; `postgres:17.2`, `mysql:8.4.3`); test libraries are `implementation` because lesson logic lives in `src/main`; `test`/`run` get `-XX:+EnableDynamicAgentLoading` (MockK agent on JDK 21) |
 | `03-reactive` | 2.4.21 | 9.9.1 (root wrapper) | 21 | Reactor BOM 2026.0.0, reactor-kotlin-extensions 1.3.3, kotlinx-coroutines-reactor/-rx3 1.11.0, RxJava 3.1.12, RxKotlin 3.0.1 |
 | `09-spring` | 2.4.21 | 9.9.1 (root wrapper) | 21 | Spring Boot 4.2.0 BOM (`platform(SpringBootPlugin.BOM_COORDINATES)`: Spring 7.1, Jackson 3 + `jackson-module-kotlin`, JUnit 6.1.3), `kotlin-spring`; one subproject per lesson (`boot`, `springdata`, `webflux`, `springtesting`), root registers aggregate `build`/`test`/`check`/`clean`; Testcontainers 2.0.5 (`testcontainers-postgresql`, `postgres:17.2`) with `@ServiceConnection`, SpringMockK 5.0.1; `springtesting` has only tests, in two JVM test suites (`test` → `:boot`, `dataTest` → `:springdata`) because both apps on one classpath clash |
 | `10-ktor` | 2.4.21 | 9.9.1 (root wrapper) | 21 | Ktor 3.6.2 BOM (server Netty, content negotiation, status pages, auth-jwt, websockets; client CIO, content negotiation, websockets; test-host, client-mock), kotlinx-serialization plugin, slf4j-simple 2.0.20; one module with packages `server`, `client`, `ktortesting` and `cases` (the shared `@Serializable` model) |
@@ -88,6 +89,7 @@ of study (`Legacy19SmokeTest` fails on purpose if track 19 stops running Kotlin 
 ./gradlew -p 01-language run -Plesson=io --console=plain      # io reads stdin; plain console avoids progress-bar noise
 ./gradlew -p 01-language run -Plesson=datagen                 # regenerate the case data files (fixed seed)
 ./gradlew -p 02-coroutines run -Plesson=cancellation          # default in 02-coroutines: fundamentals
+./gradlew -p 05-testing run -Plesson=mockk                     # default in 05-testing: kotest
 ./gradlew -p 03-reactive run -Plesson=bridges                 # default in 03-reactive: reactor
 ./gradlew -p 04-data run -Plesson=jdbc.postgres               # default in 04-data: jdbc.sqlite
 ./gradlew -p 04-data run -Plesson=jpa --args=postgres         # JPA against Docker Postgres (drop-and-create)
@@ -129,7 +131,7 @@ all tests with both databases up** (no SKIPPED).
 ## Architecture
 
 - **Monorepo of independent projects.** Root `settings.gradle.kts` is a composite build that `includeBuild`s the
-  base sections with a build (today `01-language`, `02-coroutines`, `03-reactive`, `04-data`, `09-spring`, `10-ktor` and `13-spring-api`); root `build.gradle.kts` registers aggregate
+  base sections with a build (today `01-language`, `02-coroutines`, `03-reactive`, `04-data`, `05-testing`, `09-spring`, `10-ktor` and `13-spring-api`); root `build.gradle.kts` registers aggregate
   `build`/`test`/`check`/`clean`. Each section has its own `settings.gradle.kts` and `build.gradle.kts`, no shared
   parent; versions are repeated on purpose. Empty sections hold a `.gitkeep`.
 - **Outside the composite:** legacy tracks `20`–`22` (own wrapper, Kotlin version and `.sdkmanrc`; open them as
@@ -144,7 +146,9 @@ all tests with both databases up** (no SKIPPED).
   `datetime`, `json`, `generics`, `inline`, `interop`, `delegation`, `dsl`, `kotlin2` (plus `datagen`, the data generator, which is not a lesson); `02-coroutines` has `fundamentals`,
   `cancellation`, `dispatchers`, `channels`, `flow`, `hotflows`, `sync`, `internals`, `testing`, `loom`; `03-reactive` has
   `reactor`, `rxjava`, `bridges`, `backpressure`; `04-data` has `jdbc.*`, `jpa`, `exposed`, `jooq`, `r2dbc` and `sqldelight`
-  (`exposed`/`jooq` follow the `r2dbc` pattern: an abstract contract with H2, PostgreSQL and MySQL subclasses); `09-spring` has `boot`, `springdata`, `webflux`, `springtesting` (subprojects; `webflux` tests use a real Netty port and `runBlocking`; `10-ktor` has `server`, `client`, `ktortesting` (tests run without network: `testApplication` and `MockEngine`); `13-spring-api` has the `mvc` and `reactive` flavors, both extending `contract`'s `TransferApiContract`; DB tests use Testcontainers and are SKIPPED without Docker); track `20-legacy-kotlin14` has
+  (`exposed`/`jooq` follow the `r2dbc` pattern: an abstract contract with H2, PostgreSQL and MySQL subclasses); `05-testing` has
+  `kotest`, `mockk`, `assertions`, `testcontainers` (Kotest specs and kotlin.test classes run together on JUnit Platform;
+  its own `cases` package; Testcontainers tests SKIPPED without Docker); `09-spring` has `boot`, `springdata`, `webflux`, `springtesting` (subprojects; `webflux` tests use a real Netty port and `runBlocking`; `10-ktor` has `server`, `client`, `ktortesting` (tests run without network: `testApplication` and `MockEngine`); `13-spring-api` has the `mvc` and `reactive` flavors, both extending `contract`'s `TransferApiContract`; DB tests use Testcontainers and are SKIPPED without Docker); track `20-legacy-kotlin14` has
   `language14`, `coroutines14`, `android14` (a toy Android on the JVM plus 2020 code as `.txt` resources),
   `migration14` (its own `cases`, written in 1.4 style; default `-Plesson` is `language14`); track `21-legacy-kotlin16`
   has `language16` and `migration16` (own `cases` with the Bank; default `-Plesson` is `language16`) plus the `boot27`

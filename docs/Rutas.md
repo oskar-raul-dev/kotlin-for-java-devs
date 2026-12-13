@@ -54,8 +54,8 @@ Las lecciones de un paso se hacen en el orden en que aparecen. En `jdbc`, los ej
 | [1 · Corta](#1--corta-crash) | Quien necesita leer y escribir Kotlin ya | `tutorials`, `01-language` | ✅ completa |
 | [2 · Lenguaje completo](#2--lenguaje-completo) | La base de todas las demás | `tutorials`, `01-language` | ✅ completa |
 | [3 · Backend sin Spring Boot](#3--backend-sin-spring-boot-ktor) | Servicios con Ktor y librerías sueltas | `01`, `02`, `04`, `05`, `10`, `07`, `08` | 🟡 lenguaje, JDBC, corrutinas y Ktor (faltan `05`, `07`, `08`) |
-| [4 · Spring reactivo](#4--spring-reactivo) | WebFlux con corrutinas y R2DBC | `01`, `02`, `03`, `04`, `05`, `09`, `13` | 🟡 todo salvo `05-testing` (B8) |
-| [5 · Spring MVC clásico](#5--spring-mvc-clásico) | Spring Boot bloqueante con JPA | `01`, `04`, `05`, `09`, `13` | 🟡 todo salvo `05-testing` (B8) y `08 · quality` (B9) |
+| [4 · Spring reactivo](#4--spring-reactivo) | WebFlux con corrutinas y R2DBC | `01`, `02`, `03`, `04`, `05`, `09`, `13` | ✅ todo |
+| [5 · Spring MVC clásico](#5--spring-mvc-clásico) | Spring Boot bloqueante con JPA | `01`, `04`, `05`, `09`, `13` | 🟡 todo salvo `08 · quality` (B9) |
 | [6 · Móvil](#6--móvil-android-y-multiplataforma) | Android y Kotlin Multiplatform | `01`, `02`, `04`, `05`, `11`, `12` | 🟡 lenguaje y corrutinas |
 | [7 · Concurrencia a fondo](#7--concurrencia-a-fondo) | Corrutinas, `Flow`, reactivo y el JMM | `01`, `02`, `03`, `06` | 🟡 lenguaje, corrutinas y reactivo |
 | [8 · Mantener código legacy](#8--mantener-código-legacy) | Proyectos en Kotlin 1.4 a 1.9 o con Java mezclado | `01`, `06`, `20`–`22` | 🟡 lenguaje y los tres tracks (falta `06-compiler`, B8) |
@@ -122,7 +122,7 @@ Un servicio HTTP con Ktor, corrutinas y acceso a datos con librerías de Kotlin,
 | 2 | `02 · fundamentals`, `cancellation`, `dispatchers`, `flow`, `testing` | Núcleo |
 | 3 | `04 · jdbc` | Núcleo + ⚡ (el ledger concurrente) |
 | 4 | `04 · exposed` y `jooq` | Núcleo + ⚡ de una de las dos |
-| 5 | `05 · kotest`, `mockk`, `testcontainers` **(B8)** | Núcleo |
+| 5 | `05 · kotest`, `mockk`, `testcontainers` | Núcleo |
 | 6 | `10 · server`, `client`, `ktortesting` | Núcleo + ⚡ |
 | 7 | `07 · architecture` (hexagonal sobre el Mercado) **(B9)** | Núcleo |
 | 8 | `08 · gradle` y `packaging` (fat jar, GraalVM) **(B9)** | Núcleo |
@@ -143,7 +143,7 @@ Spring Boot con WebFlux, corrutinas en los controladores, `Flow` de punta a punt
 | 3 | `03 · reactor`, `bridges`, `backpressure` | Núcleo |
 | 4 | `04 · jdbc` (para entender lo que R2DBC cambia) | 🟢 y 🎤 |
 | 5 | `04 · r2dbc` | Núcleo + ⚡ |
-| 6 | `05 · mockk` y `testcontainers` **(B8)** | Núcleo |
+| 6 | `05 · mockk` y `testcontainers` | Núcleo |
 | 7 | `09 · boot`, `webflux`, `springtesting` | Núcleo + ⚡ de `webflux` |
 | 8 | `13-spring-api`, sabor `reactive` | Todo |
 
@@ -160,7 +160,7 @@ Spring Boot bloqueante con JPA: lo más común en servicios que vienen de Java.
 |---|---|---|
 | 1 | [Bloque común](#bloque-común-de-lenguaje), más `json` y `datetime` | Núcleo |
 | 2 | `04 · jdbc` y `jpa` | Núcleo + ⚡ de `jpa` |
-| 3 | `05 · mockk`, `assertions`, `testcontainers` **(B8)** | Núcleo |
+| 3 | `05 · mockk`, `assertions`, `testcontainers` | Núcleo |
 | 4 | `09 · boot`, `springdata`, `springtesting` | Núcleo + ⚡ |
 | 5 | `13-spring-api`, sabor `mvc` | Todo |
 | 6 | `08 · quality` (detekt, ktlint, Kover) **(B9)** | Núcleo |
@@ -180,7 +180,7 @@ Android con Compose y una capa compartida con Kotlin Multiplatform.
 | 1 | [Bloque común](#bloque-común-de-lenguaje), más `json`, `datetime`, `delegation` y `dsl` | Núcleo |
 | 2 | `02 · fundamentals`, `cancellation`, `dispatchers`, `flow`, `hotflows`, `testing` | Núcleo |
 | 3 | `04 · sqldelight` | Núcleo |
-| 4 | `05 · kotest` y `mockk` **(B8)** | 🟢 y 🎤 |
+| 4 | `05 · kotest` y `mockk` | 🟢 y 🎤 |
 | 5 | `11 · kmp`, `shared`, `composemp` **(B7)** | Núcleo + ⚡ |
 | 6 | `12 · android`, `compose`, `architecture`, `androiddata`, `di`, `background`, `androidtesting` **(B7)** | Núcleo + ⚡ de `architecture` |
 | 7 | `11 · web` (Kotlin/JS y Wasm) **(B7)** | Opcional |
@@ -246,7 +246,7 @@ Todo el curso, en un orden que respeta las dependencias entre secciones (no el n
 | Paso | Qué | Medida |
 |---|---|---|
 | 1 | `tutorials` y las 16 lecciones de `01-language` (la [ruta 2](#2--lenguaje-completo)) | Todo |
-| 2 | `05-testing` **(B8)**: conviene temprano, para escribir mejores pruebas en lo que sigue | Todo |
+| 2 | `05-testing`: conviene temprano, para escribir mejores pruebas en lo que sigue | Todo |
 | 3 | `02-coroutines` y `03-reactive` | Todo |
 | 4 | `04-data`: `jdbc`, `jpa`, `exposed`, `jooq`, `r2dbc`, `sqldelight` | Todo |
 | 5 | `06-compiler` **(B8)** y `07-design` **(B9)** | Todo |

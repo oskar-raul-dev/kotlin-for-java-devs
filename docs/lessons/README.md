@@ -11,6 +11,7 @@
     - [`02-coroutines`](#02-coroutines)
     - [`03-reactive`](#03-reactive)
     - [`04-data`](#04-data)
+    - [`05-testing`](#05-testing)
     - [`09-spring` (un subproyecto por lección)](#09-spring-un-subproyecto-por-lección)
     - [`10-ktor`](#10-ktor)
     - [`13-spring-api` (dos sabores con el mismo contrato)](#13-spring-api-dos-sabores-con-el-mismo-contrato)
@@ -138,6 +139,21 @@ Como en `02-coroutines`, `cases` trae copias mínimas de los casos y las referen
 | 04 | [`exposed`](04-data/04-exposed.md) — Exposed (DSL y DAO) | Banco | 27 (7 × 3 motores + 6) | 40 + ⚡ |
 | 05 | [`jooq`](04-data/05-jooq.md) — jOOQ desde Kotlin | Ambos | 25 (7 × 3 motores + 4) | 40 + ⚡ |
 | 06 | [`sqldelight`](04-data/06-sqldelight.md) — SQLDelight | Ambos | 10 | 40 + ⚡ |
+
+[↑ Volver al índice](#índice)
+
+### `05-testing`
+
+| # | Guía | Caso | Pruebas | Ejercicios |
+|---|---|---|---|---|
+| 01 | [`kotest`](05-testing/01-kotest.md) — Estilos, property-based | Mercado | 23 | 40 + ⚡ |
+| 02 | [`mockk`](05-testing/02-mockk.md) — MockK, incluido `coEvery` | Banco | 12 | 40 + ⚡ |
+| 03 | [`assertions`](05-testing/03-assertions.md) — Kotest, AssertK, power-assert | Ambos | 11 | 40 + ⚡ |
+| 04 | [`testcontainers`](05-testing/04-testcontainers.md) — Testcontainers | Banco | 17 (con Docker) | 40 + ⚡ |
+
+Como `02-coroutines`, la sección trae su paquete `cases` (copias mínimas de `Money`, del `TransferService` del Banco y
+del libro de órdenes del Mercado). Las librerías de prueba van en `implementation`: la lógica de cada lección (generadores,
+*fakes*, contenedores) vive en `src/main`.
 
 [↑ Volver al índice](#índice)
 

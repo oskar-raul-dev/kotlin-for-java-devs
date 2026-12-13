@@ -41,6 +41,7 @@ services.gradle.org; lo marcado con ⚠️ está por verificar al desarrollar.
 | `02-coroutines` | kotlinx-coroutines-core 1.11.0; en pruebas, kotlinx-coroutines-test 1.11.0 y Turbine 1.2.1; atomicfu 0.33.0 (plugin de Gradle `org.jetbrains.kotlinx.atomicfu`, para `sync`) |
 | `03-reactive` | El BOM de Reactor 2026.0.0 (reactor-core y reactor-test 3.9.0), reactor-kotlin-extensions 1.3.3, kotlinx-coroutines-reactor y -rx3 1.11.0, RxJava 3.1.12, RxKotlin 3.0.1 |
 | `04-data` | sqlite-jdbc 3.54.1.0, PostgreSQL JDBC 42.7.14, mysql-connector-j 26.10.0, Hibernate ORM 7.4.15.Final, H2 2.5.252, slf4j-simple 2.0.20; para `r2dbc`: r2dbc-spi 1.0.0.RELEASE, r2dbc-pool 1.0.2.RELEASE, r2dbc-h2 1.1.0.RELEASE (hecho para H2 2.4.240; corre con 2.5.252, medido), r2dbc-postgresql 1.1.3.RELEASE, r2dbc-mysql 1.4.3 (`io.asyncer`), kotlinx-coroutines-reactor 1.11.0; para `exposed`: Exposed 1.6.1 (`exposed-core`, `-jdbc`, `-dao`, `-java-time`; compilado con Kotlin 2.3.20); para `jooq`: jOOQ 3.21.10 (`jooq`, `jooq-kotlin`, plugin `org.jooq.jooq-codegen-gradle` y, solo para generar, `jooq-meta-extensions`); para `sqldelight`: SQLDelight 2.4.1 (plugin `app.cash.sqldelight`, `sqlite-driver`, `coroutines-extensions`, dialecto `sqlite-3-38-dialect`) |
+| `05-testing` | Kotest 6.2.7 (`kotest-runner-junit5`, `kotest-assertions-core`, `kotest-property`; compilado con Kotlin 2.2.21), MockK 1.14.13, AssertK 0.28.1, power-assert (plugin `kotlin("plugin.power-assert")` 2.4.21), kotlinx-coroutines-core y -test 1.11.0, Testcontainers 2.0.5 (`testcontainers-postgresql`, `-mysql`, `-junit-jupiter`; imágenes `postgres:17.2` y `mysql:8.4.3`), PostgreSQL JDBC 42.7.14, mysql-connector-j 26.10.0, slf4j-simple 2.0.20; JUnit (BOM) 5.14.4 |
 | `10-ktor` | Ktor 3.6.2 (BOM `io.ktor:ktor-bom`; compilado con Kotlin 2.3.21 y kotlinx-coroutines 1.11.0, compatible con la base): servidor Netty, `ContentNegotiation` con kotlinx-serialization, `StatusPages`, `auth-jwt` (java-jwt transitivo), WebSockets; cliente CIO; en pruebas, `ktor-server-test-host` y `ktor-client-mock`; slf4j-simple 2.0.20 |
 | `13-spring-api` | El BOM de Spring Boot 4.2.0 (como `09-spring`), más springdoc-openapi 3.3.0 (`webmvc-ui`/`webflux-ui`), Resilience4j 2.4.0 (`resilience4j-spring-boot4`, `resilience4j-kotlin`), y del BOM: EhCache 3.12.0 (variante `jakarta`) con `javax.cache:cache-api` 1.1.1, Caffeine 3.3.1, Lettuce 7.8.0, r2dbc-postgresql 1.1.3, Flyway con `flyway-database-postgresql`; en pruebas, Testcontainers 2.0.5 (`postgresql`, `r2dbc`, `junit-jupiter`) |
 | `09-spring` | Spring Boot 4.2.0 (plugin y BOM): Spring Framework 7.1.0, Spring Security 7.2.0, Spring Data 2026.1.0, Jackson 3.1.8 (`tools.jackson`, con `jackson-module-kotlin`), JUnit 6.1.3, Testcontainers 2.0.5 (módulos `testcontainers-postgresql` y `testcontainers-junit-jupiter`, imagen `postgres:17.2`), Flyway 12.11.0; SpringMockK 5.0.1 (fuera del BOM); coincide con la base en Kotlin 2.4.21, kotlinx-coroutines 1.11.0, Hibernate 7.4.15, Reactor 2026.0.0, H2 y drivers JDBC |
@@ -53,7 +54,9 @@ B6′) para la caché distribuida de `13-spring-api`.
 ## Por qué estas versiones
 
 - **Datos, pruebas y compilador (B8).** Fijadas el 13 de diciembre de 2026 en lo último estable de Maven Central
-  compatible con Kotlin 2.4.21, confirmadas con el usuario: Exposed 1.6.1, jOOQ 3.21.10, SQLDelight 2.4.1. SQLDelight
+  compatible con Kotlin 2.4.21, confirmadas con el usuario: Exposed 1.6.1, jOOQ 3.21.10, SQLDelight 2.4.1, Kotest 6.2.7,
+  MockK 1.14.13, AssertK 0.28.1; Testcontainers sigue en la 2.0.5 de B6. `05-testing` sigue en JUnit 5.14.4 (la base):
+  Kotest 6 corre sobre JUnit Platform y no pide JUnit 6. SQLDelight
   2.4.1 avisa con Gradle 9.9.1 que usa `Configuration.setVisible` (se quita en Gradle 11): es del plugin, no del build.
 
 - **Backend web (B6 y B6′).** Fijadas el 12 de diciembre de 2026 en lo último estable de Maven Central, confirmadas
@@ -68,8 +71,8 @@ B6′) para la caché distribuida de `13-spring-api`.
 - **Corrutinas y reactivo (B3).** Fijadas el 22 de noviembre de 2026 en lo último estable de Maven Central. Reactor va
   en la línea 2026.0 aunque Spring Boot (B6) traiga otra: cada sección fija la suya, sin parent común.
 
-- **JUnit 5 y no 6.** JUnit 6.1.3 ya existe, pero `kotlin-test-junit5` está hecho para la línea 5. El paso a JUnit 6 se
-  ve en `05-testing`.
+- **JUnit 5 y no 6.** JUnit 6.1.3 ya existe, pero `kotlin-test-junit5` está hecho para la línea 5. Dentro de `09-spring` y
+  `13-spring-api` manda el BOM de Boot (JUnit 6.1.3); el resto sigue en la línea 5.
 - **Hibernate 7 y no 6.6.** El salto 6.6.3 → 7.4.15 (JPA 3.2) no rompió nada en `jpa`: mismas pruebas y demos. Solo cambió
   el texto de `LazyInitializationException` (`Cannot lazily initialize collection of role '…' with key '1' (no session)`).
 - **mysql-connector-j 26.x.** El conector cambió de numeración después de 9.7.0 (9.7.0 → 26.7.0 → 26.10.0). Funciona

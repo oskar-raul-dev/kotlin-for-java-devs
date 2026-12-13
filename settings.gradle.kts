@@ -9,6 +9,7 @@ listOf(
     "02-coroutines",
     "03-reactive",
     "04-data",
+    "05-testing",
     "09-spring",
     "10-ktor",
     "13-spring-api",

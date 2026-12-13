@@ -1772,9 +1772,9 @@ Pruebas. **Build:** 2 · **Caso:** Ambos.
 
 **Objetivo:** escribir pruebas con Kotest (estilos de especificación, pruebas guiadas por datos) y, sobre todo,
 pruebas basadas en propiedades que encuentran los casos borde que uno no pensó.
-**Sección:** `05-testing` · **Build:** nivel 2 · **Caso:** Ambos · **Estado:** nueva
+**Sección:** `05-testing` · **Build:** nivel 2 · **Caso:** Ambos · **Estado:** existe (B8, tanda 2)
 
-| Java 21 | Kotlin (Kotest ⚠️ se fija al escribir la sección) | Nota |
+| Java 21 | Kotlin (Kotest 6.2.7) | Nota |
 |---|---|---|
 | Clase JUnit con métodos `@Test` | `class BookSpec : FunSpec({ test("…") { } })` | También `StringSpec`, `DescribeSpec`, `BehaviorSpec` |
 | `@ParameterizedTest` + `@MethodSource` | `withData(…)` | Cada dato es una prueba con nombre propio |
@@ -1785,8 +1785,9 @@ pruebas basadas en propiedades que encuentran los casos borde que uno no pensó.
 
 **Trampas:**
 - El modo de aislamiento por defecto de Kotest es una sola instancia de la especificación para todas sus pruebas: un
-  `val` mutable de la clase se comparte entre pruebas, al revés que en JUnit (una instancia por método); se confirma
-  con la versión que se fije ⚠️.
+  `val` mutable de la clase se comparte entre pruebas, al revés que en JUnit (una instancia por método); medido en
+  6.2.7 (`SingleInstance`; `InstancePerTest` e `InstancePerLeaf` quedan como *soft-deprecated*, se recomienda
+  `InstancePerRoot`).
 - Una propiedad que falla con datos aleatorios solo se reproduce con la semilla que Kotest imprime: hay que fijarla
   en la prueba al investigar.
 - `shouldBe` sobre `BigDecimal` usa `equals`: `1.0` y `1.00` no son iguales (por eso `Money` normaliza la escala).
@@ -1809,9 +1810,9 @@ sembrado a propósito en el motor que Kotest encuentra y reduce a una secuencia 
 
 **Objetivo:** aislar una unidad de sus dependencias con MockK (incluidas funciones `suspend`, `object` y funciones de
 extensión), y saber cuándo un *fake* escrito a mano es mejor que un mock.
-**Sección:** `05-testing` · **Build:** nivel 2 · **Caso:** Banco · **Estado:** nueva
+**Sección:** `05-testing` · **Build:** nivel 2 · **Caso:** Banco · **Estado:** existe (B8, tanda 2)
 
-| Java 21 | Kotlin (MockK ⚠️) | Nota |
+| Java 21 | Kotlin (MockK 1.14.13) | Nota |
 |---|---|---|
 | `when(fx.rate(…)).thenReturn(…)` (Mockito) | `every { fx.rate(USD, EUR) } returns BigDecimal("0.92")` | En Kotlin `when` es palabra reservada: Mockito pide comillas invertidas |
 | — (Mockito no conoce `suspend`) | `coEvery { client.quote("ACME") } returns …`, `coVerify` | `every` no acepta una llamada `suspend` |
@@ -1847,13 +1848,13 @@ ejecuta el código real.
 
 **Objetivo:** escribir aserciones que dicen qué falló sin tener que depurar, y elegir entre `kotlin.test`, los
 matchers de Kotest, AssertK y el plugin power-assert del compilador.
-**Sección:** `05-testing` · **Build:** nivel 2 · **Caso:** Ambos · **Estado:** nueva
+**Sección:** `05-testing` · **Build:** nivel 2 · **Caso:** Ambos · **Estado:** existe (B8, tanda 2)
 
 | Java 21 | Kotlin | Nota |
 |---|---|---|
 | `assertEquals(expected, actual)` | `assertEquals` de `kotlin.test` (lo que usa el curso hoy) | Mismo orden de argumentos que JUnit |
-| AssertJ: `assertThat(x).isEqualTo(y)` | AssertK: `assertThat(x).isEqualTo(y)` ⚠️ | Pensada para Kotlin: tipos nullables y smart casts |
-| Hamcrest / AssertJ encadenado | Kotest: `x shouldBe y`, `list shouldContainExactly …` ⚠️ | Infix y `assertSoftly { }` |
+| AssertJ: `assertThat(x).isEqualTo(y)` | AssertK 0.28.1: `assertThat(x).isEqualTo(y)` | Pensada para Kotlin: tipos nullables y smart casts |
+| Hamcrest / AssertJ encadenado | Kotest 6.2.7: `x shouldBe y`, `list shouldContainExactly …` | Infix y `assertSoftly { }` |
 | `assert` de Java (`-ea`) | Plugin power-assert de `kotlinc`, incluido desde 2.0 | Medido en 2.4.21: dibuja cada subexpresión de un `require` o `assert` que falla |
 | `assertNotNull(x)` y luego `x.get()` | `assertNotNull(x)` de `kotlin.test` hace smart cast | Contrato `returns() implies (actual != null)` (ver `k2-notes`) |
 | `SoftAssertions` | `assertSoftly { }` (Kotest), `assertAll` (AssertK) | Reportan todas las fallas juntas |
@@ -1883,9 +1884,9 @@ Kotest, AssertK y power-assert · **Se verifica con:** los mensajes de cada esti
 
 **Objetivo:** probar contra bases reales y desechables desde la prueba, sin depender de contenedores levantados a
 mano, y mantener la suite rápida.
-**Sección:** `05-testing` · **Build:** nivel 2 · **Caso:** Banco · **Estado:** nueva
+**Sección:** `05-testing` · **Build:** nivel 2 · **Caso:** Banco · **Estado:** existe (B8, tanda 2)
 
-| Java 21 | Kotlin (Testcontainers ⚠️) | Nota |
+| Java 21 | Kotlin (Testcontainers 2.0.5) | Nota |
 |---|---|---|
 | `docker compose up` antes de las pruebas (lo de hoy en `04-data`) | `PostgreSQLContainer("postgres:17.2")` en la prueba | La prueba levanta y tira su base |
 | `@Testcontainers` + `@Container static` | `companion object` con el contenedor | Ver la trampa del campo estático |
@@ -1895,7 +1896,7 @@ mano, y mantener la suite rápida.
 
 **Trampas:**
 - Un `@Container` en una propiedad de instancia arranca un contenedor por prueba, porque JUnit crea una instancia por
-  método; compartirlo pide que la anotación quede en un campo estático (`companion object` con `@JvmField`) ⚠️.
+  método; compartirlo pide que la anotación quede en un campo estático (`companion object` con `@JvmField`); medido en 2.0.5.
 - Sin Docker, las pruebas fallan o se saltan según la configuración: hay que decidir cuál (hoy `04-data` las salta).
 - La primera corrida baja imágenes y tarda minutos: fijar la imagen por versión (como `docker/postgres/compose.yaml`)
   evita sorpresas y comparte la caché.

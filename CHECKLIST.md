@@ -166,7 +166,7 @@ tanda, sin push.
 | Tanda | Lecciones | Pruebas | Ejercicios | Estado |
 |---|---|---|---|---|
 | 1 | `04-data`: `exposed`, `jooq`, `sqldelight` | 62 (27 + 25 + 10) | 120 + 3 ⚡ | ✅ |
-| 2 | `05-testing`: `kotest`, `mockk`, `assertions`, `testcontainers` | — | 160 + 4 ⚡ | ⬜️ |
+| 2 | `05-testing`: `kotest`, `mockk`, `assertions`, `testcontainers` | 63 (23 + 12 + 11 + 17) | 160 + 4 ⚡ | ✅ |
 | 3 | `06-compiler`: `bytecode`, `reflection`, `ksp`, `compilerplugins` | — | 160 + 4 ⚡ | ⬜️ |
 
 [↑ Volver al índice](#índice)
@@ -377,10 +377,10 @@ ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o 
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| — | `kotest` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B8 | `PENDIENTE` |
-| — | `mockk` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B8 | `PENDIENTE` |
-| — | `assertions` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B8 | `PENDIENTE` |
-| — | `testcontainers` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B8 | `PENDIENTE` |
+| 58 | `kotest` | ✅ | ✅ 23 | ✅ 40 | ✅ enunciado | ✅ | B8 | `LISTO` |
+| 59 | `mockk` | ✅ | ✅ 12 | ✅ 40 | ✅ enunciado | ✅ | B8 | `LISTO` |
+| 60 | `assertions` | ✅ | ✅ 11 | ✅ 40 | ✅ enunciado | ✅ | B8 | `LISTO` |
+| 61 | `testcontainers` | ✅ | ✅ 17 | ✅ 40 | ✅ enunciado | ✅ | B8 | `LISTO` |
 
 [↑ Volver al índice](#índice)
 
@@ -990,5 +990,15 @@ contrato (`contract`) lo pasan los dos sabores.
   índice olvidado en `1.sqm`; `INSERT OR IGNORE` de SQLite también descarta una fila que viola un CHECK; un decimal con
   escala de más se redondea sin aviso en H2 (10.005 → 10.01); los `TableField` generados son nullables aunque la columna
   sea NOT NULL. Decisión 28. README: 2255 ejercicios y 558 pruebas en la base. Tag `b8-batch1`.
+- **2026-12-13** · **B8, tanda 2 (`05-testing`):** la sección nace en el composite con su paquete `cases` (el
+  `TransferService` del Banco con un cliente `suspend` de tasas, y el libro de órdenes del Mercado) y cuatro lecciones
+  con código, pruebas, 40 ejercicios + ⚡ y guía: `kotest` (23), `mockk` (12), `assertions` (11) y `testcontainers`
+  (17, con Docker). Medido: power-assert en 2.4.21 todavía pide `@OptIn`, por defecto solo transforma las pruebas y
+  `includedSourceSets` está deprecado (`compilationFilter`); Kotest 6.2.7 aísla con una sola instancia por
+  especificación y su *shrinker* de listas no llega al mínimo (13 → 6 órdenes, el mínimo es 2); el mensaje de
+  `kotlin.test` depende del `Asserter` del classpath; MockK en JDK 21 pide `-XX:+EnableDynamicAgentLoading` y un mock
+  relajado devuelve 0 para un `BigDecimal`; Testcontainers 2.0 movió sus clases de paquete; con el aislamiento por
+  defecto ni PostgreSQL ni MySQL impiden la actualización perdida (`FOR UPDATE` sí). Decisión 29. README: 2419 ejercicios
+  y 621 pruebas en la base. Tag `b8-batch2`.
 
 [↑ Volver al índice](#índice)
