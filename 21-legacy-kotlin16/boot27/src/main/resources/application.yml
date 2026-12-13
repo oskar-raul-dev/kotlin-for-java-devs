@@ -1,0 +1,21 @@
+# Las mismas cuentas y límites que 09-spring/boot (inventados). La base es la PostgreSQL de docker/postgres:
+# en nativo en localhost:25432; desde el contenedor k16, PG_URL apunta a host.docker.internal (docker/legacy-kotlin).
+bank:
+  max-transfer: "5000.00"
+  currencies: [USD, EUR]
+  accounts:
+    - { id: ACC-00001234-82, currency: USD, balance: 1000.00 }
+    - { id: ACC-00005678-39, currency: USD, balance: 250.00 }
+    - { id: ACC-00009012-28, currency: EUR, balance: 500.00 }
+
+spring:
+  datasource:
+    url: ${PG_URL:jdbc:postgresql://localhost:25432/learning}
+    username: ${PG_USER:learning}
+    password: ${PG_PASSWORD:learning}
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+  main:
+    banner-mode: off

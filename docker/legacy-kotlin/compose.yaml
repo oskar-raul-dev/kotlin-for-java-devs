@@ -24,6 +24,14 @@ services:
     <<: *track
     image: eclipse-temurin:17-jdk@sha256:5465815640e10433422217335e15a523a3e57021a1f2ae0fc3849380d237979f
     working_dir: /work/21-legacy-kotlin16
+    # boot27 usa la PostgreSQL de docker/postgres, publicada en el host: desde el contenedor no es localhost.
+    # host-gateway hace que host.docker.internal exista también en Linux (en Docker Desktop ya existe).
+    environment:
+      GRADLE_USER_HOME: /gradle-home
+      GRADLE_OPTS: -Dorg.gradle.daemon=false
+      PG_URL: jdbc:postgresql://host.docker.internal:25432/learning
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
   k19:                                  # 22-legacy-kotlin19: Kotlin 1.9.22, Gradle 9.2.1
     <<: *track
     image: eclipse-temurin:21-jdk@sha256:0a3f329821dcadf54b2a3033a15e2e9f007069a9db43d7f51897e6b80e726b07

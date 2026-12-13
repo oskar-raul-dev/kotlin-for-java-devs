@@ -58,7 +58,7 @@ Bases de datos en Docker: PostgreSQL 17.2 y MySQL 8.4.3 (sin cambios en A7).
 | Track | Kotlin | Gradle | JDK | Estado |
 |---|---|---|---|---|
 | `20-legacy-kotlin14` | 1.4.32 | **6.8.3** (wrapper propio; el último 6.x, no arranca en JDK 16+) | 11 | ✅ Build (B5): kotlinx-coroutines 1.4.3 (`-core`, `-test`; la última para 1.4), `kotlin-test-junit5` 1.4.32 con `junit-jupiter-engine` 5.6.3 |
-| `21-legacy-kotlin16` | 1.6.21 | **7.6.4** (wrapper propio; el último 7.x) | 17 (`jvmToolchain`) | ✅ Build (B5): kotlinx-coroutines 1.6.4 (la última para 1.6), `kotlin-test-junit5` 1.6.21 con `junit-jupiter-engine` 5.8.2: las versiones que fija Spring Boot 2.7.18 |
+| `21-legacy-kotlin16` | 1.6.21 | **7.6.4** (wrapper propio; el último 7.x) | 17 (`jvmToolchain`) | ✅ Build (B5): kotlinx-coroutines 1.6.4 (la última para 1.6), `kotlin-test-junit5` 1.6.21 con `junit-jupiter-engine` 5.8.2: las versiones que fija Spring Boot 2.7.18; el subproyecto `boot27` usa Spring Boot 2.7.18 (plugin `io.spring.dependency-management` 1.0.15.RELEASE): Spring 5.3.31, Hibernate 5.6.15, Jackson 2.13.5, PostgreSQL JDBC 42.3.8 |
 | `22-legacy-kotlin19` | 1.9.22 | **9.2.1** (wrapper propio; no llega a 10) | 21 | Build y prueba de humo listos (A6); notas en [`22-legacy-kotlin19/docs/k2-notes.md`](../22-legacy-kotlin19/docs/k2-notes.md) |
 
 Contenedores (`docker/legacy-kotlin/compose.yaml`, fijados por digest): `k14` Temurin 11.0.33, `k16` Temurin 17.0.21,

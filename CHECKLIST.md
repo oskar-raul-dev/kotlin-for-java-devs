@@ -55,7 +55,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **En curso: B5** ([detalle](#b5-en-detalle)), intercalada con B6 (`09 · boot` va antes que `boot27`). B0, B0′, B0″ y B1 están cerrados (tag `phase-b0`); B2 (tag `phase-b2`), B3 (tag `phase-b3`, [detalle](#b3-en-detalle)) y B4 (tag `phase-b4`, [detalle](#b4-en-detalle)), también. El orden va primero por lo pedido explícitamente (corrutinas, reactivo,
+👉 **En curso: B6** ([detalle](#b6-en-detalle)); B5 cerrada (tag `phase-b5`). B0, B0′, B0″ y B1 están cerrados (tag `phase-b0`); B2 (tag `phase-b2`), B3 (tag `phase-b3`, [detalle](#b3-en-detalle)) y B4 (tag `phase-b4`, [detalle](#b4-en-detalle)), también. El orden va primero por lo pedido explícitamente (corrutinas, reactivo,
 legacy, web y móvil) y deja lo transversal al final; las decisiones, en [`docs/Decisions.md`](docs/Decisions.md); el contenido de cada lección, en
 [`docs/Temario.md`](docs/Temario.md) (su trazabilidad dice caso, ⚡ y ejercicios de cada una).
 
@@ -68,7 +68,7 @@ legacy, web y móvil) y deja lo transversal al final; las decisiones, en [`docs/
 | B2 · Ejercicios a la escala nueva | Las 12 lecciones con código: de 25 a 40 ejercicios, 🎤 marcados y su ⚡ ([detalle](#b2-en-detalle)) | 12 (rehacer ejercicios) | B0, B0′ | Ninguna | ✅ |
 | **B3 · Corrutinas y reactivo** | `02-coroutines` y `03-reactive`, con su build (y en el `includeBuild` del composite) | 14 | B0 | kotlinx-coroutines 1.11.0 (y `-test`, `-reactor`, `-rx3`), Turbine 1.2.1, atomicfu 0.33.0, Reactor BOM 2026.0.0, reactor-kotlin-extensions 1.3.3, RxJava 3.1.12, RxKotlin 3.0.1 (fijadas) | ✅ |
 | B4 · `01-language` nuevas | `generics`, `inline`, `interop`, `delegation`, `dsl`, `kotlin2` | 6 | B0 | JSpecify 1.0.1 (fijada; `interop` agrega Java al módulo) | ✅ |
-| B5 · Tracks legacy | `20` y `21` creados y corriendo en sus contenedores; contenido de `22` | 10 | A8 | Track 14: Gradle 6.8.3, JUnit 5, kotlinx-coroutines 1.4.3 (fijadas); track 16: Gradle 7.6.x, Spring Boot 2.7.18 | 🟡 |
+| B5 · Tracks legacy | `20` y `21` creados y corriendo en sus contenedores; contenido de `22` | 10 | A8 | Track 14: Gradle 6.8.3, JUnit 5, kotlinx-coroutines 1.4.3; track 16: Gradle 7.6.4, Spring Boot 2.7.18 (fijadas) | ✅ |
 | B6 · Backend web | `04 · r2dbc` (adelantado), `09-spring` (con WebFlux) y `10-ktor` | 8 | B3 | Spring Boot 4.2.0, r2dbc 1.0 (pool 1.0.2, h2 1.1.0, postgresql 1.1.3, mysql 1.4.3), SpringMockK 5.0.1, Ktor 3.6.2 (fijadas) | 🟡 |
 | B6′ · API Spring (`13-spring-api`) | La API de transferencias del Banco en dos sabores opcionales, `mvc` y `reactive`, con el mismo contrato de pruebas ([detalle](#13-spring-api)) | 2 proyectos | B6 | Spring Boot (y Security, Actuator, Data Redis), springdoc-openapi, Flyway, EhCache 3, Caffeine, Resilience4j o Spring Retry, Valkey (imagen Docker), Testcontainers | ⬜️ |
 | B7 · Móvil | `11-multiplatform` y `12-android` (con iOS: Android SDK y Xcode instalados) | 11 | B3 | AGP, Compose Multiplatform, kotlinx-datetime, AndroidX (Room, Navigation, WorkManager), Hilt, Koin | ⬜️ |
@@ -135,7 +135,7 @@ de B6; el track 16 llega a PostgreSQL por `host.docker.internal:25432`. Commit y
 | 1 | Build del track 20 (Gradle 6.8.3, JDK 11), `language14`, `coroutines14` | 15 | 80 + 2 ⚡ | ✅ |
 | 2 | `android14`, `migration14` (con `scripts/migration-hops.sh`), build del track 21 (Gradle 7.6.4, JDK 17), `language16` | 23 | 120 + 3 ⚡ | ✅ |
 | 3 | Track 22: `language19`, `k2migration`, `compat` | 18 | 120 + 3 ⚡ | ✅ |
-| 4 | `boot27`, `migration16` (después de `09 · boot`) | — | — | ⬜️ |
+| 4 | `boot27` (subproyecto con Boot 2.7.18 y PostgreSQL), `migration16` (después de `09 · boot`) | 15 | 80 + 2 ⚡ | ✅ |
 
 ### B4 en detalle
 
@@ -209,7 +209,7 @@ en el enunciado y sin prueba provista; 🎤 como etiqueta (unos 6 por lección);
 | [`12-android`](#12-android) | ✅ | ⬜️ AGP | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 | [`13-spring-api`](#13-spring-api) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 | [`20-legacy-kotlin14`](#20-legacy-kotlin14) | ✅ | ✅ Gradle 6.8.3 (1.4.32) | ✅ 4 de 4 | ✅ 28 | ✅ 164 | ➖ | `LISTO` |
-| [`21-legacy-kotlin16`](#21-legacy-kotlin16) | ✅ | ✅ Gradle 7.6.4 (1.6.21) | 🟡 1 de 3 | 🟡 10 | 🟡 41 | ➖ | `EN CREACIÓN` |
+| [`21-legacy-kotlin16`](#21-legacy-kotlin16) | ✅ | ✅ Gradle 7.6.4 (1.6.21) | ✅ 3 de 3 | ✅ 25 | ✅ 123 | ➖ | `LISTO` |
 | [`22-legacy-kotlin19`](#22-legacy-kotlin19) | ✅ | ✅ Gradle 9.2.1 (1.9.22) | ✅ 3 de 3 + humo | ✅ 22 | ✅ 123 | ✅ `k2-notes.md` | `LISTO` |
 | [`25-interview`](#25-interview) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 | [`26-kotlin-next`](#26-kotlin-next) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
@@ -387,8 +387,8 @@ y el ⚡ de `09 · webflux` achicado (la API completa y la prueba de carga pasan
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
 | 39 | `language16` | ✅ | ✅ 10 | ✅ 40 | ✅ enunciado | ✅ | B5 | `LISTO` |
-| — | `boot27` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B5 | `PENDIENTE` |
-| — | `migration16` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B5 | `PENDIENTE` |
+| 45 | `boot27` | ✅ | ✅ 9 | ✅ 40 | ✅ enunciado | ✅ | B5 | `LISTO` |
+| 46 | `migration16` | ✅ | ✅ 6 | ✅ 40 | ✅ enunciado | ✅ | B5 | `LISTO` |
 
 ### 22-legacy-kotlin19
 
@@ -808,3 +808,13 @@ y el ⚡ de `09 · webflux` achicado (la API completa y la prueba de carga pasan
   valida nada) y desde 2.4.21 va también al campo** (2.4.0 estabilizó las reglas nuevas); Jackson 3 sin
   `jackson-module-kotlin` construye la `data class` (el plugin de Boot compila con `-java-parameters`) pero ignora los
   valores por defecto. README: 1722 ejercicios y 416 pruebas en la base. Tag `b6-batch1`.
+- **2026-12-13** · **B5, tanda 4 (`boot27`, `migration16`) — B5 cerrada:** `boot27` porta la API de `09 · boot` a Spring
+  Boot 2.7.18 (subproyecto del track 21, con `io.spring.dependency-management` y `-Xjsr305=strict`): JPA con Hibernate
+  5.6 y `javax`, PostgreSQL, el `Problem` RFC 7807 escrito a mano (Spring 5.3 no tiene `ProblemDetail`) y el mismo
+  contrato HTTP que `09-spring/boot`, en verde en nativo y en `k16` (el compose de `k16` define `PG_URL` con
+  `host.docker.internal` y `extra_hosts: host-gateway`). Medido: sin `@ConstructorBinding` el bean de propiedades no
+  arranca ("No qualifying bean of type 'java.math.BigDecimal'"), aunque el `Binder` suelto sí enlaza la clase.
+  `migration16`: el plan por pasos con las versiones de cada BOM (Boot 3.0.0 fija Kotlin 1.7.21 e Hibernate 6.1.5),
+  `decide`/`migrateImports`/`inventory` (qué `javax` pasa a `jakarta` y cuál es del JDK). 15 pruebas, 80 ejercicios + 2
+  ⚡. B5 completo: los tres tracks con sus 10 lecciones, 75 pruebas en total (28 + 25 + 22), 410 ejercicios. README:
+  1804 ejercicios. Tags `b5-batch4` y `phase-b5`.

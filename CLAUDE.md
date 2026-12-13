@@ -63,7 +63,7 @@ its plan was deleted (tag `migration-closed`). Phase B (new content) continues; 
 | `09-spring` | 2.4.21 | 9.9.1 (root wrapper) | 21 | Spring Boot 4.2.0 BOM (`platform(SpringBootPlugin.BOM_COORDINATES)`: Spring 7.1, Jackson 3 + `jackson-module-kotlin`, JUnit 6.1.3), `kotlin-spring`; one subproject per lesson (`boot`), root registers aggregate `build`/`test`/`check`/`clean` |
 | `22-legacy-kotlin19` | 1.9.22 | 9.2.1 (own wrapper) | 21 | JUnit BOM 5.10.3; lessons `language19`, `k2migration`, `compat` plus the `legacy19` smoke test (default `-Plesson`) |
 | `20-legacy-kotlin14` | 1.4.32 | 6.8.3 (own wrapper) | 11 (no toolchain: `.sdkmanrc` or container `k14`) | kotlinx-coroutines 1.4.3 (+ `-test`), `kotlin-test-junit5` 1.4.32 + jupiter-engine 5.6.3; `-Xopt-in=kotlin.RequiresOptIn`; default `jvmTarget` 1.6 on purpose |
-| `21-legacy-kotlin16` | 1.6.21 | 7.6.4 (own wrapper) | 17 (`jvmToolchain`, `.sdkmanrc`, container `k16`) | kotlinx-coroutines 1.6.4 (+ `-test`), `kotlin-test-junit5` 1.6.21 + jupiter-engine 5.8.2 (the versions Spring Boot 2.7.18 manages) |
+| `21-legacy-kotlin16` | 1.6.21 | 7.6.4 (own wrapper) | 17 (`jvmToolchain`, `.sdkmanrc`, container `k16`) | kotlinx-coroutines 1.6.4 (+ `-test`), `kotlin-test-junit5` 1.6.21 + jupiter-engine 5.8.2 (the versions Spring Boot 2.7.18 manages); subproject `boot27`: Spring Boot 2.7.18 with `io.spring.dependency-management` 1.0.15, `javax`, Hibernate 5.6, PostgreSQL (`PG_URL`; in `k16` it points to `host.docker.internal`), contract tests skip via `@EnabledIf` if the DB is down |
 
 Never upgrade a version ad hoc; ask first. Legacy tracks are **never** bumped: their old versions are the subject
 of study (`Legacy19SmokeTest` fails on purpose if track 19 stops running Kotlin 1.9.22 / K1).
@@ -133,7 +133,8 @@ all tests with both databases up** (no SKIPPED).
   `reactor`, `rxjava`, `bridges`, `backpressure`; `04-data` has `jdbc.*`, `jpa` and `r2dbc`; `09-spring` has `boot` (a subproject); track `20-legacy-kotlin14` has
   `language14`, `coroutines14`, `android14` (a toy Android on the JVM plus 2020 code as `.txt` resources),
   `migration14` (its own `cases`, written in 1.4 style; default `-Plesson` is `language14`); track `21-legacy-kotlin16`
-  has `language16` (own `cases` with the Bank; default `-Plesson` is `language16`). Each lesson has a `Main.kt` (demo only), logic in separate
+  has `language16` and `migration16` (own `cases` with the Bank; default `-Plesson` is `language16`) plus the `boot27`
+  subproject (`./gradlew :boot27:test`). Each lesson has a `Main.kt` (demo only), logic in separate
   `.kt` files so it is testable, an `Exercises.md`, and a mirrored `src/test/.../<lesson>/<Lesson>Test.kt` using
   `kotlin.test` on JUnit 5.
 - Sections never depend on each other (decision 22): `02-coroutines` and `03-reactive` each have their own `cases/` package with minimal copies

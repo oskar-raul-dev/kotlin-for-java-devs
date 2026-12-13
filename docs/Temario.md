@@ -2896,7 +2896,7 @@ track en verde con Kotlin 1.6.21 en `k16`, y `version-probes.sh` confirmando que
 
 **Objetivo:** mantener una aplicación Spring Boot 2.7 en Kotlin 1.6 (`javax.*`, WebFlux con las corrutinas de la época),
 que es lo que se encuentra en muchos servicios en producción.
-**Sección:** `21-legacy-kotlin16` · **Build:** nivel 6 · **Caso:** Banco · **Estado:** nueva
+**Sección:** `21-legacy-kotlin16` · **Build:** nivel 6 · **Caso:** Banco · **Estado:** existe (B5, tanda 4; subproyecto `boot27`)
 
 | Kotlin 2.4 + Spring Boot 3 (base) | Kotlin 1.6.21 + Spring Boot 2.7 ⚠️ | Nota |
 |---|---|---|
@@ -2907,11 +2907,13 @@ que es lo que se encuentra en muchos servicios en producción.
 | Corrutinas actuales en WebFlux | Las de la época (`kotlinx-coroutines-reactor` viejo) | |
 
 **Trampas:**
-- Sin `@ConstructorBinding`, una `data class` de `@ConfigurationProperties` no se enlaza en Boot 2.x (falla al arrancar).
+- Sin `@ConstructorBinding`, una `data class` de `@ConfigurationProperties` no arranca en Boot 2.x (medido: "No
+  qualifying bean of type 'java.math.BigDecimal'"; el `Binder` suelto sí la enlaza).
 - Mezclar dependencias `jakarta` en una app Boot 2.7 da `ClassNotFoundException` en runtime, no al compilar.
 - Las librerías nuevas ya no publican versiones para `javax`: actualizar una dependencia puede ser imposible sin migrar.
 - Spring Boot 2.7 está fuera de soporte gratuito: los parches de seguridad son un motivo concreto para migrar ⚠️.
-- La base de datos del track se accede desde el contenedor `k16`: la URL no es `localhost` sino el host de Docker ⚠️.
+- La base de datos del track se accede desde el contenedor `k16`: la URL no es `localhost` sino `host.docker.internal`
+  (con `extra_hosts: host-gateway` para Linux).
 
 **Caso:** la API de transferencias del Banco de `09 · boot`, escrita para Boot 2.7.
 
@@ -2926,13 +2928,13 @@ contenedor `k16` con PostgreSQL.
 
 **Objetivo:** migrar una aplicación de Spring Boot 2.7 (Kotlin 1.6, `javax`) a Boot 3 (Kotlin 2.x, `jakarta`) con un
 plan, herramientas y pruebas que protejan el comportamiento.
-**Sección:** `21-legacy-kotlin16` · **Build:** nivel 6 · **Caso:** Banco · **Estado:** nueva
+**Sección:** `21-legacy-kotlin16` · **Build:** nivel 6 · **Caso:** Banco · **Estado:** existe (B5, tanda 4)
 
 | Boot 3 (destino) | Boot 2.7 (origen) | Nota |
 |---|---|---|
 | `jakarta.*` | `javax.*` | OpenRewrite automatiza buena parte del cambio ⚠️ |
 | JDK 17 como mínimo | JDK 8 o 11 posibles | Subir el JDK antes que Spring |
-| Kotlin moderno | Kotlin 1.6 | Boot 3 exige un Kotlin más nuevo ⚠️ |
+| Kotlin moderno | Kotlin 1.6 | Boot 3.0.0 fija Kotlin 1.7.21 (medido en su BOM) |
 | Hibernate 6+ | Hibernate 5.6 | Cambian consultas y tipos |
 | `SecurityFilterChain` | `WebSecurityConfigurerAdapter` | |
 

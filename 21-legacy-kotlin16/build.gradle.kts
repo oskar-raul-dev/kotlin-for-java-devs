@@ -7,6 +7,11 @@
 plugins {
     kotlin("jvm") version "1.6.21"
     application
+    // Para el subproyecto boot27 (Spring Boot 2.7.18, el último 2.x): se declaran aquí con su versión y se aplican allá.
+    kotlin("plugin.spring") version "1.6.21" apply false
+    kotlin("plugin.jpa") version "1.6.21" apply false
+    id("org.springframework.boot") version "2.7.18" apply false
+    id("io.spring.dependency-management") version "1.0.15.RELEASE" apply false
 }
 
 group = "dev.raul.oskar.learning.kotlin"

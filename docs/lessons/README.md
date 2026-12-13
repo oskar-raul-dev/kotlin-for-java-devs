@@ -125,6 +125,8 @@ Como en las demás secciones, `cases` trae una copia mínima del Mercado, aquí 
 | # | Guía | Caso | Pruebas | Ejercicios |
 |---|---|---|---|---|
 | 01 | [`language16`](21-legacy-kotlin16/01-language16.md) — Kotlin 1.6 frente a 2.4 | Banco | 10 | 40 + ⚡ |
+| 02 | [`boot27`](21-legacy-kotlin16/02-boot27.md) — Spring Boot 2.7 con `javax` | Banco | 9 (5 contra PostgreSQL) | 40 + ⚡ |
+| 03 | [`migration16`](21-legacy-kotlin16/03-migration16.md) — Boot 2.7 → 3, `javax` → `jakarta` | Banco | 6 | 40 + ⚡ |
 
 ### `22-legacy-kotlin19` (Kotlin 1.9.22, fuera del composite)
 

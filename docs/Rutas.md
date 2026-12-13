@@ -41,9 +41,9 @@ Las lecciones de un paso se hacen en el orden en que aparecen. En `jdbc`, los ej
 | [5 · Spring MVC clásico](#5--spring-mvc-clásico) | Spring Boot bloqueante con JPA | `01`, `04`, `05`, `09`, `13` | 🟡 lenguaje, JDBC, JPA y `boot` |
 | [6 · Móvil](#6--móvil-android-y-multiplataforma) | Android y Kotlin Multiplatform | `01`, `02`, `04`, `05`, `11`, `12` | 🟡 lenguaje y corrutinas |
 | [7 · Concurrencia a fondo](#7--concurrencia-a-fondo) | Corrutinas, `Flow`, reactivo y el JMM | `01`, `02`, `03`, `06` | 🟡 lenguaje, corrutinas y reactivo |
-| [8 · Mantener código legacy](#8--mantener-código-legacy) | Proyectos en Kotlin 1.4 a 1.9 o con Java mezclado | `01`, `06`, `20`–`22` | 🟡 lenguaje, tracks 14 y 19 completos y `language16` |
-| [9 · Entrevista](#9--entrevista) | Preparar una entrevista de Kotlin | `01`, `02`, `04`, `07`, `25` | 🟡 los 🎤 de 42 lecciones |
-| [10 · Completa](#10--completa-full) | Todo el curso | Todas | 🟡 B2, B3 y B4 de B10 |
+| [8 · Mantener código legacy](#8--mantener-código-legacy) | Proyectos en Kotlin 1.4 a 1.9 o con Java mezclado | `01`, `06`, `20`–`22` | 🟡 lenguaje y los tres tracks (falta `06-compiler`, B8) |
+| [9 · Entrevista](#9--entrevista) | Preparar una entrevista de Kotlin | `01`, `02`, `04`, `07`, `25` | 🟡 los 🎤 de 44 lecciones |
+| [10 · Completa](#10--completa-full) | Todo el curso | Todas | 🟡 B2 a B5 y parte de B6 de B10 |
 
 Las rutas 3 a 6 comparten el [bloque común](#bloque-común-de-lenguaje); la 2 lo contiene entero.
 
@@ -179,7 +179,7 @@ Para proyectos que siguen en Kotlin 1.4, 1.6 o 1.9, o que mezclan Java y Kotlin.
 | 1 | [Bloque común](#bloque-común-de-lenguaje) y [`LegacyKotlin.md`](LegacyKotlin.md) | Núcleo y lectura |
 | 2 | `01 · interop` y `kotlin2` | Núcleo + ⚡ |
 | 3 | `22-legacy-kotlin19`: `language19`, `k2migration`, `compat`, con [`k2-notes.md`](../22-legacy-kotlin19/docs/k2-notes.md) | Núcleo |
-| 4 | `21-legacy-kotlin16`: `language16`, `boot27` **(B5)**, `migration16` **(B5)** | Núcleo |
+| 4 | `21-legacy-kotlin16`: `language16`, `boot27`, `migration16` | Núcleo |
 | 5 | `20-legacy-kotlin14`: `language14`, `coroutines14`, `android14`, `migration14` | Núcleo |
 | 6 | `06 · bytecode` y `compilerplugins` **(B8)** | 🟢 y 🎤 |
 
@@ -192,7 +192,7 @@ Las preguntas típicas, los algoritmos de pizarra y la revisión de PRs.
 | Paso | Qué | Medida |
 |---|---|---|
 | 1 | [Ruta 1](#1--corta-crash) | 🎯 |
-| 2 | Los 🎤 de las 42 lecciones con código (cada `Exercises.md` los lista al inicio) | 🎤 (252) |
+| 2 | Los 🎤 de las 44 lecciones con código (cada `Exercises.md` los lista al inicio) | 🎤 (264) |
 | 3 | `control`: los algoritmos de pizarra (búsqueda binaria, ventana deslizante, Kadane, comprar y vender) | 🟡 y 🟠 |
 | 4 | `02 · fundamentals`, `cancellation`, `sync` | 🎤 |
 | 5 | `07 · idioms` y `gof` **(B9)** | 🎤 |
@@ -214,7 +214,7 @@ Todo el curso, en un orden que respeta las dependencias entre secciones (no el n
 | 6 | `08-build` **(B9)** | Todo |
 | 7 | `09-spring` y `10-ktor` **(B6)**, y `13-spring-api` en sus dos sabores **(B6′)** | Todo |
 | 8 | `11-multiplatform` y `12-android` **(B7)** | Todo |
-| 9 | Tracks legacy `22`, `21` y `20` **(B5)** | Todo |
+| 9 | Tracks legacy `22`, `21` y `20` | Todo |
 | 10 | `25-interview` **(B9)** y `26-kotlin-next` **(B10)** | Todo |
 | 11 | Los dos 🐉: mini `kotlinx.coroutines` y producto full-stack **(B10)** | Todo |
 
