@@ -2,4 +2,4 @@
 // WebFlux no pueden convivir en un mismo classpath: con los dos starters gana MVC).
 rootProject.name = "spring"
 
-include("boot")
+include("boot", "springdata", "springtesting")

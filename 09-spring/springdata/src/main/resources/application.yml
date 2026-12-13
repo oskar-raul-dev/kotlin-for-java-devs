@@ -1,0 +1,19 @@
+# La base la pone el entorno: en las pruebas, Testcontainers con @ServiceConnection; para bootRun, la PostgreSQL de
+# docker/postgres (PG_URL, como en 04-data).
+spring:
+  datasource:
+    url: ${PG_URL:jdbc:postgresql://localhost:25432/learning}
+    username: ${PG_USER:learning}
+    password: ${PG_PASSWORD:learning}
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    # Open session in view viene en true por defecto: la carga perezosa "funciona" en el controlador y esconde el N+1.
+    open-in-view: false
+    properties:
+      hibernate.generate_statistics: true
+  main:
+    banner-mode: off
+logging:
+  level:
+    org.hibernate.engine.internal.StatisticalLoggingSessionEventListener: warn

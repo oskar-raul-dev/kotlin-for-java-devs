@@ -118,7 +118,7 @@ tanda 4 de B5 (`boot27`, `migration16`) va justo después de la tanda 1 de B6, p
 | Tanda | Lecciones | Pruebas | Ejercicios | Estado |
 |---|---|---|---|---|
 | 1 | `04 · r2dbc`, build de `09-spring`, `boot` | 40 (30 + 10) | 80 + 2 ⚡ | ✅ |
-| 2 | `springdata`, `springtesting` | — | — | ⬜️ |
+| 2 | `springdata` (Testcontainers), `springtesting` (dos *test suites*) | 21 | 80 + 2 ⚡ | ✅ |
 | 3 | `webflux` | — | — | ⬜️ |
 | 4 | `10-ktor`: `server`, `client`, `ktortesting` | — | — | ⬜️ |
 
@@ -203,7 +203,7 @@ en el enunciado y sin prueba provista; 🎤 como etiqueta (unos 6 por lección);
 | [`06-compiler`](#06-compiler) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 | [`07-design`](#07-design) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 | [`08-build`](#08-build) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
-| [`09-spring`](#09-spring) | ✅ | ✅ Gradle (Boot 4.2.0, un módulo por lección) | 🟡 1 de 4 | 🟡 10 | 🟡 41 | ➖ | `EN CREACIÓN` |
+| [`09-spring`](#09-spring) | ✅ | ✅ Gradle (Boot 4.2.0, un módulo por lección) | 🟡 3 de 4 | 🟡 31 | 🟡 123 | ➖ | `EN CREACIÓN` |
 | [`10-ktor`](#10-ktor) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 | [`11-multiplatform`](#11-multiplatform) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 | [`12-android`](#12-android) | ✅ | ⬜️ AGP | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
@@ -326,9 +326,9 @@ ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
 | 44 | `boot` | ✅ | ✅ 10 | ✅ 40 | ✅ enunciado | ✅ | B6 | `LISTO` |
-| — | `springdata` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B6 | `PENDIENTE` |
+| 47 | `springdata` | ✅ | ✅ 11 | ✅ 40 | ✅ enunciado | ✅ | B6 | `LISTO` |
 | — | `webflux` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B6 | `PENDIENTE` |
-| — | `springtesting` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B6 | `PENDIENTE` |
+| 48 | `springtesting` | ✅ | ✅ 10 | ✅ 40 | ✅ enunciado | ✅ | B6 | `LISTO` |
 
 ### 10-ktor
 
@@ -818,3 +818,13 @@ y el ⚡ de `09 · webflux` achicado (la API completa y la prueba de carga pasan
   `decide`/`migrateImports`/`inventory` (qué `javax` pasa a `jakarta` y cuál es del JDK). 15 pruebas, 80 ejercicios + 2
   ⚡. B5 completo: los tres tracks con sus 10 lecciones, 75 pruebas en total (28 + 25 + 22), 410 ejercicios. README:
   1804 ejercicios. Tags `b5-batch4` y `phase-b5`.
+- **2026-12-13** · **B6, tanda 2 (`springdata`, `springtesting`):** `springdata` lleva el ledger a Spring Data JPA contra
+  PostgreSQL en Testcontainers 2 (`@ServiceConnection`, imagen `postgres:17.2`): 11 pruebas. Medido: N+1 de 6 sentencias
+  frente a 1 con `@EntityGraph`; `@Retryable` del núcleo de Spring 7 resolvió 20 transferencias concurrentes en 91
+  intentos sin perder saldo; `save()` con id asignado hace SELECT + INSERT salvo con `@Version` (1 sentencia);
+  `kotlin-spring` abre también los miembros y Kotlin prohíbe un setter privado en una propiedad abierta; `JdbcClient`
+  da `List<T?>` por JSpecify. `springtesting` solo tiene pruebas (10): con `:boot` y `:springdata` en un mismo
+  classpath las apps se pisan (dos `application.yml`, `DataSource` que la app web no tiene), así que usa dos JVM Test
+  Suites; `@WebMvcTest` no corre `@ConfigurationPropertiesScan`; `RestTestClient` de Spring 7 con `expectBody<T>()`;
+  la caché de contextos medida con `TestContextManager`. README: 1886 ejercicios y 437 pruebas en la base. Tag
+  `b6-batch2`.

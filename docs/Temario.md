@@ -2162,7 +2162,7 @@ sin fondos da 422 con `ProblemDetail`.
 
 **Objetivo:** usar Spring Data (JPA, JDBC y R2DBC con corrutinas) desde Kotlin sin `Optional` ni sorpresas de
 transacciones.
-**Sección:** `09-spring` · **Build:** nivel 3 · **Caso:** Banco · **Estado:** nueva
+**Sección:** `09-spring` · **Build:** nivel 3 · **Caso:** Banco · **Estado:** existe (B6, tanda 2)
 
 | Java 21 | Kotlin (Spring Data ⚠️) | Nota |
 |---|---|---|
@@ -2177,7 +2177,8 @@ transacciones.
 - *Open session in view* viene activado por defecto en Spring Boot: la carga perezosa "funciona" en el controlador y
   esconde el N+1 hasta producción.
 - Un método de consulta derivada con un nombre mal escrito falla al arrancar la aplicación, no al compilar.
-- `save()` sobre una entidad con id asignado (no generado) hace un `merge` con un `SELECT` previo.
+- `save()` sobre una entidad con id asignado (no generado) hace un `merge` con un `SELECT` previo, salvo que tenga
+  `@Version`: una versión nula le dice a Spring Data que es nueva (medido: 1 sentencia frente a 2).
 - Mezclar Spring Data JPA y R2DBC en una aplicación duplica la configuración y las transacciones no se cruzan.
 
 **Caso:** el ledger del Banco con Spring Data JPA (cuentas con `@Version`, asientos) y la consulta de movimientos con
@@ -2226,7 +2227,7 @@ con JDBC · **Se verifica con:** el mismo conjunto de pruebas de contrato en las
 
 **Objetivo:** probar una aplicación Spring en Kotlin a cada nivel (unidad, *slice*, aplicación completa) con los DSL
 de Kotlin y sin que la suite tarde minutos.
-**Sección:** `09-spring` · **Build:** nivel 3 · **Caso:** Banco · **Estado:** nueva
+**Sección:** `09-spring` · **Build:** nivel 3 · **Caso:** Banco · **Estado:** existe (B6, tanda 2)
 
 | Java 21 | Kotlin (Spring Boot Test, SpringMockK ⚠️) | Nota |
 |---|---|---|
@@ -2242,7 +2243,10 @@ de Kotlin y sin que la suite tarde minutos.
 - Una prueba `@Transactional` revierte al final y nunca hace *flush*: errores de constraints que en producción
   saltan al commit aquí no aparecen.
 - `@SpringBootTest` sin `webEnvironment` no levanta servidor: un `WebTestClient` contra un puerto real falla.
-- Un *slice* no carga todo: un bean que falta da un error de contexto que parece del código y no de la prueba.
+- Un *slice* no carga todo: un bean que falta da un error de contexto que parece del código y no de la prueba (medido:
+  `@WebMvcTest` no corre `@ConfigurationPropertiesScan`).
+- Dos aplicaciones en el mismo classpath de pruebas se pisan: los `application.yml` compiten y la autoconfiguración
+  reacciona a lo que hay (medido en `springtesting`, que usa dos *test suites*).
 - `any()` de Mockito en parámetros no nullables de Kotlin lanza NPE: otra razón para SpringMockK.
 
 **Caso:** la API de transferencias del Banco probada en tres niveles, con la base en Testcontainers.
