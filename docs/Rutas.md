@@ -124,7 +124,7 @@ Un servicio HTTP con Ktor, corrutinas y acceso a datos con librerías de Kotlin,
 | 4 | `04 · exposed` y `jooq` | Núcleo + ⚡ de una de las dos |
 | 5 | `05 · kotest`, `mockk`, `testcontainers` | Núcleo |
 | 6 | `10 · server`, `client`, `ktortesting` | Núcleo + ⚡ |
-| 7 | `07 · architecture` (hexagonal sobre el Mercado) **(B9)** | Núcleo |
+| 7 | `07 · architecture` (hexagonal sobre el Mercado) | Núcleo |
 | 8 | `08 · gradle` y `packaging` (fat jar, GraalVM) **(B9)** | Núcleo |
 
 **Al terminar:** un servicio del Mercado con Ktor, probado con contenedores y empaquetado. **Sigue con:** el 🐉 2
@@ -232,7 +232,7 @@ Las preguntas típicas, los algoritmos de pizarra y la revisión de PRs.
 | 2 | Los 🎤 de las 52 lecciones con código (cada `Exercises.md` los lista al inicio) | 🎤 (312) |
 | 3 | `control`: los algoritmos de pizarra (búsqueda binaria, ventana deslizante, Kadane, comprar y vender) | 🟡 y 🟠 |
 | 4 | `02 · fundamentals`, `cancellation`, `sync` | 🎤 |
-| 5 | `07 · idioms` y `gof` **(B9)** | 🎤 |
+| 5 | `07 · idioms` y `gof` | 🎤 |
 | 6 | `25 · livecoding` y `prreview` **(B9)** | Todo |
 
 **Al terminar:** respuestas con código detrás para las preguntas de Kotlin que más salen.
@@ -249,7 +249,7 @@ Todo el curso, en un orden que respeta las dependencias entre secciones (no el n
 | 2 | `05-testing`: conviene temprano, para escribir mejores pruebas en lo que sigue | Todo |
 | 3 | `02-coroutines` y `03-reactive` | Todo |
 | 4 | `04-data`: `jdbc`, `jpa`, `exposed`, `jooq`, `r2dbc`, `sqldelight` | Todo |
-| 5 | `06-compiler` y `07-design` **(B9)** | Todo |
+| 5 | `06-compiler` y `07-design` | Todo |
 | 6 | `08-build` **(B9)** | Todo |
 | 7 | `09-spring` y `10-ktor`, y `13-spring-api` en sus dos sabores | Todo |
 | 8 | `11-multiplatform` y `12-android` **(B7)** | Todo |

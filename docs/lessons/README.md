@@ -13,6 +13,7 @@
     - [`04-data`](#04-data)
     - [`05-testing`](#05-testing)
     - [`06-compiler` (un subproyecto por lección)](#06-compiler-un-subproyecto-por-lección)
+    - [`07-design`](#07-design)
     - [`09-spring` (un subproyecto por lección)](#09-spring-un-subproyecto-por-lección)
     - [`10-ktor`](#10-ktor)
     - [`13-spring-api` (dos sabores con el mismo contrato)](#13-spring-api-dos-sabores-con-el-mismo-contrato)
@@ -169,6 +170,19 @@ del libro de órdenes del Mercado). Las librerías de prueba van en `implementat
 
 Los ejemplos usan el vocabulario de los casos (`Money` como `value class`, cuentas, ticks) aunque la lección no tenga
 caso. `ksp` tiene dos subproyectos (`ksp:processor` y `ksp:app`) y `compilerplugins`, uno más (`compilerplugins:fir-plugin`).
+
+[↑ Volver al índice](#índice)
+
+### `07-design`
+
+| # | Guía | Caso | Pruebas | Ejercicios |
+|---|---|---|---|---|
+| 01 | [`idioms`](07-design/01-idioms.md) — Effective Kotlin | Ambos | 11 | 40 + ⚡ |
+| 02 | [`gof`](07-design/02-gof.md) — Qué patrones desaparecen en Kotlin | Ambos | 12 | 40 + ⚡ |
+| 03 | [`fp`](07-design/03-fp.md) — Arrow: `Either`, `Raise`, optics | Banco | 9 | 40 + ⚡ |
+| 04 | [`architecture`](07-design/04-architecture.md) — Hexagonal + DDD | Ambos | 13 | 40 + ⚡ |
+
+Con su propio paquete `cases`; `gof` mezcla Java (`src/main/java`, `javac -Werror`) y Kotlin como `interop`.
 
 [↑ Volver al índice](#índice)
 

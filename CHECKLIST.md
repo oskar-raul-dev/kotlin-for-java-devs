@@ -9,6 +9,7 @@
   - [Fase B](#fase-b)
     - [Riesgos](#riesgos)
     - [Cuándo una lección está lista (B2 en adelante)](#cuándo-una-lección-está-lista-b2-en-adelante)
+    - [B9 en detalle](#b9-en-detalle)
     - [B8 en detalle](#b8-en-detalle)
     - [B6 en detalle](#b6-en-detalle)
     - [B5 en detalle](#b5-en-detalle)
@@ -98,7 +99,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue: B9** (diseño, build y entrevistas), después B7 y B10 (el orden lo pidió el usuario el 13 de diciembre de 2026). B8 cerrada (tag `phase-b8`, [detalle](#b8-en-detalle)). B5 (tag `phase-b5`), B6 (tag `phase-b6`, [detalle](#b6-en-detalle)) y B6′ (tag `phase-b6-prime`) cerradas. B0, B0′, B0″ y B1 están cerrados (tag `phase-b0`); B2 (tag `phase-b2`), B3 (tag `phase-b3`, [detalle](#b3-en-detalle)) y B4 (tag `phase-b4`, [detalle](#b4-en-detalle)), también. El orden va primero por lo pedido explícitamente (corrutinas, reactivo,
+👉 **En curso: B9** (diseño, build y entrevistas; [detalle](#b9-en-detalle)), después B7 y B10 (el orden lo pidió el usuario el 13 de diciembre de 2026). B8 cerrada (tag `phase-b8`, [detalle](#b8-en-detalle)). B5 (tag `phase-b5`), B6 (tag `phase-b6`, [detalle](#b6-en-detalle)) y B6′ (tag `phase-b6-prime`) cerradas. B0, B0′, B0″ y B1 están cerrados (tag `phase-b0`); B2 (tag `phase-b2`), B3 (tag `phase-b3`, [detalle](#b3-en-detalle)) y B4 (tag `phase-b4`, [detalle](#b4-en-detalle)), también. El orden va primero por lo pedido explícitamente (corrutinas, reactivo,
 legacy, web y móvil) y deja lo transversal al final; las decisiones, en [`docs/Decisions.md`](docs/Decisions.md); el contenido de cada lección, en
 [`docs/Temario.md`](docs/Temario.md) (su trazabilidad dice caso, ⚡ y ejercicios de cada una).
 
@@ -116,7 +117,7 @@ legacy, web y móvil) y deja lo transversal al final; las decisiones, en [`docs/
 | B6′ · API Spring (`13-spring-api`) | La API de transferencias del Banco en dos sabores opcionales, `mvc` y `reactive`, con el mismo contrato de pruebas ([detalle](#13-spring-api)) | 2 proyectos | B6 | Spring Boot 4.2.0, springdoc 3.3.0, Resilience4j 2.4.0, EhCache 3.12.0, Caffeine 3.3.1, Valkey 9.2.2, Testcontainers 2.0.5; `@Retryable` del núcleo de Spring 7 (fijadas) | ✅ |
 | B7 · Móvil | `11-multiplatform` y `12-android` (con iOS: Android SDK y Xcode instalados) | 11 | B3 | AGP, Compose Multiplatform, kotlinx-datetime, AndroidX (Room, Navigation, WorkManager), Hilt, Koin | ⬜️ |
 | B8 · Datos, pruebas y compilador | `04-data` nuevas (`exposed`, `jooq`, `sqldelight`), `05-testing`, `06-compiler` | 11 | — | Exposed 1.6.1, jOOQ 3.21.10, SQLDelight 2.4.1, Kotest 6.2.7, MockK 1.14.13, AssertK 0.28.1, Testcontainers 2.0.5, KSP 2.3.15, KotlinPoet 2.4.0, kctfork 0.15.0 (fijadas) | ✅ |
-| B9 · Diseño, build y entrevistas | `07-design`, `08-build`, `25-interview` y `docs/EffectiveKotlin.md` | 10 | — | Arrow, detekt, ktlint, Kover, Dokka, Shadow, GraalVM Native Build Tools | ⬜️ |
+| B9 · Diseño, build y entrevistas | `07-design`, `08-build`, `25-interview` y `docs/EffectiveKotlin.md` | 10 | — | Arrow 2.3.0, detekt 1.23.8, ktlint-gradle 15.0.1 (ktlint 1.8.0), Kover 0.9.11, Dokka 2.3.1, Shadow 9.6.1, GraalVM Native Build Tools 1.1.21, GraalVM CE 21.0.2 (fijadas) | 🟡 |
 | B10 · Cierre | Los dos 🐉 y `26-kotlin-next` cuando Kotlin 2.5 salga estable | 1 + 2 🐉 | B2–B9 | Kotlin 2.5 | ⬜️ |
 
 **Total:** 12 lecciones que rehacer (B2), 71 nuevas (B3–B10) y los dos sabores de `13-spring-api`, más los dos 🐉. Las versiones se fijan en
@@ -152,6 +153,22 @@ ejercicios a 30 por lección: por eso va por fases.
 - [ ] **Documentos al día en el mismo cambio:** estado de la entrada del temario, tabla y conteos del README, esta
       fila del checklist y su bitácora, el plan y, si hay versiones nuevas, `docs/Versions.md`.
 - [ ] **Commit** por tanda con el escaneo de referencias externas vacío; tag al cerrar cada fase.
+
+[↑ Volver al índice](#índice)
+
+### B9 en detalle
+
+Las cuatro lecciones de `07-design`, las cuatro de `08-build`, las dos de `25-interview` y `docs/EffectiveKotlin.md`.
+Decidido con el usuario (2026-12-13): mismo formato; detekt, ktlint y Kover aplicados solo dentro de `08-build` (al
+repo entero es el ⚡); GraalVM CE 21 por SDKMAN, con la imagen nativa verificada por una tarea aparte (fuera de `test`);
+en `25-interview`, ejemplos resueltos y material para los ejercicios. Las tres tandas se escribieron en paralelo (cada
+una dueña de su sección) y se integraron en orden. Commit y tag por tanda, sin push.
+
+| Tanda | Lecciones | Pruebas | Ejercicios | Estado |
+|---|---|---|---|---|
+| 1 | `07-design`: `idioms`, `gof`, `fp`, `architecture` | 45 (11 + 12 + 9 + 13) | 160 + 4 ⚡ | ✅ |
+| 2 | `08-build`: `gradle`, `quality`, `docs`, `packaging` | — | 160 + 4 ⚡ | ⬜️ |
+| 3 | `25-interview`: `livecoding`, `prreview` + `docs/EffectiveKotlin.md` | — | 80 + 2 ⚡ | ⬜️ |
 
 [↑ Volver al índice](#índice)
 
@@ -399,10 +416,10 @@ ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o 
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| — | `idioms` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
-| — | `gof` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
-| — | `fp` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
-| — | `architecture` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
+| 66 | `idioms` | ✅ | ✅ 11 | ✅ 40 | ✅ enunciado | ✅ | B9 | `LISTO` |
+| 67 | `gof` | ✅ | ✅ 12 | ✅ 40 | ✅ enunciado | ✅ | B9 | `LISTO` |
+| 68 | `fp` | ✅ | ✅ 9 | ✅ 40 | ✅ enunciado | ✅ | B9 | `LISTO` |
+| 69 | `architecture` | ✅ | ✅ 13 | ✅ 40 | ✅ enunciado | ✅ | B9 | `LISTO` |
 
 [↑ Volver al índice](#índice)
 
@@ -1009,5 +1026,14 @@ contrato (`contract`) lo pasan los dos sabores.
   nueva tarda 220–300 ms; sin `kotlin-reflect`, `KClass.members` compila con un aviso y lanza al correr; power-assert no
   transforma `main` por defecto; KSP 2.3.15 depreca `validate()` sin `apiFeatures`. Decisión 30. README: 2583
   ejercicios y 674 pruebas en la base. Tags `b8-batch3` y `phase-b8`.
+- **2026-12-13** · **B9, tanda 1 (`07-design`):** versiones de B9 medidas y confirmadas (y las de B7, para más adelante);
+  GraalVM CE 21.0.2 instalada por SDKMAN sin cambiar la JDK por defecto. `07-design` entra al composite con su paquete
+  `cases` y cuatro lecciones: `idioms` (11 pruebas; la clase dios del ⚡ como material, unas 290 líneas con 68 `!!` y 55
+  `var`), `gof` (12; Java en `src/main/java` y Kotlin contra la misma batería parametrizada), `fp` (9; Arrow 2.3.0 con
+  `Raise`, acumulación y optics generadas por KSP, que funcionan con Kotlin 2.4.21) y `architecture` (13; dominio sin
+  dependencias comprobado por una prueba, contrato del puerto en memoria y H2, outbox idempotente). Medido: una
+  excepción dentro de `either { }` no se vuelve `Left` (la frontera es `Either.catch`); una Strategy hecha con lambda
+  pierde su nombre en `toString()` y un `enum` que delega con `by` lo conserva. Decisión 31. README: 2747 ejercicios y
+  719 pruebas en la base. Tag `b9-batch1`.
 
 [↑ Volver al índice](#índice)

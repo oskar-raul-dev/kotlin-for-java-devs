@@ -2087,7 +2087,7 @@ Idioms, patrones, FP y arquitectura. **Build:** 1 · **Caso:** Banco (DDD) y Mer
 
 **Objetivo:** escribir Kotlin que un equipo Kotlin aprueba en una revisión: inmutable por defecto, null-safety sin
 `!!`, el tipo justo para cada cosa, y la stdlib en vez de utilidades propias.
-**Sección:** `07-design` · **Build:** nivel 1 · **Caso:** Ambos · **Estado:** nueva
+**Sección:** `07-design` · **Build:** nivel 1 · **Caso:** Ambos · **Estado:** existe (B9, tanda 1)
 
 | Java 21 | Kotlin | Nota |
 |---|---|---|
@@ -2113,7 +2113,7 @@ entidad, `var` innecesarios, `MutableList` expuesta).
 **🎤 Entrevista:** ¿cuándo usarías una función de extensión y cuándo un miembro? · ¿Qué le dirías a un PR lleno de `!!`?
 · `data class`: ¿cuándo sí y cuándo no?
 
-**⚡ Rescate de legado:** una clase dios portada tal cual de Java (servicio de transferencias de 600 líneas), cubierta
+**⚡ Rescate de legado:** una clase dios portada tal cual de Java (servicio de transferencias de unas 290 líneas, `LegacyTransferService`), cubierta
 primero con pruebas de caracterización y refactorizada a Kotlin idiomático · **Se verifica con:** las pruebas de
 caracterización (un *golden master* sobre 1 000 entradas generadas con semilla fija) en verde antes y después, y
 cero `!!` y menos `var` medidos al final.
@@ -2124,7 +2124,7 @@ cero `!!` y menos `var` medidos al final.
 
 **Objetivo:** reconocer qué patrones de diseño clásicos ya trae el lenguaje (y se escriben en una línea), cuáles
 cambian de forma y cuáles siguen igual.
-**Sección:** `07-design` · **Build:** nivel 1 · **Caso:** Ambos · **Estado:** nueva
+**Sección:** `07-design` · **Build:** nivel 1 · **Caso:** Ambos · **Estado:** existe (B9, tanda 1)
 
 | Java 21 | Kotlin | Nota |
 |---|---|---|
@@ -2162,9 +2162,9 @@ cada patrón, y una tabla de líneas y clases de cada versión.
 
 **Objetivo:** manejar errores como valores con Arrow (`Either`, el DSL `Raise`, acumulación de errores) y modificar
 estructuras inmutables anidadas con optics, sabiendo cuándo esto ayuda y cuándo complica.
-**Sección:** `07-design` · **Build:** nivel 1 · **Caso:** Banco · **Estado:** nueva
+**Sección:** `07-design` · **Build:** nivel 1 · **Caso:** Banco · **Estado:** existe (B9, tanda 1)
 
-| Java 21 | Kotlin (Arrow ⚠️ se fija al escribir la sección) | Nota |
+| Java 21 | Kotlin (Arrow 2.3.0, optics con KSP 2.3.15) | Nota |
 |---|---|---|
 | `Either` de Vavr | `Either<BankError, Transfer>` | El error es parte de la firma |
 | Cadena de `flatMap` anidados | `either { val a = parse(x).bind(); ensure(a > 0) { … } }` | DSL `Raise`: código directo, cortocircuito en el primer error |
@@ -2198,7 +2198,7 @@ y una prueba basada en propiedades de que la validación devuelve **todos** los 
 
 **Objetivo:** separar el dominio de la infraestructura (puertos y adaptadores), modelar agregados con invariantes y
 eventos de dominio, y publicar eventos sin perderlos ni duplicarlos (outbox).
-**Sección:** `07-design` · **Build:** nivel 1 · **Caso:** Ambos · **Estado:** nueva
+**Sección:** `07-design` · **Build:** nivel 1 · **Caso:** Ambos · **Estado:** existe (B9, tanda 1)
 
 | Java 21 | Kotlin | Nota |
 |---|---|---|
