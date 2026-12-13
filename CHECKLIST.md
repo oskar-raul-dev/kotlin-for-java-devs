@@ -18,7 +18,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 | `.gitignore` del ecosistema Java/JVM | ✅ | `LISTO` | El de `java-champion-review`, con `.idea/` completo ignorado |
 | Gradle Wrapper 9.9.1 + composite build | ✅ | `LISTO` | `01-language`, `02-coroutines`, `03-reactive` y `04-data`; `./gradlew test` en verde |
 | Kotlin 2.x en la base | ✅ | `LISTO` | Kotlin 2.4.21, Gradle 9.9.1 (A7) |
-| `.sdkmanrc` | 🟡 | `EN CREACIÓN` | Raíz y `22-legacy-kotlin19` (Zulu 21.0.8) listos; faltan los tracks 20 y 21 |
+| `.sdkmanrc` | 🟡 | `EN CREACIÓN` | Raíz, `22-legacy-kotlin19` (Zulu 21.0.8) y `20-legacy-kotlin14` (Zulu 11.0.32) listos; falta el track 21 |
 | Proyecto de IntelliJ (`.idea/`) | ✅ | `LISTO` | Ignorado por git; composite importado con `01-language` y `04-data` como builds incluidos |
 | Workspace de VS Code | ✅ | `LISTO` | `kotlin-for-java-devs.code-workspace` (ignorado por git) |
 | `README.md` (índice general) | ✅ | `LISTO` | Documentos, requisitos, IDE y terminal, índice de secciones, tracks legacy, convenciones (A9) |
@@ -55,7 +55,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue: B5.** B0, B0′, B0″ y B1 están cerrados (tag `phase-b0`); B2 (tag `phase-b2`), B3 (tag `phase-b3`, [detalle](#b3-en-detalle)) y B4 (tag `phase-b4`, [detalle](#b4-en-detalle)), también. El orden va primero por lo pedido explícitamente (corrutinas, reactivo,
+👉 **En curso: B5** ([detalle](#b5-en-detalle)), intercalada con B6 (`09 · boot` va antes que `boot27`). B0, B0′, B0″ y B1 están cerrados (tag `phase-b0`); B2 (tag `phase-b2`), B3 (tag `phase-b3`, [detalle](#b3-en-detalle)) y B4 (tag `phase-b4`, [detalle](#b4-en-detalle)), también. El orden va primero por lo pedido explícitamente (corrutinas, reactivo,
 legacy, web y móvil) y deja lo transversal al final; las decisiones, en [`docs/Decisions.md`](docs/Decisions.md); el contenido de cada lección, en
 [`docs/Temario.md`](docs/Temario.md) (su trazabilidad dice caso, ⚡ y ejercicios de cada una).
 
@@ -68,7 +68,7 @@ legacy, web y móvil) y deja lo transversal al final; las decisiones, en [`docs/
 | B2 · Ejercicios a la escala nueva | Las 12 lecciones con código: de 25 a 40 ejercicios, 🎤 marcados y su ⚡ ([detalle](#b2-en-detalle)) | 12 (rehacer ejercicios) | B0, B0′ | Ninguna | ✅ |
 | **B3 · Corrutinas y reactivo** | `02-coroutines` y `03-reactive`, con su build (y en el `includeBuild` del composite) | 14 | B0 | kotlinx-coroutines 1.11.0 (y `-test`, `-reactor`, `-rx3`), Turbine 1.2.1, atomicfu 0.33.0, Reactor BOM 2026.0.0, reactor-kotlin-extensions 1.3.3, RxJava 3.1.12, RxKotlin 3.0.1 (fijadas) | ✅ |
 | B4 · `01-language` nuevas | `generics`, `inline`, `interop`, `delegation`, `dsl`, `kotlin2` | 6 | B0 | JSpecify 1.0.1 (fijada; `interop` agrega Java al módulo) | ✅ |
-| B5 · Tracks legacy | `20` y `21` creados y corriendo en sus contenedores; contenido de `22` | 10 | A8 | Gradle de los tracks 14 (6.8.x) y 16 (7.6.x), JUnit 4 o 5 en 1.4, Spring Boot 2.7 | ⬜️ |
+| B5 · Tracks legacy | `20` y `21` creados y corriendo en sus contenedores; contenido de `22` | 10 | A8 | Track 14: Gradle 6.8.3, JUnit 5, kotlinx-coroutines 1.4.3 (fijadas); track 16: Gradle 7.6.x, Spring Boot 2.7.18 | 🟡 |
 | B6 · Backend web | `04 · r2dbc` (adelantado), `09-spring` (con WebFlux) y `10-ktor` | 8 | B3 | R2DBC, Spring Boot, SpringMockK, Ktor | ⬜️ |
 | B6′ · API Spring (`13-spring-api`) | La API de transferencias del Banco en dos sabores opcionales, `mvc` y `reactive`, con el mismo contrato de pruebas ([detalle](#13-spring-api)) | 2 proyectos | B6 | Spring Boot (y Security, Actuator, Data Redis), springdoc-openapi, Flyway, EhCache 3, Caffeine, Resilience4j o Spring Retry, Valkey (imagen Docker), Testcontainers | ⬜️ |
 | B7 · Móvil | `11-multiplatform` y `12-android` (con iOS: Android SDK y Xcode instalados) | 11 | B3 | AGP, Compose Multiplatform, kotlinx-datetime, AndroidX (Room, Navigation, WorkManager), Hilt, Koin | ⬜️ |
@@ -82,7 +82,7 @@ ejercicios a 30 por lección: por eso va por fases.
 
 ### Riesgos
 
-- ⚠️ **Versiones sin confirmar**: Gradle exacto para KGP 1.4.32 y 1.6.21, y si `kotlin-test-junit5` existe para 1.4 (si no, JUnit 4 en ese track).
+- ⚠️ **Versiones sin confirmar**: Gradle exacto para KGP 1.6.21. (Track 14 resuelto en B5: Gradle 6.8.3 y JUnit 5.)
 - **IntelliJ y Gradle viejo**: puede que un IntelliJ actual no importe bien un proyecto con Gradle 6.8. Alternativa:
   abrir el track como proyecto aparte o trabajarlo solo por CLI y contenedor.
 - **Android** necesita Android SDK y emulador, y su AGP fija la versión de Gradle (AGP 9.0 exige Gradle 9.1+).
@@ -105,6 +105,21 @@ ejercicios a 30 por lección: por eso va por fases.
 - [ ] **Documentos al día en el mismo cambio:** estado de la entrada del temario, tabla y conteos del README, esta
       fila del checklist y su bitácora, el plan y, si hay versiones nuevas, `docs/Versions.md`.
 - [ ] **Commit** por tanda con el escaneo de referencias externas vacío; tag al cerrar cada fase.
+
+### B5 en detalle
+
+Los tres tracks legacy con sus lecciones, cada una con código, pruebas con el compilador real, ejercicios, ⚡ y guía.
+Decidido con el usuario al empezar (2026-12-12): mismo formato que B2–B4 (40 + ⚡ como el 41, 6 🎤); librerías en la
+última versión compilada para cada Kotlin y nunca se suben; `android14` es lectura y demo JVM, con su ⚡ verificado en
+B7 (necesita `12-android`); `boot27` y `migration16` portan la API de `09 · boot`, así que van después de la tanda 1
+de B6; el track 16 llega a PostgreSQL por `host.docker.internal:25432`. Commit y tag por tanda, sin push.
+
+| Tanda | Lecciones | Pruebas | Ejercicios | Estado |
+|---|---|---|---|---|
+| 1 | Build del track 20 (Gradle 6.8.3, JDK 11), `language14`, `coroutines14` | 15 | 80 + 2 ⚡ | ✅ |
+| 2 | `android14`, `migration14`, build del track 21 (Gradle 7.6.x, JDK 17), `language16` | — | — | ⬜️ |
+| 3 | Track 22: `language19`, `k2migration`, `compat` | — | — | ⬜️ |
+| 4 | `boot27`, `migration16` (después de `09 · boot`) | — | — | ⬜️ |
 
 ### B4 en detalle
 
@@ -177,7 +192,7 @@ en el enunciado y sin prueba provista; 🎤 como etiqueta (unos 6 por lección);
 | [`11-multiplatform`](#11-multiplatform) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 | [`12-android`](#12-android) | ✅ | ⬜️ AGP | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 | [`13-spring-api`](#13-spring-api) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
-| [`20-legacy-kotlin14`](#20-legacy-kotlin14) | ✅ | ⬜️ Gradle 6.8 | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
+| [`20-legacy-kotlin14`](#20-legacy-kotlin14) | ✅ | ✅ Gradle 6.8.3 (1.4.32) | 🟡 2 de 4 | 🟡 15 | 🟡 82 | ➖ | `EN CREACIÓN` |
 | [`21-legacy-kotlin16`](#21-legacy-kotlin16) | ✅ | ⬜️ Gradle 7.6 | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 | [`22-legacy-kotlin19`](#22-legacy-kotlin19) | ✅ | ✅ Gradle 9.2.1 (1.9.22) | 🟡 humo | 🟡 4 | ⬜️ | 🟡 `k2-notes.md` | `EN CREACIÓN` |
 | [`25-interview`](#25-interview) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
@@ -346,8 +361,8 @@ y el ⚡ de `09 · webflux` achicado (la API completa y la prueba de carga pasan
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| — | `language14` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B5 | `PENDIENTE` |
-| — | `coroutines14` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B5 | `PENDIENTE` |
+| 35 | `language14` | ✅ | ✅ 10 | ✅ 40 | ✅ enunciado | ✅ | B5 | `LISTO` |
+| 36 | `coroutines14` | ✅ | ✅ 5 | ✅ 40 | ✅ enunciado | ✅ | B5 | `LISTO` |
 | — | `android14` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B5 | `PENDIENTE` |
 | — | `migration14` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B5 | `PENDIENTE` |
 
@@ -732,3 +747,15 @@ y el ⚡ de `09 · webflux` achicado (la API completa y la prueba de carga pasan
   propiedad función y en una lambda `inline` `[2.0]`; `when` exhaustivo por flujo de datos `[2.3]`) y sus filas a la
   referencia medida. `k2-notes.md` apunta a la lección. B4 completo: 6 lecciones, 71 pruebas, 246 ejercicios. README:
   1312 ejercicios y 376 pruebas. Tags `b4-batch3` y `phase-b4`.
+- **2026-12-12** · **B5, tanda 1 (build del track 20, `language14`, `coroutines14`):** decidido con el usuario el plan de
+  B5, B6 y B6′ (ver "B5 en detalle"). El track `20-legacy-kotlin14` nace con su wrapper (Gradle 6.8.3, el último 6.x),
+  `.sdkmanrc` con JDK 11 y sin `jvmToolchain` (llegó en 1.5.30); corre igual en nativo y en `k14` (Temurin 11.0.33).
+  Medido: `kotlin-test-junit5` 1.4.32 existe (JUnit 5, con `junit-jupiter-engine` 5.6.3 declarado a mano);
+  kotlinx-coroutines 1.4.3 es la última para 1.4; con 1.4.32, `Result` como retorno es error, `inline class` da aviso
+  de experimental, `lowercase`/`Char.code` no existen, `buildList` pide `ExperimentalStdlibApi` y `@OptIn` mismo pide
+  `-Xopt-in=kotlin.RequiresOptIn` (el build la agrega), `max()`/`minBy` están deprecados, el `jvmTarget` por defecto es
+  1.6 (los `.class` dan versión 50) y una lambda imprime `Function1<…>`; en coroutines 1.4.3, `BroadcastChannel` y
+  `ConflatedBroadcastChannel` piden `ExperimentalCoroutinesApi` (y su `asFlow()`, `FlowPreview`), mientras que
+  `StateFlow` y `SharedFlow` ya son estables. `coroutines14` pasa la misma batería sobre el tablero de 2020 y su
+  migración, con la diferencia de valores repetidos fijada en una prueba. 15 pruebas, 80 ejercicios + 2 ⚡, guías
+  `20-legacy-kotlin14/01-language14` y `02-coroutines14`. README: 1394 ejercicios. Tag `b5-batch1`.

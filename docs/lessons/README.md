@@ -14,7 +14,7 @@ que se lee para aprender.
 
 ## Reglas
 
-- **Una carpeta por sección**, con el nombre exacto del directorio de la raíz (`01-language`, `02-coroutines`, `03-reactive`, `04-data`).
+- **Una carpeta por sección**, con el nombre exacto del directorio de la raíz (`01-language`, `02-coroutines`, `03-reactive`, `04-data`, `20-legacy-kotlin14`…).
 - **Un archivo por lección, `NN-<subpaquete>.md`**, con `NN` en el orden del temario dentro de la sección. El número
   solo vive en `docs/`: paquetes, directorios de código y nombres de prueba no cambian.
 - Se citan **símbolos, no números de línea**, y cada fila del mapa apunta a una prueba que existe.
@@ -101,6 +101,15 @@ Como en `02-coroutines`, `cases` trae copias mínimas de los casos y las referen
 |---|---|---|---|---|
 | 01 | [`jdbc`](04-data/01-jdbc.md) — JDBC idiomático, tres motores | Banco | 39 (13 × 3 motores) | 40 + ⚡ |
 | 02 | [`jpa`](04-data/02-jpa.md) — Hibernate 7 sin Spring | Banco | 11 | 40 + ⚡ |
+
+### `20-legacy-kotlin14` (Kotlin 1.4.32, fuera del composite)
+
+| # | Guía | Caso | Pruebas | Ejercicios |
+|---|---|---|---|---|
+| 01 | [`language14`](20-legacy-kotlin14/01-language14.md) — Lo que no existía todavía | Mercado | 10 | 40 + ⚡ |
+| 02 | [`coroutines14`](20-legacy-kotlin14/02-coroutines14.md) — `BroadcastChannel`, `ConflatedBroadcastChannel` | Mercado | 5 | 40 + ⚡ |
+
+Como en las demás secciones, `cases` trae una copia mínima del Mercado, aquí escrita con lo que había en 1.4.
 
 El caso es el **destino** según [`Casos.md`](../Casos.md); mientras dure el reemplazo (paso B0′), cada guía dice en
 "Estado" si su código ya pasó al caso o sigue con el dominio provisional de pedidos.

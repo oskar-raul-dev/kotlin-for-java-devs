@@ -2732,7 +2732,7 @@ Legacy: Android clásico y Boot 2.3–2.4 (Kotlin 1.4.32). **Build:** 6 · **Cas
 
 **Objetivo:** leer y mantener código Kotlin 1.4 (Android de 2019–2021, Spring Boot 2.3–2.4) sabiendo qué del Kotlin
 actual todavía no existía y qué se escribía distinto.
-**Sección:** `20-legacy-kotlin14` · **Build:** nivel 6 · **Caso:** — · **Estado:** nueva
+**Sección:** `20-legacy-kotlin14` · **Build:** nivel 6 · **Caso:** — · **Estado:** existe (B5, tanda 1)
 
 | Kotlin 2.4 (base) | Kotlin 1.4.32 | Nota |
 |---|---|---|
@@ -2746,10 +2746,10 @@ actual todavía no existía y qué se escribía distinto.
 
 **Trampas:**
 - El `jvmTarget` por defecto de 1.4 es 1.6: sin cambiarlo, el bytecode no usa métodos `default` ni `invokedynamic`.
-- Código que compila en 1.4 puede no compilar hoy (`toLowerCase()`, `capitalize()`): la migración no es solo subir el
-  número.
+- Código que compila en 1.4 puede no compilar hoy (`toLowerCase()` es error desde 2.1; `capitalize()` todavía solo
+  avisa, medido): la migración no es solo subir el número.
 - El backend JVM de 1.4 no es el IR: el bytecode (y los nombres sintéticos) difieren del de las versiones nuevas.
-- `kotlin-test-junit5` para 1.4 puede no existir: el track usaría JUnit 4 ⚠️.
+- `kotlin-test-junit5` 1.4.32 existe (medido), pero hay que declarar `junit-jupiter-engine` a mano.
 - Un IntelliJ actual puede no importar bien Gradle 6.8: el track se trabaja por CLI y contenedor ⚠️.
 
 **Caso:** — (código de la época: una mini app de cotizaciones escrita como en 2020).
@@ -2765,11 +2765,11 @@ como se escribía en 1.4 · **Se verifica con:** las pruebas del track en verde 
 
 **Objetivo:** reconocer las APIs de corrutinas de la época de 1.4 (`BroadcastChannel`, `ConflatedBroadcastChannel`) y
 reemplazarlas por `SharedFlow` y `StateFlow` sin cambiar el comportamiento.
-**Sección:** `20-legacy-kotlin14` · **Build:** nivel 6 · **Caso:** Mercado · **Estado:** nueva
+**Sección:** `20-legacy-kotlin14` · **Build:** nivel 6 · **Caso:** Mercado · **Estado:** existe (B5, tanda 1)
 
-| Kotlin 2.4 (kotlinx-coroutines 1.11.0) | Kotlin 1.4.32 (kotlinx-coroutines de la época ⚠️) | Nota |
+| Kotlin 2.4 (kotlinx-coroutines 1.11.0) | Kotlin 1.4.32 (kotlinx-coroutines 1.4.3) | Nota |
 |---|---|---|
-| `MutableSharedFlow(replay, extraBufferCapacity)` | `BroadcastChannel(capacity)` + `openSubscription()` | Medido: en 1.11.0 es deprecación con **error** |
+| `MutableSharedFlow(replay, extraBufferCapacity)` | `BroadcastChannel(capacity)` + `openSubscription()` | Medido: experimental en 1.4.3, deprecación con **error** en 1.11.0 |
 | `MutableStateFlow(valor)` | `ConflatedBroadcastChannel(valor)` + `.value` | Medido: deprecación con error en 1.11.0 |
 | `stateIn` / `shareIn` | `broadcastIn` | |
 | `channelFlow`, `callbackFlow` | Los mismos (ya existían) | |

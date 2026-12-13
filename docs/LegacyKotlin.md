@@ -39,7 +39,7 @@ opt-ins que desaparecieron) está medido en [`22-legacy-kotlin19/docs/k2-notes.m
 
 | Track | Kotlin | Representa | Gradle | JDK | Contenedor | Estado |
 |---|---|---|---|---|---|---|
-| `20-legacy-kotlin14` | 1.4.32 | Android clásico y Boot 2.3–2.4 | 6.8.x ⚠️ | 8 y 11 | `k14` (Temurin 11) | Fase B5 |
+| `20-legacy-kotlin14` | 1.4.32 | Android clásico y Boot 2.3–2.4 | 6.8.3 | 11 | `k14` (Temurin 11) | 🟡 Build y `language14`, `coroutines14` (B5) |
 | `21-legacy-kotlin16` | 1.6.21 | Spring Boot 2.7 con `javax` | 7.6.x ⚠️ | 11 y 17 | `k16` (Temurin 17) | Fase B5 |
 | `22-legacy-kotlin19` | 1.9.22 | Último K1 | 9.2.1 | 21 | `k19` (Temurin 21) | ✅ Build y prueba de humo (A6), contenedor (A8) |
 
@@ -83,13 +83,18 @@ del 9.2.1 del track, con avisos de deprecación del plugin 1.9.22.
   launcher: sin `platform("org.junit:junit-bom:5.10.3")` y `junit-platform-launcher`, *Failed to load JUnit Platform*.
 - **`jvmToolchain` llegó en 1.5.30.** El track 14 no puede pedirle a Gradle un JDK: el JDK lo pone el contenedor o
   SDKMAN, y no es opcional ⚠️.
-- **`kotlin-test-junit5` para 1.4** ⚠️: si no existe, el track 14 usa JUnit 4.
+- **`kotlin-test-junit5` para 1.4 sí existe** (medido en Maven Central): el track 14 usa JUnit 5, pero tiene que
+  declarar `junit-jupiter-engine` (5.6.3) a mano; Gradle 6.8 todavía inyecta el launcher.
+- **Hasta `@OptIn` era experimental en 1.4.** Sin `-Xopt-in=kotlin.RequiresOptIn` cada `@OptIn` da un aviso; el
+  build del track 14 la agrega, como los proyectos de la época.
+- **`jvmTarget` por defecto 1.6 en 1.4.** El track 14 no lo cambia a propósito: `language14` lo mide en el `.class`
+  (versión 50).
 - **Gradle viejo en IntelliJ actual** ⚠️: si IntelliJ no importa bien Gradle 6.8, el track 14 se trabaja por CLI y
   contenedor.
 
 ## Pendiente
 
-- [ ] Track 14: Gradle exacto para KGP 1.4.32 (6.8.x), JUnit 4 o 5, y prueba en `k14` (Temurin 11 en arm64).
+- [x] Track 14: Gradle 6.8.3, JUnit 5 (`kotlin-test-junit5` 1.4.32), probado en `k14` (Temurin 11.0.33, arm64).
 - [ ] Track 16: Gradle 7.6.x, Spring Boot 2.7 con `javax`, y acceso a PostgreSQL y MySQL desde `k16`.
 - [ ] Lecciones del track 19 (`language19`, `k2migration`, `compat`) a partir de `k2-notes.md`.
 - [ ] Probar `scripts/legacy.sh` en Linux (permisos de `build/` y del volumen `gradle-home`).

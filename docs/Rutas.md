@@ -180,7 +180,7 @@ Para proyectos que siguen en Kotlin 1.4, 1.6 o 1.9, o que mezclan Java y Kotlin.
 | 2 | `01 · interop` y `kotlin2` | Núcleo + ⚡ |
 | 3 | `22-legacy-kotlin19`: `language19`, `k2migration`, `compat` **(B5)**, con [`k2-notes.md`](../22-legacy-kotlin19/docs/k2-notes.md) | Núcleo |
 | 4 | `21-legacy-kotlin16`: `language16`, `boot27`, `migration16` **(B5)** | Núcleo |
-| 5 | `20-legacy-kotlin14`: `language14`, `coroutines14`, `android14`, `migration14` **(B5)** | Núcleo |
+| 5 | `20-legacy-kotlin14`: `language14`, `coroutines14`, `android14` **(B5)**, `migration14` **(B5)** | Núcleo |
 | 6 | `06 · bytecode` y `compilerplugins` **(B8)** | 🟢 y 🎤 |
 
 **Al terminar:** sabes migrar un proyecto de 1.4 a 2.4 (y de Boot 2.7 a 3) paso a paso, con los compiladores reales.
@@ -192,7 +192,7 @@ Las preguntas típicas, los algoritmos de pizarra y la revisión de PRs.
 | Paso | Qué | Medida |
 |---|---|---|
 | 1 | [Ruta 1](#1--corta-crash) | 🎯 |
-| 2 | Los 🎤 de las 32 lecciones con código (cada `Exercises.md` los lista al inicio) | 🎤 (192) |
+| 2 | Los 🎤 de las 34 lecciones con código (cada `Exercises.md` los lista al inicio) | 🎤 (204) |
 | 3 | `control`: los algoritmos de pizarra (búsqueda binaria, ventana deslizante, Kadane, comprar y vender) | 🟡 y 🟠 |
 | 4 | `02 · fundamentals`, `cancellation`, `sync` | 🎤 |
 | 5 | `07 · idioms` y `gof` **(B9)** | 🎤 |

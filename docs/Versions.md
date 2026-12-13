@@ -49,7 +49,7 @@ Bases de datos en Docker: PostgreSQL 17.2 y MySQL 8.4.3 (sin cambios en A7).
 
 | Track | Kotlin | Gradle | JDK | Estado |
 |---|---|---|---|---|
-| `20-legacy-kotlin14` | 1.4.32 | 6.8.x ⚠️ | 8 y 11 | Fase B5 |
+| `20-legacy-kotlin14` | 1.4.32 | **6.8.3** (wrapper propio; el último 6.x, no arranca en JDK 16+) | 11 | ✅ Build (B5): kotlinx-coroutines 1.4.3 (`-core`, `-test`; la última para 1.4), `kotlin-test-junit5` 1.4.32 con `junit-jupiter-engine` 5.6.3 |
 | `21-legacy-kotlin16` | 1.6.21 | 7.6.x ⚠️ | 11 y 17 | Fase B5 |
 | `22-legacy-kotlin19` | 1.9.22 | **9.2.1** (wrapper propio; no llega a 10) | 21 | Build y prueba de humo listos (A6); notas en [`22-legacy-kotlin19/docs/k2-notes.md`](../22-legacy-kotlin19/docs/k2-notes.md) |
 

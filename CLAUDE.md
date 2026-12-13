@@ -61,7 +61,8 @@ its plan was deleted (tag `migration-closed`). Phase B (new content) continues; 
 | `02-coroutines` | 2.4.21 | 9.9.1 (root wrapper) | 21 | kotlinx-coroutines 1.11.0 (core, test), Turbine 1.2.1, atomicfu 0.33.0 (Gradle plugin) |
 | `03-reactive` | 2.4.21 | 9.9.1 (root wrapper) | 21 | Reactor BOM 2026.0.0, reactor-kotlin-extensions 1.3.3, kotlinx-coroutines-reactor/-rx3 1.11.0, RxJava 3.1.12, RxKotlin 3.0.1 |
 | `22-legacy-kotlin19` | 1.9.22 | 9.2.1 (own wrapper) | 21 | JUnit BOM 5.10.3 |
-| `20-legacy-kotlin14`, `21-legacy-kotlin16` | 1.4.32, 1.6.21 | 6.8.x, 7.6.x ⚠️ | 11, 17 | Phase B5 |
+| `20-legacy-kotlin14` | 1.4.32 | 6.8.3 (own wrapper) | 11 (no toolchain: `.sdkmanrc` or container `k14`) | kotlinx-coroutines 1.4.3 (+ `-test`), `kotlin-test-junit5` 1.4.32 + jupiter-engine 5.6.3; `-Xopt-in=kotlin.RequiresOptIn`; default `jvmTarget` 1.6 on purpose |
+| `21-legacy-kotlin16` | 1.6.21 | 7.6.x ⚠️ | 17 | Phase B5 |
 
 Never upgrade a version ad hoc; ask first. Legacy tracks are **never** bumped: their old versions are the subject
 of study (`Legacy19SmokeTest` fails on purpose if track 19 stops running Kotlin 1.9.22 / K1).
@@ -83,6 +84,8 @@ of study (`Legacy19SmokeTest` fails on purpose if track 19 stops running Kotlin 
 ./gradlew -p 04-data run -Plesson=jpa --args=postgres         # JPA against Docker Postgres (drop-and-create)
 cd 22-legacy-kotlin19 && ./gradlew test                       # legacy track 19, natively (own wrapper)
 ./scripts/legacy.sh 19 [gradle args | shell]                  # same, inside its JDK container (default: test)
+cd 20-legacy-kotlin14 && sdk env && ./gradlew test            # legacy track 14 (needs JDK 11: Gradle 6.8.3)
+./scripts/legacy.sh 14 [gradle args | shell]                  # same, inside container k14 (Temurin 11)
 for t in tutorials/0*/check.sh; do "$t" || break; done       # re-run every tutorial command, in order (after `sdk env`)
 scripts/version-probes.sh [name…]                             # in which Kotlin version each construct is stable (all SDKMAN kotlinc)
 ```
@@ -122,7 +125,8 @@ all tests with both databases up** (no SKIPPED).
 - Lessons: `01-language` has `basics`, `control`, `strings`, `oop`, `collections`, `functional`, `exceptions`, `io`,
   `datetime`, `json`, `generics`, `inline`, `interop`, `delegation`, `dsl`, `kotlin2` (plus `datagen`, the data generator, which is not a lesson); `02-coroutines` has `fundamentals`,
   `cancellation`, `dispatchers`, `channels`, `flow`, `hotflows`, `sync`, `internals`, `testing`, `loom`; `03-reactive` has
-  `reactor`, `rxjava`, `bridges`, `backpressure`; `04-data` has `jdbc.*` and `jpa`. Each lesson has a `Main.kt` (demo only), logic in separate
+  `reactor`, `rxjava`, `bridges`, `backpressure`; `04-data` has `jdbc.*` and `jpa`; track `20-legacy-kotlin14` has
+  `language14`, `coroutines14` (its own `cases`, written in 1.4 style; default `-Plesson` is `language14`). Each lesson has a `Main.kt` (demo only), logic in separate
   `.kt` files so it is testable, an `Exercises.md`, and a mirrored `src/test/.../<lesson>/<Lesson>Test.kt` using
   `kotlin.test` on JUnit 5.
 - Sections never depend on each other (decision 22): `02-coroutines` and `03-reactive` each have their own `cases/` package with minimal copies
