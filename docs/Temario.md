@@ -2797,7 +2797,7 @@ antes (track 14) y después (base 2.4), incluida la diferencia de valores repeti
 
 **Objetivo:** reconocer en código Android viejo los *synthetics* de `kotlin-android-extensions` y kapt, y saber por qué
 se reemplazaron (ViewBinding, KSP), sin necesidad de compilar Android en el track.
-**Sección:** `20-legacy-kotlin14` · **Build:** nivel 6 · **Caso:** — · **Estado:** nueva
+**Sección:** `20-legacy-kotlin14` · **Build:** nivel 6 · **Caso:** — · **Estado:** existe (B5, tanda 2; ⚡ verificado en B7)
 
 | Kotlin 2.4 (base) | Kotlin 1.4.32 | Nota |
 |---|---|---|
@@ -2826,7 +2826,7 @@ pasa con las dos versiones de la pantalla.
 ### 20 · `migration14` — De 1.4 a 1.6
 
 **Objetivo:** subir un proyecto de Kotlin 1.4 a 1.6 (y de ahí a 2.x) por saltos chicos, sabiendo qué rompe cada salto.
-**Sección:** `20-legacy-kotlin14` · **Build:** nivel 6 · **Caso:** — · **Estado:** nueva
+**Sección:** `20-legacy-kotlin14` · **Build:** nivel 6 · **Caso:** — · **Estado:** existe (B5, tanda 2; `scripts/migration-hops.sh`)
 
 | Kotlin 2.4 (base) | Kotlin 1.4 → 1.6 | Nota |
 |---|---|---|
@@ -2862,7 +2862,7 @@ Legacy: Spring Boot 2.7 con `javax` (Kotlin 1.6.21). **Build:** 6 · **Caso:** B
 
 **Objetivo:** trabajar en código Kotlin 1.6 (el de Spring Boot 2.7, todavía muy común) sabiendo qué falta respecto de la
 base y qué cambió de comportamiento.
-**Sección:** `21-legacy-kotlin16` · **Build:** nivel 6 · **Caso:** — · **Estado:** nueva
+**Sección:** `21-legacy-kotlin16` · **Build:** nivel 6 · **Caso:** Banco · **Estado:** existe (B5, tanda 2)
 
 | Kotlin 2.4 (base) | Kotlin 1.6.21 | Nota |
 |---|---|---|

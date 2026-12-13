@@ -62,7 +62,7 @@ its plan was deleted (tag `migration-closed`). Phase B (new content) continues; 
 | `03-reactive` | 2.4.21 | 9.9.1 (root wrapper) | 21 | Reactor BOM 2026.0.0, reactor-kotlin-extensions 1.3.3, kotlinx-coroutines-reactor/-rx3 1.11.0, RxJava 3.1.12, RxKotlin 3.0.1 |
 | `22-legacy-kotlin19` | 1.9.22 | 9.2.1 (own wrapper) | 21 | JUnit BOM 5.10.3 |
 | `20-legacy-kotlin14` | 1.4.32 | 6.8.3 (own wrapper) | 11 (no toolchain: `.sdkmanrc` or container `k14`) | kotlinx-coroutines 1.4.3 (+ `-test`), `kotlin-test-junit5` 1.4.32 + jupiter-engine 5.6.3; `-Xopt-in=kotlin.RequiresOptIn`; default `jvmTarget` 1.6 on purpose |
-| `21-legacy-kotlin16` | 1.6.21 | 7.6.x ⚠️ | 17 | Phase B5 |
+| `21-legacy-kotlin16` | 1.6.21 | 7.6.4 (own wrapper) | 17 (`jvmToolchain`, `.sdkmanrc`, container `k16`) | kotlinx-coroutines 1.6.4 (+ `-test`), `kotlin-test-junit5` 1.6.21 + jupiter-engine 5.8.2 (the versions Spring Boot 2.7.18 manages) |
 
 Never upgrade a version ad hoc; ask first. Legacy tracks are **never** bumped: their old versions are the subject
 of study (`Legacy19SmokeTest` fails on purpose if track 19 stops running Kotlin 1.9.22 / K1).
@@ -86,6 +86,8 @@ cd 22-legacy-kotlin19 && ./gradlew test                       # legacy track 19,
 ./scripts/legacy.sh 19 [gradle args | shell]                  # same, inside its JDK container (default: test)
 cd 20-legacy-kotlin14 && sdk env && ./gradlew test            # legacy track 14 (needs JDK 11: Gradle 6.8.3)
 ./scripts/legacy.sh 14 [gradle args | shell]                  # same, inside container k14 (Temurin 11)
+./scripts/legacy.sh 16 [gradle args | shell]                  # legacy track 16 in container k16 (natively: cd 21-legacy-kotlin16 && sdk env)
+scripts/migration-hops.sh <files.kt>                          # errors/warnings of stdlib-only files with every SDKMAN kotlinc (migration14)
 for t in tutorials/0*/check.sh; do "$t" || break; done       # re-run every tutorial command, in order (after `sdk env`)
 scripts/version-probes.sh [name…]                             # in which Kotlin version each construct is stable (all SDKMAN kotlinc)
 ```
@@ -126,7 +128,9 @@ all tests with both databases up** (no SKIPPED).
   `datetime`, `json`, `generics`, `inline`, `interop`, `delegation`, `dsl`, `kotlin2` (plus `datagen`, the data generator, which is not a lesson); `02-coroutines` has `fundamentals`,
   `cancellation`, `dispatchers`, `channels`, `flow`, `hotflows`, `sync`, `internals`, `testing`, `loom`; `03-reactive` has
   `reactor`, `rxjava`, `bridges`, `backpressure`; `04-data` has `jdbc.*` and `jpa`; track `20-legacy-kotlin14` has
-  `language14`, `coroutines14` (its own `cases`, written in 1.4 style; default `-Plesson` is `language14`). Each lesson has a `Main.kt` (demo only), logic in separate
+  `language14`, `coroutines14`, `android14` (a toy Android on the JVM plus 2020 code as `.txt` resources),
+  `migration14` (its own `cases`, written in 1.4 style; default `-Plesson` is `language14`); track `21-legacy-kotlin16`
+  has `language16` (own `cases` with the Bank; default `-Plesson` is `language16`). Each lesson has a `Main.kt` (demo only), logic in separate
   `.kt` files so it is testable, an `Exercises.md`, and a mirrored `src/test/.../<lesson>/<Lesson>Test.kt` using
   `kotlin.test` on JUnit 5.
 - Sections never depend on each other (decision 22): `02-coroutines` and `03-reactive` each have their own `cases/` package with minimal copies

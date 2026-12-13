@@ -18,7 +18,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 | `.gitignore` del ecosistema Java/JVM | ✅ | `LISTO` | El de `java-champion-review`, con `.idea/` completo ignorado |
 | Gradle Wrapper 9.9.1 + composite build | ✅ | `LISTO` | `01-language`, `02-coroutines`, `03-reactive` y `04-data`; `./gradlew test` en verde |
 | Kotlin 2.x en la base | ✅ | `LISTO` | Kotlin 2.4.21, Gradle 9.9.1 (A7) |
-| `.sdkmanrc` | 🟡 | `EN CREACIÓN` | Raíz, `22-legacy-kotlin19` (Zulu 21.0.8) y `20-legacy-kotlin14` (Zulu 11.0.32) listos; falta el track 21 |
+| `.sdkmanrc` | ✅ | `LISTO` | Raíz, `22-legacy-kotlin19` (Zulu 21.0.8) `20-legacy-kotlin14` (Zulu 11.0.32) y `21-legacy-kotlin16` (Zulu 17.0.16) listos |
 | Proyecto de IntelliJ (`.idea/`) | ✅ | `LISTO` | Ignorado por git; composite importado con `01-language` y `04-data` como builds incluidos |
 | Workspace de VS Code | ✅ | `LISTO` | `kotlin-for-java-devs.code-workspace` (ignorado por git) |
 | `README.md` (índice general) | ✅ | `LISTO` | Documentos, requisitos, IDE y terminal, índice de secciones, tracks legacy, convenciones (A9) |
@@ -82,7 +82,8 @@ ejercicios a 30 por lección: por eso va por fases.
 
 ### Riesgos
 
-- ⚠️ **Versiones sin confirmar**: Gradle exacto para KGP 1.6.21. (Track 14 resuelto en B5: Gradle 6.8.3 y JUnit 5.)
+- ✅ **Versiones de los tracks confirmadas en B5:** Gradle 6.8.3 y JUnit 5 en el 14; Gradle 7.6.4 y las versiones de
+  Spring Boot 2.7.18 en el 16.
 - **IntelliJ y Gradle viejo**: puede que un IntelliJ actual no importe bien un proyecto con Gradle 6.8. Alternativa:
   abrir el track como proyecto aparte o trabajarlo solo por CLI y contenedor.
 - **Android** necesita Android SDK y emulador, y su AGP fija la versión de Gradle (AGP 9.0 exige Gradle 9.1+).
@@ -117,7 +118,7 @@ de B6; el track 16 llega a PostgreSQL por `host.docker.internal:25432`. Commit y
 | Tanda | Lecciones | Pruebas | Ejercicios | Estado |
 |---|---|---|---|---|
 | 1 | Build del track 20 (Gradle 6.8.3, JDK 11), `language14`, `coroutines14` | 15 | 80 + 2 ⚡ | ✅ |
-| 2 | `android14`, `migration14`, build del track 21 (Gradle 7.6.x, JDK 17), `language16` | — | — | ⬜️ |
+| 2 | `android14`, `migration14` (con `scripts/migration-hops.sh`), build del track 21 (Gradle 7.6.4, JDK 17), `language16` | 23 | 120 + 3 ⚡ | ✅ |
 | 3 | Track 22: `language19`, `k2migration`, `compat` | — | — | ⬜️ |
 | 4 | `boot27`, `migration16` (después de `09 · boot`) | — | — | ⬜️ |
 
@@ -192,8 +193,8 @@ en el enunciado y sin prueba provista; 🎤 como etiqueta (unos 6 por lección);
 | [`11-multiplatform`](#11-multiplatform) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 | [`12-android`](#12-android) | ✅ | ⬜️ AGP | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 | [`13-spring-api`](#13-spring-api) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
-| [`20-legacy-kotlin14`](#20-legacy-kotlin14) | ✅ | ✅ Gradle 6.8.3 (1.4.32) | 🟡 2 de 4 | 🟡 15 | 🟡 82 | ➖ | `EN CREACIÓN` |
-| [`21-legacy-kotlin16`](#21-legacy-kotlin16) | ✅ | ⬜️ Gradle 7.6 | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
+| [`20-legacy-kotlin14`](#20-legacy-kotlin14) | ✅ | ✅ Gradle 6.8.3 (1.4.32) | ✅ 4 de 4 | ✅ 28 | ✅ 164 | ➖ | `LISTO` |
+| [`21-legacy-kotlin16`](#21-legacy-kotlin16) | ✅ | ✅ Gradle 7.6.4 (1.6.21) | 🟡 1 de 3 | 🟡 10 | 🟡 41 | ➖ | `EN CREACIÓN` |
 | [`22-legacy-kotlin19`](#22-legacy-kotlin19) | ✅ | ✅ Gradle 9.2.1 (1.9.22) | 🟡 humo | 🟡 4 | ⬜️ | 🟡 `k2-notes.md` | `EN CREACIÓN` |
 | [`25-interview`](#25-interview) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 | [`26-kotlin-next`](#26-kotlin-next) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
@@ -363,14 +364,14 @@ y el ⚡ de `09 · webflux` achicado (la API completa y la prueba de carga pasan
 |---|---|---|---|---|---|---|---|---|
 | 35 | `language14` | ✅ | ✅ 10 | ✅ 40 | ✅ enunciado | ✅ | B5 | `LISTO` |
 | 36 | `coroutines14` | ✅ | ✅ 5 | ✅ 40 | ✅ enunciado | ✅ | B5 | `LISTO` |
-| — | `android14` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B5 | `PENDIENTE` |
-| — | `migration14` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B5 | `PENDIENTE` |
+| 37 | `android14` | ✅ | ✅ 6 | ✅ 40 | 🟡 enunciado (se verifica en B7) | ✅ | B5 | `LISTO` |
+| 38 | `migration14` | ✅ | ✅ 7 | ✅ 40 | ✅ enunciado | ✅ | B5 | `LISTO` |
 
 ### 21-legacy-kotlin16
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| — | `language16` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B5 | `PENDIENTE` |
+| 39 | `language16` | ✅ | ✅ 10 | ✅ 40 | ✅ enunciado | ✅ | B5 | `LISTO` |
 | — | `boot27` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B5 | `PENDIENTE` |
 | — | `migration16` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B5 | `PENDIENTE` |
 
@@ -759,3 +760,16 @@ y el ⚡ de `09 · webflux` achicado (la API completa y la prueba de carga pasan
   `StateFlow` y `SharedFlow` ya son estables. `coroutines14` pasa la misma batería sobre el tablero de 2020 y su
   migración, con la diferencia de valores repetidos fijada en una prueba. 15 pruebas, 80 ejercicios + 2 ⚡, guías
   `20-legacy-kotlin14/01-language14` y `02-coroutines14`. README: 1394 ejercicios. Tag `b5-batch1`.
+- **2026-12-12** · **B5, tanda 2 (`android14`, `migration14`, build del track 21, `language16`):** `android14` lee
+  fragmentos de 2020 (en `src/main/resources/android14/legacy/`, como `.txt`) y reproduce en un Android de juguete
+  en la JVM las fallas de los synthetics (vista nula después de `onDestroyView`, ids repetidos entre layouts) y de
+  `AsyncTask` (resultado a una pantalla destruida); su ⚡ se verifica en B7. `migration14` agrega
+  `scripts/migration-hops.sh` (errores y avisos con cada `kotlinc` de SDKMAN) y un catálogo medido de lo que rompe cada
+  salto. Medido: los dos errores de 2.1 (`toUpperCase`/`toLowerCase`) avisaban desde 1.5; `capitalize()` sigue siendo
+  solo aviso en 2.4; `lowercase` y `Char.code` ya existían en 1.4 como experimentales; `kotlinc` 1.7.21 sobre JDK 21
+  avisa por el `addLast` de `ArrayDeque`; la versión portable (`Character.toUpperCase`) difiere en la "ß". El track
+  `21-legacy-kotlin16` nace con Gradle 7.6.4, JDK 17 por `jvmToolchain` (que fija el `jvmTarget` en 17) y las versiones
+  que gestiona Spring Boot 2.7.18 (Kotlin 1.6.21, coroutines 1.6.4, JUnit 5.8.2); corre en nativo y en `k16` (Temurin
+  17.0.21). `language16` mide en 1.6.21 el aviso del `when` sin rama, `T & Any`/`measureTime`/`matchAt`/*context
+  receivers* experimentales y los smart casts de K1. 23 pruebas, 120 ejercicios + 3 ⚡, tres guías. README: 1517
+  ejercicios. Tag `b5-batch2`.

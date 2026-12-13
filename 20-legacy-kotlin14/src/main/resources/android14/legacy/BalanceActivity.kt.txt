@@ -1,0 +1,32 @@
+// Cómo se veía una Activity en 2020 (Kotlin 1.4, kotlin-android-extensions, AsyncTask). Solo lectura: el track no
+// compila Android. Cada "// ⚠️" marca algo que la lección explica.
+package com.example.bank.balance
+
+import android.os.AsyncTask
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+import kotlinx.android.synthetic.main.activity_balance.*      // ⚠️ synthetics: una propiedad por cada @+id del layout
+
+class BalanceActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_balance)
+        title.text = getString(R.string.balance_title)        // ⚠️ "title" es la vista… y también Activity.title
+        refresh.setOnClickListener { LoadBalanceTask().execute("ACC-00001234-82") }
+    }
+
+    // ⚠️ clase interna: guarda una referencia a la Activity. Si la pantalla rota, la tarea sigue y la retiene.
+    inner class LoadBalanceTask : AsyncTask<String, Void, String>() {
+        override fun onPreExecute() {
+            progress.visibility = View.VISIBLE
+        }
+
+        override fun doInBackground(vararg params: String): String = BankApi.balance(params[0])
+
+        override fun onPostExecute(result: String) {
+            progress.visibility = View.GONE                   // ⚠️ puede correr con la Activity ya destruida
+            balance.text = result
+        }
+    }
+}

@@ -1,0 +1,30 @@
+// app/build.gradle de 2020 (Groovy DSL, AGP 4.1, Kotlin 1.4.32). Solo lectura.
+plugins {
+    id 'com.android.application'
+    id 'kotlin-android'
+    id 'kotlin-android-extensions'     // ⚠️ synthetics y @Parcelize: deprecado desde 1.4.20
+    id 'kotlin-kapt'                   // ⚠️ kapt: genera stubs Java de todo el módulo para los procesadores
+}
+
+android {
+    compileSdkVersion 30
+    defaultConfig {
+        minSdkVersion 21
+        targetSdkVersion 30
+    }
+    kotlinOptions {
+        jvmTarget = '1.8'              // ⚠️ sin esto, 1.6 (el defecto de Kotlin 1.4)
+    }
+}
+
+dependencies {
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.4.32"   // ⚠️ hoy basta kotlin-stdlib
+    implementation 'androidx.room:room-runtime:2.2.6'
+    kapt 'androidx.room:room-compiler:2.2.6'                        // ⚠️ hoy: ksp 'androidx.room:room-compiler'
+    implementation 'com.google.dagger:dagger:2.31'
+    kapt 'com.google.dagger:dagger-compiler:2.31'
+    implementation 'io.reactivex.rxjava2:rxandroid:2.1.1'           // o AsyncTask; hoy: corrutinas
+}
+
+// Hoy (12-android): plugins { id 'org.jetbrains.kotlin.plugin.parcelize'; id 'com.google.devtools.ksp' },
+// buildFeatures { viewBinding true } y nada de kotlin-android-extensions.

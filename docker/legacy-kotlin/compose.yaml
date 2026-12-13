@@ -16,11 +16,11 @@ x-track: &track
     GRADLE_OPTS: -Dorg.gradle.daemon=false
 
 services:
-  k14:                                  # 20-legacy-kotlin14: Kotlin 1.4.32, Gradle 6.8.x (fase B5)
+  k14:                                  # 20-legacy-kotlin14: Kotlin 1.4.32, Gradle 6.8.3
     <<: *track
     image: eclipse-temurin:11-jdk@sha256:8b64035b610d11979ee0fdefca06355b8fcfb7001ec657a5223ca996b82614b4
     working_dir: /work/20-legacy-kotlin14
-  k16:                                  # 21-legacy-kotlin16: Kotlin 1.6.21, Gradle 7.6.x (fase B5)
+  k16:                                  # 21-legacy-kotlin16: Kotlin 1.6.21, Gradle 7.6.4
     <<: *track
     image: eclipse-temurin:17-jdk@sha256:5465815640e10433422217335e15a523a3e57021a1f2ae0fc3849380d237979f
     working_dir: /work/21-legacy-kotlin16

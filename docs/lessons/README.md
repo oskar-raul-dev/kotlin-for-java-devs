@@ -108,8 +108,16 @@ Como en `02-coroutines`, `cases` trae copias mínimas de los casos y las referen
 |---|---|---|---|---|
 | 01 | [`language14`](20-legacy-kotlin14/01-language14.md) — Lo que no existía todavía | Mercado | 10 | 40 + ⚡ |
 | 02 | [`coroutines14`](20-legacy-kotlin14/02-coroutines14.md) — `BroadcastChannel`, `ConflatedBroadcastChannel` | Mercado | 5 | 40 + ⚡ |
+| 03 | [`android14`](20-legacy-kotlin14/03-android14.md) — Synthetics y kapt (solo lectura y demo JVM) | Banco | 6 | 40 + ⚡ |
+| 04 | [`migration14`](20-legacy-kotlin14/04-migration14.md) — De 1.4 a 1.6 | Mercado | 7 | 40 + ⚡ |
 
 Como en las demás secciones, `cases` trae una copia mínima del Mercado, aquí escrita con lo que había en 1.4.
+
+### `21-legacy-kotlin16` (Kotlin 1.6.21, fuera del composite)
+
+| # | Guía | Caso | Pruebas | Ejercicios |
+|---|---|---|---|---|
+| 01 | [`language16`](21-legacy-kotlin16/01-language16.md) — Kotlin 1.6 frente a 2.4 | Banco | 10 | 40 + ⚡ |
 
 El caso es el **destino** según [`Casos.md`](../Casos.md); mientras dure el reemplazo (paso B0′), cada guía dice en
 "Estado" si su código ya pasó al caso o sigue con el dominio provisional de pedidos.

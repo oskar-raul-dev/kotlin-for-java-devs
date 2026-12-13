@@ -1,0 +1,12 @@
+// Un modelo con @Parcelize de 2020 (venía dentro de kotlin-android-extensions, con opción experimental). Solo lectura.
+package com.example.bank.movements
+
+import android.os.Parcelable
+import kotlinx.android.parcel.Parcelize          // ⚠️ paquete viejo; hoy kotlinx.parcelize.Parcelize (plugin kotlin-parcelize)
+
+@Parcelize
+data class Movement(val account: String, val amountCents: Long, val description: String) : Parcelable
+
+// Un adaptador de lista: el layout item_movement.xml también tiene un @+id/balance (un medidor, otro tipo de vista).
+// ⚠️ Si se importan los synthetics de activity_balance por error, "balance" compila como TextView y falla al usarse:
+// los ids son un solo espacio de nombres (R.id.balance es el mismo entero en los dos layouts).
