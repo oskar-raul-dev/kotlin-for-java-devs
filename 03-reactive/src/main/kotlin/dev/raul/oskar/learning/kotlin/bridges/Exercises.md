@@ -1,5 +1,16 @@
 # Ejercicios: puentes entre corrutinas, Reactor y RxJava
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: puentes entre corrutinas, Reactor y RxJava](#ejercicios-puentes-entre-corrutinas-reactor-y-rxjava)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `bridges` · **Dónde se resuelven:** `bridges/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../bridges/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 03-reactive test --tests '*.bridges.practice.*'`
 >
@@ -12,6 +23,8 @@
 > de `runTest`). El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno todavía (la ruta corta no pasa por esta sección). **Entrevista (🎤):** 01, 05, 13, 20, 27, 31.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -68,6 +81,8 @@
 - Firma: un objeto `BridgeCheatSheet` con un ejemplo de cada conversión (Mono→suspend, Flux→Flow, suspend→Mono,
   Flow→Flux, Single→suspend, Observable→Flow, suspend→Single, Flow→Observable)
 - Casos: una prueba por fila.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -136,6 +151,8 @@
 - Firma: `fun Flow<Tick>.toPublisher(): Publisher<Tick>` con `asPublisher()` de kotlinx-coroutines-reactive
 - Casos: un suscriptor de Reactive Streams escrito a mano pide 3 y recibe 3; cancela y el `Flow` se detiene.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 Un servicio WebFlux en corrutinas.** Controlador, servicio y cliente, con el puente en las dos fronteras.
@@ -189,6 +206,8 @@
   (para los nuevos), una implementada sobre la otra
 - Casos: las dos pasan la misma batería; decide cuál es la implementación real y explica por qué.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Un `asFlow` propio.** Un `Publisher` convertido a `Flow` respetando la demanda.
@@ -212,6 +231,8 @@
 - Casos: el usuario llega al cliente; un `launch` en otro scope lo pierde (demuéstralo) y la solución lo arrastra con
   `coroutineContext[ReactorContext]`.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Puente con cancelación y contexto.** Un adaptador `Flow` ↔ `Flux` para el feed, con un id de correlación en el
@@ -221,3 +242,5 @@ contexto.
 - Reglas: sin `GlobalScope`, sin `block()`, sin buffers sin límite; el id viaja en el contexto, no como parámetro.
 - **Se verifica con:** pruebas de que cancelar del lado `Flow` cancela la suscripción de Reactor (y al revés), de que
   el id de correlación llega a los dos lados, y de que la backpressure frena al productor.
+
+[↑ Volver al índice](#índice)

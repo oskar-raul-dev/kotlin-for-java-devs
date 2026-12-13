@@ -1,5 +1,16 @@
 # Ejercicios: Kotlin 1.4, lo que no existía todavía
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: Kotlin 1.4, lo que no existía todavía](#ejercicios-kotlin-14-lo-que-no-existía-todavía)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `language14` (track `20-legacy-kotlin14`, Kotlin 1.4.32, JDK 11) · **Dónde se resuelven:**
 > `language14/practice/ExNN<Nombre>.kt` y su prueba en `src/test/kotlin/.../language14/practice/ExNN<Nombre>Test.kt`,
 > dentro del track · **Correr:** `cd 20-legacy-kotlin14 && sdk env && ./gradlew test --tests '*.language14.practice.*'`
@@ -15,6 +26,8 @@
 > script. No cambies ninguna versión del track: son el objeto de estudio. El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno (track legacy). **Entrevista (🎤):** 01, 07, 13, 20, 27, 33.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -79,6 +92,8 @@
 - Firma: una prueba que llama a `classFileMajor` sobre una clase tuya y sobre `kotlin.Unit`
 - Casos: tu clase da 50; anota lo que da `Unit` (la stdlib se compiló con su propio target). Comenta qué cambia en el
   bytecode con `jvmTarget = "1.8"` (no lo cambies en el build del track: hazlo en una copia en `build/tmp`).
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -153,6 +168,8 @@
 - Casos: llamarla sin opt-in da aviso; con `@OptIn` compila. Copia los dos mensajes de 1.4.32 y comenta qué cambió en
   1.7 (`RequiresOptIn` estable, `-opt-in` sin `X`).
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 ¿Qué rompe más al subir desde 1.4?** Un inventario medido.
@@ -210,6 +227,8 @@
 - Casos: compila y corre (2.4 lee metadata vieja); el `inline class` se ve como `value class`. Anota lo que pase con
   `capitalize()` dentro del jar (ya compilado: no falla). Ver `22-legacy-kotlin19` lección `compat`.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 La mini app completa, como en 2020.** Un servicio de cotizaciones sin dependencias.
@@ -235,6 +254,8 @@
 - Casos: un archivo con cinco construcciones modernas y otro limpio. Comenta los falsos positivos (comentarios,
   cadenas) y por qué compilar con el `kotlinc` real es mejor detector.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Inventario de lo que no existía.** Cada construcción de la referencia con etiqueta `[1.5]` o posterior, escrita
@@ -248,3 +269,5 @@ como se escribía en 1.4.
 - **Se verifica con:** las pruebas del track en verde con Kotlin 1.4.32 en el contenedor `k14`
   (`./scripts/legacy.sh 14 test --tests '*.Ex41*'`), y `VERSIONS="1.4.31 2.4.21" scripts/version-probes.sh <nombres>`
   confirmando que la forma moderna de cada ejemplo no compila en 1.4 y sí en 2.4.
+
+[↑ Volver al índice](#índice)

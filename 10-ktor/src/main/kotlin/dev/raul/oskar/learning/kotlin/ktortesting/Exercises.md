@@ -1,5 +1,16 @@
 # Ejercicios: pruebas de Ktor (`testApplication`, `MockEngine`, WebSockets)
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: pruebas de Ktor (`testApplication`, `MockEngine`, WebSockets)](#ejercicios-pruebas-de-ktor-testapplication-mockengine-websockets)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `ktortesting` (sección `10-ktor`) · **Dónde se resuelven:** `src/test/kotlin/.../ktortesting/practice/ExNN<Nombre>Test.kt`
 > (y lo que haga falta en `ktortesting/practice/`) · **Correr:** `./gradlew -p 10-ktor test --tests '*.ktortesting.practice.*'`
 >
@@ -10,6 +21,8 @@
 > con `client.engine`, como `ContractTest`), y `MockEngine` para el cliente solo. El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno. **Entrevista (🎤):** 01, 07, 13, 20, 27, 33.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -62,6 +75,8 @@
 **12 🟢 Tiempo de la suite.** Medido.
 - Firma: corre `./gradlew -p 10-ktor test` y anota el tiempo de cada clase (el informe de Gradle)
 - Casos: la suite completa en pocos segundos; comenta qué prueba es la más lenta y por qué.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -126,6 +141,8 @@
 - Firma: corre la suite en orden aleatorio (`junit.jupiter.testmethod.order.default=…Random`)
 - Casos: todo pasa; si algo falla, encuentra el estado compartido.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 ¿Cómo garantizas que servidor y cliente no se separen?** Un contrato.
@@ -172,6 +189,8 @@
 - Firma: Kover (si lo agregas: anótalo en `docs/Versions.md`, se ve en `08 · quality`) sobre `10-ktor`
 - Casos: el porcentaje por paquete; agrega pruebas para la rama que falte.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Un servidor falso a partir del contrato.** Generado.
@@ -193,6 +212,8 @@
   suite tarde menos de 5 s
 - Casos: el antes y el después medidos.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Contrato servidor-cliente.** El servidor de `server` y el cliente de `client` probados juntos en
@@ -203,3 +224,5 @@
   campo renombrado) y comprueba que falla en los dos lados.
 - **Se verifica con:** la suite completa sin red ni puertos, en menos de unos segundos, y una prueba que rompe el contrato
   a propósito (un campo renombrado) y falla en los dos lados.
+
+[↑ Volver al índice](#índice)

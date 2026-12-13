@@ -1,5 +1,16 @@
 # Ejercicios: canales, `select` y actores
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: canales, `select` y actores](#ejercicios-canales-select-y-actores)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `channels` · **Dónde se resuelven:** `channels/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../channels/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 02-coroutines test --tests '*.channels.practice.*'`
 >
@@ -11,6 +22,8 @@
 > de la lección. El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno todavía (la ruta corta no pasa por esta sección). **Entrevista (🎤):** 01, 07, 13, 18, 27, 31.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -69,6 +82,8 @@
 **12 🟢 *Pipeline* de tres etapas.** Ticks → precios en dólares → redondeados.
 - Firma: `fun CoroutineScope.stage1(ticks: List<Tick>): ReceiveChannel<Tick>`, `stage2`, `stage3`
 - Casos: el resultado final es el esperado; cancelar el scope cancela las tres etapas (ninguna queda viva).
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -143,6 +158,8 @@
 - Casos: si hay cancelaciones pendientes, siempre salen antes que las órdenes (orden de los `onReceive` en el
   `select`); cuando se cierran las dos, termina.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 ¿Qué es un actor?** El actor de saldos frente a la versión con `Mutex` y la versión con `synchronized`.
@@ -198,6 +215,8 @@
 - Firma: `fun channelThroughput(capacity: Int, items: Int): Duration` (hilos de verdad, `Dispatchers.Default`)
 - Casos: tabla de tiempos con calentamiento; explica en un comentario por qué el *rendezvous* es el más lento.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Un `Channel` propio.** Un canal acotado con `send`/`receive` que suspenden, escrito con
@@ -223,6 +242,8 @@ al motor durante una sesión simulada.
 - Casos: 1 000 comidas en total sin bloqueo (la prueba termina dentro de un `withTimeout`); ningún filósofo pasa
   hambre (cada uno come al menos 150 veces); explica en un comentario qué estrategia evita el deadlock.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Motor de emparejamiento como actor.** El libro de órdenes de `collections` detrás de un canal de comandos,
@@ -234,3 +255,5 @@ con precio-tiempo y ejecuciones parciales.
   pendiente y cierra el canal de ejecuciones.
 - **Se verifica con:** la misma secuencia de órdenes que el ⚡ de `control` da las mismas ejecuciones, y una prueba
   con 100 corrutinas que envían órdenes a la vez donde el libro nunca queda cruzado y la cantidad total se conserva.
+
+[↑ Volver al índice](#índice)

@@ -1,5 +1,16 @@
 # Ejercicios: JPA con Hibernate
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: JPA con Hibernate](#ejercicios-jpa-con-hibernate)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `jpa` · **Dónde se resuelven:** `jpa/practice/ExNN<Nombre>.kt` y su prueba en `src/test/kotlin/.../jpa/practice/`.
 > Las entidades nuevas se agregan a `META-INF/persistence.xml` (o usa otra unidad de persistencia para la práctica).
 > Las pruebas usan `h2Factory("nombre-único")` como `JpaTest`. **Correr:** `./gradlew -p 04-data test --tests '*.jpa.practice.*'`
@@ -9,6 +20,8 @@
 > después y van dentro de su nivel; el ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno; esta lección va después de las de lenguaje. **Entrevista (🎤):** 02, 09, 12, 16, 24, 29.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -57,6 +70,8 @@ falla; arreglarlo de tres formas.
   un entity graph y una proyección a DTO
 - Casos: la ingenua lanza al recorrer fuera; los tres arreglos funcionan y la prueba cuenta sus sentencias. Explica en
   un comentario por qué `open-in-view` (en Spring) esconde el problema en vez de resolverlo.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -110,6 +125,8 @@ con alias.
 - Casos: asientos en tres meses, un mes sin asientos (no aparece), los bordes del año; el parámetro va como
   `LocalDate`, no como texto.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **16 🟠 🎤 Bloqueo pesimista.** `LockModeType.PESSIMISTIC_WRITE` contra PostgreSQL (compose): dos hilos y un `lock.timeout`.
@@ -152,6 +169,8 @@ las diferencias que aparecen.
   mayúsculas, el tipo que devuelve una suma, la generación de ids); las de PostgreSQL salen `SKIPPED` si el contenedor
   está abajo. Explica en un comentario por qué Testcontainers (sección `05-testing`) reemplaza a H2 en pruebas serias.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **21 🔴 Problema del producto cartesiano.** Dos `join fetch` de colecciones (`MultipleBagFetchException`): reprodúcelo y resuélvelo de dos formas.
@@ -163,6 +182,8 @@ y compárala con la de SQL del ejercicio 24 de JDBC. ¿Dónde pondrías la agreg
 
 **24 🔴 🎤 Rendimiento de escritura.** Insertar 100 000 entidades: con `IDENTITY` frente a `SEQUENCE` + `hibernate.jdbc.batch_size`,
 `flush`/`clear` periódicos y `StatelessSession`. Mide y explica por qué `IDENTITY` desactiva el batching.
+
+[↑ Volver al índice](#índice)
 
 ## ⚡ Saiyajin
 
@@ -177,3 +198,5 @@ reintentan ante `OptimisticLockException` y consultas sin N+1.
   choquen: una falla y se reintenta); el número exacto de sentencias SQL de `statement` y de `monthlyMovements`
   (`statementCount()`, sin N+1); 1000 transferencias en 8 hilos con semilla fija, después de las cuales la suma de los
   saldos está intacta y todos los asientos están balanceados; en H2 y, si el contenedor está arriba, en PostgreSQL.
+
+[↑ Volver al índice](#índice)

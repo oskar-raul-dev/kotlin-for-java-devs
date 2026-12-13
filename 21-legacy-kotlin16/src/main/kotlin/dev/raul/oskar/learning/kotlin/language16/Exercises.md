@@ -1,5 +1,16 @@
 # Ejercicios: Kotlin 1.6 frente a 2.4
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: Kotlin 1.6 frente a 2.4](#ejercicios-kotlin-16-frente-a-24)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `language16` (track `21-legacy-kotlin16`, Kotlin 1.6.21, JDK 17) · **Dónde se resuelven:**
 > `language16/practice/ExNN<Nombre>.kt` y su prueba en `src/test/kotlin/.../language16/practice/ExNN<Nombre>Test.kt`,
 > dentro del track · **Correr:** `./scripts/legacy.sh 16 test --tests '*.language16.practice.*'` o, en nativo,
@@ -14,6 +25,8 @@
 > error) y los archivos completos con `scripts/migration-hops.sh`. No cambies ninguna versión del track. El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno (track legacy). **Entrevista (🎤):** 01, 07, 13, 20, 27, 33.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -73,6 +86,8 @@
 - Firma: pruebas sobre `TransferError.SameAccount.toString()` y `equals`
 - Casos: el nombre lleva la clase y el hash (`objectName`); sobrescribe `toString()` en una copia y compara con lo que
   daría `data object` `[1.9]` (mídelo con `scripts/version-probes.sh data-object`).
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -144,6 +159,8 @@
 - Firma: `buildList { addAll(transfers.map { it.amount }) }` sin tipo explícito, y un caso donde 1.6 pide el tipo
 - Casos: comenta qué cambió la "builder inference" en 1.6 (ya sin opción) y en 1.7; copia el error que encuentres.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 ¿Cómo convivir con Spring Boot 2.7 sin subir Kotlin?** Un plan.
@@ -196,6 +213,8 @@
 - Firma: `Bank.kt` del track compilado sin avisos con `kotlinc` 1.6.21 y 2.4.21 (script)
 - Casos: todas las filas en 0 y 0 (ajusta lo que haga falta); la lista de lo que tuviste que evitar.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 El dominio de transferencias completo.** Como en 2022.
@@ -220,6 +239,8 @@
   de avisos que serán error, `when` sin rama, APIs deprecadas (con `scripts/migration-hops.sh` y regex)
 - Casos: el informe coincide con lo que hay en el track (al menos el `@Suppress` de `auditLine`).
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Inventario de 1.6.** Las construcciones `[1.7]` a `[2.4]` escritas como en 1.6.
@@ -231,3 +252,5 @@
 - **Se verifica con:** las pruebas del track en verde con Kotlin 1.6.21 en `k16`
   (`./scripts/legacy.sh 16 test --tests '*.Ex41*'`), y `VERSIONS="1.6.21 2.4.21" scripts/version-probes.sh <nombres>`
   confirmando que cada forma moderna no compila en 1.6 (o pide su opción) y sí en 2.4.
+
+[↑ Volver al índice](#índice)

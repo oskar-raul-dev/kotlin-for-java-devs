@@ -1,15 +1,40 @@
 # 15 · `interop` — Platform types, `@Jvm*`, Java y Kotlin en el mismo módulo
 
+<!-- toc -->
+## Índice
+
+- [15 · `interop` — Platform types, `@Jvm*`, Java y Kotlin en el mismo módulo](#15--interop--platform-types-jvm-java-y-kotlin-en-el-mismo-módulo)
+  - [Qué vas a aprender](#qué-vas-a-aprender)
+  - [Teoría](#teoría)
+    - [1. Platform types: cuando Kotlin no sabe](#1-platform-types-cuando-kotlin-no-sabe)
+    - [2. JSpecify: nulabilidad que Kotlin entiende](#2-jspecify-nulabilidad-que-kotlin-entiende)
+    - [3. Excepciones comprobadas en el borde](#3-excepciones-comprobadas-en-el-borde)
+    - [4. Lo estático: `object`, `companion`, `@JvmStatic`, `@JvmField`, `const`](#4-lo-estático-object-companion-jvmstatic-jvmfield-const)
+    - [5. Argumentos por defecto y `@JvmOverloads`](#5-argumentos-por-defecto-y-jvmoverloads)
+    - [6. Nombres: `@file:JvmName`, `@JvmName` y los alterados](#6-nombres-filejvmname-jvmname-y-los-alterados)
+    - [7. Interfaces, records y colecciones](#7-interfaces-records-y-colecciones)
+    - [8. Java y Kotlin en el mismo módulo](#8-java-y-kotlin-en-el-mismo-módulo)
+  - [Cómo correrla](#cómo-correrla)
+  - [Recorrido sugerido](#recorrido-sugerido)
+  - [Mapa del código](#mapa-del-código)
+  - [Para profundizar](#para-profundizar)
+  - [Estado](#estado)
+<!-- /toc -->
+
 **Sección:** `01-language` · **Paquete:** `dev.raul.oskar.learning.kotlin.interop` · **Caso:** Banco
 **Enlaces:** [temario](../../Temario.md#01--interop--platform-types-jvm-java-y-kotlin-en-el-mismo-módulo) · [ejercicios](../../../01-language/src/main/kotlin/dev/raul/oskar/learning/kotlin/interop/Exercises.md) · [código Kotlin](../../../01-language/src/main/kotlin/dev/raul/oskar/learning/kotlin/interop/) · [código Java](../../../01-language/src/main/java/dev/raul/oskar/learning/kotlin/interop/) · [pruebas](../../../01-language/src/test/kotlin/dev/raul/oskar/learning/kotlin/interop/InteropTest.kt) · [prueba en Java](../../../01-language/src/test/java/dev/raul/oskar/learning/kotlin/interop/InteropJavaTest.java)
 
 > Guía de estudio: teoría, mapa del código y fuentes. Enlaces revisados el 2026-11-25.
+
+[↑ Volver al índice](#índice)
 
 ## Qué vas a aprender
 
 A llamar a Java desde Kotlin sin NPE escondidos, a escribir APIs Kotlin que Java use con naturalidad (sin
 `Companion`, sin `INSTANCE`, con argumentos opcionales), a leer con `javap` lo que el compilador generó, y a tener Java
 y Kotlin en el mismo módulo de Gradle.
+
+[↑ Volver al índice](#índice)
 
 ## Teoría
 
@@ -25,6 +50,8 @@ el borde se declara `String`, Kotlin inserta un chequeo y el NPE salta **ahí**,
 `String?` y tratar el null (`nameOrCode`). Las colecciones son `(Mutable)List<String!>!`: entran en una `List` o en
 una `MutableList`. → [Null safety and platform types][platform]
 
+[↑ Volver al índice](#índice)
+
 ### 2. JSpecify: nulabilidad que Kotlin entiende
 
 Con anotaciones, el platform type desaparece. JSpecify es el estándar común (lo usan Spring 7, Reactor 3.9 y Guava):
@@ -35,6 +62,8 @@ aviso y desde 2.1 es error (medido con `kotlinc` 2.0.21, 2.1.21 y 2.4.21). Subir
 sin tocar el código propio. Mientras se migra, `-Xnullability-annotations=@org.jspecify.annotations:warn` lo baja a
 aviso. El módulo fija `org.jspecify:jspecify` 1.0.1 y no pasa ninguna opción: el modo estricto es el de 2.4. →
 [JSpecify support][jspecify-kt], [JSpecify: Start Here][jspecify-start]
+
+[↑ Volver al índice](#índice)
 
 ### 3. Excepciones comprobadas en el borde
 
@@ -47,6 +76,8 @@ propio adaptador. En la otra dirección, Java sí exige `throws`: sin `@Throws(I
 `rate` no la declara ("cannot implement … overridden method does not throw IOException", medido). →
 [Checked exceptions][checked]
 
+[↑ Volver al índice](#índice)
+
 ### 4. Lo estático: `object`, `companion`, `@JvmStatic`, `@JvmField`, `const`
 
 Kotlin no tiene `static`. Un `object` es un singleton: Java lo usa como `Fees.INSTANCE.feeWithoutStatic(…)`. Un
@@ -58,6 +89,8 @@ corre con `ToolProvider.findFirst("javap")` sin lanzar otro proceso. Un detalle 
 `private` de `Rates` tiene un gemelo **público y sintético** con un `DefaultConstructorMarker`, para que el companion
 lo pueda llamar. → [Static methods][static], [Static fields][fields]
 
+[↑ Volver al índice](#índice)
+
 ### 5. Argumentos por defecto y `@JvmOverloads`
 
 Java no tiene argumentos por defecto. Kotlin compila un constructor (o método) completo y uno sintético con una
@@ -66,6 +99,8 @@ máscara de bits que dice qué argumentos faltan; Java no ve el sintético. `@Jv
 constructors dropping from the end`), y no existe uno con `(from, to, amount, instant)`: desde Java,
 `new TransferOrder("ACC-1", "ACC-2", one, true)` no compila ("boolean cannot be converted to String", medido). Por eso
 los parámetros opcionales más usados van primero. → [Overloads generation][overloads]
+
+[↑ Volver al índice](#índice)
 
 ### 6. Nombres: `@file:JvmName`, `@JvmName` y los alterados
 
@@ -77,6 +112,8 @@ que Java no puede usar bien: una `value class` en la firma (nombre alterado, lec
 la lambda de Java debe devolver `Unit.INSTANCE`; una `fun interface` no). Un miembro `internal` queda `public` con el
 nombre alterado (`member$módulo`); una función `internal` de nivel superior queda `public` sin alterar (medido): para
 Java, `internal` no es una barrera. → [Handling signature clashes][jvmname]
+
+[↑ Volver al índice](#índice)
 
 ### 7. Interfaces, records y colecciones
 
@@ -92,6 +129,8 @@ comprueba cada parámetro no nulo de una función pública: `label(null)` desde 
 non-null is null: method …label, parameter code" (medido). → [Default methods in interfaces][default-methods],
 [Mapped types][collections]
 
+[↑ Volver al índice](#índice)
+
 ### 8. Java y Kotlin en el mismo módulo
 
 Con el plugin `kotlin("jvm")`, `src/main/java` y `src/test/java` se compilan solos: primero `kotlinc`, que **lee el
@@ -102,12 +141,16 @@ specified"); en Kotlin no se pone `allWarningsAsErrors`, porque el módulo tiene
 `InteropJavaTest` es una prueba JUnit en Java que usa la API Kotlin; corre con las demás en `--tests '*.interop.*'`. →
 [Mixing Java and Kotlin][mixing], [Calling Kotlin from Java][kotlin-from-java]
 
+[↑ Volver al índice](#índice)
+
 ## Cómo correrla
 
 ```bash
 ./gradlew -p 01-language run -Plesson=interop
 ./gradlew -p 01-language test --tests '*.interop.*'      # InteropTest (Kotlin) e InteropJavaTest (Java)
 ```
+
+[↑ Volver al índice](#índice)
 
 ## Recorrido sugerido
 
@@ -118,6 +161,8 @@ specified"); en Kotlin no se pone `allWarningsAsErrors`, porque el módulo tiene
 4. `InteropTest.kt` (con `javap`) y después `InteropJavaTest.java`: la misma API vista desde Java. `Main.kt` imprime los
    métodos públicos de cada clase.
 
+[↑ Volver al índice](#índice)
+
 ## Mapa del código
 
 | Archivo | Qué muestra | Símbolos | Lo prueba |
@@ -125,6 +170,8 @@ specified"); en Kotlin no se pone `allWarningsAsErrors`, porque el módulo tiene
 | `LegacyRateTable.java`, `LegacyFxClient.java` | Java sin anotar (platform types) y con JSpecify (`@NullMarked`, `@Nullable`), una excepción comprobada | `LegacyRateTable`, `currencyName`, `codes`, `LegacyFxClient`, `findRate`, `fetchRate` | `InteropTest` (`a platform type travels unchecked until its first use`, `jspecify nullable is a real nullable type`) |
 | `Platform.kt` | El borde con Java: dónde se declara el tipo, el adaptador al `FxRateClient` | `rawName`, `requiredName`, `nameOrCode`, `rateOrOne`, `asFxRateClient`, `strict` | `InteropTest` (`declaring the type at the border checks it there`, `a checked exception from java passes through kotlin untouched`) |
 | `Api.kt` | Una API Kotlin para Java: `@file:JvmName`, `@Throws`, `object`, `companion`, `@JvmStatic`, `@JvmField`, `const`, `@JvmOverloads`, `default`, `@JvmRecord`, colecciones | `BankApi`, `formatCents`, `readStatement`, `readStatementUnchecked`, `Fees`, `Rates`, `TransferOrder`, `FeePolicy`, `FxQuote`, `AccountRegistry` | `InteropTest` (`jvm annotations shape what java sees`, `JvmOverloads generates constructors dropping from the end`, `file JvmName and Throws are visible in the bytecode`, `interface bodies are java default methods and JvmRecord is a record`, `a read-only list is a mutable java list`) e `InteropJavaTest` (los cinco casos) |
+
+[↑ Volver al índice](#índice)
 
 ## Para profundizar
 
@@ -145,6 +192,8 @@ specified"); en Kotlin no se pone `allWarningsAsErrors`, porque el módulo tiene
 **Videos**
 
 - Ninguno verificado todavía: los que se encuentren se agregan después de revisar título, orador y año.
+
+[↑ Volver al índice](#índice)
 
 ## Estado
 
@@ -167,3 +216,5 @@ specified"); en Kotlin no se pone `allWarningsAsErrors`, porque el módulo tiene
 [gradle]: https://kotlinlang.org/docs/gradle-configure-project.html
 [jspecify-start]: https://jspecify.dev/docs/start-here/
 [jspecify-guide]: https://jspecify.dev/docs/user-guide/
+
+[↑ Volver al índice](#índice)

@@ -1,5 +1,16 @@
 # Ejercicios: probar Spring desde Kotlin (MockMvc DSL, `RestTestClient`, SpringMockK, slices, Testcontainers)
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: probar Spring desde Kotlin (MockMvc DSL, `RestTestClient`, SpringMockK, slices, Testcontainers)](#ejercicios-probar-spring-desde-kotlin-mockmvc-dsl-resttestclient-springmockk-slices-testcontainers)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `springtesting` (módulo `09-spring/springtesting`, solo pruebas: prueba las apps de `boot` y `springdata`) ·
 > **Dónde se resuelven:** `src/test/kotlin/.../springtesting/practice/ExNN<Nombre>Test.kt` (app de `boot`) o
 > `src/dataTest/kotlin/.../springtesting/practice/ExNN<Nombre>Test.kt` (app de `springdata`) · **Correr:**
@@ -13,6 +24,8 @@
 > `expectBody<T>()` y Testcontainers con `@ServiceConnection` (sin Docker, SKIPPED). El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno. **Entrevista (🎤):** 01, 07, 13, 20, 27, 33.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -66,6 +79,8 @@
 **12 🟢 `@ServiceConnection`.** Lo que arma.
 - Firma: en `dataTest`, una prueba que lee la URL del `DataSource` del contexto
 - Casos: apunta al puerto del contenedor, no a `localhost:25432`.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -131,6 +146,8 @@
 - Firma: `junit.jupiter.execution.parallel.enabled=true` en `junit-platform.properties` de la suite `test`
 - Casos: mide el tiempo; anota qué pruebas se pisan (el ledger en memoria compartido) y cómo lo arreglas.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 ¿Mockear o usar la base real?** Con datos.
@@ -177,6 +194,8 @@
   controladores no dependen de repositorios
 - Casos: pasa en la lección; agrega una dependencia prohibida en una copia y comprueba que falla.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Una suite rápida.** Menos de 10 segundos.
@@ -198,6 +217,8 @@
   un `RestTestClient` como bean
 - Casos: tres clases de prueba con solo `@BankTest` comparten contexto.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Pirámide de pruebas de la API.** Pruebas de unidad, *slices* y aplicación completa con Testcontainers para la API
@@ -208,3 +229,5 @@ de transferencias.
   propiedad de configuración inválida), cada uno atrapado por el nivel que corresponde y no por los demás.
 - **Se verifica con:** la cantidad de contextos de Spring creados (registrada y acotada), el tiempo de cada nivel en una
   tabla, y tres errores sembrados (validación, consulta, configuración) que atrapa cada uno el nivel que corresponde.
+
+[↑ Volver al índice](#índice)

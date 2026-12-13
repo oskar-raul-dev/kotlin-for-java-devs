@@ -1,11 +1,25 @@
 # Notas de la migración 1.9.22 → 2.4.21 (K1 → K2)
 
+<!-- toc -->
+## Índice
+
+- [Notas de la migración 1.9.22 → 2.4.21 (K1 → K2)](#notas-de-la-migración-1922--2421-k1--k2)
+  - [Cómo se hizo](#cómo-se-hizo)
+  - [Avisos nuevos del compilador K2](#avisos-nuevos-del-compilador-k2)
+  - [Plugin de Gradle 1.9.22 en Gradle 9.9](#plugin-de-gradle-1922-en-gradle-99)
+  - [Cambios de librerías (no del compilador)](#cambios-de-librerías-no-del-compilador)
+  - [Lambdas: `invokedynamic` desde 2.0 (medido en A6)](#lambdas-invokedynamic-desde-20-medido-en-a6)
+  - [Lo que no se vio aquí y hay que cubrir en la lección](#lo-que-no-se-vio-aquí-y-hay-que-cubrir-en-la-lección)
+<!-- /toc -->
+
 Bitácora del paso A7 (13 de noviembre de 2026): qué cambió al pasar `01-language` y `04-data` de Kotlin 1.9.22
 (último compilador K1) a 2.4.21 (K2). Es la materia prima de la lección central de este track: **migrar a K2**.
 
 Resumen: **nada se rompió**. Las 123 pruebas pasaron en cada subpaso, con los mismos nombres, y la salida de los 14
 `Main` es la misma salvo los cambios de librería anotados abajo. Lo que sí apareció fueron **avisos nuevos** de K2,
 que señalan código que con K1 era necesario o pasaba sin ruido.
+
+[↑ Volver al índice](#índice)
 
 ## Cómo se hizo
 
@@ -17,6 +31,8 @@ Por subpasos, con todas las pruebas (PostgreSQL y MySQL arriba) después de cada
 | A7.2 | Kotlin 1.9.22 → 2.4.21, kotlinx-serialization 1.6.2 → 1.13.0, Kermit 2.0.4 → 2.2.0 | 123 en verde; 4 avisos nuevos del compilador |
 | A7.3 | Drivers JDBC, H2, slf4j, BOM de JUnit 5.10.3 → 5.14.4 | 123 en verde |
 | A7.4 | Hibernate 6.6.3 → 7.4.15 | 123 en verde |
+
+[↑ Volver al índice](#índice)
 
 ## Avisos nuevos del compilador K2
 
@@ -35,6 +51,8 @@ diagnósticos que llegaron en 2.3 (A7 saltó de 1.9.22 a 2.4.21 de una vez, así
 del módulo: en el mismo módulo, K1 1.9.22 ya avisa que sobra; entre módulos, K1 no puede hacer el smart cast ("public
 API property declared in different module") y el `!!` es necesario. La lección `k2migration` lo reproduce.
 
+[↑ Volver al índice](#índice)
+
 ## Plugin de Gradle 1.9.22 en Gradle 9.9
 
 Funciona, pero con `--warning-mode=all` emite 4 deprecaciones que vienen del plugin, no de los scripts:
@@ -44,6 +62,8 @@ Funciona, pero con `--warning-mode=all` emite 4 deprecaciones que vienen del plu
 - `StartParameter.isConfigurationCacheRequested`: se quita en Gradle 10.
 
 Consecuencia para este track: **Kotlin 1.9.22 queda en Gradle 9.x**.
+
+[↑ Volver al índice](#índice)
 
 ## Cambios de librerías (no del compilador)
 
@@ -57,6 +77,8 @@ Consecuencia para este track: **Kotlin 1.9.22 queda en Gradle 9.x**.
 - **JUnit:** `kotlin-test-junit5` 1.9.22 traía JUnit 5.6.3 y, sin el BOM ni el launcher explícito, Gradle 9 fallaba
   con `Failed to load JUnit Platform`. 2.4.21 trae 5.10.1 y declara el launcher.
 
+[↑ Volver al índice](#índice)
+
 ## Lambdas: `invokedynamic` desde 2.0 (medido en A6)
 
 El código del curso no imprimía lambdas, así que la comparación de salidas de A7 no lo mostró. La prueba de humo del
@@ -69,6 +91,8 @@ track (`Legacy19SmokeTest`) lo fija:
 
 Cualquier log, prueba o mensaje que dependa de ese texto cambia al migrar.
 
+[↑ Volver al índice](#índice)
+
 ## Lo que no se vio aquí y hay que cubrir en la lección
 
 El código del curso v1 era sencillo y no tocó los cambios de comportamiento más conocidos de K2. Los dos primeros ya
@@ -79,3 +103,5 @@ propiedad de tipo función, variable asignada en una lambda `inline`). Siguen pe
 
 - Diferencias en la resolución de sobrecargas y en la inferencia de builders.
 - Las opciones `-language-version 1.9` / `-api-version` en un compilador 2.x y su límite de versiones hacia atrás.
+
+[↑ Volver al índice](#índice)

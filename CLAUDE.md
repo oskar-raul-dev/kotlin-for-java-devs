@@ -46,6 +46,12 @@ its plan was deleted (tag `migration-closed`). Phase B (new content) continues; 
   sources (official first; only English or Spanish, or reliable English subtitles; English first, Spanish marked
   *(es)*; long or hard topics get deeper theory); run `scripts/check-guide-links.sh` after editing.
 
+- Every `.md` (except `CLAUDE.md` and `docs/archive/`) starts with a table of contents of all its headings (`#`,
+  `##`, `###`…) and ends each section with `[↑ Volver al índice](#índice)`. Never write them by hand: after editing
+  or creating any Markdown file run `scripts/toc.py` (regenerates, idempotent; the TOC sits between `<!-- toc -->`
+  and `<!-- /toc -->` right after the `# title`); `scripts/toc.py --check` fails on a stale document or a broken
+  internal `#anchor`. Don't add a heading called «Índice» (that anchor belongs to the TOC) nor «Salto rápido» lines.
+
 ## Language rules
 
 - **Code in English, comments and docs in Spanish.** Identifiers, packages, directories, modules and test names in
@@ -95,6 +101,7 @@ cd 20-legacy-kotlin14 && sdk env && ./gradlew test            # legacy track 14 
 ./scripts/legacy.sh 16 [gradle args | shell]                  # legacy track 16 in container k16 (natively: cd 21-legacy-kotlin16 && sdk env)
 scripts/migration-hops.sh <files.kt>                          # errors/warnings of stdlib-only files with every SDKMAN kotlinc (migration14)
 for t in tutorials/0*/check.sh; do "$t" || break; done       # re-run every tutorial command, in order (after `sdk env`)
+scripts/toc.py [--check] [files…]                              # TOC + «volver al índice» in every .md (--check: verify)
 scripts/version-probes.sh [name…]                             # in which Kotlin version each construct is stable (all SDKMAN kotlinc)
 ```
 

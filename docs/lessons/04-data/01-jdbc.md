@@ -1,14 +1,37 @@
 # 01 · `jdbc` — JDBC idiomático, tres motores (SQLite, PostgreSQL, MySQL)
 
+<!-- toc -->
+## Índice
+
+- [01 · `jdbc` — JDBC idiomático, tres motores (SQLite, PostgreSQL, MySQL)](#01--jdbc--jdbc-idiomático-tres-motores-sqlite-postgresql-mysql)
+  - [Qué vas a aprender](#qué-vas-a-aprender)
+  - [Teoría](#teoría)
+    - [1. JDBC sigue siendo JDBC; Kotlin le quita la ceremonia](#1-jdbc-sigue-siendo-jdbc-kotlin-le-quita-la-ceremonia)
+    - [2. Una transacción es "todo o nada", no "nadie más ve nada"](#2-una-transacción-es-todo-o-nada-no-nadie-más-ve-nada)
+    - [3. Aislamiento: el mismo código, tres comportamientos](#3-aislamiento-el-mismo-código-tres-comportamientos)
+    - [4. La actualización perdida y cómo se evita](#4-la-actualización-perdida-y-cómo-se-evita)
+    - [5. Lo que cambia por motor va en el dialecto](#5-lo-que-cambia-por-motor-va-en-el-dialecto)
+    - [6. El contrato: una batería, tres motores](#6-el-contrato-una-batería-tres-motores)
+  - [Cómo correrla](#cómo-correrla)
+  - [Recorrido sugerido](#recorrido-sugerido)
+  - [Mapa del código](#mapa-del-código)
+  - [Para profundizar](#para-profundizar)
+  - [Estado](#estado)
+<!-- /toc -->
+
 **Sección:** `04-data` · **Paquete:** `dev.raul.oskar.learning.kotlin.jdbc` (+ `.sqlite`, `.postgres`, `.mysql`) · **Caso:** Banco
 **Enlaces:** [temario](../../Temario.md#04--jdbc--jdbc-idiomático-tres-motores-sqlite-postgresql-mysql) · [ejercicios](../../../04-data/src/main/kotlin/dev/raul/oskar/learning/kotlin/jdbc/Exercises.md) · [código](../../../04-data/src/main/kotlin/dev/raul/oskar/learning/kotlin/jdbc/) · [pruebas](../../../04-data/src/test/kotlin/dev/raul/oskar/learning/kotlin/jdbc/)
 
 > Guía de estudio: teoría, mapa del código y fuentes. Enlaces revisados el 2026-11-22.
 
+[↑ Volver al índice](#índice)
+
 ## Qué vas a aprender
 
 Escribir JDBC sin ceremonia con extensiones de Kotlin, entender qué garantiza (y qué no) una transacción en cada motor,
 aislar las diferencias entre SQLite, PostgreSQL y MySQL en un dialecto y probarlo todo con una sola batería de contrato.
+
+[↑ Volver al índice](#índice)
 
 ## Teoría
 
@@ -22,6 +45,8 @@ receptor (`inTransaction`), de modo que dentro del bloque `this` es la conexión
 `PreparedStatement` con `?` (nunca concatenar: inyección SQL, que el contrato prueba con `x' OR '1'='1`), claves
 generadas con `RETURN_GENERATED_KEYS`, lotes con `addBatch`/`executeBatch`. → [JDBC: transacciones][jdbc-transactions]
 
+[↑ Volver al índice](#índice)
+
 ### 2. Una transacción es "todo o nada", no "nadie más ve nada"
 
 `transfer` inserta el asiento, sus dos postings y actualiza dos saldos dentro de `inTransaction`: si algo falla (por
@@ -29,6 +54,8 @@ ejemplo, el `CHECK (balance >= 0)` de la tabla), `rollback` deshace todo, tambi�
 `check constraint failure rolls back the whole transfer`). Eso es la **atomicidad**. Lo que una transacción **no**
 garantiza por sí sola es qué ven otras transacciones concurrentes: eso es el **aislamiento**, y cada motor lo
 configura distinto.
+
+[↑ Volver al índice](#índice)
 
 ### 3. Aislamiento: el mismo código, tres comportamientos
 
@@ -38,6 +65,8 @@ El estándar SQL define cuatro niveles; cada motor elige uno por defecto, y la l
 es serializable (un solo escritor a la vez). Ningún motor implementa los niveles igual: el `REPEATABLE READ` de MySQL y
 el de PostgreSQL permiten anomalías distintas. → [PostgreSQL][pg-iso], [MySQL/InnoDB][mysql-iso], [SQLite][sqlite-iso],
 [Hermitage][hermitage]
+
+[↑ Volver al índice](#índice)
 
 ### 4. La actualización perdida y cómo se evita
 
@@ -53,6 +82,8 @@ de 920) y **SQLite lo rechaza** (una de las dos escrituras falla). Hay tres arre
 3. **Bloqueo optimista:** una columna `version` y `UPDATE … WHERE version = ?`; si no actualiza ninguna fila, alguien se
    adelantó y se reintenta (es lo que hace JPA con `@Version`, `02 · jpa`).
 
+[↑ Volver al índice](#índice)
+
 ### 5. Lo que cambia por motor va en el dialecto
 
 DDL (autoincremento `IDENTITY` frente a `AUTO_INCREMENT` frente a `INTEGER PRIMARY KEY`, `NUMERIC` frente a `TEXT` en
@@ -61,12 +92,16 @@ sesión (SQLite trae las foreign keys **apagadas** en cada conexión) viven en c
 Dos trampas de motor: MySQL **ignora** un `REFERENCES` escrito en la columna (la foreign key va a nivel de tabla) y su
 upsert consume valores de `AUTO_INCREMENT` aunque actualice.
 
+[↑ Volver al índice](#índice)
+
 ### 6. El contrato: una batería, tres motores
 
 `LedgerRepositoryContract` es una clase de prueba abstracta con las 13 pruebas; cada motor la hereda y solo dice cómo
 conectarse. Si el contenedor no está arriba, `openConnection()` devuelve `null` y la prueba sale `SKIPPED` en vez de
 fallar. Así, una diferencia de comportamiento entre motores aparece como una prueba que falla en uno solo, y se resuelve
 en el dialecto, no con un `if` en el repositorio.
+
+[↑ Volver al índice](#índice)
 
 ## Cómo correrla
 
@@ -78,6 +113,8 @@ docker compose -f docker/postgres/compose.yaml up -d --wait   # y/o docker/mysql
 ```
 
 `jdbc` no tiene `Main`: cada motor tiene el suyo y todos llaman al mismo `runDemo`.
+
+[↑ Volver al índice](#índice)
 
 ## Recorrido sugerido
 
@@ -96,6 +133,8 @@ docker compose -f docker/postgres/compose.yaml up -d --wait   # y/o docker/mysql
    conexión (`null` → `assumeTrue` → `SKIPPED`). La de SQLite usa un archivo temporal porque el contrato abre una
    segunda conexión a la misma base.
 
+[↑ Volver al índice](#índice)
+
 ## Mapa del código
 
 | Archivo | Qué muestra | Símbolos | Lo prueba |
@@ -104,6 +143,8 @@ docker compose -f docker/postgres/compose.yaml up -d --wait   # y/o docker/mysql
 | `Ledger.kt`, `Dialect.kt`, `*/…Dialect.kt` | Filas y diferencias entre motores | `AccountRow`, `MovementRow`, `money`, `Dialect`, `SqliteDialect`, `PostgresDialect`, `MysqlDialect`, `postgresConfig`, `mysqlConfig` | `LedgerRepositoryContract` (`the default isolation level depends on the engine`, `read-modify-write loses an update…`) |
 | `LedgerRepository.kt` | El ledger con JDBC | `LedgerRepository` (`openAccount`, `openAccounts`, `findAccount`, `accounts`, `totalBalance`, `transfer`, `movements`, `entriesMatching`, `unbalancedEntries`, `freeze`, `deleteAccount`, `upsertRate`, `rate`, `overwriteBalance`) | `LedgerRepositoryContract` (las 13 pruebas, en cada motor) |
 | `Demo.kt`, `*/Main.kt` | Recorrido común | `runDemo` | Sin prueba propia: es la demo de `run` |
+
+[↑ Volver al índice](#índice)
 
 ## Para profundizar
 
@@ -129,6 +170,8 @@ docker compose -f docker/postgres/compose.yaml up -d --wait   # y/o docker/mysql
 - [Transactions and Concurrency Control Patterns][vlad-transactions] (Vlad Mihalcea): aislamiento, anomalías y bloqueos
   optimista y pesimista.
 
+[↑ Volver al índice](#índice)
+
 ## Estado
 
 - **Hecho:** código en el caso Banco (B0′ tanda 5) y 39 pruebas (13 × 3 motores); 40 ejercicios más el ⚡, compartidos por los
@@ -144,3 +187,5 @@ docker compose -f docker/postgres/compose.yaml up -d --wait   # y/o docker/mysql
 [hermitage]: https://github.com/ept/hermitage
 [vlad-lost-update]: https://vladmihalcea.com/a-beginners-guide-to-database-locking-and-the-lost-update-phenomena/
 [vlad-transactions]: https://www.youtube.com/watch?v=onYjxRcToto
+
+[↑ Volver al índice](#índice)

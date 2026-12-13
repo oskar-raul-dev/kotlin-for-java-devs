@@ -1,5 +1,16 @@
 # Ejercicios: la API de transferencias reactiva (WebFlux, corrutinas, R2DBC, caché asíncrona)
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: la API de transferencias reactiva (WebFlux, corrutinas, R2DBC, caché asíncrona)](#ejercicios-la-api-de-transferencias-reactiva-webflux-corrutinas-r2dbc-caché-asíncrona)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Sabor:** `reactive` (`13-spring-api/reactive`) · **Dónde se resuelven:** `reactive/practice/ExNN<Nombre>.kt` y su
 > prueba en `src/test/kotlin/.../reactive/practice/ExNN<Nombre>Test.kt`, dentro del módulo · **Correr:**
 > `./gradlew -p 13-spring-api :reactive:test --tests '*.reactive.practice.*'`
@@ -13,6 +24,8 @@
 > pública tiene que seguir pasando el contrato de `contract` (`ReactiveContractTest`). El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno. **Entrevista (🎤):** 01, 07, 13, 20, 27, 33.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -66,6 +79,8 @@
 **12 🟢 `@Retryable` sobre `suspend`.** La medición de la lección.
 - Firma: la prueba `the core Retryable on a suspend function` y una variante con `fun failTwice(): Mono<String>`
 - Casos: con `suspend`, una sola llamada (medido); con `Mono`, ¿reintenta? Mídelo y anótalo.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -129,6 +144,8 @@
 - Firma: el saldo total por moneda con `R2dbcEntityTemplate` o `DatabaseClient` (SQL)
 - Casos: USD 1250.00, EUR 500.00.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 ¿Qué cambia entre los dos sabores?** Una tabla con pruebas.
@@ -175,6 +192,8 @@
 - Firma: el cliente de Valkey con *timeouts* cortos y la tasa obtenida del proveedor si Valkey no responde
 - Casos: con el contenedor de Valkey pausado, `GET /fx` sigue respondiendo (más lento).
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Conversión de moneda reactiva.** Con el proveedor y R2DBC.
@@ -193,6 +212,8 @@
 - Firma: un enrutador de prueba que manda la mitad del tráfico a cada sabor, los dos contra la misma base
 - Casos: el ledger queda consistente (la suma se conserva) con tráfico mezclado e idempotencia compartida.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ La misma API con el mismo contrato y una prueba de carga frente a `mvc`.**
@@ -202,3 +223,5 @@
   misma base para los dos; los resultados en una tabla en `reactive/practice/Ex41Results.md`.
 - **Se verifica con:** el contrato en verde contra `reactive`, y una prueba de carga (1 000 clientes concurrentes,
   latencia de base simulada) contra los dos sabores con una tabla de *throughput*, p99 y hilos usados.
+
+[↑ Volver al índice](#índice)

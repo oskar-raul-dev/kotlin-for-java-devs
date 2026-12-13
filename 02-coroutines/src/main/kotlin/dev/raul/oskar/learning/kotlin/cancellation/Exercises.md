@@ -1,5 +1,16 @@
 # Ejercicios: cancelación, tiempos límite y supervisión
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: cancelación, tiempos límite y supervisión](#ejercicios-cancelación-tiempos-límite-y-supervisión)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `cancellation` · **Dónde se resuelven:** `cancellation/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../cancellation/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 02-coroutines test --tests '*.cancellation.practice.*'`
 >
@@ -10,6 +21,8 @@
 > kotlinx-coroutines-test 1.11.0. El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno todavía (la ruta corta no pasa por esta sección). **Entrevista (🎤):** 01, 05, 13, 20, 27, 31.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -74,6 +87,8 @@
 **12 🟢 `Job()` como interruptor.** Un `Job` propio que corta un grupo de corrutinas de una vez.
 - Firma: `class TickerGroup(scope: CoroutineScope)` con `fun watch(ticker: String)` y `fun stopAll()`
 - Casos: `stopAll` cancela a todas; el scope de afuera no se cancela; después de `stopAll`, `watch` ya no lanza.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -154,6 +169,8 @@ compensación.
 - Casos: cancelada, sigue hasta el final (el log lo muestra); explica en un comentario por qué eso rompe la
   cancelación del padre y por qué `NonCancellable` solo va en limpieza.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 Cancelación de punta a punta.** Una cadena de tres capas (controlador → servicio → cliente) y una
@@ -215,6 +232,8 @@ pendiente.
 - Casos: con 10 ítems de 100 ms y 450 de presupuesto, 4 procesados y 6 pendientes (el quinto, a medias, cuenta como
   pendiente y se compensa); presupuesto de sobra → todo procesado.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Saga con compensaciones.** Una transferencia en cuatro pasos remotos (reservar, debitar, convertir,
@@ -242,6 +261,8 @@ un rato.
   detiene (demuéstralo); explica en un comentario las tres equivalencias y la diferencia de la jerarquía (un hilo no
   cancela a los que lanzó).
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Transferencia con tiempo límite y compensación.** Débito, consulta de tasa con `withTimeout` y crédito, con
@@ -253,3 +274,5 @@ reversión si algo falla o se cancela.
 - **Se verifica con:** pruebas en tiempo virtual: el tiempo límite salta en el instante exacto, la compensación corre
   una sola vez aunque la cancelación llegue durante la compensación, y la cancelación del padre se propaga (no se
   traga).
+
+[↑ Volver al índice](#índice)

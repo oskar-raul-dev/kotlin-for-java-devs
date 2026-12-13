@@ -1,12 +1,22 @@
 # Kotlin legacy: de 1.0 a 2.x y cómo correr los tracks
 
+<!-- toc -->
+## Índice
+
+- [Kotlin legacy: de 1.0 a 2.x y cómo correr los tracks](#kotlin-legacy-de-10-a-2x-y-cómo-correr-los-tracks)
+  - [Por qué tracks con el compilador real](#por-qué-tracks-con-el-compilador-real)
+  - [Qué trajo cada versión](#qué-trajo-cada-versión)
+  - [Los tres tracks](#los-tres-tracks)
+  - [Cómo se corren](#cómo-se-corren)
+  - [Trampas de los builds viejos](#trampas-de-los-builds-viejos)
+  - [Pendiente](#pendiente)
+<!-- /toc -->
+
 Guía de los tracks legacy (`20-legacy-kotlin14`, `21-legacy-kotlin16`, `22-legacy-kotlin19`): qué cambió entre
 versiones de Kotlin, por qué se eligieron esos tres cortes y cómo se corre cada uno, en contenedor o en nativo.
 Escrita el **13 de noviembre de 2026**; lo marcado con ⚠️ se verifica al desarrollar el track (fase B5).
 
-**Salto rápido:** [Por qué](#por-qué-tracks-con-el-compilador-real) · [Versiones](#qué-trajo-cada-versión) ·
-[Tracks](#los-tres-tracks) · [Correr](#cómo-se-corren) · [Trampas](#trampas-de-los-builds-viejos) ·
-[Pendiente](#pendiente)
+[↑ Volver al índice](#índice)
 
 ## Por qué tracks con el compilador real
 
@@ -18,6 +28,8 @@ Un compilador moderno con `-language-version` no sirve para eso. Medido con `kot
 ya deprecado); `-language-version 1.9` y `-api-version 1.9` dan `… 1.9 is no longer supported`. Y aunque se aceptara, no
 reproduce el bytecode, el backend JVM viejo ni el plugin de Gradle de la época. Por eso cada track es un proyecto
 aparte, **fuera del composite**, con su propio wrapper de Gradle, su versión de Kotlin y su JDK.
+
+[↑ Volver al índice](#índice)
 
 ## Qué trajo cada versión
 
@@ -35,6 +47,8 @@ aparte, **fuera del composite**, con su propio wrapper de Gradle, su versión de
 Lo que cambió de verdad al pasar este repo de 1.9.22 a 2.4.21 (avisos nuevos de K2, `toString()` de las lambdas,
 opt-ins que desaparecieron) está medido en [`22-legacy-kotlin19/docs/k2-notes.md`](../22-legacy-kotlin19/docs/k2-notes.md).
 
+[↑ Volver al índice](#índice)
+
 ## Los tres tracks
 
 | Track | Kotlin | Representa | Gradle | JDK | Contenedor | Estado |
@@ -45,6 +59,8 @@ opt-ins que desaparecieron) está medido en [`22-legacy-kotlin19/docs/k2-notes.m
 
 Fuera, a propósito: 1.0–1.3 (se cuentan en la tabla de arriba) y 1.5, 1.7 y 1.8 (los cubren los tracks vecinos con
 etiquetas de versión; un track por versión menor sería repetir casi todo).
+
+[↑ Volver al índice](#índice)
 
 ## Cómo se corren
 
@@ -73,6 +89,8 @@ del 9.2.1 del track, con avisos de deprecación del plugin 1.9.22.
 
 **En IntelliJ:** abrir la carpeta del track como **proyecto aparte** (no se importa con el composite de la raíz).
 
+[↑ Volver al índice](#índice)
+
 ## Trampas de los builds viejos
 
 - **El REPL de `kotlinc` solo funciona de verdad en 1.9.** En 2.1.21 está deprecado y corre con `-language-version 1.9`;
@@ -92,6 +110,8 @@ del 9.2.1 del track, con avisos de deprecación del plugin 1.9.22.
 - **Gradle viejo en IntelliJ actual** ⚠️: si IntelliJ no importa bien Gradle 6.8, el track 14 se trabaja por CLI y
   contenedor.
 
+[↑ Volver al índice](#índice)
+
 ## Pendiente
 
 - [x] Track 14: Gradle 6.8.3, JUnit 5 (`kotlin-test-junit5` 1.4.32), probado en `k14` (Temurin 11.0.33, arm64).
@@ -100,3 +120,5 @@ del 9.2.1 del track, con avisos de deprecación del plugin 1.9.22.
   `host.docker.internal` (`PG_URL` y `extra_hosts` en `docker/legacy-kotlin/compose.yaml`).
 - [x] Lecciones del track 19 (`language19`, `k2migration`, `compat`) a partir de `k2-notes.md` (B5).
 - [ ] Probar `scripts/legacy.sh` en Linux (permisos de `build/` y del volumen `gradle-home`).
+
+[↑ Volver al índice](#índice)

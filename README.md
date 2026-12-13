@@ -1,5 +1,25 @@
 # Kotlin para quien viene de Java
 
+<!-- toc -->
+## Índice
+
+- [Kotlin para quien viene de Java](#kotlin-para-quien-viene-de-java)
+  - [Documentos](#documentos)
+  - [Requisitos](#requisitos)
+  - [Cómo se usa](#cómo-se-usa)
+  - [Índice de secciones](#índice-de-secciones)
+  - [Versiones](#versiones)
+  - [Lecciones](#lecciones)
+  - [Ejercicios](#ejercicios)
+  - [Ruta prioritaria](#ruta-prioritaria)
+  - [Bases de datos con Docker](#bases-de-datos-con-docker)
+  - [Tracks legacy](#tracks-legacy)
+  - [Estructura](#estructura)
+  - [Trampas encontradas al armarlo](#trampas-encontradas-al-armarlo)
+  - [Convenciones](#convenciones)
+  - [Agregar una lección](#agregar-una-lección)
+<!-- /toc -->
+
 Curso de Kotlin para un dev Java senior, con miras a **backend web** (Spring, WebFlux, Ktor) y **móvil** (Android,
 Kotlin Multiplatform). La base es **Kotlin 2.4**; aparte hay **tracks legacy** que corren el compilador real de
 1.4, 1.6 y 1.9, porque mucho código en producción sigue ahí. Cada lección tiene ejemplos que corren, pruebas y
@@ -15,11 +35,7 @@ ejercicios graduados **sin soluciones**. Los ejemplos y los ejercicios siguen do
 > [`CHECKLIST.md`](CHECKLIST.md) (con el orden de lo que falta) y las decisiones en
 > [`docs/Decisions.md`](docs/Decisions.md).
 
-**Salto rápido:** [Documentos](#documentos) · [Requisitos](#requisitos) · [Cómo se usa](#cómo-se-usa) ·
-[Índice de secciones](#índice-de-secciones) · [Versiones](#versiones) · [Lecciones](#lecciones) ·
-[Ejercicios](#ejercicios) · [Ruta prioritaria](#ruta-prioritaria) · [Bases de datos](#bases-de-datos-con-docker) ·
-[Tracks legacy](#tracks-legacy) · [Estructura](#estructura) · [Trampas](#trampas-encontradas-al-armarlo) ·
-[Convenciones](#convenciones) · [Agregar una lección](#agregar-una-lección)
+[↑ Volver al índice](#índice)
 
 ## Documentos
 
@@ -36,6 +52,8 @@ ejercicios graduados **sin soluciones**. Los ejemplos y los ejercicios siguen do
 | [`docs/archive/`](docs/archive/) | Lo cerrado: el temario v1, el plan de tandas de B0 (con la plantilla de lección y las versiones medidas) y su prompt |
 | [`22-legacy-kotlin19/docs/k2-notes.md`](22-legacy-kotlin19/docs/k2-notes.md) | Qué cambió de verdad al pasar este repo de Kotlin 1.9.22 (K1) a 2.4.21 (K2) |
 
+[↑ Volver al índice](#índice)
+
 ## Requisitos
 
 - **JDK 21.** Con SDKMAN, `sdk env install` en la raíz lee [`.sdkmanrc`](.sdkmanrc). Kotlin no se instala: Gradle
@@ -43,6 +61,8 @@ ejercicios graduados **sin soluciones**. Los ejemplos y los ejercicios siguen do
 - No hace falta instalar Gradle: la raíz trae Gradle Wrapper 9.9.1 y cada track legacy, el suyo.
 - Opcional: **Docker**, para PostgreSQL y MySQL (sin ellos esas pruebas salen `SKIPPED`) y para correr los tracks
   legacy sin instalar JDK viejos.
+
+[↑ Volver al índice](#índice)
 
 ## Cómo se usa
 
@@ -85,6 +105,8 @@ Estado actual: **496 pruebas** en la base (178 en `01-language`, 109 en `02-coro
 **28** en `20-legacy-kotlin14`, **25** en `21-legacy-kotlin16` (5 contra PostgreSQL) y **22** en `22-legacy-kotlin19` (4 de ellas, la prueba de humo). Las 46 de PostgreSQL y MySQL (JDBC y R2DBC) salen `SKIPPED` si sus contenedores no están arriba, y las 45 con
 Testcontainers (`09-spring` y `13-spring-api`), si no hay Docker.
 
+[↑ Volver al índice](#índice)
+
 ## Índice de secciones
 
 El número del directorio es el orden de estudio. El nivel indica qué tan complejo es el build: 0 sin build ·
@@ -117,6 +139,8 @@ El número del directorio es el orden de estudio. El nivel indica qué tan compl
 Las secciones sin build tienen solo un `.gitkeep`. La numeración y los cortes legacy siguen abiertos a revisión
 (sección 10 del plan).
 
+[↑ Volver al índice](#índice)
+
 ## Versiones
 
 Fijadas a propósito; el detalle, los tracks legacy y cómo actualizarlas están en [`docs/Versions.md`](docs/Versions.md):
@@ -142,6 +166,8 @@ Ktor 3.6.2 (BOM), springdoc-openapi 3.3.0, Resilience4j 2.4.0, EhCache 3.12.0, C
 Agregado para corrutinas y reactivo (B3): kotlinx-coroutines 1.11.0 (`-core`, `-test`, `-reactor`, `-rx3`),
 Turbine 1.2.1, atomicfu 0.33.0, el BOM de Reactor 2026.0.0 (reactor-core 3.9.0), reactor-kotlin-extensions 1.3.3,
 RxJava 3.1.12 y RxKotlin 3.0.1.
+
+[↑ Volver al índice](#índice)
 
 ## Lecciones
 
@@ -218,6 +244,8 @@ no van en un archivo: las pruebas las piden al vuelo con `orderStream(seed, coun
 los tres motores comparten un solo `jdbc/Exercises.md`, con cada ejercicio etiquetado por motor (`[todos]`,
 `[SQLite]`, `[PG]`, `[MySQL]`).
 
+[↑ Volver al índice](#índice)
+
 ## Ejercicios
 
 **2132 ejercicios** en 52 archivos `Exercises.md`, 40 por lección más su ⚡ (fases B2 a B5), sin soluciones.
@@ -281,6 +309,8 @@ class Ex02SafeIntTest {
 
 - Mientras la función tenga `TODO(...)`, la prueba falla con `NotImplementedError`: así se sabe qué falta.
 - Gradle no compila los `Exercises.md` aunque estén en `src/main/kotlin`, porque solo toma los `.kt`.
+
+[↑ Volver al índice](#índice)
 
 ## Ruta prioritaria
 
@@ -363,6 +393,8 @@ los que cierran el caso son `functional` 17 (días atípicos de volumen), `colle
 acumuladas), `jdbc` 24 (la misma ventana con funciones de ventana SQL), `oop` 24 y `exceptions` 24 (rediseño y
 revisión de un `main` monolítico sobre `ticks.json`).
 
+[↑ Volver al índice](#índice)
+
 ## Bases de datos con Docker
 
 ```bash
@@ -384,6 +416,8 @@ docker compose -f docker/mysql/compose.yaml down -v
 - `./gradlew -p 04-data run -Plesson=jpa --args=postgres` recrea las tablas de JPA en el PostgreSQL del compose
   (`drop-and-create`). No toca la tabla `product` de JDBC.
 
+[↑ Volver al índice](#índice)
+
 ## Tracks legacy
 
 Proyectos aparte, **fuera del composite**, cada uno con su wrapper de Gradle, su versión de Kotlin y su `.sdkmanrc`.
@@ -402,6 +436,8 @@ cd 20-legacy-kotlin14 && sdk env && ./gradlew test   # el mismo, en nativo (JDK 
 
 Las imágenes van fijadas por digest y comparten la caché de Gradle en un volumen: la primera corrida tarda ~1 minuto,
 las siguientes ~4 segundos ([`docker/legacy-kotlin/README.md`](docker/legacy-kotlin/README.md)).
+
+[↑ Volver al índice](#índice)
 
 ## Estructura
 
@@ -455,6 +491,8 @@ kotlin-for-java-devs/
 └── 05-testing/ … 13-spring-api/, 25-interview/, 26-kotlin-next/   # (vacías) fase B
 ```
 
+[↑ Volver al índice](#índice)
+
 ## Trampas encontradas al armarlo
 
 - **Gradle 9 + Kotlin 1.9.22 no corre pruebas tal cual.** `kotlin("test")` 1.9.22 trae JUnit 5.6.3 y Gradle 9 ya
@@ -476,6 +514,8 @@ kotlin-for-java-devs/
 - **MySQL gasta ids en los upserts:** cada `ON DUPLICATE KEY UPDATE` que termina en UPDATE consume un valor de
   `AUTO_INCREMENT` (`jdbc/mysql/Main.kt`).
 
+[↑ Volver al índice](#índice)
+
 ## Convenciones
 
 - **Código en inglés, comentarios en español.** Identificadores, paquetes, directorios y nombres de prueba en inglés;
@@ -487,6 +527,12 @@ kotlin-for-java-devs/
 - Al terminar algo se actualizan juntos: los conteos de este README, [`CHECKLIST.md`](CHECKLIST.md) (estado y
   bitácora), la guía de la lección en [`docs/lessons/`](docs/lessons/README.md) si cambió su código y, si cambia una
   versión, `docs/Versions.md`.
+- **Índice en cada documento.** Todo `.md` lleva al inicio un índice con todos sus encabezados (`#`, `##`, `###`…)
+  y un enlace «↑ Volver al índice» al final de cada sección. No se escriben a mano: los genera
+  `scripts/toc.py` (después de editar un documento) y `scripts/toc.py --check` lo verifica, junto con las anclas
+  internas. Quedan fuera `CLAUDE.md` y `docs/archive/`.
+
+[↑ Volver al índice](#índice)
 
 ## Agregar una lección
 
@@ -499,3 +545,5 @@ kotlin-for-java-devs/
 6. Escribir su guía en `docs/lessons/<sección>/NN-<tema>.md` a partir de
    [`_template.md`](docs/lessons/_template.md) y agregarla al [índice de guías](docs/lessons/README.md).
 7. Agregar la fila a la tabla de lecciones y actualizar el índice de secciones y `CHECKLIST.md`.
+
+[↑ Volver al índice](#índice)

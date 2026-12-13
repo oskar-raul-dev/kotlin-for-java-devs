@@ -1,5 +1,16 @@
 # Ejercicios: programación funcional y pipelines
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: programación funcional y pipelines](#ejercicios-programación-funcional-y-pipelines)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `functional` · **Dónde se resuelven:** `functional/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../functional/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 01-language test --tests '*.functional.practice.*'`
 >
@@ -13,6 +24,8 @@
 > Varios ejercicios usan `Tick` y `sampleTicks` de `Pipelines.kt` (ticks ya limpios del Mercado), o el feed
 > `ticks.json` que lee la lección `json`.
 > Regla para todos: **sin `var` ni bucles** salvo que el enunciado lo pida.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -62,6 +75,8 @@ formas, registrando en una lista cada paso que se ejecuta.
 - Firma: `fun untilFirstDrop(prices: List<BigDecimal>): Pair<List<BigDecimal>, List<BigDecimal>>`
 - Casos: siempre subiendo (todo en la primera), cae en el segundo, vacía, precios iguales (no es caída). Pista:
   `zipWithNext` para encontrar el punto de corte.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -128,6 +143,8 @@ tiene menos datos.
 - Casos: lo encuentra, no hay, lista vacía. Deja comentado en la prueba el `return` que no compila dentro de
   `myForEach` y explica en un comentario por qué `inline` lo permite (la lección `inline` lo profundiza).
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **16 🟠 🎯 Estadística en una pasada.** Media y desviación estándar con el algoritmo de Welford dentro de un `fold`, sin
@@ -184,6 +201,8 @@ sirve entre dos funciones.
   largo sigue con la que queda; `dedupConsecutive` sobre una secuencia infinita funciona con `take`; un contador
   prueba que no se genera nada antes de consumir.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **21 🔴 Either propio.** `sealed class Either<out L, out R>` con `map`, `flatMap`, `fold` y un `either { }` que permita escribir validaciones
@@ -196,6 +215,8 @@ encadenadas sin anidar. Úsalo para validar un tick crudo del feed (`ticks.json`
 
 **24 🔴 Inmutabilidad y rendimiento.** Compara (JMH no está: usa `measureTimeMillis` con calentamiento) un pipeline con listas intermedias,
 uno con `Sequence` y uno con bucle mutable sobre 10 millones de elementos. Escribe en un comentario cuándo elegirías cada uno en un PR.
+
+[↑ Volver al índice](#índice)
 
 ## ⚡ Saiyajin
 
@@ -211,3 +232,5 @@ backtest simple sobre los ticks de `ticks.json` (léelos con lo de la lección `
   (`groupBy`, `windowed`) sobre `ticks.json`; un contador que demuestra cuántos elementos consume cada operador
   (pereza: `take(3)` no lee el feed entero); `mergeSorted` de tres secuencias infinitas ordenadas, con `take`; y
   el resultado del backtest fijado para una configuración.
+
+[↑ Volver al índice](#índice)

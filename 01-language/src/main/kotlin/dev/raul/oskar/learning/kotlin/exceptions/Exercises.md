@@ -1,5 +1,16 @@
 # Ejercicios: excepciones y manejo de errores
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: excepciones y manejo de errores](#ejercicios-excepciones-y-manejo-de-errores)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `exceptions` · **Dónde se resuelven:** `exceptions/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../exceptions/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 01-language test --tests '*.exceptions.practice.*'`
 >
@@ -9,6 +20,8 @@
 > después y van dentro de su nivel; el ⚡ es el 41.
 
 **Prioritarios (🎯):** 01, 02, 08, 09. **Entrevista (🎤):** 02, 13, 25, 28, 33, 37.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -61,6 +74,8 @@ atraparla.
 - Casos: `ignoring(NumberFormatException::class) { "x".toInt() }` → `null`; una excepción de otro tipo sale; una
   subclase de un tipo listado también se ignora (`isInstance`); sin tipos, no ignora nada. Compáralo con un
   `catch (e: Exception)` con `when (e)` adentro.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -128,6 +143,8 @@ cuyo inicializador falla queda roto para siempre.
 - Casos: las esperas registradas por el `sleeper` falso para 5 intentos (inicial 100 ms, factor 2, techo 500 ms → 100, 200, 400, 500), el
   *jitter* con semilla fija queda dentro de su margen, éxito al tercer intento, `attempts = 1` no espera nunca.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **16 🟠 Circuit breaker.** Estados `CLOSED → OPEN → HALF_OPEN` con umbral de fallos y tiempo de espera, con un `Clock` inyectado y pruebas de cada transición.
@@ -178,6 +195,8 @@ suprimidas, sin entrar en un bucle si la cadena de causas tiene un ciclo.
 - Casos: termina a tiempo; un bucle que llama a `check()` y se pasa (con un reloj que avanza en la prueba); un plazo
   interno más largo que el externo usa el externo; la excepción dice cuánto se pasó.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **21 🔴 Either contra excepciones.** Implementa el mismo flujo (parsear → validar → calcular totales → decidir descuento) con excepciones, con `Result`
@@ -191,6 +210,8 @@ tarea y devolviendo un error de dominio; sin dejar hilos colgados (verifícalo a
 
 **24 🔴 Revisión de PR.** Toma el `main` monolítico del ejercicio 24 de `oop` (o uno propio con `!!`, `runCatching` y `split`) y escribe en un `.md` los comentarios de PR sobre manejo de errores que harías
 (qué falla con datos malos, qué se traga, qué mensajes faltan), cada uno con una prueba que lo demuestre.
+
+[↑ Volver al índice](#índice)
 
 ## ⚡ Saiyajin
 
@@ -208,3 +229,5 @@ mismo resultado, también si falló) y traducción a HTTP.
   12 filas; un reintento con la misma clave que no duplica asientos ni vuelve a llamar al servicio de tasas; 1000
   transferencias aleatorias con semilla fija después de las cuales ningún saldo queda negativo y el total del Banco no
   cambió.
+
+[↑ Volver al índice](#índice)

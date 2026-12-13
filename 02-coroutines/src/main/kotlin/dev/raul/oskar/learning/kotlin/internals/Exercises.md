@@ -1,5 +1,16 @@
 # Ejercicios: CPS, máquina de estados y `Continuation` a mano
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: CPS, máquina de estados y `Continuation` a mano](#ejercicios-cps-máquina-de-estados-y-continuation-a-mano)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `internals` · **Dónde se resuelven:** `internals/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../internals/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 02-coroutines test --tests '*.internals.practice.*'`
 >
@@ -10,6 +21,8 @@
 > kotlinx; el enunciado lo dice. Para mirar el bytecode, el tutorial `04-decompile` (`javap -c -p`, CFR). El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno todavía (la ruta corta no pasa por esta sección). **Entrevista (🎤):** 01, 05, 13, 18, 27, 31.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -73,6 +86,8 @@
 - Firma: `class RetryPolicy(val attempts: Int)` con `suspend fun <T> run(block: suspend () -> T): T`
 - Casos: un bloque que falla dos veces y luego anda; el bloque se pasa como valor (`val b: suspend () -> Money`);
   explica en un comentario qué tipo de la JVM tiene una lambda `suspend` (`Function1<Continuation, Any?>`).
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -150,6 +165,8 @@
   `fun quoteFuture(ticker: String): CompletableFuture<Money>` (con `future { }` de kotlinx)
 - Casos: las dos funcionan; explica en un comentario por qué la API para Java debería ser la del adaptador.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 CPS a mano.** Reescribir una función `suspend` como lo hace el compilador.
@@ -208,6 +225,8 @@ callback.
 - Casos: funciona sin `runBlocking`; decompílalo y explica en un comentario qué genera el compilador (un `main` que
   llama a `runSuspend` con su propia continuación) y en qué hilo corre después del `delay`.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Un bucle de eventos.** `runBlocking` de juguete con una cola, sin kotlinx.
@@ -231,6 +250,8 @@ callback.
 - Casos: decompila y anota en un archivo `.md` de la prueba cada parte: la clase `SuspendLambda`, `create`,
   `invokeSuspend`, los campos `L$`/`I$`, el `label`, cómo se restaura el estado y dónde queda el `try`.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Scheduler de corrutinas propio sobre `createCoroutine`.** Un planificador de un solo hilo, con su propio
@@ -242,3 +263,5 @@ callback.
 - **Se verifica con:** una prueba del intercalado exacto de N corrutinas (salida esperada fija), y la máquina de
   estados decompilada (tutorial `decompile`) guardada en la lección, con tantos estados como puntos de suspensión más
   uno.
+
+[↑ Volver al índice](#índice)

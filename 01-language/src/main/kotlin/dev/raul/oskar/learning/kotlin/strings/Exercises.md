@@ -1,5 +1,16 @@
 # Ejercicios: cadenas y expresiones regulares
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: cadenas y expresiones regulares](#ejercicios-cadenas-y-expresiones-regulares)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `strings` · **Dónde se resuelven:** `strings/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../strings/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 01-language test --tests '*.strings.practice.*'`
 >
@@ -9,6 +20,8 @@
 > después y van dentro de su nivel; el ⚡ es el 41.
 
 **Prioritarios (🎯):** 01, 08, 09. **Entrevista (🎤):** 08, 17, 23, 25, 26, 33.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -66,6 +79,8 @@
 - Firma: `fun volumeBars(volumes: List<Pair<String, Long>>, width: Int): String`
 - Casos: `[("ACME", 1200), ("GLOBX", 600)]` con ancho 10 → `"ACME  ########## 1200\nGLOBX #####       600"` (ticker alineado
   al más largo, espacio, barra de `width`, espacio, volumen alineado a la derecha), todos en cero, lista vacía → `""`.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -138,6 +153,8 @@ la preliminar va antes.
 - Casos: `1.9.22 < 1.10.0` (no alfabético), `2.0.0-RC1 < 2.0.0`, `2.0 == 2.0.0`, `2.0.0-Beta2 < 2.0.0-RC1`, texto
   inválido → `IllegalArgumentException`; ordenar una lista con `sortedWith(::compareVersions)`.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **16 🟠 CSV con comillas.** Partir una línea CSV que admite campos entre comillas con comas y comillas dobladas (`""`).
@@ -186,6 +203,8 @@ combinada de su letra.
 - Casos: 0 → `"cero con 00/100"`, 1, 15, 16 (`"dieciséis"`), 21 (`"veintiuno"`), 100 (`"cien"`), 101 (`"ciento uno"`),
   1 000 000 (`"un millón"`), 2 000 000 (`"dos millones"`), negativos → `IllegalArgumentException`.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **21 🔴 KMP.** Buscar todas las ocurrencias de un patrón con Knuth-Morris-Pratt y comparar contra `Regex.findAll`
@@ -200,6 +219,8 @@ con 10 000 cadenas aleatorias.
 
 **24 🔴 Plantillas con bucles.** Extender el ejercicio 13 con `{{#items}}…{{/items}}` sobre listas de mapas, anidable.
 - Firma: `fun renderBlocks(template: String, model: Map<String, Any>): String`
+
+[↑ Volver al índice](#índice)
 
 ## ⚡ Saiyajin
 
@@ -216,3 +237,5 @@ bytes de todo lo anterior a `10=`, módulo 256, con tres dígitos. En FIX real e
 - **Se verifica con:** ida y vuelta (`decode(encode(m)) == m`) sobre un juego de al menos 20 mensajes válidos, con
   los dos separadores; y mensajes corruptos (checksum malo, tag repetido, `44=abc`, longitud falsa, `10` que no está
   al final, campo sin `=`) que dan exactamente el tag y la posición del primer carácter del campo con el problema.
+
+[↑ Volver al índice](#índice)

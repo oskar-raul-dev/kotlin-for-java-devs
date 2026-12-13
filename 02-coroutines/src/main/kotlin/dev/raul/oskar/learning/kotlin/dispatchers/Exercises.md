@@ -1,5 +1,16 @@
 # Ejercicios: dispatchers, `withContext` y llamadas bloqueantes
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: dispatchers, `withContext` y llamadas bloqueantes](#ejercicios-dispatchers-withcontext-y-llamadas-bloqueantes)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `dispatchers` · **Dónde se resuelven:** `dispatchers/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../dispatchers/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 02-coroutines test --tests '*.dispatchers.practice.*'`
 >
@@ -12,6 +23,8 @@
 > es el 41.
 
 **Prioritarios (🎯):** ninguno todavía (la ruta corta no pasa por esta sección). **Entrevista (🎤):** 01, 05, 13, 20, 26, 31.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -77,6 +90,8 @@
   `withContext(Dispatchers.IO)`, corriendo en `limitedParallelism(1)` de `Default`
 - Casos: antes y después son del dispatcher original (no necesariamente el mismo hilo físico: explícalo); adentro, uno
   de `IO`.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -158,6 +173,8 @@
 - Casos: con la mala, un llamador que se olvida bloquea `Default` (demuéstralo); con la buena, es imposible olvidarse.
   Explica en un comentario la convención "las funciones `suspend` no bloquean a quien las llama" (*main-safety*).
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 Pool de conexiones y dispatcher alineados.** Un pool de conexiones simulado con N conexiones y un dispatcher
@@ -218,6 +235,8 @@ bloquea a quien llama.
 - Casos: con `synchronized` en JDK 21, el paralelismo efectivo cae al número de hilos portadores; con
   `ReentrantLock`, no. Anota en un comentario la versión de JDK (JEP 491 lo arregló en 24).
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Un dispatcher propio desde cero.** Un `CoroutineDispatcher` con N hilos de plataforma y una cola.
@@ -242,6 +261,8 @@ y repeticiones.
 - Casos: el id llega a la corrutina del callback; cancelar la corrutina original cancela el future de Java (y su
   tarea); ningún hilo queda vivo al terminar (cuéntalos con `Thread.getAllStackTraces`).
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Dimensionar dispatchers.** 1 000 llamadas bloqueantes simuladas (10 ms cada una) sobre `Default`, `IO`,
@@ -252,3 +273,5 @@ y repeticiones.
   simultáneas como `ConcurrencyMeter`; los dispatchers que se crean se cierran.
 - **Se verifica con:** una prueba con un contador de llamadas simultáneas que demuestra que `limitedParallelism(10)`
   nunca pasa de 10, y la tabla de tiempos de cada variante guardada junto a la prueba (con calentamiento).
+
+[↑ Volver al índice](#índice)

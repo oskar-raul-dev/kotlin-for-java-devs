@@ -1,5 +1,16 @@
 # Ejercicios: serialización JSON con kotlinx-serialization
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: serialización JSON con kotlinx-serialization](#ejercicios-serialización-json-con-kotlinx-serialization)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `json` · **Dónde se resuelven:** `json/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../json/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 01-language test --tests '*.json.practice.*'`
 >
@@ -11,6 +22,8 @@
 **Prioritarios (🎯):** 01, 02, 03, 08. **Entrevista (🎤):** 03, 16, 23, 25, 26, 36.
 
 > Recordatorio: `Json` se construye una vez y se reutiliza. Los datos de ejemplo están en `src/main/resources/data/ticks.json`.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -59,6 +72,8 @@ tienen `content`.
 - Firma: `fun priceOf(obj: JsonObject): BigDecimal?`
 - Casos: `{"price": "99.84"}`, `{"price": 99.84}`, sin `price` → `null`, `{"price": null}` → `null` (`JsonNull`),
   `{"price": "abc"}` → `null`. Compara `jsonPrimitive.isString` en los dos primeros.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -115,6 +130,8 @@ y `data class Halt(val reason: String)`, cada uno con `@SerialName` en minúscul
 - Casos: las fechas quedan como claves de objeto (`"2026-11-03"`); la clave compuesta falla con el `Json` por defecto
   y con `allowStructuredMapKeys = true` se escribe como arreglo `[clave, valor, …]`; ida y vuelta de las dos.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **16 🟠 🎤 Polimorfismo con discriminador propio.** Una `sealed class Event` con `"kind"` como discriminador (`classDiscriminator = "kind"`)
@@ -162,6 +179,8 @@ deserializador por defecto para tipos desconocidos.
 - Casos: `Tick` (campos opcionales y nombres de `@SerialName`), `MarketEvent` (tres subtipos), un enum, una clase
   recursiva (un árbol: no debe entrar en un bucle infinito).
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **21 🔴 Serializador genérico para `Result`.** `ResultSerializer<T>(dataSerializer: KSerializer<T>)` que escriba `{"ok": …}` o `{"error": "…"}`.
@@ -175,6 +194,8 @@ anotar y rendimiento con 1 millón de objetos. ¿Qué elegirías en un servicio 
 **24 🔴 JSON canónico.** Serializar con claves ordenadas y números normalizados para poder firmar el contenido (HMAC) y que la firma
 no cambie al reordenar campos.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Serializador para un formato binario.** Un `Encoder`/`Decoder` propio para un formato compacto que sirve para
@@ -187,3 +208,5 @@ nombres de campo (el orden lo da el descriptor). Las jerarquías selladas escrib
   fijo escrito a mano en la prueba (un `Tick` con un nullable en `null`); datos truncados o un varint de más de 10
   bytes → `SerializationException`; y una prueba que mide que `ticks.json` en binario ocupa menos que en JSON e
   imprime la proporción.
+
+[↑ Volver al índice](#índice)

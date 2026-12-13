@@ -1,5 +1,16 @@
 # Ejercicios: `apiVersion`, `languageVersion`, compatibilidad binaria y `@Metadata`
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: `apiVersion`, `languageVersion`, compatibilidad binaria y `@Metadata`](#ejercicios-apiversion-languageversion-compatibilidad-binaria-y-metadata)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `compat` (track `22-legacy-kotlin19`, Kotlin 1.9.22) · **Dónde se resuelven:**
 > `compat/practice/ExNN<Nombre>.kt` y su prueba en `src/test/kotlin/.../compat/practice/ExNN<Nombre>Test.kt`, dentro del
 > track · **Correr:** `cd 22-legacy-kotlin19 && ./gradlew test --tests '*.compat.practice.*'`
@@ -13,6 +24,8 @@
 > ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno (track legacy). **Entrevista (🎤):** 01, 07, 13, 20, 27, 33.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -69,6 +82,8 @@
 **12 🟢 Avisos de versiones viejas.** `-language-version 2.0` en 2.4.
 - Firma: compila con `kotlinc` 2.4.21 y `-language-version 2.0`, `2.1` y `2.2`
 - Casos: cuáles avisan de deprecación (el temario dice 2.0 y 2.1); anótalo.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -137,6 +152,8 @@
 - Firma: un script que compila una librería de una función con 1.9.22 y 2.4.21 y la consume desde los dos
 - Casos: las cuatro combinaciones con su resultado; es el ensayo del ⚡.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 ¿Cómo publicarías una librería que soporte Kotlin 2.0 a 2.4?** Un plan medido.
@@ -189,6 +206,8 @@
   2.3.21
 - Casos: ¿compila? Copia lo que pase y explícalo.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Un validador de ABI de juguete.** Para tu librería.
@@ -208,6 +227,8 @@
 - Firma: un script que reproduce cada fila de la tabla de `22 · compat` del temario
 - Casos: coincide fila por fila; si alguna cambió, anota la diferencia y la versión.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Matriz de compatibilidad.** Una librería chica compilada con 1.9, 2.0, 2.2 y 2.4 y consumida desde cada uno de
@@ -219,3 +240,5 @@ esos compiladores.
   si no compila, el error resumido.
 - **Se verifica con:** el script que reproduce la matriz completa (compila y usa en cada combinación) y su tabla de
   resultados, que coincide con la medida en el temario.
+
+[↑ Volver al índice](#índice)

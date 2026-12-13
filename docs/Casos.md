@@ -1,13 +1,37 @@
 # Casos de estudio: Banco y Mercado
 
+<!-- toc -->
+## Índice
+
+- [Casos de estudio: Banco y Mercado](#casos-de-estudio-banco-y-mercado)
+  - [Decisiones](#decisiones)
+  - [Convenciones comunes](#convenciones-comunes)
+    - [`Money`](#money)
+    - [Tiempo](#tiempo)
+    - [Identificadores](#identificadores)
+  - [Caso A: Banco](#caso-a-banco)
+    - [Entidades](#entidades)
+    - [Lo que enseña](#lo-que-enseña)
+  - [Caso B: Mercado](#caso-b-mercado)
+    - [Entidades](#entidades-1)
+    - [Lo que enseña](#lo-que-enseña-1)
+  - [El puente: liquidación](#el-puente-liquidación)
+  - [Datos](#datos)
+  - [Qué usa cada lección](#qué-usa-cada-lección)
+    - [Lecciones que ya existen](#lecciones-que-ya-existen)
+    - [Secciones de la fase B](#secciones-de-la-fase-b)
+  - [La ruta prioritaria](#la-ruta-prioritaria)
+  - [Plan de reemplazo](#plan-de-reemplazo)
+  - [Fuera de alcance](#fuera-de-alcance)
+  - [Pendiente de decidir](#pendiente-de-decidir)
+<!-- /toc -->
+
 Diseño de los dos casos de punta a punta que reemplazan al dominio provisional de pedidos de tienda (paso B0′, decisión 11
 de [`Decisions.md`](Decisions.md)). Este documento se revisa
 **antes** de tocar código; las lecciones y los ejercicios lo toman como referencia. Escrito el **13 de noviembre de
 2026**; lo marcado con ⚠️ se decide al implementar.
 
-**Salto rápido:** [Decisiones](#decisiones) · [Convenciones comunes](#convenciones-comunes) · [Banco](#caso-a-banco) ·
-[Mercado](#caso-b-mercado) · [Puente](#el-puente-liquidación) · [Datos](#datos) · [Por lección](#qué-usa-cada-lección) ·
-[Ruta 🎯](#la-ruta-prioritaria) · [Reemplazo](#plan-de-reemplazo) · [Fuera](#fuera-de-alcance)
+[↑ Volver al índice](#índice)
 
 ## Decisiones
 
@@ -18,6 +42,8 @@ de [`Decisions.md`](Decisions.md)). Este documento se revisa
 | 3 | **Moneda**: base en **USD**. Multimoneda solo en los ejercicios de tipos de cambio (USD, EUR, MXN) |
 | 4 | **Ruta 🎯 de `01-language`**: bloques 1 a 4 con el Mercado (leer, limpiar, agrupar, ventanas, estadística); bloque 5 (errores y diseño) con el Banco |
 | 5 | **Todo es ficticio y sintético**: entidades, tickers y datos inventados, generados con semilla fija. Nada de datos de mercado reales (licencias y repo público). Los códigos de moneda ISO sí son reales |
+
+[↑ Volver al índice](#índice)
 
 ## Convenciones comunes
 
@@ -40,6 +66,8 @@ data class Money(val amount: BigDecimal, val currency: Currency) : Comparable<Mo
 - Se construye desde `String` o `Long` en centavos, **nunca desde `Double`**: `BigDecimal(0.1)` frente a
   `BigDecimal("0.1")` es una trampa de `basics`.
 
+[↑ Volver al índice](#índice)
+
 ### Tiempo
 
 - Instantes en UTC (`Instant`); se muestran en la zona del mercado o del cliente solo al final.
@@ -48,6 +76,8 @@ data class Money(val amount: BigDecimal, val currency: Currency) : Comparable<Mo
 - El banco cierra el mes en `America/New_York` también ⚠️ (una sola zona simplifica; los clientes en otras zonas son
   ejercicio de `datetime`).
 - `Clock` inyectado en todo lo que dependa de "ahora", para poder probarlo.
+
+[↑ Volver al índice](#índice)
 
 ### Identificadores
 
@@ -58,9 +88,13 @@ data class Money(val amount: BigDecimal, val currency: Currency) : Comparable<Mo
 - **Órdenes, ejecuciones y transferencias:** `ORD-…`, `EXE-…`, `TRF-…` con número creciente; las transferencias
   llevan además una **clave de idempotencia** (UUID) que manda el cliente.
 
+[↑ Volver al índice](#índice)
+
 ## Caso A: Banco
 
 Un núcleo bancario mínimo: el libro mayor de doble partida, las transferencias y la conciliación.
+
+[↑ Volver al índice](#índice)
 
 ### Entidades
 
@@ -76,6 +110,8 @@ Un núcleo bancario mínimo: el libro mayor de doble partida, las transferencias
 El **saldo** de una cuenta no se guarda como campo editable: es la suma de sus postings (y, como optimización que se
 discute en `04-data`, un saldo materializado con bloqueo optimista o `SELECT … FOR UPDATE`).
 
+[↑ Volver al índice](#índice)
+
 ### Lo que enseña
 
 - `BigDecimal` y redondeo, `Money` con operadores, `require`/`check` para las invariantes (`basics`, `oop`).
@@ -87,9 +123,13 @@ discute en `04-data`, un saldo materializado con bloqueo optimista o `SELECT …
 - Conciliación: emparejar el extracto con el ledger con tolerancias de fecha y monto, y acumular las diferencias en
   un reporte (`io`, `strings`, `datetime`, `exceptions`).
 
+[↑ Volver al índice](#índice)
+
 ## Caso B: Mercado
 
 Una bolsa ficticia con cinco tickers: cotizaciones en vivo, un libro de órdenes y el portafolio de un cliente.
+
+[↑ Volver al índice](#índice)
 
 ### Entidades
 
@@ -103,6 +143,8 @@ Una bolsa ficticia con cinco tickers: cotizaciones en vivo, un libro de órdenes
 | `Position` | Posición del cliente por ticker: cantidad y costo | Cantidad ≥ 0 (sin cortos) |
 | `Portfolio` | Posiciones más efectivo; P&L realizado y no realizado | Costo por **promedio ponderado** o **FIFO** según la lección (comparar los dos es ejercicio) |
 
+[↑ Volver al índice](#índice)
+
 ### Lo que enseña
 
 - Leer y limpiar un feed JSON con nulos, claves desconocidas y eventos polimórficos (`json`).
@@ -115,6 +157,8 @@ Una bolsa ficticia con cinco tickers: cotizaciones en vivo, un libro de órdenes
 - Precios en vivo por WebSocket y alertas por suscripción (`10-ktor`, `11-multiplatform`, `12-android`).
 - Pruebas basadas en propiedades sobre el libro de órdenes: "nunca queda cruzado", "la cantidad se conserva"
   (`05-testing`).
+
+[↑ Volver al índice](#índice)
 
 ## El puente: liquidación
 
@@ -136,6 +180,8 @@ Compra de 10 ACME a 100.00 USD, comisión 1.00 USD
 - La compra exige saldo: si el efectivo no alcanza, la orden se rechaza **antes** de entrar al libro. Ese chequeo
   cruza los dos casos y es la base del 🐉 full-stack (backend + app).
 
+[↑ Volver al índice](#índice)
+
 ## Datos
 
 Todo en `src/main/resources/data/` de la sección que lo use, generado por un programa con **semilla fija**
@@ -156,6 +202,8 @@ Reemplazaron a `orders.json` y `sales.csv`, borrados en la tanda 6. `ledger-move
 diseño: se agregó en la tanda 1 porque el extracto necesita una contraparte para conciliar (`io` y su ⚡).
 Las órdenes del libro **no** van en un archivo: las genera `datagen` en código con semilla fija (`orderStream`), y
 las pruebas las piden al vuelo; los casos chicos se escriben en cada prueba (decidido el 22 de noviembre de 2026).
+
+[↑ Volver al índice](#índice)
 
 ## Qué usa cada lección
 
@@ -180,6 +228,8 @@ las pruebas las piden al vuelo; los casos chicos se escriben en cada prueba (dec
 (`ProductRepositoryContract`) se rehace como `LedgerRepositoryContract` con las mismas reglas: una batería, tres
 motores, diferencias solo en el `Dialect`.
 
+[↑ Volver al índice](#índice)
+
 ### Secciones de la fase B
 
 | Sección | Banco | Mercado |
@@ -197,6 +247,8 @@ motores, diferencias solo en el `Dialect`.
 Las ideas de la sección 11 del plan que no son un caso propio quedan como ⚡: el arbitraje triangular (ciclo
 negativo en un grafo de tasas) en `control` o `collections`, e indicadores con backtesting en `functional`.
 
+[↑ Volver al índice](#índice)
+
 ## La ruta prioritaria
 
 Misma forma de hoy (5 bloques, ~43 ejercicios 🎯, ~15 ★), con otro tema:
@@ -210,6 +262,8 @@ Misma forma de hoy (5 bloques, ~43 ejercicios 🎯, ~15 ★), con otro tema:
 | 5 · Errores y diseño | `!!` en un PR, `require`, jerarquía sellada | Lo mismo sobre una transferencia del Banco: `require` en `Money`, `BankException` sellada a HTTP |
 
 Los números de ejercicio cambian con el reemplazo; la tabla del README se rehace al terminar.
+
+[↑ Volver al índice](#índice)
 
 ## Plan de reemplazo
 
@@ -232,12 +286,16 @@ El número de pruebas puede cambiar (las de pedidos se reemplazan, no se traduce
 `CHECKLIST.md` se actualizan en cada tanda. Conviene terminar esto **antes de B2** (ejercicios a la nueva escala)
 para no reescribir los enunciados dos veces.
 
+[↑ Volver al índice](#índice)
+
 ## Fuera de alcance
 
 - Derivados, margen, ventas en corto y cesión temporal de títulos.
 - Impuestos, regulación, KYC y antilavado.
 - Protocolos reales de mercado (FIX completo, ITCH): solo un subconjunto "estilo FIX" para practicar parseo.
 - Datos reales de mercado o de bancos.
+
+[↑ Volver al índice](#índice)
 
 ## Pendiente de decidir
 
@@ -247,3 +305,5 @@ para no reescribir los enunciados dos veces.
 - [ ] Si el cierre de mes usa la zona del mercado o una zona por cliente.
 - [x] `ledger-seed.json` no hace falta: `04-data` siembra en código (`jpa/Seed.kt`, y cada prueba de `jdbc` arma sus
   cuentas) (tanda 5).
+
+[↑ Volver al índice](#índice)

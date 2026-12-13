@@ -1,5 +1,24 @@
 # Guías de lección
 
+<!-- toc -->
+## Índice
+
+- [Guías de lección](#guías-de-lección)
+  - [Reglas](#reglas)
+  - [Guías por sección](#guías-por-sección)
+    - [`tutorials` (sin guía: el README de cada tutorial es el recorrido)](#tutorials-sin-guía-el-readme-de-cada-tutorial-es-el-recorrido)
+    - [`01-language`](#01-language)
+    - [`02-coroutines`](#02-coroutines)
+    - [`03-reactive`](#03-reactive)
+    - [`04-data`](#04-data)
+    - [`09-spring` (un subproyecto por lección)](#09-spring-un-subproyecto-por-lección)
+    - [`10-ktor`](#10-ktor)
+    - [`13-spring-api` (dos sabores con el mismo contrato)](#13-spring-api-dos-sabores-con-el-mismo-contrato)
+    - [`20-legacy-kotlin14` (Kotlin 1.4.32, fuera del composite)](#20-legacy-kotlin14-kotlin-1432-fuera-del-composite)
+    - [`21-legacy-kotlin16` (Kotlin 1.6.21, fuera del composite)](#21-legacy-kotlin16-kotlin-1621-fuera-del-composite)
+    - [`22-legacy-kotlin19` (Kotlin 1.9.22, fuera del composite)](#22-legacy-kotlin19-kotlin-1922-fuera-del-composite)
+<!-- /toc -->
+
 Una guía por lección **con código**: la guía de estudio de la lección. Explica la teoría que hay detrás (para quien
 viene de Java), dice qué archivo leer primero, qué muestra cada uno, qué prueba lo demuestra y cómo correrlo, y
 junta las fuentes para profundizar: documentación oficial, lecturas y videos. El temario es el resumen; la guía es lo
@@ -11,6 +30,8 @@ que se lee para aprender.
 | `<lección>/Exercises.md` | **Qué** se practica: enunciados graduados |
 | `docs/lessons/…` (esto) | **Por qué** funciona así (teoría), **dónde** está y **por dónde** leerlo, y **qué leer o ver** después |
 | [`CHECKLIST.md`](../../CHECKLIST.md) | **Cuánto** falta, en una tabla para todo el curso |
+
+[↑ Volver al índice](#índice)
 
 ## Reglas
 
@@ -31,15 +52,21 @@ que se lee para aprender.
   `README.md` ya es el recorrido.
 - Cuando cambia el código de una lección (archivo nuevo, renombrado o borrado, símbolos que cambian), su guía se
   actualiza en el mismo cambio. Lección nueva → guía nueva y fila en este índice.
+- Índice: cada guía empieza con el índice de sus encabezados y cierra cada sección con «↑ Volver al índice». No se
+  escribe a mano: después de editar, `scripts/toc.py` (y `scripts/toc.py --check` para verificar).
 - Plantilla: [`_template.md`](_template.md).
 
-## Índice
+[↑ Volver al índice](#índice)
+
+## Guías por sección
 
 ### `tutorials` (sin guía: el README de cada tutorial es el recorrido)
 
 [`install`](../../tutorials/01-install/README.md) · [`cli`](../../tutorials/02-cli/README.md) ·
 [`repl`](../../tutorials/03-repl/README.md) · [`decompile`](../../tutorials/04-decompile/README.md) ·
 [`debug`](../../tutorials/05-debug/README.md)
+
+[↑ Volver al índice](#índice)
 
 ### `01-language`
 
@@ -65,6 +92,8 @@ que se lee para aprender.
 `datagen` no es una lección y no tiene guía: genera los datos de los casos y las órdenes del libro (`orderStream`) (ver
 [`Casos.md`](../Casos.md#datos)).
 
+[↑ Volver al índice](#índice)
+
 ### `02-coroutines`
 
 | # | Guía | Caso | Pruebas | Ejercicios |
@@ -83,6 +112,8 @@ que se lee para aprender.
 `cases` no es una lección y no tiene guía: son las copias mínimas de los casos que usa la sección (`Money`, tickers,
 clientes `suspend` del Banco, el feed sintético con semilla); se presentan en las guías de `fundamentals` y `channels`.
 
+[↑ Volver al índice](#índice)
+
 ### `03-reactive`
 
 | # | Guía | Caso | Pruebas | Ejercicios |
@@ -95,6 +126,8 @@ clientes `suspend` del Banco, el feed sintético con semilla); se presentan en l
 Como en `02-coroutines`, `cases` trae copias mínimas de los casos y las referencias con colecciones (`cleanReference`,
 `candlesReference`) contra las que se comparan los pipelines; se presentan en la guía de `reactor`.
 
+[↑ Volver al índice](#índice)
+
 ### `04-data`
 
 | # | Guía | Caso | Pruebas | Ejercicios |
@@ -102,6 +135,8 @@ Como en `02-coroutines`, `cases` trae copias mínimas de los casos y las referen
 | 01 | [`jdbc`](04-data/01-jdbc.md) — JDBC idiomático, tres motores | Banco | 39 (13 × 3 motores) | 40 + ⚡ |
 | 02 | [`jpa`](04-data/02-jpa.md) — Hibernate 7 sin Spring | Banco | 11 | 40 + ⚡ |
 | 03 | [`r2dbc`](04-data/03-r2dbc.md) — R2DBC con corrutinas | Banco | 30 (10 × 3 motores) | 40 + ⚡ |
+
+[↑ Volver al índice](#índice)
 
 ### `09-spring` (un subproyecto por lección)
 
@@ -111,6 +146,8 @@ Como en `02-coroutines`, `cases` trae copias mínimas de los casos y las referen
 | 02 | [`springdata`](09-spring/02-springdata.md) — Spring Data desde Kotlin | Banco | 11 (Testcontainers) | 40 + ⚡ |
 | 03 | [`webflux`](09-spring/03-webflux.md) — Corrutinas, `Flow`, `coRouter`, `WebClient` | Ambos | 10 | 40 + ⚡ |
 | 04 | [`springtesting`](09-spring/04-springtesting.md) — MockMvc DSL, `RestTestClient`, SpringMockK | Banco | 10 (7 + 3 con Testcontainers) | 40 + ⚡ |
+
+[↑ Volver al índice](#índice)
 
 ### `10-ktor`
 
@@ -122,6 +159,8 @@ Como en `02-coroutines`, `cases` trae copias mínimas de los casos y las referen
 
 `cases` tiene el modelo `@Serializable` que comparten el servidor y el cliente (el contrato de `ktortesting`).
 
+[↑ Volver al índice](#índice)
+
 ### `13-spring-api` (dos sabores con el mismo contrato)
 
 | # | Guía | Caso | Pruebas | Ejercicios |
@@ -130,6 +169,8 @@ Como en `02-coroutines`, `cases` trae copias mínimas de los casos y las referen
 | 02 | [`reactive`](13-spring-api/02-reactive.md) — La misma API con WebFlux, corrutinas, R2DBC y caché asíncrona | Banco | 15 (11 del contrato) | 40 + ⚡ |
 
 `contract` no tiene guía propia: es la clase `TransferApiContract`, presentada en la guía de `mvc`.
+
+[↑ Volver al índice](#índice)
 
 ### `20-legacy-kotlin14` (Kotlin 1.4.32, fuera del composite)
 
@@ -142,6 +183,8 @@ Como en `02-coroutines`, `cases` trae copias mínimas de los casos y las referen
 
 Como en las demás secciones, `cases` trae una copia mínima del Mercado, aquí escrita con lo que había en 1.4.
 
+[↑ Volver al índice](#índice)
+
 ### `21-legacy-kotlin16` (Kotlin 1.6.21, fuera del composite)
 
 | # | Guía | Caso | Pruebas | Ejercicios |
@@ -149,6 +192,8 @@ Como en las demás secciones, `cases` trae una copia mínima del Mercado, aquí 
 | 01 | [`language16`](21-legacy-kotlin16/01-language16.md) — Kotlin 1.6 frente a 2.4 | Banco | 10 | 40 + ⚡ |
 | 02 | [`boot27`](21-legacy-kotlin16/02-boot27.md) — Spring Boot 2.7 con `javax` | Banco | 9 (5 contra PostgreSQL) | 40 + ⚡ |
 | 03 | [`migration16`](21-legacy-kotlin16/03-migration16.md) — Boot 2.7 → 3, `javax` → `jakarta` | Banco | 6 | 40 + ⚡ |
+
+[↑ Volver al índice](#índice)
 
 ### `22-legacy-kotlin19` (Kotlin 1.9.22, fuera del composite)
 
@@ -162,3 +207,5 @@ Como en las demás secciones, `cases` trae una copia mínima del Mercado, aquí 
 
 El caso es el **destino** según [`Casos.md`](../Casos.md); mientras dure el reemplazo (paso B0′), cada guía dice en
 "Estado" si su código ya pasó al caso o sigue con el dominio provisional de pedidos.
+
+[↑ Volver al índice](#índice)

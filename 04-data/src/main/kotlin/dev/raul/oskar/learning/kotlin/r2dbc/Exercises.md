@@ -1,5 +1,16 @@
 # Ejercicios: R2DBC con corrutinas
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: R2DBC con corrutinas](#ejercicios-r2dbc-con-corrutinas)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `r2dbc` · **Dónde se resuelven:** `r2dbc/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../r2dbc/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 04-data test --tests '*.r2dbc.practice.*'`
 >
@@ -12,6 +23,8 @@
 > drivers corren en sus hilos). El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno. **Entrevista (🎤):** 01, 07, 13, 20, 27, 33.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -69,6 +82,8 @@
 **12 🟢 [H2] `LIKE` con parámetro.** El `%` en el valor.
 - Firma: `suspend fun entriesMatching(fragment: String): List<String>`
 - Casos: mayúsculas y minúsculas; un fragmento con `%` literal (decide si lo escapas y documéntalo).
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -137,6 +152,8 @@
 - Firma: una prueba que lee `acquiredSize`, `idleSize` y `pendingAcquireSize` durante 10 consultas concurrentes
 - Casos: `acquiredSize` nunca pasa de `maxSize`; anota los valores.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 [todos] ¿Cuándo R2DBC solo complica?** Un análisis con medición.
@@ -186,6 +203,8 @@
   `docs/Versions.md`)
 - Casos: una transferencia ejecuta un número fijo de sentencias (cuéntalas); compáralo con `jdbc` y `jpa`.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 [todos] Conciliación reactiva.** El extracto contra el ledger.
@@ -205,6 +224,8 @@
 - Firma: el `LedgerPort` del 31 con tres adaptadores (JDBC, JPA de `jpa`, R2DBC) y el mismo contrato
 - Casos: los tres pasan; el SQL de cada uno guardado (contado o capturado). Base del ⚡ (Exposed y jOOQ llegan en B8).
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ La misma app en cinco accesos.** El ledger con JDBC, JPA, Exposed, jOOQ y R2DBC detrás del mismo puerto.
@@ -215,3 +236,5 @@
 - **Se verifica con:** el contrato del `LedgerRepository` en verde en todos los adaptadores, el SQL generado por cada
   uno guardado para comparar, y un benchmark de throughput con carga concurrente (calentamiento y repeticiones) con su
   tabla.
+
+[↑ Volver al índice](#índice)

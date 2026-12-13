@@ -1,5 +1,16 @@
 # Ejercicios: `Mutex`, `Semaphore`, atómicos y el modelo de memoria
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: `Mutex`, `Semaphore`, atómicos y el modelo de memoria](#ejercicios-mutex-semaphore-atómicos-y-el-modelo-de-memoria)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `sync` · **Dónde se resuelven:** `sync/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../sync/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 02-coroutines test --tests '*.sync.practice.*'`
 >
@@ -11,6 +22,8 @@
 > falla" se repite en un bucle hasta verla fallar o se rediseña. El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno todavía (la ruta corta no pasa por esta sección). **Entrevista (🎤):** 01, 05, 13, 20, 27, 31.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -71,6 +84,8 @@
 - Firma: `suspend fun reentrant(mutex: Mutex): Unit` que llama a sí misma bajo el lock una vez
 - Casos: con `withTimeoutOrNull`, nunca termina; explica en un comentario cómo se reestructura el código (una función
   privada que asume el lock tomado) en vez de buscar un `Mutex` reentrante.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -153,6 +168,8 @@ actor.
 - Casos: con 100 lotes y límite 4, nunca hay más de 4 en curso; el tiempo total en tiempo virtual es el esperado;
   una falla cancela el resto y libera los permisos.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 Transferencias concurrentes, tres diseños.** `Mutex` por cuenta, actor y confinamiento, con la misma batería
@@ -212,6 +229,8 @@ de pruebas.
 - Casos: los resultados muestran estados "interesantes" (incrementos perdidos); explica en un comentario por qué una
   prueba unitaria no es la herramienta para esto.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Un `Mutex` propio.** Con una cola de continuaciones y un atómico, sin usar el de kotlinx.
@@ -235,6 +254,8 @@ de pruebas.
 - Casos: total conservado, sin deadlocks (orden por id también en la base); explica en un comentario por qué con varias
   instancias del servicio los locks en memoria no sirven.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Transferencias concurrentes sin perder saldo.** 10 000 transferencias aleatorias desde 100 corrutinas en
@@ -246,3 +267,5 @@ de pruebas.
 - **Se verifica con:** una prueba de que el total de dinero se conserva y ningún saldo queda negativo, otra con
   transferencias cruzadas A→B y B→A que termina dentro de un `withTimeout` (sin deadlock), y una variante con el mismo
   estado confinado a un actor que da el mismo resultado.
+
+[↑ Volver al índice](#índice)

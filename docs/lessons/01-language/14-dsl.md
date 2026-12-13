@@ -1,14 +1,39 @@
 # 14 · `dsl` — `@DslMarker`, builders
 
+<!-- toc -->
+## Índice
+
+- [14 · `dsl` — `@DslMarker`, builders](#14--dsl--dslmarker-builders)
+  - [Qué vas a aprender](#qué-vas-a-aprender)
+  - [Teoría](#teoría)
+    - [1. Lambda con receptor: la pieza de todo DSL](#1-lambda-con-receptor-la-pieza-de-todo-dsl)
+    - [2. Validar al terminar y no dejar escapar el builder](#2-validar-al-terminar-y-no-dejar-escapar-el-builder)
+    - [3. `@DslMarker`: que el bloque de afuera no se cuele](#3-dslmarker-que-el-bloque-de-afuera-no-se-cuele)
+    - [4. Los builders de la stdlib](#4-los-builders-de-la-stdlib)
+    - [5. Plantillas con varios `$` `[2.2]`](#5-plantillas-con-varios--22)
+    - [6. Parámetros de contexto `[2.4]`](#6-parámetros-de-contexto-24)
+    - [7. Adiós a los *context receivers*](#7-adiós-a-los-context-receivers)
+    - [8. Cuándo un DSL estorba](#8-cuándo-un-dsl-estorba)
+  - [Cómo correrla](#cómo-correrla)
+  - [Recorrido sugerido](#recorrido-sugerido)
+  - [Mapa del código](#mapa-del-código)
+  - [Para profundizar](#para-profundizar)
+  - [Estado](#estado)
+<!-- /toc -->
+
 **Sección:** `01-language` · **Paquete:** `dev.raul.oskar.learning.kotlin.dsl` · **Caso:** Ambos
 **Enlaces:** [temario](../../Temario.md#01--dsl--dslmarker-builders) · [ejercicios](../../../01-language/src/main/kotlin/dev/raul/oskar/learning/kotlin/dsl/Exercises.md) · [código](../../../01-language/src/main/kotlin/dev/raul/oskar/learning/kotlin/dsl/) · [pruebas](../../../01-language/src/test/kotlin/dev/raul/oskar/learning/kotlin/dsl/DslTest.kt)
 
 > Guía de estudio: teoría, mapa del código y fuentes. Enlaces revisados el 2026-11-25.
 
+[↑ Volver al índice](#índice)
+
 ## Qué vas a aprender
 
 A diseñar DSLs type-safe con lambdas con receptor, a impedir que se mezclen los receptores de los bloques anidados, a
 pasar contexto (transacción, registro) con *context parameters* y a reconocer cuándo un DSL ayuda y cuándo estorba.
+
+[↑ Volver al índice](#índice)
 
 ## Teoría
 
@@ -22,6 +47,8 @@ Unit>`, igual que `(JournalEntryBuilder) -> Unit`; la diferencia es solo de alca
 El builder de Java (`withX(…).withY(…).build()`) encadena llamadas; el de Kotlin admite cualquier código dentro del
 bloque (`for`, `if`, variables locales). → [Function literals with receiver][receiver], [Type-safe builders][builders]
 
+[↑ Volver al índice](#índice)
+
 ### 2. Validar al terminar y no dejar escapar el builder
 
 El builder es mutable, pero lo que sale del bloque no debe serlo. `build()` valida al final (un asiento desbalanceado
@@ -30,6 +57,8 @@ con una **copia** de las líneas. Si alguien guarda `this` en una variable de af
 después: la bandera `built` lo convierte en `IllegalStateException` y la copia protege el valor ya construido (`a
 builder that escapes the block cannot change the entry`). El constructor `internal` impide crear el builder fuera del
 DSL.
+
+[↑ Volver al índice](#índice)
 
 ### 3. `@DslMarker`: que el bloque de afuera no se cuele
 
@@ -42,6 +71,8 @@ receptor en una variable. La marca también se puede poner en el tipo de la lamb
 Unit`) cuando la clase es de una biblioteca, y para eso la anotación necesita `@Target(AnnotationTarget.TYPE)`
 (medido). → [Scope control: @DslMarker][dslmarker]
 
+[↑ Volver al índice](#índice)
+
 ### 4. Los builders de la stdlib
 
 `buildString { }`, `buildList { }` `[1.6]`, `buildMap { }` y `buildSet { }` son el mismo patrón: el receptor es un
@@ -51,12 +82,16 @@ buildList return finished values`). La lista de `buildList` no se puede modifica
 `MutableList` (`UnsupportedOperationException`, medido). En 1.5 `buildList` pedía `@OptIn(ExperimentalStdlibApi::class)`
 (medido). Son `inline`: el bloque no cuesta un objeto. → [`buildList`][buildlist]
 
+[↑ Volver al índice](#índice)
+
 ### 5. Plantillas con varios `$` `[2.2]`
 
 En un DSL que genera JSON o HTML, el `$` suelto molesta: `"$type"` se lee como interpolación. Con `$$"""…"""`, la
 interpolación pide `$$` y un `$` solo es texto: `positionsJson` escribe `"$type"` literal y `$${p.ticker}` interpolado
 (`a multi-dollar template leaves a lone dollar as text`). Antes de 2.2 había que escribir `${'$'}`, y en 2.1 pedía
 `-Xmulti-dollar-interpolation` (medido). → [Multi-dollar string interpolation][strings]
+
+[↑ Volver al índice](#índice)
 
 ### 6. Parámetros de contexto `[2.4]`
 
@@ -71,6 +106,8 @@ receptor es *sobre qué* opera la función; el contexto es *qué necesita tener 
 el contexto viaja con la llamada y no con el hilo. En 2.4 son estables; de 2.1 a 2.3 pedían `-Xcontext-parameters`
 (medido). → [Context parameters][context], [KEEP: Context parameters][keep-context]
 
+[↑ Volver al índice](#índice)
+
 ### 7. Adiós a los *context receivers*
 
 Desde 1.6.20 existía, experimental, `context(AuditLog) fun f()` sin nombre: los miembros de `AuditLog` quedaban
@@ -78,6 +115,8 @@ disponibles como si fuera un receptor. Se reemplazó por los parámetros de cont
 parameters must be named. Use '_' to declare an anonymous context parameter" (medido con
 `scripts/version-probes.sh context-receivers`; en 2.3 el error era "superseded by context parameters"). La migración es
 poner nombre (`context(log: AuditLog)`) y llamar `log.info(…)` en vez de `info(…)`. → [What's new in Kotlin 2.4.0][whatsnew24]
+
+[↑ Volver al índice](#índice)
 
 ### 8. Cuándo un DSL estorba
 
@@ -89,12 +128,16 @@ servidor) o cuando la escribe gente que no programa la biblioteca. El DSL más u
 truco conocido, `operator fun String.unaryPlus()` para agregar texto (`+"Saldo"`), lo usa kotlinx.html, pero una
 función con nombre (`text("Saldo")`) se entiende sin leer la documentación. → [kotlinx.html][kotlinx-html]
 
+[↑ Volver al índice](#índice)
+
 ## Cómo correrla
 
 ```bash
 ./gradlew -p 01-language run -Plesson=dsl
 ./gradlew -p 01-language test --tests '*.dsl.*'
 ```
+
+[↑ Volver al índice](#índice)
 
 ## Recorrido sugerido
 
@@ -105,6 +148,8 @@ función con nombre (`text("Saldo")`) se entiende sin leer la documentación. �
 3. `Text.kt`: `portfolioReport` con `buildString`, `totalPnl`, `losers` con `buildList` y `positionsJson` con `$$`.
 4. `DslTest.kt` (en los comentarios, lo que no compila) y `Main.kt`.
 
+[↑ Volver al índice](#índice)
+
 ## Mapa del código
 
 | Archivo | Qué muestra | Símbolos | Lo prueba |
@@ -112,6 +157,8 @@ función con nombre (`text("Saldo")`) se entiende sin leer la documentación. �
 | `Journal.kt` | Lambda con receptor, validación al terminar, builder que escapa, `@DslMarker` | `LedgerDsl`, `JournalLine`, `JournalEntry`, `JournalEntryBuilder`, `journalEntry`, `JournalBuilder`, `journal` | `DslTest` (`journalEntry builds a balanced entry`, `an unbalanced entry fails when the block ends`, `a builder that escapes the block cannot change the entry`, `journal builds several entries`) |
 | `Context.kt` | Parámetros de contexto `[2.4]` y tipos función con contexto | `Transaction`, `AuditLog`, `post`, `inTransaction` | `DslTest` (`context parameters reach post without passing them`, `an implicit receiver also fills a context parameter`) |
 | `Text.kt` | Builders de la stdlib y plantillas con `$$` `[2.2]` | `portfolioReport`, `totalPnl`, `losers`, `positionsJson` | `DslTest` (`buildString and buildList return finished values`, `a multi-dollar template leaves a lone dollar as text`) |
+
+[↑ Volver al índice](#índice)
 
 ## Para profundizar
 
@@ -134,6 +181,8 @@ función con nombre (`text("Saldo")`) se entiende sin leer la documentación. �
 
 - Ninguno verificado todavía: los que se encuentren se agregan después de revisar título, orador y año.
 
+[↑ Volver al índice](#índice)
+
 ## Estado
 
 - **Hecho:** código y 8 pruebas; 40 ejercicios más el ⚡ (6 🎤; B4, tanda 2); 0 resueltos en `practice/`.
@@ -150,3 +199,5 @@ función con nombre (`text("Saldo")`) se entiende sin leer la documentación. �
 [whatsnew24]: https://kotlinlang.org/docs/whatsnew24.html
 [ka-dsl]: https://kt.academy/article/fk-dsl
 [kotlinx-html]: https://github.com/Kotlin/kotlinx.html
+
+[↑ Volver al índice](#índice)

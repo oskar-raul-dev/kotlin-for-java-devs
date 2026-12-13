@@ -1,5 +1,16 @@
 # Ejercicios: migrar de Boot 2.7 a Boot 3 (`javax` → `jakarta`)
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: migrar de Boot 2.7 a Boot 3 (`javax` → `jakarta`)](#ejercicios-migrar-de-boot-27-a-boot-3-javax--jakarta)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `migration16` (track `21-legacy-kotlin16`, Kotlin 1.6.21) · **Dónde se resuelven:**
 > `migration16/practice/ExNN<Nombre>.kt` y su prueba en `src/test/kotlin/.../migration16/practice/ExNN<Nombre>Test.kt`,
 > dentro del track · **Correr:** `./scripts/legacy.sh 16 test --tests '*.migration16.practice.*'` o
@@ -14,6 +25,8 @@
 > el 41.
 
 **Prioritarios (🎯):** ninguno (track legacy). **Entrevista (🎤):** 01, 07, 13, 20, 27, 33.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -70,6 +83,8 @@
 **12 🟢 Nombres calificados en el código.** Sin `import`.
 - Firma: un archivo que usa `javax.persistence.Entity` calificado dentro del código (sin `import`)
 - Casos: `migrateImports` no lo cambia (solo mira `import`); extiéndela en `practice/` para que lo detecte.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -140,6 +155,8 @@
 - Firma: una prueba que aplica `migrateImports` dos veces sobre las fuentes de `boot27`
 - Casos: la segunda no cambia nada; explica por qué importa en una herramienta de migración.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 ¿Cómo sabes que la migración no cambió el comportamiento?** Con pruebas.
@@ -188,6 +205,8 @@
   `isUnprocessableEntity` deprecado)
 - Casos: corre; lista los cambios de API de pruebas.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 La migración completa en commits.** De 2.7 a 4.2.
@@ -208,6 +227,8 @@
 - Firma: un árbol de fuentes de 30 archivos generado en la prueba (con `javax` mezclado, JDK y desconocidos)
 - Casos: `inventory` y `migrateImports` producen el informe correcto; mide el tiempo.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Ida y vuelta de la API.** La API de `09-spring` portada a Boot 2.7 (`boot27`) y migrada de nuevo a Boot 3 por
@@ -218,3 +239,5 @@ pasos.
   `migrateImports` para lo mecánico y nota de lo manual.
 - **Se verifica con:** las mismas pruebas de contrato en verde en Boot 2.7, en cada paso intermedio y en Boot 3 (y 4),
   con un commit por paso.
+
+[↑ Volver al índice](#índice)

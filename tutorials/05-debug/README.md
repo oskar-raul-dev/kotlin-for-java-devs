@@ -1,5 +1,18 @@
 # Tutorial: depurar Kotlin
 
+<!-- toc -->
+## Índice
+
+- [Tutorial: depurar Kotlin](#tutorial-depurar-kotlin)
+  - [1. Qué deja kotlinc para el depurador](#1-qué-deja-kotlinc-para-el-depurador)
+  - [2. jdb](#2-jdb)
+  - [3. Depuración remota (JDWP)](#3-depuración-remota-jdwp)
+  - [4. Funciones inline y SMAP](#4-funciones-inline-y-smap)
+  - [5. Corrutinas](#5-corrutinas)
+  - [6. IntelliJ](#6-intellij)
+  - [Trampas](#trampas)
+<!-- /toc -->
+
 Depurar Kotlin es depurar bytecode de la JVM: sirven `jdb`, JDWP y el depurador de IntelliJ, igual que con Java. Lo
 que cambia son tres cosas: las funciones `inline` (el código de otro archivo aparece copiado en el tuyo), las
 corrutinas (un hilo ejecuta muchas, y una corrutina suspendida no está en ningún hilo) y algunos nombres sintéticos.
@@ -9,15 +22,13 @@ Este tutorial las muestra con herramientas de línea de comandos que se pueden v
 > [`check.sh`](check.sh) (28 comprobaciones). **Ejercicios:** [`Exercises.md`](Exercises.md). Conviene haber hecho
 > [`decompile`](../04-decompile/README.md).
 
-**Salto rápido:** [Información de depuración](#1-qué-deja-kotlinc-para-el-depurador) · [jdb](#2-jdb) ·
-[Remoto](#3-depuración-remota-jdwp) · [Inline](#4-funciones-inline-y-smap) · [Corrutinas](#5-corrutinas) ·
-[IntelliJ](#6-intellij) · [Trampas](#trampas)
-
 ```bash
 sdk env                              # en la raíz del repo: Kotlin 2.4.21
 cd tutorials/05-debug/examples
 kotlinc Fees.kt -d out
 ```
+
+[↑ Volver al índice](#índice)
 
 ## 1. Qué deja kotlinc para el depurador
 
@@ -29,6 +40,8 @@ kotlinc Fees.kt -d out
 | `LineNumberTable` | Poner puntos de parada por línea, mostrar la línea en la pila | `javap -l -p FeesKt.class` |
 | `LocalVariableTable` | Ver variables con su nombre Kotlin (`raw`, `min`, `result`) | `javap -l -p FeesKt.class` |
 | `SourceDebugExtension` (SMAP) | Mapear a su archivo original el código copiado de funciones `inline` | `javap -v FeesKt.class` |
+
+[↑ Volver al índice](#índice)
 
 ## 2. jdb
 
@@ -70,6 +83,8 @@ main[1] cont
 - Comandos útiles: `step` (entra), `next` (pasa), `step up` (sale), `stop in FeesKt.fee`, `clear`, `threads`,
   `dump <objeto>`.
 
+[↑ Volver al índice](#índice)
+
 ## 3. Depuración remota (JDWP)
 
 Para depurar un proceso que ya corre (un servidor, un contenedor) se arranca la JVM con el agente JDWP y el
@@ -88,6 +103,8 @@ jdb -attach 127.0.0.1:5005                                 # o IntelliJ: Run →
 - Con Gradle no hace falta escribirlo: `./gradlew -p 01-language run -Plesson=basics --debug-jvm` arranca con
   `suspend=y` en el 5005 (`Listening for transport dt_socket at address: 5005`), y `./gradlew test --debug-jvm` hace
   lo mismo con las pruebas.
+
+[↑ Volver al índice](#índice)
 
 ## 4. Funciones inline y SMAP
 
@@ -120,6 +137,8 @@ it   Ljava/math/BigDecimal;           ← el it de esa lambda
 
 En la práctica: un paso a paso por una línea con `map { … }` puede "saltar" a `_Collections.kt`, y en IntelliJ verás
 esas variables `$i$…` (son marcadores, no variables tuyas).
+
+[↑ Volver al índice](#índice)
 
 ## 5. Corrutinas
 
@@ -170,6 +189,8 @@ usan después; en el depurador las demás salen como no disponibles. `kotlinc -X
 variables in a suspending context regardless of whether they are alive"*). Es solo para depurar: no lo dejes en un
 build de producción.
 
+[↑ Volver al índice](#índice)
+
 ## 6. IntelliJ
 
 Lo mismo de arriba, con interfaz:
@@ -186,6 +207,8 @@ Lo mismo de arriba, con interfaz:
 - **Show Kotlin Bytecode** ([`decompile`](../04-decompile/README.md)) ayuda a entender por qué el depurador se comporta
   raro en código `inline`.
 
+[↑ Volver al índice](#índice)
+
 ## Trampas
 
 - **`print` de `jdb` es Java**: los operadores y las extensiones de Kotlin no existen ahí; llama a los métodos reales
@@ -194,3 +217,5 @@ Lo mismo de arriba, con interfaz:
 - **Una corrutina suspendida no sale en `jstack`**: usa `DebugProbes` o la pestaña Coroutines.
 - **`DebugProbes.install()` puede fallar al adjuntarse**: usa `-javaagent:kotlinx-coroutines-debug.jar`.
 - **JDWP con `address=*:…` expuesto** es ejecución remota de código para cualquiera que llegue al puerto.
+
+[↑ Volver al índice](#índice)

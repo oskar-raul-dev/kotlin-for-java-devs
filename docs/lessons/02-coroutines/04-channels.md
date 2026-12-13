@@ -1,15 +1,40 @@
 # 04 · `channels` — `Channel`, `select`, productores
 
+<!-- toc -->
+## Índice
+
+- [04 · `channels` — `Channel`, `select`, productores](#04--channels--channel-select-productores)
+  - [Qué vas a aprender](#qué-vas-a-aprender)
+  - [Teoría](#teoría)
+    - [1. Un canal es una cola que suspende](#1-un-canal-es-una-cola-que-suspende)
+    - [2. La capacidad decide quién espera a quién](#2-la-capacidad-decide-quién-espera-a-quién)
+    - [3. Cerrar el canal](#3-cerrar-el-canal)
+    - [4. *Fan-out* y *fan-in*](#4-fan-out-y-fan-in)
+    - [5. `select`: esperar varias cosas a la vez](#5-select-esperar-varias-cosas-a-la-vez)
+    - [6. Actores: el estado tiene un solo dueño](#6-actores-el-estado-tiene-un-solo-dueño)
+    - [7. Emparejamiento por precio-tiempo](#7-emparejamiento-por-precio-tiempo)
+    - [8. Cuándo no usar canales](#8-cuándo-no-usar-canales)
+  - [Cómo correrla](#cómo-correrla)
+  - [Recorrido sugerido](#recorrido-sugerido)
+  - [Mapa del código](#mapa-del-código)
+  - [Para profundizar](#para-profundizar)
+  - [Estado](#estado)
+<!-- /toc -->
+
 **Sección:** `02-coroutines` · **Paquete:** `dev.raul.oskar.learning.kotlin.channels` · **Caso:** Mercado
 **Enlaces:** [temario](../../Temario.md#02--channels--channel-select-productores) · [ejercicios](../../../02-coroutines/src/main/kotlin/dev/raul/oskar/learning/kotlin/channels/Exercises.md) · [código](../../../02-coroutines/src/main/kotlin/dev/raul/oskar/learning/kotlin/channels/) · [pruebas](../../../02-coroutines/src/test/kotlin/dev/raul/oskar/learning/kotlin/channels/ChannelsTest.kt)
 
 > Guía de estudio: teoría, mapa del código y fuentes. Enlaces revisados el 2026-11-22.
+
+[↑ Volver al índice](#índice)
 
 ## Qué vas a aprender
 
 Comunicar corrutinas con canales (el `BlockingQueue` que suspende en vez de bloquear), esperar varias fuentes a la
 vez con `select` y escribir un actor: una corrutina dueña de un estado al que los demás le hablan por mensajes, sin
 locks.
+
+[↑ Volver al índice](#índice)
 
 ## Teoría
 
@@ -20,6 +45,8 @@ llena o vacía, la corrutina **suspende** y el hilo queda libre. Un canal es *ca
 nadie esté recibiendo, y cada elemento se entrega **una sola vez** (a diferencia de un `Flow`, que es frío y se vuelve a
 producir para cada colector). Es la herramienta de comunicación entre corrutinas; para transformar datos, casi siempre
 conviene `Flow` (`flow`). → [Channels][channels], [Cold flows, hot channels][elizarov-cold]
+
+[↑ Volver al índice](#índice)
 
 ### 2. La capacidad decide quién espera a quién
 
@@ -37,6 +64,8 @@ conviene `Flow` (`flow`). → [Channels][channels], [Cold flows, hot channels][e
 (`trySendIntoFull`), no lanza. Además, `BufferOverflow.DROP_OLDEST` o `DROP_LATEST` hacen que un canal acotado descarte
 en vez de suspender. → [`Channel`][channel-api]
 
+[↑ Volver al índice](#índice)
+
 ### 3. Cerrar el canal
 
 `channel.close()` es el *poison pill* de siempre, pero hecho por la librería: los elementos que ya estaban se siguen
@@ -44,6 +73,8 @@ entregando, y después el `for (x in channel)` del consumidor termina. Si el pro
 siempre. `close(causa)` cierra con un error que el consumidor recibe al llegar al final. `produce { }` lanza una
 corrutina productora y cierra su canal solo cuando el bloque termina, o lo cierra con la excepción si falla
 (`produceTicks`); en 1.11.0 todavía pide `@OptIn(ExperimentalCoroutinesApi::class)` (medido). → [`produce`][produce-api]
+
+[↑ Volver al índice](#índice)
 
 ### 4. *Fan-out* y *fan-in*
 
@@ -54,6 +85,8 @@ no sirve: hace falta un `SharedFlow` (`hotflows`). Al revés, varios productores
 (*fan-in*, `fanIn`), y el consumidor recibe todo intercalado; el canal se cierra cuando terminaron todos los
 productores, no antes.
 
+[↑ Volver al índice](#índice)
+
 ### 5. `select`: esperar varias cosas a la vez
 
 `select { a.onReceive { }; b.onReceive { } }` registra varias cláusulas y se queda con la primera que se puede
@@ -63,6 +96,8 @@ También hay `onSend` (mandar al primero que tenga lugar), `onAwait` (el primer 
 `onReceiveCatching` (que no lanza al cerrarse el canal: `mergeUntilClosed`) y `onTimeout`, que en 1.11.0 pide
 `@ExperimentalCoroutinesApi` (`quoteOrTimeout`). Es el `Selector` de NIO o el `select` de Go, para corrutinas. →
 [Select expression][select], [Select in Kotlin Coroutines][kt-select]
+
+[↑ Volver al índice](#índice)
 
 ### 6. Actores: el estado tiene un solo dueño
 
@@ -81,12 +116,16 @@ equipo planea reemplazarlo, así que el patrón se escribe a mano, como en la le
 canal que emite cada N ms): para eso hoy se usa un `flow { while (true) { emit(…); delay(…) } }`. →
 [Shared mutable state and concurrency][shared-state], [Channel in Kotlin Coroutines][kt-channel]
 
+[↑ Volver al índice](#índice)
+
 ### 7. Emparejamiento por precio-tiempo
 
 La lógica del libro es la de `01-language/collections` con ejecuciones parciales: una orden de compra cruza mientras
 el mejor precio de venta sea menor o igual a su límite; consume primero el mejor precio y, dentro de un precio, la orden
 más antigua (`ArrayDeque` por nivel en un `TreeMap`); cada ejecución va al precio de la orden que esperaba (*maker*); lo
 que no se llena queda en el libro. `the book matches by price then time with partial fills` recorre un caso completo.
+
+[↑ Volver al índice](#índice)
 
 ### 8. Cuándo no usar canales
 
@@ -96,12 +135,16 @@ simple y no se olvida de cerrar nada; para estado compartido observable, `StateF
 que se acaba la memoria. Lo que queda para los canales: comunicación entre corrutinas de larga vida (actores, pools de
 trabajadores, pipelines con etapas concurrentes) y lo que `Flow` usa por debajo (`buffer`, `channelFlow`, `flowOn`).
 
+[↑ Volver al índice](#índice)
+
 ## Cómo correrla
 
 ```bash
 ./gradlew -p 02-coroutines run -Plesson=channels
 ./gradlew -p 02-coroutines test --tests '*.channels.*'
 ```
+
+[↑ Volver al índice](#índice)
 
 ## Recorrido sugerido
 
@@ -112,6 +155,8 @@ trabajadores, pipelines con etapas concurrentes) y lo que `Flow` usa por debajo 
 3. `MatchingEngine.kt`: el libro sin locks (`MatchingBook`), los mensajes (`Command`) y el actor (`MatchingEngine`).
 4. `ChannelsTest.kt` y `Main.kt`.
 
+[↑ Volver al índice](#índice)
+
 ## Mapa del código
 
 | Archivo | Qué muestra | Símbolos | Lo prueba |
@@ -120,6 +165,8 @@ trabajadores, pipelines con etapas concurrentes) y lo que `Flow` usa por debajo 
 | `Select.kt` | Esperar varias fuentes | `firstQuote`, `quoteOrTimeout`, `mergeUntilClosed` | `ChannelsTest` (`select takes whichever source is ready first`, `select can time out`, `merge reads both channels until both close`) |
 | `MatchingEngine.kt` | El libro como actor | `Side`, `LimitOrder`, `Execution`, `BookSnapshot`, `MatchingBook`, `Command`, `MatchingEngine` | `ChannelsTest` (`the book matches by price then time with partial fills`, `the actor answers through CompletableDeferred…`, `a hundred senders never leave the book crossed…`) |
 | `cases/Feed.kt` | Feed sintético con semilla (de la sección) | `tickFeed`, `withFlaws` | `ChannelsTest`, `FlowTest` |
+
+[↑ Volver al índice](#índice)
 
 ## Para profundizar
 
@@ -142,6 +189,8 @@ trabajadores, pipelines con etapas concurrentes) y lo que `Flow` usa por debajo 
 - [Kotlin Coroutines in Practice][video-practice] (Roman Elizarov, KotlinConf 2018): un sistema con canales, `select` y
   un actor de punta a punta (los "CSP" de la charla).
 
+[↑ Volver al índice](#índice)
+
 ## Estado
 
 - **Hecho:** código y 12 pruebas; 40 ejercicios más el ⚡ (6 🎤; B3, tanda 2); 0 resueltos en `practice/`.
@@ -157,3 +206,5 @@ trabajadores, pipelines con etapas concurrentes) y lo que `Flow` usa por debajo 
 [kt-channel]: https://kt.academy/article/cc-channel
 [kt-select]: https://kt.academy/article/cc-select
 [video-practice]: https://www.youtube.com/watch?v=a3agLJQ6vt8
+
+[↑ Volver al índice](#índice)

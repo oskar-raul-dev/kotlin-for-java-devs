@@ -1,14 +1,43 @@
 # 06 · `collections` — Solo lectura frente a mutable, estructuras
 
+<!-- toc -->
+## Índice
+
+- [06 · `collections` — Solo lectura frente a mutable, estructuras](#06--collections--solo-lectura-frente-a-mutable-estructuras)
+  - [Qué vas a aprender](#qué-vas-a-aprender)
+  - [Teoría](#teoría)
+    - [1. Interfaces de solo lectura sobre las clases de Java](#1-interfaces-de-solo-lectura-sobre-las-clases-de-java)
+    - [2. Solo lectura no es inmutable](#2-solo-lectura-no-es-inmutable)
+    - [3. Varianza: `List<Int>` es un `List<Number>`](#3-varianza-listint-es-un-listnumber)
+    - [4. Estructuras del JDK con la ergonomía de Kotlin](#4-estructuras-del-jdk-con-la-ergonomía-de-kotlin)
+    - [5. `ArrayDeque` y la trampa de las colecciones secuenciadas de Java 21](#5-arraydeque-y-la-trampa-de-las-colecciones-secuenciadas-de-java-21)
+    - [6. Arreglos: `IntArray` frente a `Array<Int>`](#6-arreglos-intarray-frente-a-arrayint)
+    - [7. Elegir la estructura: lo que cuesta cada operación](#7-elegir-la-estructura-lo-que-cuesta-cada-operación)
+    - [8. `equals`, `hashCode` y las claves mutables](#8-equals-hashcode-y-las-claves-mutables)
+    - [9. Mapas: leer sin sorpresas](#9-mapas-leer-sin-sorpresas)
+    - [10. Ordenar](#10-ordenar)
+    - [11. Concurrencia: las colecciones no son seguras entre hilos](#11-concurrencia-las-colecciones-no-son-seguras-entre-hilos)
+    - [12. Interoperabilidad con Java](#12-interoperabilidad-con-java)
+  - [Cómo correrla](#cómo-correrla)
+  - [Recorrido sugerido](#recorrido-sugerido)
+  - [Mapa del código](#mapa-del-código)
+  - [Para profundizar](#para-profundizar)
+  - [Estado](#estado)
+<!-- /toc -->
+
 **Sección:** `01-language` · **Paquete:** `dev.raul.oskar.learning.kotlin.collections` · **Caso:** Mercado
 **Enlaces:** [temario](../../Temario.md#01--collections--solo-lectura-frente-a-mutable-estructuras) · [ejercicios](../../../01-language/src/main/kotlin/dev/raul/oskar/learning/kotlin/collections/Exercises.md) · [código](../../../01-language/src/main/kotlin/dev/raul/oskar/learning/kotlin/collections/) · [pruebas](../../../01-language/src/test/kotlin/dev/raul/oskar/learning/kotlin/collections/CollectionsTest.kt)
 
 > Guía de estudio: teoría, mapa del código y fuentes. Enlaces revisados el 2026-11-22.
 
+[↑ Volver al índice](#índice)
+
 ## Qué vas a aprender
 
 Elegir la colección correcta (lista, mapa ordenado, cola, montículo, arreglo primitivo), entender qué significa "solo
 lectura" en Kotlin (y por qué no es "inmutable") y usar las estructuras del JDK sin perder la ergonomía de la stdlib.
+
+[↑ Volver al índice](#índice)
 
 ## Teoría
 
@@ -22,6 +51,8 @@ Java conocida: `listOf(1, 2)` es un `java.util.Arrays$ArrayList`, `listOf(1)` un
 `mutableListOf()` un `java.util.ArrayList`, y `mapOf`/`setOf` un `LinkedHashMap`/`LinkedHashSet` (orden de inserción).
 → [Collections overview][collections], [Collections in Java and Kotlin][j2k-collections]
 
+[↑ Volver al índice](#índice)
+
 ### 2. Solo lectura no es inmutable
 
 `List` promete que **tú** no vas a modificar la lista a través de esa referencia, no que nadie pueda. Si otro código
@@ -31,12 +62,16 @@ copiar con `toList()`. Y el tipo se puede saltar: medido, `(listOf(1, 2) as Muta
 lanza en las dos. Para inmutabilidad real (y versiones nuevas que comparten estructura) existe la librería
 `kotlinx.collections.immutable`.
 
+[↑ Volver al índice](#índice)
+
 ### 3. Varianza: `List<Int>` es un `List<Number>`
 
 Como `List` no tiene métodos que reciban un `T`, Kotlin la declara **covariante** (`List<out E>`): un `List<Int>` se
 pasa donde se pide un `List<Number>` sin comodines (medido). En Java eso exige `List<? extends Number>` en cada firma.
 `MutableList<E>` es invariante, porque permitiría meter un `Double` en una lista de `Int`. Es la misma idea que
 `01 · generics` desarrolla a fondo.
+
+[↑ Volver al índice](#índice)
 
 ### 4. Estructuras del JDK con la ergonomía de Kotlin
 
@@ -46,6 +81,8 @@ para el Mercado: cierres por fecha en un `TreeMap` con `headMap` y `floorEntry` 
 el libro de órdenes con niveles de precio en un `TreeMap` (las compras con `Comparator.reverseOrder()`) y una
 `ArrayDeque` FIFO por nivel (`OrderBook`). `firstEntry()` devuelve `null` si está vacío; `firstKey()` lanzaría.
 
+[↑ Volver al índice](#índice)
+
 ### 5. `ArrayDeque` y la trampa de las colecciones secuenciadas de Java 21
 
 Kotlin tiene su propia `ArrayDeque` (en `kotlin.collections`) para pilas y colas. La trampa viene de Java 21: JEP 431
@@ -54,11 +91,15 @@ agregó `SequencedCollection` con `removeFirst()`/`removeLast()` a `java.util.Li
 programa compila y falla en runtime con `NoSuchMethodError` (medido con `javap` en el temario). Se usa
 `removeFirstOrNull()` o `removeAt(0)`. → [JEP 431][jep431]
 
+[↑ Volver al índice](#índice)
+
 ### 6. Arreglos: `IntArray` frente a `Array<Int>`
 
 `IntArray` es un `int[]` (sin boxing); `Array<Int>` es un `Integer[]`. Los arreglos son invariantes y, como en Java,
 `==` entre ellos compara referencias (desde 2.0 el compilador lo avisa): se usa `contentEquals` y `contentToString`.
 En código de dominio casi siempre conviene `List`; los arreglos primitivos quedan para algoritmos y rendimiento.
+
+[↑ Volver al índice](#índice)
 
 ### 7. Elegir la estructura: lo que cuesta cada operación
 
@@ -74,6 +115,8 @@ Las colecciones son las del JDK, así que sus costos también:
 
 `LinkedList` casi nunca conviene (cada nodo es un objeto y recorrerla es lento por la memoria); para colas, `ArrayDeque`.
 
+[↑ Volver al índice](#índice)
+
 ### 8. `equals`, `hashCode` y las claves mutables
 
 Un `HashMap` o `HashSet` ubica cada elemento por su `hashCode`. Si una clave cambia **después** de entrar, queda en el
@@ -81,6 +124,8 @@ casillero viejo y deja de encontrarse. Medido: una `data class Key(var ticker: S
 modificada da `contains(k) == false`, aunque el set sigue teniendo un elemento. Por eso las claves son `val` (y una
 `data class` con `var` como clave es un hallazgo típico de revisión, `25 · prreview`). El `TreeMap` tiene la misma trampa
 con `compareTo`.
+
+[↑ Volver al índice](#índice)
 
 ### 9. Mapas: leer sin sorpresas
 
@@ -90,6 +135,8 @@ devuelve `null` con `map["NUBE"]` y `0` solo con `getValue("NUBE")`. Para constr
 `buildList`) entrega al final un mapa de solo lectura (su implementación es `kotlin.collections.builders.MapBuilder`, medido),
 y `associateBy`, `associateWith` y `groupBy` convierten listas en mapas sin bucles. → [Map-specific operations][map-ops]
 
+[↑ Volver al índice](#índice)
+
 ### 10. Ordenar
 
 `sorted()`, `sortedBy { it.price }`, `sortedDescending()` y `sortedWith(compareBy({ it.ticker }, { it.day }))` devuelven una
@@ -97,6 +144,8 @@ lista nueva; `sort()` ordena una `MutableList` en el lugar. El ordenamiento es *
 misma clave conservan su orden original), igual que el de Java para objetos, así que ordenar primero por día y después
 por ticker deja los días ordenados dentro de cada ticker. `compareBy`, `thenBy` y `reversed()` arman un `Comparator` de
 Java, así que sirven también para un `TreeMap` o una `PriorityQueue`. → [Ordering][ordering]
+
+[↑ Volver al índice](#índice)
 
 ### 11. Concurrencia: las colecciones no son seguras entre hilos
 
@@ -106,6 +155,8 @@ Las salidas también son las de Java: `ConcurrentHashMap`, confinar la colecció
 compartir solo colecciones que nadie modifica (una copia con `toList()` es una foto segura de leer). Que la interfaz sea
 de solo lectura no la hace segura si alguien la modifica por otro lado.
 
+[↑ Volver al índice](#índice)
+
 ### 12. Interoperabilidad con Java
 
 Una `List` de Kotlin pasada a un método Java llega como `java.util.List`: Java puede llamar `add` sobre ella (y lanzar o,
@@ -113,12 +164,16 @@ peor, modificarla). Y lo que viene de Java llega como *platform type*: un métod
 Kotlin como `(Mutable)List<String!>`, ni nullable ni no nullable, ni de solo lectura ni mutable; el que recibe decide y
 asume el riesgo (`01 · interop`). En una frontera con Java conviene copiar al entrar y al salir.
 
+[↑ Volver al índice](#índice)
+
 ## Cómo correrla
 
 ```bash
 ./gradlew -p 01-language run -Plesson=collections
 ./gradlew -p 01-language test --tests '*.collections.*'
 ```
+
+[↑ Volver al índice](#índice)
 
 ## Recorrido sugerido
 
@@ -132,12 +187,16 @@ asume el riesgo (`01 · interop`). En una frontera con Java conviene copiar al e
 3. `CollectionsTest.kt`: incluye la trampa de `==` entre arreglos (con `@Suppress` a propósito).
 4. `Main.kt`.
 
+[↑ Volver al índice](#índice)
+
 ## Mapa del código
 
 | Archivo | Qué muestra | Símbolos | Lo prueba |
 |---|---|---|---|
 | `Collections.kt` | Colecciones de Kotlin y estructuras del JDK | `readOnlyIsNotImmutable`, `listBasics`, `setOps`, `wordCount`, `indexByFirstLetter`, `describeMap`, `closesBefore`, `closeAtOrBefore`, `queueAndStack`, `topK`, `arrays` | `CollectionsTest` (una prueba por bloque, de `read-only view…` a `arrays need contentEquals`) |
 | `OrderBook.kt` | Libro de órdenes con estructuras del JDK | `RestingOrder`, `OrderBook` (`addBid`, `addAsk`, `bestBid`, `bestAsk`, `firstAt`, `isCrossed`, `depth`, `cancel`) | `CollectionsTest` (`order book keeps price priority and arrival order`) |
+
+[↑ Volver al índice](#índice)
 
 ## Para profundizar
 
@@ -165,6 +224,8 @@ asume el riesgo (`01 · interop`). En una frontera con Java conviene copiar al e
 - [Immutable and Persistent Lists][typealias-clip] (TypeAlias Show): `kotlinx.collections.immutable` y por qué solo
   lectura no alcanza.
 
+[↑ Volver al índice](#índice)
+
 ## Estado
 
 - **Hecho:** código en el caso Mercado (B0′ tanda 4) y 9 pruebas; 40 ejercicios más el ⚡ (5 🎯, 6 🎤; B2, tanda 2); 0 resueltos en `practice/`.
@@ -182,3 +243,5 @@ asume el riesgo (`01 · interop`). En una frontera con Java conviene copiar al e
 [typealias-clip]: https://www.youtube.com/watch?v=sGjeknOcqEo
 [map-ops]: https://kotlinlang.org/docs/map-operations.html
 [ordering]: https://kotlinlang.org/docs/collection-ordering.html
+
+[↑ Volver al índice](#índice)

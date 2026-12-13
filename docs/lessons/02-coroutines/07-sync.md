@@ -1,14 +1,40 @@
 # 07 · `sync` — `Mutex`, `Semaphore`, atomicfu, `@Volatile` y el JMM
 
+<!-- toc -->
+## Índice
+
+- [07 · `sync` — `Mutex`, `Semaphore`, atomicfu, `@Volatile` y el JMM](#07--sync--mutex-semaphore-atomicfu-volatile-y-el-jmm)
+  - [Qué vas a aprender](#qué-vas-a-aprender)
+  - [Teoría](#teoría)
+    - [1. Dos problemas distintos: carreras de datos e intercalaciones](#1-dos-problemas-distintos-carreras-de-datos-e-intercalaciones)
+    - [2. El modelo de memoria es el de Java](#2-el-modelo-de-memoria-es-el-de-java)
+    - [3. `Mutex`: el lock que suspende](#3-mutex-el-lock-que-suspende)
+    - [4. El deadlock de las transferencias](#4-el-deadlock-de-las-transferencias)
+    - [5. `Semaphore`: limitar cuántos entran](#5-semaphore-limitar-cuántos-entran)
+    - [6. Atómicos: Java, atomicfu y la stdlib](#6-atómicos-java-atomicfu-y-la-stdlib)
+    - [7. Confinar en vez de bloquear, y su límite](#7-confinar-en-vez-de-bloquear-y-su-límite)
+    - [8. `ConcurrentHashMap` desde Kotlin: `getOrPut` frente a `computeIfAbsent`](#8-concurrenthashmap-desde-kotlin-getorput-frente-a-computeifabsent)
+    - [9. En un servicio real, el lock está en la base](#9-en-un-servicio-real-el-lock-está-en-la-base)
+  - [Cómo correrla](#cómo-correrla)
+  - [Recorrido sugerido](#recorrido-sugerido)
+  - [Mapa del código](#mapa-del-código)
+  - [Para profundizar](#para-profundizar)
+  - [Estado](#estado)
+<!-- /toc -->
+
 **Sección:** `02-coroutines` · **Paquete:** `dev.raul.oskar.learning.kotlin.sync` · **Caso:** Banco
 **Enlaces:** [temario](../../Temario.md#02--sync--mutex-semaphore-atomicfu-volatile-y-el-jmm) · [ejercicios](../../../02-coroutines/src/main/kotlin/dev/raul/oskar/learning/kotlin/sync/Exercises.md) · [código](../../../02-coroutines/src/main/kotlin/dev/raul/oskar/learning/kotlin/sync/) · [pruebas](../../../02-coroutines/src/test/kotlin/dev/raul/oskar/learning/kotlin/sync/SyncTest.kt)
 
 > Guía de estudio: teoría, mapa del código y fuentes. Enlaces revisados el 2026-11-22.
 
+[↑ Volver al índice](#índice)
+
 ## Qué vas a aprender
 
 Proteger estado compartido entre corrutinas sin bloquear hilos, evitar el deadlock clásico de las transferencias, y
 saber cuándo un lock sobra porque el estado se puede confinar, y cuándo confinar no alcanza.
+
+[↑ Volver al índice](#índice)
 
 ## Teoría
 
@@ -25,6 +51,8 @@ Con corrutinas aparecen dos clases de error que en Java suelen verse juntas:
 Los locks resuelven las dos; el confinamiento (más abajo) resuelve solo la primera. → [Shared mutable state and
 concurrency][shared-state]
 
+[↑ Volver al índice](#índice)
+
 ### 2. El modelo de memoria es el de Java
 
 Kotlin en la JVM usa el JMM tal cual: `@Volatile` compila a un campo `volatile` (visibilidad y orden, **no**
@@ -32,6 +60,8 @@ atomicidad: `count++` sigue siendo leer-sumar-escribir), `synchronized` y los `j
 y la publicación segura de un objeto inmutable mediante una referencia `volatile` sigue siendo la forma más barata de
 compartir. Lo que Kotlin no tiene es la palabra clave: `synchronized(lock) { }` es una función `inline` de la stdlib, y
 `@Synchronized` es la anotación para métodos. → [JLS §17][jls17], [JMM Pragmatics][shipilev]
+
+[↑ Volver al índice](#índice)
 
 ### 3. `Mutex`: el lock que suspende
 
@@ -48,6 +78,8 @@ queda libre), y `withLock` lo suelta aunque el bloque falle o la corrutina se ca
 
 `MutexCounter` y `OrderedLockBank` lo usan. → [`Mutex`][mutex-api]
 
+[↑ Volver al índice](#índice)
+
 ### 4. El deadlock de las transferencias
 
 A→B toma el lock de A y espera el de B; B→A toma el de B y espera el de A: ninguna avanza. `NaiveLockBank` lo
@@ -56,12 +88,16 @@ lock order` lo detecta con `withTimeoutOrNull`. La solución clásica es romper 
 **siempre en el mismo orden** (por id de cuenta), como hace `OrderedLockBank`. Con eso, las mismas transferencias
 cruzadas terminan.
 
+[↑ Volver al índice](#índice)
+
 ### 5. `Semaphore`: limitar cuántos entran
 
 `semaphore.withPermit { }` deja entrar a N corrutinas a la vez y suspende a las demás: el límite de llamadas
 simultáneas al servicio de tasas (`LimitedFxClient`; con 3 permisos, 10 llamadas de 100 ms tardan 400 ms virtuales).
 Es la herramienta cuando el recurso no es un dispatcher (un servicio externo, la memoria); para limitar llamadas
 bloqueantes, `limitedParallelism` (`dispatchers`). → [`Semaphore`][semaphore-api]
+
+[↑ Volver al índice](#índice)
 
 ### 6. Atómicos: Java, atomicfu y la stdlib
 
@@ -78,6 +114,8 @@ Para un contador o una referencia, un atómico es más barato que un lock. Tres 
 `update { }` de `StateFlow` (`hotflows`) es el mismo ciclo de `compareAndSet`. → [atomicfu][atomicfu],
 [`kotlin.concurrent.atomics`][stdlib-atomics]
 
+[↑ Volver al índice](#índice)
+
 ### 7. Confinar en vez de bloquear, y su límite
 
 A veces el lock sobra: si todo el acceso al estado pasa por un dispatcher de un solo hilo lógico
@@ -91,6 +129,8 @@ lección (la primera versión de `ConfinedBank` dejaba saldos negativos). La reg
 parte crítica no suspende; si tiene que suspender, se necesita un `Mutex`, que sí se mantiene tomado a través de la
 suspensión.
 
+[↑ Volver al índice](#índice)
+
 ### 8. `ConcurrentHashMap` desde Kotlin: `getOrPut` frente a `computeIfAbsent`
 
 `map.getOrPut(k) { calcular() }` de Kotlin sobre un `ConcurrentHashMap` no pisa un valor existente, pero puede
@@ -99,11 +139,15 @@ ConcurrentHashMap may compute twice` lo fuerza con un `CountDownLatch`. `compute
 con la entrada bloqueada (`computeIfAbsent computes once`). Si la lambda cobra una comisión o abre una conexión, la
 diferencia importa; si es pura y barata, da igual.
 
+[↑ Volver al índice](#índice)
+
 ### 9. En un servicio real, el lock está en la base
 
 Todo esto protege memoria de **un** proceso. Con varias instancias del servicio, o con el saldo en una base de datos,
 el lock va donde está el dato: transacciones, `SELECT … FOR UPDATE`, versiones optimistas (`04-data/jdbc` y `jpa`). Los
 locks en memoria sirven para cachés, contadores y estado local.
+
+[↑ Volver al índice](#índice)
 
 ## Cómo correrla
 
@@ -111,6 +155,8 @@ locks en memoria sirven para cachés, contadores y estado local.
 ./gradlew -p 02-coroutines run -Plesson=sync
 ./gradlew -p 02-coroutines test --tests '*.sync.*'
 ```
+
+[↑ Volver al índice](#índice)
 
 ## Recorrido sugerido
 
@@ -121,6 +167,8 @@ locks en memoria sirven para cachés, contadores y estado local.
 3. `Limits.kt`: `Semaphore` (`LimitedFxClient`) y `getOrPut` frente a `computeIfAbsent` (`FeeCache`).
 4. `SyncTest.kt` y `Main.kt` (la demo muestra los incrementos perdidos y el dinero que aparece sin locks).
 
+[↑ Volver al índice](#índice)
+
 ## Mapa del código
 
 | Archivo | Qué muestra | Símbolos | Lo prueba |
@@ -128,6 +176,8 @@ locks en memoria sirven para cachés, contadores y estado local.
 | `Counters.kt` | Visibilidad, atomicidad, atómicos y `Mutex` | `OperationCounter`, `VolatileCounter`, `JavaAtomicCounter`, `AtomicfuCounter`, `StdlibAtomicCounter`, `MutexCounter`, `hammer` | `SyncTest` (`atomic counters never lose increments`, `a volatile counter is visible but not atomic`) |
 | `Transfers.kt` | Transferencias concurrentes del Banco | `InsufficientFunds`, `Bank`, `MapBank`, `UnsafeBank`, `OrderedLockBank`, `NaiveLockBank`, `ConfinedBank`, `nestedWithLock` | `SyncTest` (`ordered locks keep the total…`, `confined state gives the same guarantees without locks`, `confinement does not protect across a suspension point`, `without protection money appears or disappears`, `crossed transfers deadlock with naive lock order`, `the same crossed transfers finish with ordered locks`, `Mutex is not reentrant`) |
 | `Limits.kt` | Límites y mapas concurrentes | `LimitedFxClient`, `FeeCache` | `SyncTest` (`a semaphore caps concurrent calls`, `getOrPut on a ConcurrentHashMap may compute twice`, `computeIfAbsent computes once`) |
+
+[↑ Volver al índice](#índice)
 
 ## Para profundizar
 
@@ -150,6 +200,8 @@ locks en memoria sirven para cachés, contadores y estado local.
 - [Kotlin Coroutines in Practice][video-practice] (Roman Elizarov, KotlinConf 2018): estado compartido con
   confinamiento y actores en lugar de locks.
 
+[↑ Volver al índice](#índice)
+
 ## Estado
 
 - **Hecho:** código y 12 pruebas; 40 ejercicios más el ⚡ (6 🎤; B3, tanda 3); 0 resueltos en `practice/`.
@@ -163,3 +215,5 @@ locks en memoria sirven para cachés, contadores y estado local.
 [jls17]: https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html
 [shipilev]: https://shipilev.net/blog/2014/jmm-pragmatics/
 [video-practice]: https://www.youtube.com/watch?v=a3agLJQ6vt8
+
+[↑ Volver al índice](#índice)

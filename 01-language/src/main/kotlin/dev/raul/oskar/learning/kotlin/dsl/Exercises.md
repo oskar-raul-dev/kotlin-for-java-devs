@@ -1,5 +1,16 @@
 # Ejercicios: DSLs, builders y parámetros de contexto
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: DSLs, builders y parámetros de contexto](#ejercicios-dsls-builders-y-parámetros-de-contexto)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `dsl` · **Dónde se resuelven:** `dsl/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../dsl/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 01-language test --tests '*.dsl.practice.*'`
 >
@@ -11,6 +22,8 @@
 > el 41.
 
 **Prioritarios (🎯):** ninguno (la ruta corta cubre las 10 lecciones base). **Entrevista (🎤):** 01, 08, 14, 20, 27, 31.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -69,6 +82,8 @@
 - Firma: `fun payroll(date: LocalDate, salaries: Map<String, String>): JournalEntry` con `journalEntry { … }` y un `for`
 - Casos: un débito por empleado y un crédito total; el asiento cuadra. Muestra que dentro del bloque se puede usar
   cualquier código (bucles, `if`), no solo llamadas al DSL.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -136,6 +151,8 @@
 - Firma: `fun tree(block: Node.() -> Unit): String` con `node("Activos") { node("Caja") }`
 - Casos: dos espacios por nivel; un árbol vacío → `""`.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 Un DSL type-safe desde cero.** El mismo asiento en Java y en Kotlin.
@@ -192,6 +209,8 @@
 - Firma: `fun routes(block: Router.() -> Unit): Router` con `get("/accounts/{id}") { params -> … }` y `fun handle(path: String): String?`
 - Casos: un parámetro de ruta se extrae; una ruta que no existe → `null`; dos rutas iguales → error al construir.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Un DSL de SQL.** Consultas con columnas tipadas.
@@ -216,6 +235,8 @@
 - Casos: tres errores en tres bloques distintos aparecen los tres, cada uno con su ruta (`accounts[2].limit`); una
   configuración válida devuelve el objeto.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ DSL de HTML type-safe.** `html { body { table { tr { td("ACME") } } } }` que genera el reporte del
@@ -227,3 +248,5 @@ portafolio del Mercado (posiciones, costo, último precio, P&L).
 - **Se verifica con:** la salida idéntica a un HTML dorado (en `src/test/resources`), una prueba de que `<script>` en
   el nombre de un ticker sale escapado, y un comentario con el código que **no** compila gracias a `@DslMarker`
   (llamar a `table` dentro de `td`).
+
+[↑ Volver al índice](#índice)

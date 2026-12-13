@@ -1,5 +1,16 @@
 # Ejercicios: la API de transferencias en Spring MVC (seguridad, caché, reintentos, contenedores)
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: la API de transferencias en Spring MVC (seguridad, caché, reintentos, contenedores)](#ejercicios-la-api-de-transferencias-en-spring-mvc-seguridad-caché-reintentos-contenedores)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Sabor:** `mvc` (`13-spring-api/mvc`) · **Dónde se resuelven:** `mvc/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../mvc/practice/ExNN<Nombre>Test.kt`, dentro del módulo · **Correr:**
 > `./gradlew -p 13-spring-api :mvc:test --tests '*.mvc.practice.*'`
@@ -13,6 +24,8 @@
 > contrato de `contract` (`MvcContractTest`). El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno. **Entrevista (🎤):** 01, 07, 13, 20, 27, 33.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -66,6 +79,8 @@
 **12 🟢 Métricas de caché.** Micrometer.
 - Firma: `management.metrics` de las cachés y una prueba que lee `cache.gets` con `result=hit`
 - Casos: después de dos lecturas de una cuenta, un acierto.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -127,6 +142,8 @@
 - Firma: un `AuthenticationEntryPoint` y un `AccessDeniedHandler` que responden `application/problem+json`
 - Casos: sin token, 401 con `title`; sin *scope*, 403 con `title`.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 ¿Qué cambiarías para tener varias instancias?** Diseño con prueba.
@@ -173,6 +190,8 @@
 - Firma: un bloqueo temporal tras 5 contraseñas malas por usuario (contador en Valkey con TTL)
 - Casos: el sexto intento da 429 aunque la contraseña sea buena; después del TTL, vuelve a andar.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Conversión de moneda en la transferencia.** Con el proveedor.
@@ -194,6 +213,8 @@
 - Casos: con Valkey caído, las tasas siguen (sin caché, con el proveedor); con PostgreSQL lento, las transferencias
   responden con un error controlado dentro de un tiempo límite.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ La API de transferencias con idempotencia, seguridad y caché.** La API completa en verde con el contrato.
@@ -202,3 +223,5 @@
 - Reglas: nada cambia el contrato de `contract`; la idempotencia aguanta concurrencia; Actuator cerrado salvo `health`.
 - **Se verifica con:** el contrato de `contract` en verde contra `mvc` con PostgreSQL y Valkey en Testcontainers, las
   estadísticas de la caché mostrando aciertos, y el circuit breaker abriéndose ante un proveedor caído.
+
+[↑ Volver al índice](#índice)

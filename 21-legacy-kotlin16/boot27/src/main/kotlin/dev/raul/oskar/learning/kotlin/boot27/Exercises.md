@@ -1,5 +1,16 @@
 # Ejercicios: Spring Boot 2.7 con `javax` (Kotlin 1.6.21)
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: Spring Boot 2.7 con `javax` (Kotlin 1.6.21)](#ejercicios-spring-boot-27-con-javax-kotlin-1621)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `boot27` (subproyecto `21-legacy-kotlin16/boot27`; Spring Boot 2.7.18, Spring 5.3, Hibernate 5.6) ·
 > **Dónde se resuelven:** `boot27/practice/ExNN<Nombre>.kt` y su prueba en `src/test/kotlin/.../boot27/practice/ExNN<Nombre>Test.kt`,
 > dentro del subproyecto · **Correr:** `./scripts/legacy.sh 16 :boot27:test --tests '*.boot27.practice.*'` o, en
@@ -14,6 +25,8 @@
 > como en 2022: `javax`, Kotlin 1.6, sin subir ninguna versión del track. El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno (track legacy). **Entrevista (🎤):** 01, 07, 13, 20, 27, 33.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -69,6 +82,8 @@
 **12 🟢 El seed de cuentas.** `ApplicationRunner`.
 - Firma: una prueba que comprueba las tres cuentas de `application.yml` después de arrancar
 - Casos: los saldos con escala 2.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -133,6 +148,8 @@
 - Firma: un documento de `application.yml` para el perfil `local` con otro límite
 - Casos: con el perfil, el límite cambia; comenta la sintaxis vieja (`spring.profiles`) que Boot 2.4 deprecó.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 ¿Por qué ProblemDetail es mejor que el `Problem` a mano?** Comparación.
@@ -179,6 +196,8 @@
 - Firma: un filtro que pone un `traceId` en el MDC y un patrón de log que lo imprime
 - Casos: la salida capturada tiene el `traceId`; compara con los logs estructurados de Boot 3.4+.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 La app de 2022 completa.** Con seguridad y movimientos.
@@ -200,6 +219,8 @@
   copia migrada
 - Casos: las dos corren el mismo código de prueba.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ La API de transferencias en Boot 2.7.** La API de `09 · boot` con `javax`, `@ConstructorBinding` y Hibernate 5.6.
@@ -209,3 +230,5 @@
   PostgreSQL; nada de `jakarta`.
 - **Se verifica con:** las mismas pruebas de contrato de la API de `09-spring` en verde contra esta versión, en el
   contenedor `k16` con PostgreSQL (`./scripts/legacy.sh 16 :boot27:test`).
+
+[↑ Volver al índice](#índice)

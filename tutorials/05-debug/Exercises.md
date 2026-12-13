@@ -1,5 +1,15 @@
 # Ejercicios: depurar Kotlin
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: depurar Kotlin](#ejercicios-depurar-kotlin)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+<!-- /toc -->
+
 > **Tutorial:** [`debug`](README.md) · **Dónde se resuelven:** `tutorials/05-debug/practice/` (programas `.kt`, un
 > `NOTAS.md` con las sesiones de `jdb` o capturas de IntelliJ y las respuestas) · **Verificar:** cada ejercicio dice
 > qué tiene que aparecer en la sesión.
@@ -8,6 +18,8 @@
 > **🎯 = prioritario** (ruta mínima).
 
 **Prioritarios (🎯):** 01, 03, 06, 09, 11.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -27,6 +39,8 @@ Anota en qué difieren y qué pasa con `stop in FeesKt.main`: hay dos `main`.
 - Casos: con chequeos, `NullPointerException: Parameter specified as non-null is null: method FeesKt.fee, parameter
   amount` en la entrada de `fee`; sin ellos, el NPE sale después, en `multiply` (`Fees.kt:8`). Explica en `NOTAS.md`
   cuál de los dos prefieres al depurar y por qué el chequeo existe.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -57,6 +71,8 @@ una `Thread.currentThread().name`.
 - Casos: los nombres con y sin `-Dkotlinx.coroutines.debug`; por qué la del `Default` corre en otro hilo
   (`DefaultDispatcher-worker-…`).
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **11 🟠 🎯 Variables optimizadas.** Escribe una función `suspend` con una variable local que no se usa después de un
@@ -73,6 +89,8 @@ tu JDK y sistema operativo.
 --tests '*JpaTest*' --debug-jvm`, parando dentro de una transacción.
 - Casos: la pila hasta tu código (cuántos marcos son de Hibernate) y el valor de una entidad antes del `commit`.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **14 🔴 Un bug de verdad.** En `practice/bug/`, este programa a veces imprime un saldo que no cuadra:
@@ -87,3 +105,5 @@ fun main() = runBlocking {
 Encuentra la causa **solo con el depurador** (puntos de parada condicionales, vista de hilos y corrutinas, sin
 agregar `println`) y documenta en `NOTAS.md` qué viste. Arréglalo de dos formas (`Mutex` y `AtomicInteger`) y
 demuestra con 20 corridas que siempre da 1000. Es un adelanto de `02-coroutines/sync`.
+
+[↑ Volver al índice](#índice)

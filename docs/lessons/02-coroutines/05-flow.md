@@ -1,14 +1,41 @@
 # 05 · `flow` — Operadores, `flowOn`, buffer, conflate
 
+<!-- toc -->
+## Índice
+
+- [05 · `flow` — Operadores, `flowOn`, buffer, conflate](#05--flow--operadores-flowon-buffer-conflate)
+  - [Qué vas a aprender](#qué-vas-a-aprender)
+  - [Teoría](#teoría)
+    - [1. Qué es un `Flow`](#1-qué-es-un-flow)
+    - [2. Frío: nada pasa hasta `collect`, y cada `collect` empieza de cero](#2-frío-nada-pasa-hasta-collect-y-cada-collect-empieza-de-cero)
+    - [3. Backpressure sin `request(n)`](#3-backpressure-sin-requestn)
+    - [4. `buffer` y `conflate`: desacoplar productor y consumidor](#4-buffer-y-conflate-desacoplar-productor-y-consumidor)
+    - [5. Operadores propios con estado](#5-operadores-propios-con-estado)
+    - [6. Contexto: `flowOn` y la invariante de contexto](#6-contexto-flowon-y-la-invariante-de-contexto)
+    - [7. Errores: `catch` es aguas arriba, y la cancelación](#7-errores-catch-es-aguas-arriba-y-la-cancelación)
+    - [8. `callbackFlow`: de listeners a `Flow`](#8-callbackflow-de-listeners-a-flow)
+    - [9. Operadores con opt-in](#9-operadores-con-opt-in)
+    - [10. Probar un `Flow` con Turbine](#10-probar-un-flow-con-turbine)
+  - [Cómo correrla](#cómo-correrla)
+  - [Recorrido sugerido](#recorrido-sugerido)
+  - [Mapa del código](#mapa-del-código)
+  - [Para profundizar](#para-profundizar)
+  - [Estado](#estado)
+<!-- /toc -->
+
 **Sección:** `02-coroutines` · **Paquete:** `dev.raul.oskar.learning.kotlin.flow` · **Caso:** Mercado
 **Enlaces:** [temario](../../Temario.md#02--flow--operadores-flowon-buffer-conflate) · [ejercicios](../../../02-coroutines/src/main/kotlin/dev/raul/oskar/learning/kotlin/flow/Exercises.md) · [código](../../../02-coroutines/src/main/kotlin/dev/raul/oskar/learning/kotlin/flow/) · [pruebas](../../../02-coroutines/src/test/kotlin/dev/raul/oskar/learning/kotlin/flow/FlowTest.kt)
 
 > Guía de estudio: teoría, mapa del código y fuentes. Enlaces revisados el 2026-11-22.
 
+[↑ Volver al índice](#índice)
+
 ## Qué vas a aprender
 
 Procesar flujos de datos asíncronos con `Flow` (frío, con backpressure por suspensión), escribir operadores propios
 con estado, cambiar de contexto bien (`flowOn` y no `withContext`) y elegir entre `buffer` y `conflate` según el dato.
+
+[↑ Volver al índice](#índice)
 
 ## Teoría
 
@@ -23,6 +50,8 @@ Esa simpleza es a propósito: Roman Elizarov la explica comparándola con Reacto
 `Subscriber` y una `Subscription` negocian la demanda con `request(n)`. En `Flow`, la negociación la hace la suspensión.
 → [Asynchronous Flow][flow-docs], [Simple design of Kotlin Flow][elizarov-simple]
 
+[↑ Volver al índice](#índice)
+
 ### 2. Frío: nada pasa hasta `collect`, y cada `collect` empieza de cero
 
 `TickFeed.flow()` no hace nada al crearse; cada `collect` vuelve a correr el bloque desde el principio y abre la fuente
@@ -30,6 +59,8 @@ de nuevo (`a cold flow runs again for every collector` cuenta dos aperturas). Es
 muchas veces, o como un `Flux` de Reactor sin `share()`. La consecuencia práctica: dos `collect` del mismo `Flow` que lee
 un archivo o abre una conexión leen dos veces. Para compartir una sola fuente entre varios colectores hace falta un
 flujo **caliente** (`shareIn`, `stateIn`: `hotflows`). → [Cold flows, hot channels][elizarov-cold]
+
+[↑ Volver al índice](#índice)
 
 ### 3. Backpressure sin `request(n)`
 
@@ -40,6 +71,8 @@ Reactive Streams (`java.util.concurrent.Flow` en el JDK), lo mismo exige que el 
 publicador cuente; en `Flow`, la suspensión hace ese trabajo. Se compara a fondo en `03-reactive/backpressure`. →
 [Reactive Streams and Kotlin Flows][elizarov-rs], [`java.util.concurrent.Flow`][jdk-flow]
 
+[↑ Volver al índice](#índice)
+
 ### 4. `buffer` y `conflate`: desacoplar productor y consumidor
 
 Con productor y consumidor en la misma corrutina, sus tiempos se suman. `buffer(n)` los separa: el productor corre en
@@ -48,6 +81,8 @@ otra corrutina y deja hasta `n` elementos en un canal; el consumidor marca el ri
 con **el último**: el consumidor salta los intermedios (`conflate keeps only the latest value`). Sirve para el último
 precio de una pantalla, **nunca** para ejecuciones que hay que liquidar todas. `collectLatest` va más lejos: cancela el
 trabajo del valor anterior cuando llega uno nuevo. → [`buffer`][buffer-api]
+
+[↑ Volver al índice](#índice)
 
 ### 5. Operadores propios con estado
 
@@ -64,6 +99,8 @@ ticker, la vela abierta) se declara **dentro** del `flow { }`, así cada colecci
 
 → [Understanding Flow][kt-understanding], [Flow building][kt-building]
 
+[↑ Volver al índice](#índice)
+
 ### 6. Contexto: `flowOn` y la invariante de contexto
 
 Un `Flow` corre en el contexto de quien llama a `collect`. Para mover el productor a otro dispatcher se usa
@@ -77,6 +114,8 @@ el valor en otro hilo que el suyo, y la librería lo impide: `brokenFlow` falla 
 invariant is violated" (medido). Si el productor de verdad necesita varias corrutinas o contextos, se usa
 `channelFlow { }`. → [Execution context of Kotlin Flows][elizarov-context], [`flowOn`][flowon-api]
 
+[↑ Volver al índice](#índice)
+
 ### 7. Errores: `catch` es aguas arriba, y la cancelación
 
 `catch { }` atrapa las excepciones de lo que está **antes** que él (el productor y los operadores anteriores) y puede
@@ -84,6 +123,8 @@ convertirlas en un valor (`catchUpstreamOnly`). Una excepción que lanza el `col
 (lo comprueba `catch only sees the upstream`). Para hacer algo al final pase lo que pase, `onCompletion { causa -> }`. Y
 como un `Flow` corre dentro de una corrutina, se cancela con ella: `take(3)` corta al productor apenas recibe el tercero
 (por dentro, con una excepción de cancelación que el productor no debe atrapar).
+
+[↑ Volver al índice](#índice)
 
 ### 8. `callbackFlow`: de listeners a `Flow`
 
@@ -93,11 +134,15 @@ colector se cancela o el flujo se cierra (`PriceListenerClient.prices`). Sin `aw
 la librería lanza una excepción para avisar. La prueba `callbackFlow unregisters when the collector goes away` usa
 `take(2)` y verifica que el listener se quitó. En 1.11.0 compila sin opt-in (medido). → [`callbackFlow`][callbackflow-api]
 
+[↑ Volver al índice](#índice)
+
 ### 9. Operadores con opt-in
 
 Varios operadores útiles siguen marcados en 1.11.0 (medido con el compilador): `debounce`, `sample` y `timeout` piden
 `@FlowPreview`; `flatMapMerge`, `flatMapConcat`, `flatMapLatest` y `chunked` piden `@ExperimentalCoroutinesApi`. Se
 pueden usar, pero su firma puede cambiar entre versiones de la librería: conviene concentrar su uso en pocas funciones.
+
+[↑ Volver al índice](#índice)
 
 ### 10. Probar un `Flow` con Turbine
 
@@ -105,12 +150,16 @@ pueden usar, pero su firma puede cambiar entre versiones de la librería: convie
 `runTest`, con el tiempo virtual: `the feed emits each tick at its instant` comprueba que el tick de 1 s llega cuando
 `currentTime` es 1 000. Se profundiza en `testing`. → [Turbine][turbine]
 
+[↑ Volver al índice](#índice)
+
 ## Cómo correrla
 
 ```bash
 ./gradlew -p 02-coroutines run -Plesson=flow
 ./gradlew -p 02-coroutines test --tests '*.flow.*'
 ```
+
+[↑ Volver al índice](#índice)
 
 ## Recorrido sugerido
 
@@ -122,6 +171,8 @@ pueden usar, pero su firma puede cambiar entre versiones de la librería: convie
 5. `Backpressure.kt`: `fastPrices` y `slowConsumer` con las tres estrategias (`Strategy`).
 6. `FlowTest.kt` y `Main.kt`.
 
+[↑ Volver al índice](#índice)
+
 ## Mapa del código
 
 | Archivo | Qué muestra | Símbolos | Lo prueba |
@@ -130,6 +181,8 @@ pueden usar, pero su firma puede cambiar entre versiones de la librería: convie
 | `Operators.kt` | Operadores propios con estado | `cleaned`, `Candle`, `candles`, `PriceAlert`, `alerts` | `FlowTest` (`cleaning drops duplicates and late ticks per ticker`, `candles close when the next window starts`, `alerts fire on each crossing and keep state per collector`) |
 | `Context.kt` | Contexto, errores y callbacks | `upstreamAndCollectorThreads`, `brokenFlow`, `catchUpstreamOnly`, `PriceListenerClient`, `prices`, `describe` | `FlowTest` (`flowOn moves only the upstream`, `withContext inside flow violates the context invariant`, `catch only sees the upstream`, `callbackFlow unregisters when the collector goes away`) |
 | `Backpressure.kt` | Productor rápido, consumidor lento | `Strategy`, `fastPrices`, `slowConsumer` | `FlowTest` (`without a buffer the producer waits for the consumer`, `a buffer decouples producer and consumer`, `conflate keeps only the latest value`) |
+
+[↑ Volver al índice](#índice)
 
 ## Para profundizar
 
@@ -162,6 +215,8 @@ pueden usar, pero su firma puede cambiar entre versiones de la librería: convie
 - [Kotlin Flows in practice][video-flows-practice] (Android Developers): `Flow` en una app real, con `callbackFlow` y
   pruebas.
 
+[↑ Volver al índice](#índice)
+
 ## Estado
 
 - **Hecho:** código y 12 pruebas; 40 ejercicios más el ⚡ (6 🎤; B3, tanda 2); 0 resueltos en `practice/`.
@@ -186,3 +241,5 @@ pueden usar, pero su firma puede cambiar entre versiones de la librería: convie
 [turbine]: https://github.com/cashapp/turbine
 [video-flow]: https://www.youtube.com/watch?v=tYcqn48SMT8
 [video-flows-practice]: https://www.youtube.com/watch?v=fSB6_KE95bU
+
+[↑ Volver al índice](#índice)

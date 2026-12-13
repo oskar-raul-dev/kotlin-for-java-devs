@@ -1,14 +1,39 @@
 # 02 · `rxjava` — RxJava desde Kotlin
 
+<!-- toc -->
+## Índice
+
+- [02 · `rxjava` — RxJava desde Kotlin](#02--rxjava--rxjava-desde-kotlin)
+  - [Qué vas a aprender](#qué-vas-a-aprender)
+  - [Teoría](#teoría)
+    - [1. Los cinco tipos](#1-los-cinco-tipos)
+    - [2. Errores: siempre `onError`](#2-errores-siempre-onerror)
+    - [3. `Disposable`: liberar lo que se suscribe](#3-disposable-liberar-lo-que-se-suscribe)
+    - [4. `subscribeOn` y `observeOn`](#4-subscribeon-y-observeon)
+    - [5. `null`: Kotlin lo ve, salvo en los platform types](#5-null-kotlin-lo-ve-salvo-en-los-platform-types)
+    - [6. Tiempo virtual: `TestScheduler`](#6-tiempo-virtual-testscheduler)
+    - [7. El mismo pipeline](#7-el-mismo-pipeline)
+    - [8. Migrar a corrutinas sin reescribir todo](#8-migrar-a-corrutinas-sin-reescribir-todo)
+  - [Cómo correrla](#cómo-correrla)
+  - [Recorrido sugerido](#recorrido-sugerido)
+  - [Mapa del código](#mapa-del-código)
+  - [Para profundizar](#para-profundizar)
+  - [Estado](#estado)
+<!-- /toc -->
+
 **Sección:** `03-reactive` · **Paquete:** `dev.raul.oskar.learning.kotlin.rxjava` · **Caso:** Mercado
 **Enlaces:** [temario](../../Temario.md#03--rxjava--rxjava-desde-kotlin) · [ejercicios](../../../03-reactive/src/main/kotlin/dev/raul/oskar/learning/kotlin/rxjava/Exercises.md) · [código](../../../03-reactive/src/main/kotlin/dev/raul/oskar/learning/kotlin/rxjava/) · [pruebas](../../../03-reactive/src/test/kotlin/dev/raul/oskar/learning/kotlin/rxjava/RxJavaTest.kt)
 
 > Guía de estudio: teoría, mapa del código y fuentes. Enlaces revisados el 2026-11-22.
 
+[↑ Volver al índice](#índice)
+
 ## Qué vas a aprender
 
 Mantener código RxJava 3 (muy común en Android y en servicios viejos) desde Kotlin sin caer en sus trampas
 (errores sin manejar, suscripciones que nadie libera, hilos equivocados) y migrarlo a corrutinas por partes.
+
+[↑ Volver al índice](#índice)
 
 ## Teoría
 
@@ -19,6 +44,8 @@ backpressure, implementa Reactive Streams), `Single` (exactamente 1), `Maybe` (0
 falla). Reactor junta los tres últimos en `Mono`. Elegir mal el tipo es parte del problema: un `Observable` con un
 productor rápido llena la memoria (`backpressure`). → [RxJava][rxjava], [What's different in 3.0][rx3-diff]
 
+[↑ Volver al índice](#índice)
+
 ### 2. Errores: siempre `onError`
 
 Un `subscribe { }` con solo el callback de valores no tiene a dónde mandar un error: RxJava lo envuelve en
@@ -28,6 +55,8 @@ relanza en el hilo; en Android eso cierra la app. `errorWithoutOnError` lo captu
 argumentos con nombre, que evita confundir los callbacks de la sobrecarga de Java (`PriceWatcher`, `subscribeBy routes
 errors to the named callback`). → [Error Handling][rx-errors], [RxKotlin][rxkotlin]
 
+[↑ Volver al índice](#índice)
+
 ### 3. `Disposable`: liberar lo que se suscribe
 
 Cada `subscribe` devuelve un `Disposable`. Si nadie lo libera, la suscripción sigue viva y retiene todo lo que capturó
@@ -35,6 +64,8 @@ Cada `subscribe` devuelve un `Disposable`. Si nadie lo libera, la suscripción s
 agrega; `clear()` las libera y deja reusar el contenedor, `dispose()` lo cierra para siempre. `a TestScheduler gives
 RxJava virtual time and disposing stops the stream` comprueba que después de `stop()` no llega nada más. Es lo que
 structured concurrency hace sola con las corrutinas: un scope que se cancela cancela todo lo que lanzó.
+
+[↑ Volver al índice](#índice)
 
 ### 4. `subscribeOn` y `observeOn`
 
@@ -44,6 +75,8 @@ fuente en `RxCachedThreadScheduler` (`Schedulers.io()`), suscriptor en `RxComput
 (`Schedulers.computation()`). Mezclarlos sin entender cuál afecta a qué deja el trabajo bloqueante en el hilo de la
 interfaz o el cálculo en el de E/S.
 
+[↑ Volver al índice](#índice)
+
 ### 5. `null`: Kotlin lo ve, salvo en los platform types
 
 RxJava tampoco admite `null`. Kotlin reconoce las anotaciones de nulabilidad de RxJava 3 (medido con el compilador):
@@ -52,12 +85,16 @@ Java sin anotar, como `System.getProperty`: compila (es un platform type) y fall
 `NullPointerException("The mapper function returned a null value.")` (`nullFromJava`, y la prueba `a null from an
 unannotated Java API passes the compiler and fails at runtime`). La misma lección que `reactor`.
 
+[↑ Volver al índice](#índice)
+
 ### 6. Tiempo virtual: `TestScheduler`
 
 `TestScheduler` es el reloj virtual de RxJava: los operadores con tiempo (`interval`, `delay`, `timeout`) reciben el
 scheduler como parámetro, y la prueba avanza con `advanceTimeBy`. `pricesEverySecond(scheduler)` da tres precios en tres
 segundos virtuales. `test()` devuelve un `TestObserver` con `assertValues`, `assertComplete`, `assertError`: el
 `StepVerifier` de RxJava. → [RxJava][rxjava]
+
+[↑ Volver al índice](#índice)
 
 ### 7. El mismo pipeline
 
@@ -66,6 +103,8 @@ La limpieza, las velas y los cruces, otra vez: `Observable.defer` para el estado
 infinito los grupos de ventanas viejas no se cerrarían) y `concatMap` con `just`/`empty` para los cruces. Las pruebas
 comparan contra la referencia y contra los resultados de Reactor (`candles equal the reference and the Reactor
 version`, `crossings match the Reactor version`).
+
+[↑ Volver al índice](#índice)
 
 ### 8. Migrar a corrutinas sin reescribir todo
 
@@ -81,12 +120,16 @@ Las pruebas `await and asFlow bring RxJava into coroutines` y `rxSingle offers s
 dos direcciones; el ⚡ hace la migración completa con la misma batería en cada paso. →
 [kotlinx-coroutines-rx3][rx3-api]
 
+[↑ Volver al índice](#índice)
+
 ## Cómo correrla
 
 ```bash
 ./gradlew -p 03-reactive run -Plesson=rxjava
 ./gradlew -p 03-reactive test --tests '*.rxjava.*'
 ```
+
+[↑ Volver al índice](#índice)
 
 ## Recorrido sugerido
 
@@ -96,6 +139,8 @@ dos direcciones; el ⚡ hace la migración completa con la misma batería en cad
 3. `Migration.kt`: `LegacyQuoteClient`, `quoteNew`, `candlesAsFlow` y `quoteForLegacyCallers`.
 4. `RxJavaTest.kt` y `Main.kt`.
 
+[↑ Volver al índice](#índice)
+
 ## Mapa del código
 
 | Archivo | Qué muestra | Símbolos | Lo prueba |
@@ -103,6 +148,8 @@ dos direcciones; el ⚡ hace la migración completa con la misma batería en cad
 | `Semantics.kt` | Errores, suscripciones, hilos y `null` | `errorWithoutOnError`, `PriceWatcher`, `pricesEverySecond`, `threadsWith`, `nullFromJava`, `io` | `RxJavaTest` (`an error without onError goes to the global handler`, `a null from an unannotated Java API…`, `subscribeOn picks the source thread…`, `a TestScheduler gives RxJava virtual time…`, `subscribeBy routes errors to the named callback`) |
 | `Pipeline.kt` | El pipeline del feed en RxJava | `cleaned`, `candles`, `crossings` | `RxJavaTest` (`TestObserver checks the pipeline`, `candles equal the reference and the Reactor version`, `crossings match the Reactor version`) |
 | `Migration.kt` | Migración incremental | `LegacyQuoteClient`, `quoteNew`, `candlesAsFlow`, `quoteForLegacyCallers` | `RxJavaTest` (`await and asFlow bring RxJava into coroutines`, `rxSingle offers suspend code to old callers`) |
+
+[↑ Volver al índice](#índice)
 
 ## Para profundizar
 
@@ -123,6 +170,8 @@ dos direcciones; el ⚡ hace la migración completa con la misma batería en cad
 
 - Sin video verificado para RxJava 3 desde Kotlin; la wiki oficial es la referencia.
 
+[↑ Volver al índice](#índice)
+
 ## Estado
 
 - **Hecho:** código y 10 pruebas; 40 ejercicios más el ⚡ (6 🎤; B3, tanda 4); 0 resueltos en `practice/`.
@@ -134,3 +183,5 @@ dos direcciones; el ⚡ hace la migración completa con la misma batería en cad
 [rxkotlin]: https://github.com/ReactiveX/RxKotlin
 [rx3-api]: https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-rx3/
 [rx-backpressure]: https://github.com/ReactiveX/RxJava/wiki/Backpressure-%282.0%29
+
+[↑ Volver al índice](#índice)

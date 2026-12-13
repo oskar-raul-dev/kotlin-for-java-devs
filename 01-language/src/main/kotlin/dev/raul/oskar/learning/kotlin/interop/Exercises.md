@@ -1,5 +1,16 @@
 # Ejercicios: Java y Kotlin en el mismo módulo
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: Java y Kotlin en el mismo módulo](#ejercicios-java-y-kotlin-en-el-mismo-módulo)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `interop` · **Dónde se resuelven:** `interop/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../interop/practice/ExNN<Nombre>Test.kt`; lo escrito en Java va en `src/main/java/.../interop/practice/`
 > y sus pruebas Java en `src/test/java/.../interop/practice/` · **Correr:** `./gradlew -p 01-language test --tests '*.interop.practice.*'`
@@ -14,6 +25,8 @@
 > copiado. El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno (la ruta corta cubre las 10 lecciones base). **Entrevista (🎤):** 01, 08, 14, 20, 27, 31.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -76,6 +89,8 @@
 **12 🟢 Nombres de getters.** `is…`, `get…` y `@get:JvmName`.
 - Firma: `class Flags(val isFrozen: Boolean, val active: Boolean, @get:JvmName("hasOverdraft") val overdraft: Boolean)`
 - Casos: desde Java, `isFrozen()`, `getActive()` y `hasOverdraft()`; anota la regla de los nombres que empiezan con `is`.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -157,6 +172,8 @@
 - Casos: con `javap`, qué comodines aparecen y cuáles no (`Money` es `final`); con `@JvmSuppressWildcards` y
   `@JvmWildcard`, cómo cambian. Enlaza con la lección `generics`.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 Migrar una clase de Java a Kotlin sin romper a los llamadores.** El `LegacyRateTable`, reescrito.
@@ -214,6 +231,8 @@
 - Casos: desde Java, las dos aceptan `String[]` y la primera también una lista de argumentos; desde Kotlin, pasar un
   arreglo a un `vararg` pide `*` (spread). Mide si el spread copia el arreglo.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Un cliente Java con callbacks, envuelto sin perder errores.** El estilo de las librerías de Java viejas.
@@ -241,6 +260,8 @@
   Una clase Java que implementa la de 2.1 debe escribir el método; la de 2.4, no. Explica la opción `-jvm-default`
   (`-Xjvm-default` está deprecada desde 2.2, medido) y qué se rompe al mezclar versiones.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Módulo mixto Java + Kotlin.** `src/main/java` con el cliente heredado y `src/main/kotlin` con la API nueva,
@@ -253,3 +274,5 @@ en el mismo módulo de Gradle.
 - **Se verifica con:** una prueba JUnit escrita en Java que usa la API Kotlin sin `Companion`, sin `INSTANCE` y con
   parámetros opcionales; el build con `-Werror` y JSpecify en modo estricto; y una salida de `javap` guardada en la
   prueba que muestra los métodos `static` y las sobrecargas generadas.
+
+[↑ Volver al índice](#índice)

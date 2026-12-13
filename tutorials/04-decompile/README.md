@@ -1,5 +1,20 @@
 # Tutorial: decompilar Kotlin
 
+<!-- toc -->
+## Índice
+
+- [Tutorial: decompilar Kotlin](#tutorial-decompilar-kotlin)
+  - [Herramientas](#herramientas)
+  - [1. Clases](#1-clases)
+  - [2. Funciones](#2-funciones)
+  - [3. Tipos](#3-tipos)
+  - [4. El jvmTarget cambia el bytecode](#4-el-jvmtarget-cambia-el-bytecode)
+  - [5. CFR](#5-cfr)
+  - [6. @Metadata](#6-metadata)
+  - [Resumen: qué genera kotlinc](#resumen-qué-genera-kotlinc)
+  - [Trampas](#trampas)
+<!-- /toc -->
+
 Qué genera `kotlinc` de verdad, visto con las herramientas que ya conoces de Java (`javap`) y con un decompilador
 (CFR). Sirve para entender el costo de cada construcción, para depurar la interoperabilidad con Java y para leer
 `@Metadata`, la anotación donde Kotlin guarda todo lo que el bytecode no sabe expresar.
@@ -8,9 +23,7 @@ Qué genera `kotlinc` de verdad, visto con las herramientas que ya conoces de Ja
 > en [`check.sh`](check.sh) (47 comprobaciones). **Ejercicios:** [`Exercises.md`](Exercises.md), con su ⚡: un
 > catálogo propio de 20 construcciones verificado con pruebas.
 
-**Salto rápido:** [Herramientas](#herramientas) · [Clases](#1-clases) · [Funciones](#2-funciones) ·
-[Tipos](#3-tipos) · [El jvmTarget cambia el bytecode](#4-el-jvmtarget-cambia-el-bytecode) · [CFR](#5-cfr) ·
-[@Metadata](#6-metadata) · [Resumen](#resumen-qué-genera-kotlinc) · [Trampas](#trampas)
+[↑ Volver al índice](#índice)
 
 ## Herramientas
 
@@ -29,6 +42,8 @@ cd tutorials/04-decompile/examples
 kotlinc *.kt -jvm-target 21 -d out                   # target 21: lo que genera un proyecto Gradle con jvmToolchain(21)
 cd out/dev/raul/oskar/learning/kotlin/tutorials/decompile
 ```
+
+[↑ Volver al índice](#índice)
 
 ## 1. Clases
 
@@ -71,6 +86,8 @@ public final class …Position {
 | `object` | Campo `INSTANCE` y constructor privado | `Market.INSTANCE.open()` |
 | `data class` | `componentN`, `copy`, `copy$default`, `equals`/`hashCode`/`toString`, y un constructor sintético con `DefaultConstructorMarker` para los valores por defecto | |
 
+[↑ Volver al índice](#índice)
+
 ## 2. Funciones
 
 [`Functions.kt`](examples/Functions.kt), con `@file:JvmName("Functions")`: la fachada se llama `Functions` y no
@@ -109,6 +126,8 @@ countStrings:  instanceof #… // class java/lang/String                        
 | `inline fun` | No se llama: su cuerpo aparece en cada llamador |
 | `reified T` | `instanceof` con la clase real en cada llamador: por eso solo existe en funciones `inline` |
 
+[↑ Volver al índice](#índice)
+
 ## 3. Tipos
 
 [`Types.kt`](examples/Types.kt): una `sealed interface Order`, una `value class Cents` y una función `suspend`.
@@ -137,6 +156,8 @@ Es el mismo mecanismo que el `switch` con patrones de Java 21 (`SwitchBootstraps
 `NoWhenBranchMatchedException`: el `when` es exhaustivo para el compilador, pero el bytecode se protege de una
 subclase que aparezca después (por ejemplo, compilada aparte).
 
+[↑ Volver al índice](#índice)
+
 ## 4. El jvmTarget cambia el bytecode
 
 Los mismos fuentes compilados con el target por defecto (1.8) y con 21:
@@ -151,6 +172,8 @@ Los mismos fuentes compilados con el target por defecto (1.8) y con 21:
 
 Por eso conviene que el target coincida con el JDK donde corre el código: con un target viejo se pierde lo que la JVM
 optimiza mejor.
+
+[↑ Volver al índice](#índice)
 
 ## 5. CFR
 
@@ -206,6 +229,8 @@ public static final String kind(@NotNull Order order) {  // when sobre sealed, t
 - Un decompilador **reconstruye** Java a partir del bytecode: lo que muestra no es lo que escribió nadie, y a veces
   no compila (como `addCents-XyPO2wg`, que no es un nombre válido en Java).
 
+[↑ Volver al índice](#índice)
+
 ## 6. @Metadata
 
 Toda clase compilada por `kotlinc` lleva `@kotlin.Metadata`: ahí está lo que la JVM no sabe expresar (nulabilidad,
@@ -241,6 +266,8 @@ clase: …/Cents  kind=CLASS  data=false  value=true
 `javap` no puede decirte que `Account` es una `data class` ni que `addCents-XyPO2wg` se llama `addCents`; el
 metadato sí.
 
+[↑ Volver al índice](#índice)
+
 ## Resumen: qué genera kotlinc
 
 | Construcción | Lo que paga en el bytecode |
@@ -255,6 +282,8 @@ metadato sí.
 | `value class` | Nada en la firma, salvo cuando hay que encajonar; nombres mutilados |
 | `suspend` | Un parámetro `Continuation`, retorno `Object` y una máquina de estados si suspende |
 
+[↑ Volver al índice](#índice)
+
 ## Trampas
 
 - **`kotlinc` a mano compila para Java 8**: lo que veas sin `-jvm-target 21` no es lo que genera tu proyecto Gradle.
@@ -262,3 +291,5 @@ metadato sí.
 - **`filter { }` no crea ninguna lambda** (es `inline`), pero guardar la lambda en una variable sí.
 - **Las funciones con `value class` en la firma no se pueden llamar cómodamente desde Java** (nombre mutilado).
 - **Lo que muestra un decompilador es una reconstrucción**, no el código fuente: para saber qué hay, `javap -c`.
+
+[↑ Volver al índice](#índice)

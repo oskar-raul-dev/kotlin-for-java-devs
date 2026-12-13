@@ -1,5 +1,15 @@
 # Ejercicios: Kotlin desde la línea de comandos
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: Kotlin desde la línea de comandos](#ejercicios-kotlin-desde-la-línea-de-comandos)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+<!-- /toc -->
+
 > **Tutorial:** [`cli`](README.md) · **Dónde se resuelven:** `tutorials/02-cli/practice/` (archivos `.kt`, `.java` y un
 > `NOTAS.md` con los comandos y las respuestas) · **Verificar:** cada ejercicio trae el comando y lo que debe salir.
 > No hay pruebas de Gradle: el tutorial es de nivel 0 (sin build).
@@ -8,6 +18,8 @@
 > **🎯 = prioritario** (ruta mínima).
 
 **Prioritarios (🎯):** 01, 03, 05, 08, 11.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -37,6 +49,8 @@ data class Account(val id: String, var balance: java.math.BigDecimal)
 - Casos mínimos en `NOTAS.md`: getters, el setter de `balance`, `component1`/`component2`, `copy`, `copy$default`,
   `equals`/`hashCode`/`toString`.
 
+[↑ Volver al índice](#índice)
+
 ## 🟡 Medios
 
 **06 🟡 Librería en dos pasos.** Divide el ejemplo `bank/` en tres jars: `money.jar`, `ledger.jar` (una función
@@ -65,6 +79,8 @@ cada una.
 corran la misma clase, uno con `kotlin` y otro con `java`, con el mismo resultado.
 - Pista: `kotlin -cp out GreetKt` frente a `java -cp out:…/kotlin-stdlib.jar GreetKt`.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **12 🟠 Dos `main`.** Pon dos archivos con `main` en la misma carpeta y empaquétalos con `-include-runtime`.
@@ -81,6 +97,8 @@ corran la misma clase, uno con `kotlin` y otro con `java`, con el mismo resultad
 - Casos: el primero compila, corre en JDK 21 y en un JDK 17 falla con `NoSuchMethodError`; el segundo no compila
   (`unresolved reference 'clamp'`). Explica en `NOTAS.md` qué controla cada opción.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **15 🔴 Un build sin Gradle.** Escribe `practice/build.sh` que, sin Gradle, compile el ejemplo `bank/` en jars
@@ -88,3 +106,5 @@ separados, corra un `main` de prueba que falle con código distinto de 0 si el t
 ejecutable en `practice/dist/`.
 - Casos: el script falla si cambias un monto; mide cuánto tarda y compáralo con `./gradlew` en una sección (con el
   daemon caliente). Anota por qué Gradle es más rápido en la segunda corrida.
+
+[↑ Volver al índice](#índice)

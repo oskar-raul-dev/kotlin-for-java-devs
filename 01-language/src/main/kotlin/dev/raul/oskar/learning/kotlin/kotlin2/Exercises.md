@@ -1,5 +1,16 @@
 # Ejercicios: lo de Kotlin 2.0 a 2.4
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: lo de Kotlin 2.0 a 2.4](#ejercicios-lo-de-kotlin-20-a-24)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `kotlin2` · **Dónde se resuelven:** `kotlin2/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../kotlin2/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 01-language test --tests '*.kotlin2.practice.*'`
 >
@@ -12,6 +23,8 @@
 > una construcción, una línea más en el bloque `PROBES` del script. El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno (la ruta corta cubre las 10 lecciones base). **Entrevista (🎤):** 01, 08, 14, 20, 27, 31.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -71,6 +84,8 @@
 **12 🟢 `[2.0]` Smart cast al supertipo común.** El ticker de dos tipos.
 - Firma: `fun tradedOrQuoted(x: Any): String?` con `x is Trade || x is Quote`
 - Casos: un `Trade`, una `Quote` y un `Halt`. Mide con `scripts/version-probes.sh smartcast-or` que en 1.9 no compila.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -148,6 +163,8 @@
 - Casos: `Pricing::class.java.getMethod("price", Trade::class.java).isDefault` es `true` en 2.4; con `javap`, si
   existe `Pricing$DefaultImpls` (anota lo que encuentres). Compara con la lección `interop`.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 K2 por dentro: FIR.** Por qué K2 infiere más.
@@ -204,6 +221,8 @@
 - Casos: compilan con 2.4.21 dando cada aviso (copia el texto) y sin avisos con 1.9.22 (`scripts/legacy.sh 19` o el
   `kotlinc` de SDKMAN). Explica cuál arreglarías y cuál suprimirías.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Una prueba que falla con la versión anterior.** Las etiquetas como regresión.
@@ -230,6 +249,8 @@
 - Casos: los de 2.4 siguen compilando; la novedad no compila en 2.4. No cambies ninguna versión fijada del repo:
   `26-kotlin-next` queda fuera del composite hasta que 2.5 sea estable.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Catálogo ejecutable de 2.x.** Una prueba por construcción de 2.0 a 2.4, con su etiqueta en el nombre
@@ -240,3 +261,5 @@
 - **Se verifica con:** `./gradlew test` en verde con 2.4.21 y `scripts/version-probes.sh` (con los ejemplos agregados)
   reproduciendo exactamente las etiquetas de la referencia, incluido que cada ejemplo **no** compila con la versión
   anterior a su etiqueta.
+
+[↑ Volver al índice](#índice)

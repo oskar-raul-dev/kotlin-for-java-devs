@@ -1,15 +1,39 @@
 # 04 · `backpressure` — Backpressure en los tres modelos
 
+<!-- toc -->
+## Índice
+
+- [04 · `backpressure` — Backpressure en los tres modelos](#04--backpressure--backpressure-en-los-tres-modelos)
+  - [Qué vas a aprender](#qué-vas-a-aprender)
+  - [Teoría](#teoría)
+    - [1. El problema](#1-el-problema)
+    - [2. Tres modelos](#2-tres-modelos)
+    - [3. Las estrategias, medidas](#3-las-estrategias-medidas)
+    - [4. Una fuente que no puede esperar](#4-una-fuente-que-no-puede-esperar)
+    - [5. Qué estrategia para qué dato](#5-qué-estrategia-para-qué-dato)
+    - [6. Buffers escondidos](#6-buffers-escondidos)
+    - [7. Medir bien](#7-medir-bien)
+  - [Cómo correrla](#cómo-correrla)
+  - [Recorrido sugerido](#recorrido-sugerido)
+  - [Mapa del código](#mapa-del-código)
+  - [Para profundizar](#para-profundizar)
+  - [Estado](#estado)
+<!-- /toc -->
+
 **Sección:** `03-reactive` · **Paquete:** `dev.raul.oskar.learning.kotlin.backpressure` · **Caso:** Mercado
 **Enlaces:** [temario](../../Temario.md#03--backpressure--backpressure-en-los-tres-modelos) · [ejercicios](../../../03-reactive/src/main/kotlin/dev/raul/oskar/learning/kotlin/backpressure/Exercises.md) · [código](../../../03-reactive/src/main/kotlin/dev/raul/oskar/learning/kotlin/backpressure/) · [pruebas](../../../03-reactive/src/test/kotlin/dev/raul/oskar/learning/kotlin/backpressure/BackpressureTest.kt)
 
 > Guía de estudio: teoría, mapa del código y fuentes. Enlaces revisados el 2026-11-22.
+
+[↑ Volver al índice](#índice)
 
 ## Qué vas a aprender
 
 Comparar cómo manejan un productor más rápido que el consumidor Reactor (`request(n)`), RxJava (`Flowable`) y `Flow`
 (suspensión), y elegir la estrategia (buffer acotado, descarte, último valor) según el dato: los precios se pueden
 descartar; las ejecuciones, nunca.
+
+[↑ Volver al índice](#índice)
 
 ## Teoría
 
@@ -20,6 +44,8 @@ productor, los elementos se acumulan en alguna cola hasta que se acaba la memori
 por el que el consumidor le dice al productor cuánto puede recibir. Un buffer sin límite **no** es backpressure: solo
 cambia cuándo explota (y medir unos segundos no lo muestra; la memoria crece de a poco).
 
+[↑ Volver al índice](#índice)
+
 ### 2. Tres modelos
 
 - **Reactive Streams (Reactor, `Flowable`)**: el suscriptor pide con `request(n)` y el productor no debe emitir más de
@@ -29,6 +55,8 @@ cambia cuándo explota (y medir unos segundos no lo muestra; la memoria crece de
   solo. Las estrategias aparecen al poner un buffer entre los dos (`buffer`, `conflate`). → [Asynchronous Flow][flow-docs]
 - **`Observable` de RxJava**: no tiene backpressure. Por eso RxJava 2 separó `Flowable`; al pasar de uno a otro,
   `toFlowable(estrategia)` obliga a elegir. → [Backpressure (2.0)][rx-backpressure]
+
+[↑ Volver al índice](#índice)
 
 ### 3. Las estrategias, medidas
 
@@ -47,11 +75,15 @@ lo que tenía guardado y recién después el error; RxJava corta en el acto (con
 parámetro `delayError`, se comporta como Reactor). Y la diferencia de fondo con `Flow`: ahí el buffer acotado nunca
 falla, porque el productor puede esperar.
 
+[↑ Volver al índice](#índice)
+
 ### 4. Una fuente que no puede esperar
 
 `Flux.interval` y `Flowable.interval` son relojes: no pueden "esperar" a que les pidan. Sin demanda, fallan al primer
 tick (`Reactor interval without demand overflows`, `RxJava interval without demand fails too`, en tiempo virtual). Es
 el caso típico donde hay que elegir explícitamente una estrategia antes del consumidor.
+
+[↑ Volver al índice](#índice)
 
 ### 5. Qué estrategia para qué dato
 
@@ -62,6 +94,8 @@ el caso típico donde hay que elegir explícitamente una estrategia antes del co
   hacia la base.
 - **Métricas o eventos de diagnóstico**: descartar lo nuevo con un contador de descartados suele ser aceptable.
 
+[↑ Volver al índice](#índice)
+
 ### 6. Buffers escondidos
 
 `flowOn` agrega un canal (de 64 elementos por defecto) entre los dos contextos; `observeOn` de RxJava, un buffer de 128;
@@ -69,11 +103,15 @@ el caso típico donde hay que elegir explícitamente una estrategia antes del co
 productor "se adelanta" un poco aunque haya backpressure. Un `SharedFlow` con un suscriptor lento frena a todos los
 demás si su buffer se llena (`02 · hotflows`).
 
+[↑ Volver al índice](#índice)
+
 ### 7. Medir bien
 
 La memoria crece de a poco y el GC esconde el problema en corridas cortas: las comparaciones de throughput y memoria
 máxima van con calentamiento y carga sostenida (el ⚡ pide un minuto). Las pruebas de la lección no miden: fijan **qué
 elementos llegan** con cada estrategia, que es lo determinista.
+
+[↑ Volver al índice](#índice)
 
 ## Cómo correrla
 
@@ -81,6 +119,8 @@ elementos llegan** con cada estrategia, que es lo determinista.
 ./gradlew -p 03-reactive run -Plesson=backpressure
 ./gradlew -p 03-reactive test --tests '*.backpressure.*'
 ```
+
+[↑ Volver al índice](#índice)
 
 ## Recorrido sugerido
 
@@ -90,6 +130,8 @@ elementos llegan** con cada estrategia, que es lo determinista.
 2. `BackpressureTest.kt`: la tabla de arriba, prueba por prueba.
 3. `Main.kt`: la misma tabla impresa.
 
+[↑ Volver al índice](#índice)
+
 ## Mapa del código
 
 | Archivo | Qué muestra | Símbolos | Lo prueba |
@@ -97,6 +139,8 @@ elementos llegan** con cada estrategia, que es lo determinista.
 | `Strategies.kt` | Reactor | `eagerReactorSource`, `withStrategy`, `consumeSlowly` | `BackpressureTest` (`Reactor bounded buffer delivers what it kept and then fails`, `Reactor drop keeps the first ones`, `Reactor latest keeps the last one`, `Reactor interval without demand overflows`) |
 | `Strategies.kt` | RxJava | `eagerRxSource`, `withStrategy`, `toFlowableWith`, `consumeSlowly` | `BackpressureTest` (`RxJava bounded buffer fails right away`, `RxJava drop and latest behave like Reactor`, `an Observable picks its strategy when it becomes a Flowable`, `RxJava interval without demand fails too`) |
 | `Strategies.kt` | `Flow` | `Strategy`, `flowWithStrategy`, `Received` | `BackpressureTest` (`Flow buffer waits and loses nothing`, `Flow drop latest keeps what fits`, `Flow conflate keeps the first and the last`, `without a buffer the Flow producer emits only as fast as the consumer`) |
+
+[↑ Volver al índice](#índice)
 
 ## Para profundizar
 
@@ -118,6 +162,8 @@ elementos llegan** con cada estrategia, que es lo determinista.
 - [Asynchronous Data Streams with Kotlin Flow][video-flow] (Roman Elizarov, KotlinConf 2019): la backpressure en
   `Flow` comparada con Reactive Streams.
 
+[↑ Volver al índice](#índice)
+
 ## Estado
 
 - **Hecho:** código y 12 pruebas; 40 ejercicios más el ⚡ (6 🎤; B3, tanda 4); 0 resueltos en `practice/`.
@@ -131,3 +177,5 @@ elementos llegan** con cada estrategia, que es lo determinista.
 [elizarov-rs]: https://elizarov.medium.com/reactive-streams-and-kotlin-flows-bfd12772cda4
 [elizarov-simple]: https://elizarov.medium.com/simple-design-of-kotlin-flow-4725e7398c4c
 [video-flow]: https://www.youtube.com/watch?v=tYcqn48SMT8
+
+[↑ Volver al índice](#índice)

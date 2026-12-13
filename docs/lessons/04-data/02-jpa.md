@@ -1,14 +1,37 @@
 # 02 · `jpa` — Hibernate 7 sin Spring
 
+<!-- toc -->
+## Índice
+
+- [02 · `jpa` — Hibernate 7 sin Spring](#02--jpa--hibernate-7-sin-spring)
+  - [Qué vas a aprender](#qué-vas-a-aprender)
+  - [Teoría](#teoría)
+    - [1. JPA espera Java: tres choques con Kotlin y sus plugins](#1-jpa-espera-java-tres-choques-con-kotlin-y-sus-plugins)
+    - [2. Nunca `data class` para una entidad](#2-nunca-data-class-para-una-entidad)
+    - [3. El contexto de persistencia](#3-el-contexto-de-persistencia)
+    - [4. Relaciones: dueño, cascada y huérfanos](#4-relaciones-dueño-cascada-y-huérfanos)
+    - [5. El N+1](#5-el-n1)
+    - [6. Bloqueo optimista con `@Version`](#6-bloqueo-optimista-con-version)
+  - [Cómo correrla](#cómo-correrla)
+  - [Recorrido sugerido](#recorrido-sugerido)
+  - [Mapa del código](#mapa-del-código)
+  - [Para profundizar](#para-profundizar)
+  - [Estado](#estado)
+<!-- /toc -->
+
 **Sección:** `04-data` · **Paquete:** `dev.raul.oskar.learning.kotlin.jpa` · **Caso:** Banco
 **Enlaces:** [temario](../../Temario.md#04--jpa--hibernate-7-sin-spring) · [ejercicios](../../../04-data/src/main/kotlin/dev/raul/oskar/learning/kotlin/jpa/Exercises.md) · [código](../../../04-data/src/main/kotlin/dev/raul/oskar/learning/kotlin/jpa/) · [pruebas](../../../04-data/src/test/kotlin/dev/raul/oskar/learning/kotlin/jpa/JpaTest.kt)
 
 > Guía de estudio: teoría, mapa del código y fuentes. Enlaces revisados el 2026-11-22.
 
+[↑ Volver al índice](#índice)
+
 ## Qué vas a aprender
 
 Usar JPA desde Kotlin sin caer en sus trampas (clases `final`, `data class`, ids nulos), entender el contexto de
 persistencia (qué se guarda solo, qué se carga tarde y por qué) y medir el N+1.
+
+[↑ Volver al índice](#índice)
 
 ## Teoría
 
@@ -26,6 +49,8 @@ en tres puntos, y cada uno tiene su solución en el build (`04-data/build.gradle
   persiste) y un `String` no nullable no impide que Hibernate cargue un `null` si la columna lo permite: la columna
   tiene que ser `NOT NULL` de verdad. → [Plugin kotlin-jpa][kotlin-jpa], [pitfalls de JPA con Kotlin][jetbrains-pitfalls]
 
+[↑ Volver al índice](#índice)
+
 ### 2. Nunca `data class` para una entidad
 
 Una `data class` calcula `equals` y `hashCode` con **todas** las propiedades del constructor: incluye el id, que cambia
@@ -34,6 +59,8 @@ colecciones perezosas (comparar dos entidades dispara consultas o una `LazyIniti
 también recorre las colecciones. La lección usa clases normales con `equals` por id y `hashCode` constante por clase
 (`Account`, `JournalEntry`, `Posting`), el patrón recomendado para Hibernate, y lo prueba en
 `entities use id based equality`. → [Hibernate: equals y hashCode][hibernate-guide]
+
+[↑ Volver al índice](#índice)
 
 ### 3. El contexto de persistencia
 
@@ -48,6 +75,8 @@ De ahí salen tres comportamientos que la lección prueba:
 - **UPDATE masivo:** un `UPDATE` en JPQL va directo a la base y **no** actualiza las entidades ya cargadas; hace falta
   `refresh` o limpiar el contexto (`bulk update bypasses the persistence context`).
 
+[↑ Volver al índice](#índice)
+
 ### 4. Relaciones: dueño, cascada y huérfanos
 
 En una relación bidireccional, el lado con la foreign key (`Posting.entry`, `@ManyToOne`) es el **dueño**; el otro
@@ -55,6 +84,8 @@ En una relación bidireccional, el lado con la foreign key (`Posting.entry`, `@M
 Hibernate la ignora. Por eso `post(…)` actualiza los dos lados. `cascade = [CascadeType.ALL]` hace que persistir el
 asiento persista sus líneas, y `orphanRemoval = true` borra una línea que se saca de la lista. `@ManyToOne` es `EAGER`
 por defecto en JPA; casi siempre conviene `LAZY`.
+
+[↑ Volver al índice](#índice)
 
 ### 5. El N+1
 
@@ -64,12 +95,16 @@ lección lo mide contando sentencias con las estadísticas de Hibernate (`statem
 a 1 con `join fetch` (`join fetch avoids N+1`). Las otras salidas son `@BatchSize`/`SUBSELECT` (mitigan) y las
 proyecciones a DTO (`netMovementByAccount`). → [Hibernate: fetching][hibernate-fetching], [N+1][vlad-n1]
 
+[↑ Volver al índice](#índice)
+
 ### 6. Bloqueo optimista con `@Version`
 
 `@Version var version: Long?` hace que cada `UPDATE` lleve `WHERE version = ?` y la incremente. Si otra transacción
 modificó la cuenta entre la lectura y la escritura, no se actualiza ninguna fila y JPA lanza
 `OptimisticLockException` (`optimistic locking detects concurrent update`): es la versión JPA del arreglo 3 de la
 actualización perdida de `01 · jdbc`. Lo que sigue (reintentar o avisar al usuario) es decisión de la aplicación.
+
+[↑ Volver al índice](#índice)
 
 ## Cómo correrla
 
@@ -78,6 +113,8 @@ actualización perdida de `01 · jdbc`. Lo que sigue (reintentar o avisar al usu
 ./gradlew -p 04-data run -Plesson=jpa --args=postgres    # PostgreSQL de Docker (drop-and-create)
 ./gradlew -p 04-data test --tests '*.jpa.*'              # H2, no necesita Docker
 ```
+
+[↑ Volver al índice](#índice)
 
 ## Recorrido sugerido
 
@@ -92,6 +129,8 @@ actualización perdida de `01 · jdbc`. Lo que sigue (reintentar o avisar al usu
 4. `Seed.kt` y `Main.kt`: tres cuentas y dos transferencias sembradas en código, y el recorrido.
 5. `JpaTest.kt`: cada prueba crea su H2 en memoria con `h2Factory(nombre)`.
 
+[↑ Volver al índice](#índice)
+
 ## Mapa del código
 
 | Archivo | Qué muestra | Símbolos | Lo prueba |
@@ -100,6 +139,8 @@ actualización perdida de `01 · jdbc`. Lo que sigue (reintentar o avisar al usu
 | `Jpa.kt` | Hibernate sin Spring | `h2Factory`, `postgresFactory`, `inTransaction`, `statementCount`, `resetStatistics` | `JpaTest` (`join fetch avoids N+1`, `dirty checking writes on commit`, `lazy collection outside transaction throws`) |
 | `LedgerQueries.kt` | Consultas JPQL | `LedgerQueries` (`findAccount`, `entriesNaive`, `entriesWithPostings`, `accountsByStatus`, `netMovementByAccount`, `accountsPage`, `freezeEmptyAccounts`) | `JpaTest` (`aggregate projection`, `pagination`, `bulk update bypasses…`, `unique constraint rolls back`) |
 | `Seed.kt`, `Main.kt` | Datos y recorrido | `seed`, `ANA`, `BEA`, `CYD` | `JpaTest`: todas siembran en el `setUp` |
+
+[↑ Volver al índice](#índice)
 
 ## Para profundizar
 
@@ -123,6 +164,8 @@ actualización perdida de `01 · jdbc`. Lo que sigue (reintentar o avisar al usu
 - [High-Performance Hibernate][vlad-hibernate] (Vlad Mihalcea, JDK IO 2018): el N+1, lotes, caché y transacciones.
 - [Transactions and Concurrency Control Patterns][vlad-transactions] (Vlad Mihalcea): bloqueo optimista y pesimista.
 
+[↑ Volver al índice](#índice)
+
 ## Estado
 
 - **Hecho:** código en el caso Banco (B0′ tanda 5) y 11 pruebas; 40 ejercicios más el ⚡ (6 🎤; B2, tanda 4); 0 resueltos en `practice/`.
@@ -137,3 +180,5 @@ actualización perdida de `01 · jdbc`. Lo que sigue (reintentar o avisar al usu
 [jpa-buddy]: https://github.com/jpa-buddy/kotlin-entities
 [vlad-hibernate]: https://www.youtube.com/watch?v=bQWUyp_9SDc
 [vlad-transactions]: https://www.youtube.com/watch?v=onYjxRcToto
+
+[↑ Volver al índice](#índice)

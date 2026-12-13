@@ -1,8 +1,19 @@
 # Tutoriales
 
+<!-- toc -->
+## Índice
+
+- [Tutoriales](#tutoriales)
+  - [Preparar](#preparar)
+  - [Tutoriales](#tutoriales-1)
+  - [Convenciones](#convenciones)
+<!-- /toc -->
+
 Guías de la terminal y del entorno: nivel 0, sin build de Gradle. Cada tutorial tiene su `README.md`, ejemplos que
 corren, un `Exercises.md` y un `check.sh` que vuelve a ejecutar todos los comandos del texto y compara sus salidas,
 para que el tutorial no quede desactualizado sin que se note.
+
+[↑ Volver al índice](#índice)
 
 ## Preparar
 
@@ -13,7 +24,9 @@ kotlinc -version         # info: kotlinc-jvm 2.4.21 (JRE 21.0.8+9-LTS)
 
 Las secciones con Gradle no necesitan el compilador instalado (lo baja Gradle); los tutoriales sí.
 
-## Índice
+[↑ Volver al índice](#índice)
+
+## Tutoriales
 
 El número de la carpeta es el orden sugerido. Los paquetes de Kotlin de los ejemplos no llevan el número
 (`…tutorials.cli`, porque un paquete no puede empezar con un dígito).
@@ -30,9 +43,13 @@ El número de la carpeta es el orden sugerido. Los paquetes de Kotlin de los eje
 for t in tutorials/0*/check.sh; do "$t" || break; done   # todos, en orden (136 comprobaciones)
 ```
 
+[↑ Volver al índice](#índice)
+
 ## Convenciones
 
 - Las soluciones van en `tutorials/<tutorial>/practice/` (código y un `NOTAS.md` con comandos y respuestas).
 - Los ejemplos usan los casos Banco y Mercado ([`docs/Casos.md`](../docs/Casos.md)), con datos ficticios.
 - Todo comando que aparezca en un `README.md` tiene su comprobación en el `check.sh` del tutorial. Si cambias uno,
   cambias el otro.
+
+[↑ Volver al índice](#índice)

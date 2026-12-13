@@ -1,15 +1,40 @@
 # 13 · `delegation` — Delegados propios, `by map`, delegación de clase
 
+<!-- toc -->
+## Índice
+
+- [13 · `delegation` — Delegados propios, `by map`, delegación de clase](#13--delegation--delegados-propios-by-map-delegación-de-clase)
+  - [Qué vas a aprender](#qué-vas-a-aprender)
+  - [Teoría](#teoría)
+    - [1. Delegación de clase: el decorador sin código repetido](#1-delegación-de-clase-el-decorador-sin-código-repetido)
+    - [2. No es herencia](#2-no-es-herencia)
+    - [3. Qué es una propiedad delegada](#3-qué-es-una-propiedad-delegada)
+    - [4. `by lazy`: el doble chequeo de Java en una línea](#4-by-lazy-el-doble-chequeo-de-java-en-una-línea)
+    - [5. `observable`, `vetoable` y los listeners](#5-observable-vetoable-y-los-listeners)
+    - [6. `by map` y sus fallas tardías](#6-by-map-y-sus-fallas-tardías)
+    - [7. `lateinit`, `notNull`, delegar en otra propiedad y el campo de respaldo explícito](#7-lateinit-notnull-delegar-en-otra-propiedad-y-el-campo-de-respaldo-explícito)
+    - [8. `provideDelegate`: validar al construir](#8-providedelegate-validar-al-construir)
+  - [Cómo correrla](#cómo-correrla)
+  - [Recorrido sugerido](#recorrido-sugerido)
+  - [Mapa del código](#mapa-del-código)
+  - [Para profundizar](#para-profundizar)
+  - [Estado](#estado)
+<!-- /toc -->
+
 **Sección:** `01-language` · **Paquete:** `dev.raul.oskar.learning.kotlin.delegation` · **Caso:** Banco
 **Enlaces:** [temario](../../Temario.md#01--delegation--delegados-propios-by-map-delegación-de-clase) · [ejercicios](../../../01-language/src/main/kotlin/dev/raul/oskar/learning/kotlin/delegation/Exercises.md) · [código](../../../01-language/src/main/kotlin/dev/raul/oskar/learning/kotlin/delegation/) · [pruebas](../../../01-language/src/test/kotlin/dev/raul/oskar/learning/kotlin/delegation/DelegationTest.kt)
 
 > Guía de estudio: teoría, mapa del código y fuentes. Enlaces revisados el 2026-11-25.
+
+[↑ Volver al índice](#índice)
 
 ## Qué vas a aprender
 
 A reemplazar los decoradores que reenvían cada método, los *holders* perezosos con doble chequeo y los listeners
 escritos a mano por delegación de clase y de propiedades; a escribir delegados propios, y a saber dónde fallan en
 runtime cosas que parecen comprobadas en compilación.
+
+[↑ Volver al índice](#índice)
 
 ## Teoría
 
@@ -22,6 +47,8 @@ delegation forwards what is not overridden`). La lección `oop` ya lo usó en `C
 miembros de la interfaz: `toString`, `equals` y `hashCode` no. Con dos interfaces que declaran el mismo método hay que
 sobrescribirlo ("must override 'x' because it inherits multiple implementations", medido). → [Delegation][delegation]
 
+[↑ Volver al índice](#índice)
+
 ### 2. No es herencia
 
 La diferencia con heredar está en `this`. `SimpleLedger.postAll` llama a `post`, y dentro de `SimpleLedger` ese
@@ -32,6 +59,8 @@ sobrescribir también `postAll`. La otra trampa: el delegado se fija al construi
 Ledger) : Ledger by target` guarda el valor inicial en un campo oculto, y cambiar `target` después no cambia nada (`the
 delegate is fixed at construction`). → [Interface Delegation][ka-interface]
 
+[↑ Volver al índice](#índice)
+
 ### 3. Qué es una propiedad delegada
 
 `val x: T by d` hace que el getter llame a `d.getValue(this, property)` y el setter a `d.setValue(this, property,
@@ -40,6 +69,8 @@ valor)`. El compilador crea un campo `x$delegate` con el objeto `d`. Cualquier c
 trae el nombre de la propiedad, y por eso `Tracked` puede anotar `"cents: 0 -> 1500"` (`a custom delegate receives the
 property name`). Se puede delegar también una variable local (`val r by lazy { … }` dentro de una función). →
 [Delegated properties][delegated]
+
+[↑ Volver al índice](#índice)
 
 ### 4. `by lazy`: el doble chequeo de Java en una línea
 
@@ -50,6 +81,8 @@ demás esperan (`lazy computes once even with many threads`). Ya calculado, leer
 (`currencies`). Si el cálculo lanza, no se guarda nada y el siguiente acceso vuelve a intentar (`a lazy initializer
 that throws is retried`). → [`lazy`][lazy-api]
 
+[↑ Volver al índice](#índice)
+
 ### 5. `observable`, `vetoable` y los listeners
 
 `PropertyChangeSupport` de Java es una lista de oyentes y un `firePropertyChange` en cada setter.
@@ -59,6 +92,8 @@ history in order`). `Delegates.vetoable` decide **antes**: si la lambda devuelve
 error. Así funciona `AccountLimits.daily`: un límite negativo se descarta (`vetoable rejects a negative daily limit`).
 Ese rechazo silencioso es cómodo pero puede esconder un error; cuando el llamador debe enterarse, se lanza en un
 `set` propio. → [`Delegates`][delegates-api]
+
+[↑ Volver al índice](#índice)
 
 ### 6. `by map` y sus fallas tardías
 
@@ -74,6 +109,8 @@ propiedad. Tres cosas no son lo que parecen (`by map reads the key on every acce
 
 Para configuración que debe fallar temprano, hace falta `provideDelegate` (sección 8).
 
+[↑ Volver al índice](#índice)
+
 ### 7. `lateinit`, `notNull`, delegar en otra propiedad y el campo de respaldo explícito
 
 `lateinit var reference: String` y `var attempts: Int by Delegates.notNull()` son para valores que llegan después del
@@ -87,6 +124,8 @@ List<…> field = mutableListOf()` es una `MutableList` dentro de la clase y una
 (`history.add` desde afuera no compila: "unresolved reference 'add'", medido; en 2.3 pedía
 `-Xexplicit-backing-fields`). → [Explicit backing fields (KEEP)][keep-backing], [What's new in Kotlin 2.4.0][whatsnew24]
 
+[↑ Volver al índice](#índice)
+
 ### 8. `provideDelegate`: validar al construir
 
 Un delegado normal no se entera de nada hasta el primer acceso. Si el objeto detrás de `by` tiene un operador
@@ -95,12 +134,16 @@ propiedad, y recibe el `KProperty`. `FeatureFlags` lo usa para que una clave que
 falle en el constructor y no en medio de una transferencia (`provideDelegate validates when the object is built`).
 Es la base del ⚡ (`BankSettings`). → [Delegated properties: providing a delegate][provide]
 
+[↑ Volver al índice](#índice)
+
 ## Cómo correrla
 
 ```bash
 ./gradlew -p 01-language run -Plesson=delegation
 ./gradlew -p 01-language test --tests '*.delegation.*'
 ```
+
+[↑ Volver al índice](#índice)
 
 ## Recorrido sugerido
 
@@ -111,6 +154,8 @@ Es la base del ⚡ (`BankSettings`). → [Delegated properties: providing a dele
 3. `Custom.kt`: `Tracked` con los operadores, `TransferDraft` y `FeatureFlags` con `provideDelegate`.
 4. `DelegationTest.kt` y `Main.kt`.
 
+[↑ Volver al índice](#índice)
+
 ## Mapa del código
 
 | Archivo | Qué muestra | Símbolos | Lo prueba |
@@ -118,6 +163,8 @@ Es la base del ⚡ (`BankSettings`). → [Delegated properties: providing a dele
 | `Ledgers.kt` | Delegación de clase, la trampa de `this`, el delegado fijo | `Entry`, `Ledger`, `SimpleLedger`, `AuditedLedger`, `AuditedLedgerFixed`, `SwitchableLedger` | `DelegationTest` (`class delegation forwards what is not overridden`, `calls inside the delegate do not see the override`, `the delegate is fixed at construction`) |
 | `Properties.kt` | `lazy`, `by map`, `vetoable`, `observable`, campo de respaldo explícito `[2.4]`, delegar en otra propiedad, `lateinit` y `notNull` | `RateCache`, `AccountLimits`, `Account`, `TransferJob` | `DelegationTest` (`lazy computes once even with many threads`, `a lazy initializer that throws is retried`, `by map reads the key on every access and fails late`, `vetoable rejects a negative daily limit`, `observable keeps the status history in order`, `a property can delegate to another property`, `lateinit and notNull fail at runtime`) |
 | `Custom.kt` | Delegados propios con operadores y con `provideDelegate` | `Tracked`, `TransferDraft`, `FeatureFlags` | `DelegationTest` (`a custom delegate receives the property name`, `provideDelegate validates when the object is built`) |
+
+[↑ Volver al índice](#índice)
 
 ## Para profundizar
 
@@ -139,6 +186,8 @@ Es la base del ⚡ (`BankSettings`). → [Delegated properties: providing a dele
 
 - Ninguno verificado todavía: los que se encuentren se agregan después de revisar título, orador y año.
 
+[↑ Volver al índice](#índice)
+
 ## Estado
 
 - **Hecho:** código y 12 pruebas; 40 ejercicios más el ⚡ (6 🎤; B4, tanda 2); 0 resueltos en `practice/`.
@@ -154,3 +203,5 @@ Es la base del ⚡ (`BankSettings`). → [Delegated properties: providing a dele
 [ka-interface]: https://kt.academy/article/ak-interface-delegation
 [ka-property]: https://kt.academy/article/ak-property-delegation
 [leeds-delegation]: https://typealias.com/start/kotlin-delegation/
+
+[↑ Volver al índice](#índice)

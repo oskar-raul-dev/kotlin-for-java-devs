@@ -1,5 +1,16 @@
 # Ejercicios: colecciones
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: colecciones](#ejercicios-colecciones)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `collections` · **Dónde se resuelven:** `collections/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../collections/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 01-language test --tests '*.collections.practice.*'`
 >
@@ -12,6 +23,8 @@
 
 > Datos de apoyo para varios ejercicios: `data class Trade(val account: String, val ticker: String, val day: LocalDate, val volume: Long)`
 > (operaciones de las cuentas de clientes en el Mercado).
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -59,6 +72,8 @@ privado: demuestra con una prueba que un cast a `MutableList` la modifica desde 
 - Firma: `fun updated(watchlist: Set<String>, added: List<String>, removed: List<String>): Set<String>`
 - Casos: agregar uno que ya estaba, quitar uno que no estaba, la original no cambia. Deja comentado en la prueba por
   qué `watchlist += "ACME"` es ambiguo si `watchlist` es un `var` de tipo `MutableSet`.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -124,6 +139,8 @@ para las compras, de mayor a menor con `reverseOrder()`.
 - Casos: el original queda con las últimas `n`; quitar una clave de `map.keys` quita la entrada; cambiar el original
   después de crear un `subList` y usar la vista → `ConcurrentModificationException`.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **16 🟠 Multimapa inverso.** De `Map<String, Set<String>>` (cuenta → tickers) a `Map<String, Set<String>>` (ticker → cuentas), sin mutables a la vista.
@@ -169,6 +186,8 @@ unión-búsqueda sobre un `IntArray` (compresión de caminos y unión por rango)
 - Casos: repetidos, quitar el último de un valor (la clave desaparece), `percentile(0.5)` contra ordenar una lista,
   vacío → `NoSuchElementException`, `p` fuera de `(0, 1]` → `IllegalArgumentException`.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **21 🔴 Ventana deslizante eficiente.** Para cada día de un año y cada ticker, la suma de volumen de los 30 días anteriores en **O(días × tickers)**
@@ -181,6 +200,8 @@ prueba que versiones viejas no cambian.
 con una `PriorityQueue` por vencimiento; seguro entre hilos.
 
 **24 🔴 Trie con autocompletado.** Insertar 100 000 ciudades, autocompletar por prefijo devolviendo las `k` más frecuentes.
+
+[↑ Volver al índice](#índice)
 
 ## ⚡ Saiyajin
 
@@ -196,3 +217,5 @@ redimensionamiento al pasar un factor de carga, que implementa `MutableMap<K, V>
   con claves de `hashCode` constante (correcta aunque lenta); `equals`/`hashCode` del mapa iguales a los de un
   `HashMap` con el mismo contenido; y una medición con `measureTime` `[1.9]` frente al del JDK, impresa sin afirmar
   tiempos.
+
+[↑ Volver al índice](#índice)

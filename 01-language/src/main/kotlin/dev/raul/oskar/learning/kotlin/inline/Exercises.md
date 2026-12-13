@@ -1,5 +1,16 @@
 # Ejercicios: funciones inline y value classes
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: funciones inline y value classes](#ejercicios-funciones-inline-y-value-classes)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `inline` · **Dónde se resuelven:** `inline/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../inline/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 01-language test --tests '*.inline.practice.*'`
 >
@@ -11,6 +22,8 @@
 > desde una prueba, `java.util.spi.ToolProvider.findFirst("javap")` corre `javap` sin lanzar otro proceso. El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno (la ruta corta cubre las 10 lecciones base). **Entrevista (🎤):** 01, 08, 14, 20, 27, 31.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -75,6 +88,8 @@
 - Firma: `inline fun <T> auditedTransfer(log: MutableList<String>, block: () -> T): T` que usa una función de formato propia
 - Casos: con la función de formato `private`, no compila (copia el error); con `@PublishedApi internal`, sí. Explica
   por qué: el cuerpo se copia en el código del cliente.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -147,6 +162,8 @@
 - Casos: el `return` dentro del `forEach` dentro de `guarded` sale de la función y el lock queda libre; sin ninguna
   cuenta que pase el umbral → `null`.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 El bytecode de una `inline`.** Lo que `inline` hace, medido.
@@ -204,6 +221,8 @@
 - Casos: ningún `StackTraceElement` tiene `methodName == "measured"`; el número de línea apunta al archivo de la lección
   (la tabla SMAP lo traduce). Compara con la versión sin `inline` del 27, donde sí aparece.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Asignaciones medidas.** Que `Cents` no asigna y un `data class` sí.
@@ -234,6 +253,8 @@
   compilador sabe que `p` no es nulo en la rama; explica qué no pueden expresar los contratos todavía (por ejemplo,
   relaciones entre dos argumentos) y por qué siguen experimentales.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Utilidades sin asignaciones.** `measured`, `retrying` y `withLock` como funciones `inline` y `Cents`/`AccountId`
@@ -247,3 +268,5 @@ como `value class`, usadas por un servicio de transferencias en memoria.
   `$transfer$1` generada para las lambdas inline, y `Cents` como `long` en las firmas (`transfer-…(Ljava/lang/String;Ljava/lang/String;J)J`);
   una prueba de que el `return` no local sale de la función llamadora; y una de que la lambda `noinline` guardada se
   puede invocar después.
+
+[↑ Volver al índice](#índice)

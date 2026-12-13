@@ -1,14 +1,37 @@
 # 03 · `ktortesting` — Pruebas de Ktor
 
+<!-- toc -->
+## Índice
+
+- [03 · `ktortesting` — Pruebas de Ktor](#03--ktortesting--pruebas-de-ktor)
+  - [Qué vas a aprender](#qué-vas-a-aprender)
+  - [Teoría](#teoría)
+    - [1. `testApplication`: el servidor en memoria](#1-testapplication-el-servidor-en-memoria)
+    - [2. El cliente real sobre el motor de la prueba](#2-el-cliente-real-sobre-el-motor-de-la-prueba)
+    - [3. El contrato es el modelo compartido](#3-el-contrato-es-el-modelo-compartido)
+    - [4. `MockEngine` para el cliente solo](#4-mockengine-para-el-cliente-solo)
+    - [5. WebSockets en las pruebas](#5-websockets-en-las-pruebas)
+    - [6. Tiempo real en las pruebas](#6-tiempo-real-en-las-pruebas)
+  - [Cómo correrla](#cómo-correrla)
+  - [Recorrido sugerido](#recorrido-sugerido)
+  - [Mapa del código](#mapa-del-código)
+  - [Para profundizar](#para-profundizar)
+  - [Estado](#estado)
+<!-- /toc -->
+
 **Sección:** `10-ktor` (Ktor 3.6.2, `ktor-server-test-host`, `ktor-client-mock`) · **Paquete:** `dev.raul.oskar.learning.kotlin.ktortesting` · **Caso:** Mercado
 **Enlaces:** [temario](../../Temario.md#10--ktortesting--pruebas-de-ktor) · [ejercicios](../../../10-ktor/src/main/kotlin/dev/raul/oskar/learning/kotlin/ktortesting/Exercises.md) · [código](../../../10-ktor/src/main/kotlin/dev/raul/oskar/learning/kotlin/ktortesting/) · [pruebas](../../../10-ktor/src/test/kotlin/dev/raul/oskar/learning/kotlin/ktortesting/ContractTest.kt)
 
 > Guía de estudio: teoría, mapa del código y fuentes. Enlaces revisados el 2026-12-13.
 
+[↑ Volver al índice](#índice)
+
 ## Qué vas a aprender
 
 A probar un servidor Ktor sin abrir puertos y un cliente sin red, de forma rápida y determinista, y a probar el servidor
 de `server` y el cliente de `client` **juntos**, con el modelo serializable de `cases` como contrato.
+
+[↑ Volver al índice](#índice)
 
 ## Teoría
 
@@ -21,12 +44,16 @@ segundos) y cada prueba tiene su propia aplicación. El `client` por defecto de 
 text`); para objetos, `createClient { install(ContentNegotiation) { json() } }`. Si el módulo lee `application.conf`,
 la prueba también lo carga (se reemplaza con `environment { config = … }`). → [Probar el servidor][server-testing]
 
+[↑ Volver al índice](#índice)
+
 ### 2. El cliente real sobre el motor de la prueba
 
 El hallazgo más útil de la lección: `marketClient(client.engine, baseUrl = …)`, con `localhost` como base, arma el cliente **real**
 de `client` (con sus plugins: `expectSuccess`, reintentos, tiempos límite) sobre el motor en memoria de
 `testApplication`. Así se prueban el servidor y el cliente juntos sin red (prueba `the real client talks to the real
 module in memory`): si uno cambia sin el otro, la prueba lo ve.
+
+[↑ Volver al índice](#índice)
 
 ### 3. El contrato es el modelo compartido
 
@@ -36,6 +63,8 @@ el error de kotlinx-serialization en su propio `JsonConvertException`, con la `J
 unknown key 'price'") como causa. Con `ignoreUnknownKeys` no fallaría, pero el precio se perdería en silencio: por eso
 no se usa para el contrato.
 
+[↑ Volver al índice](#índice)
+
 ### 4. `MockEngine` para el cliente solo
 
 `MockEngine { request -> respond(…) }` reemplaza la red dentro del cliente: responde lo que la prueba dice y guarda las
@@ -43,6 +72,8 @@ peticiones (`requestHistory`). Sirve para contar reintentos, provocar *timeouts*
 que no hace es probar que el servidor real responda así: eso lo cubre el contrato del punto 2. Frente a WireMock:
 `MockEngine` es más rápido y no abre puertos; WireMock prueba también la capa de red y sirve para cualquier cliente. →
 [Probar el cliente][client-testing]
+
+[↑ Volver al índice](#índice)
 
 ### 5. WebSockets en las pruebas
 
@@ -52,11 +83,15 @@ no se cierra deja la prueba colgada. La prueba `a WebSocket session is closed by
 comprueba con `PriceHub.subscribers` que al cerrar no quedan colectores en el servidor; fue la que destapó la trampa de
 la sesión que no leía `incoming` (lección `server`).
 
+[↑ Volver al índice](#índice)
+
 ### 6. Tiempo real en las pruebas
 
 `testApplication` usa tiempo real: un `delay` del servidor hace esperar a la prueba. Lo que depende del tiempo (el
 `PriceHub`, un publicador con `delay`) se prueba aparte con `runTest` y tiempo virtual; la parte HTTP, con
 `testApplication`. Mezclarlos hace las pruebas lentas.
+
+[↑ Volver al índice](#índice)
 
 ## Cómo correrla
 
@@ -65,11 +100,15 @@ la sesión que no leía `incoming` (lección `server`).
 ./gradlew -p 10-ktor run -Plesson=ktortesting             # lo mismo con un puerto real: un cliente WebSocket recibe 3 precios
 ```
 
+[↑ Volver al índice](#índice)
+
 ## Recorrido sugerido
 
 1. `ContractTest.kt`: el cliente real sobre `client.engine`, el contrato roto y el WebSocket cerrado.
 2. `../server/ServerTest.kt` y `../client/ClientTest.kt` como ejemplos de cada lado por separado.
 3. `Main.kt`: la misma interacción con un puerto de verdad.
+
+[↑ Volver al índice](#índice)
 
 ## Mapa del código
 
@@ -77,6 +116,8 @@ la sesión que no leía `incoming` (lección `server`).
 |---|---|---|---|
 | `ContractTest.kt` (pruebas) | Servidor y cliente juntos en memoria, contrato roto, WebSocket cerrado | `ContractTest`, `RenamedQuote` | `the real client talks to the real module in memory`, `a test client without ContentNegotiation …`, `a renamed field breaks the contract …`, `a WebSocket session is closed …` |
 | `Main.kt` | La misma interacción con un puerto real (cliente WebSocket) | `main` | — |
+
+[↑ Volver al índice](#índice)
 
 ## Para profundizar
 
@@ -93,6 +134,8 @@ la sesión que no leía `incoming` (lección `server`).
 
 - Ninguno verificado todavía: los que se encuentren se agregan después de revisar título, orador y año.
 
+[↑ Volver al índice](#índice)
+
 ## Estado
 
 - **Hecho:** 4 pruebas de contrato (más las 6 de `server` y las 8 de `client`, todas sin red: 18 en la sección); 40
@@ -101,3 +144,5 @@ la sesión que no leía `incoming` (lección `server`).
 
 [server-testing]: https://ktor.io/docs/server-testing.html
 [client-testing]: https://ktor.io/docs/client-testing.html
+
+[↑ Volver al índice](#índice)

@@ -1,5 +1,16 @@
 # Ejercicios: tipos básicos
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: tipos básicos](#ejercicios-tipos-básicos)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `basics` · **Dónde se resuelven:** `basics/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../basics/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 01-language test --tests '*.basics.practice.*'`
 >
@@ -9,6 +20,8 @@
 > después y van dentro de su nivel; el ⚡ es el 41.
 
 **Prioritarios (🎯):** 02, 05, 09, 14, 16. **Entrevista (🎤):** 11, 14, 16, 26, 30, 38.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -66,6 +79,8 @@ Contar montos distintos de dos formas: con un `HashSet` (usa `equals`) y con un 
 - Firmas: `fun checksum(bytes: ByteArray): UByte`, `fun hex(b: Byte): String`
 - Casos: `byteArrayOf(-1)` → `255u`, vacío → `0u`, una suma que pasa de 255 da la vuelta; `hex(-1)` → `"FF"`,
   `hex(10)` → `"0A"`. Compara con hacerlo en `Int` con `and 0xFF`.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -135,6 +150,8 @@ es inválido.
 - Casos: `" 19.99 "` → `19.99 USD`, `"19.9"` → `19.90 USD`, `"19.999"` → `null`, `"1E+3"` → `null`, `"500"` en JPY
   → `500 JPY`, `"5.5"` en JPY → `null`, `null` y `""` → `null`.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **18 🟠 Fracciones.** `class Fraction` siempre normalizada (MCD, signo en el numerador), con `+`, `-`, `*`, `/`,
@@ -194,6 +211,8 @@ que `equals` y `hashCode` ignoren los ceros a la derecha.
 - Casos: `1.02` a `0.05` → `1.00`, `1.03` → `1.05`, `1.025` → `1.00` con `HALF_EVEN` y `1.05` con `HALF_UP`,
   `100.13` a `0.25` → `100.25`, negativos, `increment <= 0` → `IllegalArgumentException`.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **23 🔴 Grandes números.** Factorial de 100 con `BigInteger`, la suma de sus dígitos, y una exponenciación
@@ -219,6 +238,8 @@ sin `BigDecimal` por dentro: suma, resta, multiplicación y división con `HALF_
   `"0.3333"`, división por cero y desborde → `ArithmeticException`; contra `BigDecimal` (escala 4, `HALF_EVEN`) en
   10 000 pares con semilla fija.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Calculadora de precisión arbitraria.** Un `BigInteger` propio: enteros de cualquier tamaño guardados en un
@@ -231,3 +252,5 @@ sin `BigDecimal` por dentro: suma, resta, multiplicación y división con `HALF_
   más los bordes: cero (sin `-0`), negativos en cada operación, ceros a la izquierda en el texto (`"007"`), texto
   inválido → `NumberFormatException`, y divisor cero → `ArithmeticException`.
 - Sin usar `BigInteger` ni `BigDecimal` dentro de `BigNum`: solo en las pruebas, como referencia.
+
+[↑ Volver al índice](#índice)

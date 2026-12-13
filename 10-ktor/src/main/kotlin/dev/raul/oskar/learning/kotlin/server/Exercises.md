@@ -1,5 +1,16 @@
 # Ejercicios: el servidor de Ktor (rutas, plugins, autenticación, WebSockets)
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: el servidor de Ktor (rutas, plugins, autenticación, WebSockets)](#ejercicios-el-servidor-de-ktor-rutas-plugins-autenticación-websockets)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `server` (sección `10-ktor`) · **Dónde se resuelven:** `server/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../server/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 10-ktor test --tests '*.server.practice.*'`
 >
@@ -11,6 +22,8 @@
 > `ServerTest`. El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno. **Entrevista (🎤):** 01, 07, 13, 20, 27, 33.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -64,6 +77,8 @@
 **12 🟢 Respuestas con estado.** `HttpStatusCode`.
 - Firma: `DELETE /alerts` (protegido) que borra todas las reglas y responde 204
 - Casos: 204 sin cuerpo; las reglas quedan vacías.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -128,6 +143,8 @@
 - Firma: el plugin `RateLimit` en `GET /quotes` (5 por minuto por cliente)
 - Casos: la sexta petición da 429.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 ¿Qué ganas y qué pierdes sin el *framework*?** Con un ejemplo.
@@ -176,6 +193,8 @@
   `/openapi`
 - Casos: el documento lista `/quotes` y `/quotes/{ticker}`.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 El servidor del Mercado completo.** Precios, velas, alertas y libro de órdenes.
@@ -197,6 +216,8 @@
   reparte
 - Casos: si una fuente cae, las otras siguen; el precio publicado es la mediana.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Precios y alertas por WebSocket.** Suscripción por ticker, difusión con `SharedFlow` y alertas de precio.
@@ -206,3 +227,5 @@
   recibe el último valor sin frenar a los demás.
 - **Se verifica con:** pruebas con `testApplication` de que cada cliente recibe solo sus tickers, de que un cliente
   lento no frena a los demás (último valor) y de que al desconectarse no quedan corrutinas vivas (`subscribers` en 0).
+
+[↑ Volver al índice](#índice)

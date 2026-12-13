@@ -1,14 +1,38 @@
 # 04 · `oop` — Clases, herencia, `sealed`, enums, objetos
 
+<!-- toc -->
+## Índice
+
+- [04 · `oop` — Clases, herencia, `sealed`, enums, objetos](#04--oop--clases-herencia-sealed-enums-objetos)
+  - [Qué vas a aprender](#qué-vas-a-aprender)
+  - [Teoría](#teoría)
+    - [1. Clases cerradas por defecto: herencia como decisión](#1-clases-cerradas-por-defecto-herencia-como-decisión)
+    - [2. Propiedades en vez de campos y getters](#2-propiedades-en-vez-de-campos-y-getters)
+    - [3. Constructores e inicialización (y su trampa)](#3-constructores-e-inicialización-y-su-trampa)
+    - [4. `data class` frente a `record`](#4-data-class-frente-a-record)
+    - [5. Jerarquías cerradas: `sealed` y `enum`](#5-jerarquías-cerradas-sealed-y-enum)
+    - [6. `object`, `companion` y la ausencia de `static`](#6-object-companion-y-la-ausencia-de-static)
+    - [7. `value class`, delegación y visibilidad](#7-value-class-delegación-y-visibilidad)
+  - [Cómo correrla](#cómo-correrla)
+  - [Recorrido sugerido](#recorrido-sugerido)
+  - [Mapa del código](#mapa-del-código)
+  - [Para profundizar](#para-profundizar)
+  - [Estado](#estado)
+<!-- /toc -->
+
 **Sección:** `01-language` · **Paquete:** `dev.raul.oskar.learning.kotlin.oop` · **Caso:** Ambos
 **Enlaces:** [temario](../../Temario.md#01--oop--clases-herencia-sealed-enums-objetos) · [ejercicios](../../../01-language/src/main/kotlin/dev/raul/oskar/learning/kotlin/oop/Exercises.md) · [código](../../../01-language/src/main/kotlin/dev/raul/oskar/learning/kotlin/oop/) · [pruebas](../../../01-language/src/test/kotlin/dev/raul/oskar/learning/kotlin/oop/OopTest.kt)
 
 > Guía de estudio: teoría, mapa del código y fuentes. Enlaces revisados el 2026-11-22.
 
+[↑ Volver al índice](#índice)
+
 ## Qué vas a aprender
 
 Modelar dominio con clases, `data class`, jerarquías selladas, enums y objetos, y entender qué cambia frente a Java en
 herencia, propiedades, inicialización, igualdad y visibilidad, y por qué Kotlin lo decidió así.
+
+[↑ Volver al índice](#índice)
 
 ## Teoría
 
@@ -22,6 +46,8 @@ sobrescribir (`protected open`). El costo es conocido: los frameworks que crean 
 Spring, entidades *lazy* de Hibernate) necesitan los plugins `allopen`/`kotlin-spring`/`kotlin-jpa` (`06 ·
 compilerplugins`). → [Inheritance][inheritance]
 
+[↑ Volver al índice](#índice)
+
 ### 2. Propiedades en vez de campos y getters
 
 `class Account(val id: String, …)` declara a la vez el constructor, el campo privado y el getter: lo que en Java son
@@ -29,6 +55,8 @@ diez líneas (o un `record`, o Lombok). Una propiedad tiene campo de respaldo so
 privado (`var balance … private set`), ser calculada (`val isEmpty get() = …`, sin campo) o validarse en un setter con
 `field`. Desde Java se ve igual que siempre (`getBalance()`), así que la API sigue siendo compatible. →
 [Properties][properties], [Classes][classes]
+
+[↑ Volver al índice](#índice)
 
 ### 3. Constructores e inicialización (y su trampa)
 
@@ -40,6 +68,8 @@ a un método `open` que la subclase sobrescribe y usa una propiedad propia, esa 
 IntelliJ) y en runtime salta un `NullPointerException`. La regla es la misma que en Java: no llamar miembros `open`
 desde constructores ni bloques `init`. → [Derived class initialization order][init-order]
 
+[↑ Volver al índice](#índice)
+
 ### 4. `data class` frente a `record`
 
 Una `data class` genera `equals`, `hashCode`, `toString`, `copy` y `componentN` a partir de las propiedades **del
@@ -48,6 +78,8 @@ de Java 16 es parecido, pero es `final`, sus campos son siempre inmutables y no 
 deciden la mutabilidad (una `data class` con `var` usada como clave de un `HashMap` "desaparece" al cambiar), y
 `@JvmRecord` genera un `record` real cuando hace falta interoperar. No sirve para entidades JPA (`04 · jpa`). →
 [Data classes][data-classes], [JEP 395: Records][jep395]
+
+[↑ Volver al índice](#índice)
 
 ### 5. Jerarquías cerradas: `sealed` y `enum`
 
@@ -59,6 +91,8 @@ en el mismo módulo y paquete. ¿`enum` o `sealed`? Un `enum` es un conjunto fij
 Los enums se recorren con `entries` (desde 1.9; `values()` copia un arreglo en cada llamada) y la fábrica va en el
 `companion` (`AccountType.of`). → [Sealed classes][sealed], [Enum classes][enum], [JEP 409][jep409]
 
+[↑ Volver al índice](#índice)
+
 ### 6. `object`, `companion` y la ausencia de `static`
 
 Kotlin no tiene `static`. Un `object` es un singleton creado al primer uso, seguro entre hilos (`IdGenerator`); un
@@ -66,6 +100,8 @@ Kotlin no tiene `static`. Un `object` es un singleton creado al primer uso, segu
 diferencia con `static` es que el `companion` **es un objeto**: puede implementar interfaces y pasarse como
 argumento. Desde Java se llama como `Ticker.Companion.parse(…)` salvo que se marque `@JvmStatic` (`01 · interop`). Un
 `data object` (1.9) agrega un `toString` legible, útil en jerarquías selladas. → [Object declarations][objects]
+
+[↑ Volver al índice](#índice)
 
 ### 7. `value class`, delegación y visibilidad
 
@@ -78,12 +114,16 @@ argumento. Desde Java se llama como `Ticker.Companion.parse(…)` salvo que se m
   práctica a la visibilidad de paquete de Java, que no existe; `protected` **no** incluye el paquete.
   → [Visibility modifiers][visibility]
 
+[↑ Volver al índice](#índice)
+
 ## Cómo correrla
 
 ```bash
 ./gradlew -p 01-language run -Plesson=oop
 ./gradlew -p 01-language test --tests '*.oop.*'
 ```
+
+[↑ Volver al índice](#índice)
 
 ## Recorrido sugerido
 
@@ -99,6 +139,8 @@ argumento. Desde Java se llama como `Ticker.Companion.parse(…)` salvo que se m
    `lazy` y genéricos con cota.
 5. `OopTest.kt` y `Main.kt`.
 
+[↑ Volver al índice](#índice)
+
 ## Mapa del código
 
 | Archivo | Qué muestra | Símbolos | Lo prueba |
@@ -107,6 +149,8 @@ argumento. Desde Java se llama como `Ticker.Companion.parse(…)` salvo que se m
 | `Enums.kt` | Enums con `companion` y cuerpo por constante | `AccountType`, `AccountStatus`, `Side`, `label` | `OopTest` (`enum factory in companion and bodies per constant`) |
 | `Orders.kt` | `sealed` + `when` exhaustivo | `Described`, `Order`, `LimitOrder`, `MarketOrder`, `priceHint`, `committed` | `OopTest` (`sealed hierarchy and default methods`) |
 | `Objects.kt` | `object`, `data`, `value`, operadores, `by` | `IdGenerator`, `Position`, `Ticker`, `TransferId`, `Vector2`, `CountingList`, `Config`, `maxOf3` | `OopTest` (`data class equality…`, `object singleton…`, `operators and value classes`, `delegation with by and lazy`, `generic with upper bound`) |
+
+[↑ Volver al índice](#índice)
 
 ## Para profundizar
 
@@ -141,6 +185,8 @@ argumento. Desde Java se llama como `Ticker.Companion.parse(…)` salvo que se m
 - [Exploring the Kotlin Type Hierarchy from Top to Bottom][pryce] (Nat Pryce, KotlinConf 2018): subtipos, `Any` y
   `Nothing` (complementa `basics`).
 
+[↑ Volver al índice](#índice)
+
 ## Estado
 
 - **Hecho:** código en los casos (B0′ tanda 3) y 10 pruebas; 40 ejercicios más el ⚡ (4 🎯, 6 🎤; B2, tanda 2); 0 resueltos en `practice/`.
@@ -167,3 +213,5 @@ argumento. Desde Java se llama como `Ticker.Companion.parse(…)` salvo que se m
 [data-object-video]: https://www.youtube.com/watch?v=ovAqcwFhEGc
 [value-video]: https://www.youtube.com/watch?v=KbNM7WK-Rl8
 [pryce]: https://www.youtube.com/watch?v=juFkdMv4B9s
+
+[↑ Volver al índice](#índice)

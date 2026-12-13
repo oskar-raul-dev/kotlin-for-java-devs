@@ -1,8 +1,22 @@
 # Contenedores de los tracks legacy de Kotlin
 
+<!-- toc -->
+## Índice
+
+- [Contenedores de los tracks legacy de Kotlin](#contenedores-de-los-tracks-legacy-de-kotlin)
+  - [Imágenes](#imágenes)
+  - [Cómo se usa](#cómo-se-usa)
+  - [Contenedor y nativo comparten `build/`](#contenedor-y-nativo-comparten-build)
+  - [Bases de datos](#bases-de-datos)
+  - [Actualizar un digest](#actualizar-un-digest)
+  - [Limpiar](#limpiar)
+<!-- /toc -->
+
 Un servicio por track, cada uno con el JDK de su época. Solo se conteneriza el JDK: Gradle llega con el wrapper de
 cada track y el compilador de Kotlin con su plugin de Gradle. El porqué y qué cambia entre versiones está en
 [`docs/LegacyKotlin.md`](../../docs/LegacyKotlin.md).
+
+[↑ Volver al índice](#índice)
 
 ## Imágenes
 
@@ -16,6 +30,8 @@ Fijadas por digest (`@sha256:…` del índice multi-arquitectura) el **13 de nov
 | `k19` | `22-legacy-kotlin19` | `eclipse-temurin:21-jdk@sha256:0a3f3298…` | Temurin 21.0.13+9 | ✅ Probado en Apple Silicon |
 
 Base: Ubuntu 26.04 LTS. Los digests completos están en [`compose.yaml`](compose.yaml).
+
+[↑ Volver al índice](#índice)
 
 ## Cómo se usa
 
@@ -41,6 +57,8 @@ docker compose -f docker/legacy-kotlin/compose.yaml run --rm k19 ./gradlew test
 - `./gradlew --version` dentro del contenedor dice `Kotlin: 2.2.20`: es el Kotlin con el que Gradle corre sus propios
   scripts (`build.gradle.kts`), **no** el del proyecto. El del proyecto lo fija el plugin (1.9.22 en el track 19).
 
+[↑ Volver al índice](#índice)
+
 ## Contenedor y nativo comparten `build/`
 
 El track se puede alternar entre contenedor y nativo (`cd 22-legacy-kotlin19 && ./gradlew test`) sin limpiar:
@@ -48,11 +66,15 @@ probado en las dos direcciones. En Docker Desktop para macOS los archivos que es
 del usuario de la máquina. En Linux quedarían de `root`; ahí conviene agregar `--user "$(id -u):$(id -g)"` ⚠️ (sin
 probar, junto con los permisos del volumen `gradle-home`).
 
+[↑ Volver al índice](#índice)
+
 ## Bases de datos
 
 Los tracks no las usan todavía. Cuando el track 16 (Spring Boot 2.7) necesite PostgreSQL o MySQL, desde el
 contenedor se llega a los de `docker/postgres` y `docker/mysql` por `host.docker.internal:25432` y `:23306` ⚠️ (por
 probar en B5), o uniendo los servicios a la misma red de Docker.
+
+[↑ Volver al índice](#índice)
 
 ## Actualizar un digest
 
@@ -65,6 +87,8 @@ Cambiar el digest en `compose.yaml`, la tabla de arriba y [`docs/Versions.md`](.
 `./scripts/legacy.sh 19` antes de commitear. Los tracks legacy no se actualizan de versión mayor: el JDK de cada
 uno es parte de lo que se estudia.
 
+[↑ Volver al índice](#índice)
+
 ## Limpiar
 
 ```bash
@@ -72,3 +96,5 @@ docker compose -f docker/legacy-kotlin/compose.yaml down -v   # borra el volumen
 docker image ls --digests eclipse-temurin                      # bajadas por digest: aparecen sin tag
 docker image rm <IMAGE ID>…
 ```
+
+[↑ Volver al índice](#índice)

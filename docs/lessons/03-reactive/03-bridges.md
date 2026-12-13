@@ -1,14 +1,39 @@
 # 03 · `bridges` — `kotlinx-coroutines-reactor`, `awaitSingle`, `asFlow`, `asFlux`
 
+<!-- toc -->
+## Índice
+
+- [03 · `bridges` — `kotlinx-coroutines-reactor`, `awaitSingle`, `asFlow`, `asFlux`](#03--bridges--kotlinx-coroutines-reactor-awaitsingle-asflow-asflux)
+  - [Qué vas a aprender](#qué-vas-a-aprender)
+  - [Teoría](#teoría)
+    - [1. Por qué hacen falta puentes](#1-por-qué-hacen-falta-puentes)
+    - [2. De Reactor a corrutinas: `await…` y `asFlow`](#2-de-reactor-a-corrutinas-await-y-asflow)
+    - [3. De corrutinas a Reactor: `mono { }`, `flux { }`, `asFlux`](#3-de-corrutinas-a-reactor-mono---flux---asflux)
+    - [4. La cancelación cruza en las dos direcciones](#4-la-cancelación-cruza-en-las-dos-direcciones)
+    - [5. El contexto cruza en las dos direcciones](#5-el-contexto-cruza-en-las-dos-direcciones)
+    - [6. La backpressure cruza el puente](#6-la-backpressure-cruza-el-puente)
+    - [7. Las trampas](#7-las-trampas)
+    - [8. Los mismos puentes para RxJava](#8-los-mismos-puentes-para-rxjava)
+  - [Cómo correrla](#cómo-correrla)
+  - [Recorrido sugerido](#recorrido-sugerido)
+  - [Mapa del código](#mapa-del-código)
+  - [Para profundizar](#para-profundizar)
+  - [Estado](#estado)
+<!-- /toc -->
+
 **Sección:** `03-reactive` · **Paquete:** `dev.raul.oskar.learning.kotlin.bridges` · **Caso:** Mercado
 **Enlaces:** [temario](../../Temario.md#03--bridges--kotlinx-coroutines-reactor-awaitsingle-asflow-asflux) · [ejercicios](../../../03-reactive/src/main/kotlin/dev/raul/oskar/learning/kotlin/bridges/Exercises.md) · [código](../../../03-reactive/src/main/kotlin/dev/raul/oskar/learning/kotlin/bridges/) · [pruebas](../../../03-reactive/src/test/kotlin/dev/raul/oskar/learning/kotlin/bridges/BridgesTest.kt)
 
 > Guía de estudio: teoría, mapa del código y fuentes. Enlaces revisados el 2026-11-22.
 
+[↑ Volver al índice](#índice)
+
 ## Qué vas a aprender
 
 Cruzar entre corrutinas y Reactor (y RxJava) sin perder la cancelación, el contexto ni la backpressure: lo que pide un
 backend WebFlux escrito en Kotlin, donde el framework habla Reactor y el código propio habla `suspend` y `Flow`.
+
+[↑ Volver al índice](#índice)
 
 ## Teoría
 
@@ -20,6 +45,8 @@ escribir en Kotlin es `suspend` y `Flow`. Los puentes de `kotlinx-coroutines-rea
 hacen funcionar a cada modelo: la **cancelación**, el **contexto** y la **backpressure**. Spring los usa por detrás
 cuando un controlador es `suspend` o devuelve `Flow`. → [Coroutines en Spring][spring-coroutines],
 [kotlinx-coroutines-reactor][reactor-api]
+
+[↑ Volver al índice](#índice)
 
 ### 2. De Reactor a corrutinas: `await…` y `asFlow`
 
@@ -34,12 +61,16 @@ cuando un controlador es `suspend` o devuelve `Flow`. → [Coroutines en Spring]
 empty`): para "puede no haber" está `awaitSingleOrNull()`. `feedAsFlow` convierte el feed y `a Flux becomes a Flow`
 comprueba que llega entero.
 
+[↑ Volver al índice](#índice)
+
 ### 3. De corrutinas a Reactor: `mono { }`, `flux { }`, `asFlux`
 
 `mono { … }` corre una corrutina **por suscripción** y emite su resultado (vacío si devuelve `null`); `flux { send(…) }`
 es un productor con corrutinas; `flow.asFlux()` convierte un `Flow`. Las tres son perezosas, como todo en Reactor:
 nada corre hasta la suscripción (`mono and asFlux offer coroutine code to Reactor`). La corrutina de `mono { }` corre por
 defecto en `Dispatchers.Default`; se le puede pasar otro contexto.
+
+[↑ Volver al índice](#índice)
 
 ### 4. La cancelación cruza en las dos direcciones
 
@@ -50,6 +81,8 @@ Eso es lo que permite que, si un cliente HTTP corta la conexión, WebFlux cancel
 hasta la consulta que estaba esperando. Lo que rompe la cadena: un `GlobalScope.launch` en el medio, o un `subscribe()`
 suelto. → [Cancellation in coroutines][vivo-cancellation]
 
+[↑ Volver al índice](#índice)
+
 ### 5. El contexto cruza en las dos direcciones
 
 Reactor tiene su propio contexto (`contextWrite`, `deferContextual`), que viaja **de abajo hacia arriba** (del
@@ -59,12 +92,16 @@ suscriptor a la fuente). Dentro de un `mono { }`, ese contexto está en `corouti
 una función `suspend` de un controlador. Lo que lo pierde: lanzar una corrutina aparte (en otro scope) que ya no
 hereda el contexto. → [Context][reactor-context]
 
+[↑ Volver al índice](#índice)
+
 ### 6. La backpressure cruza el puente
 
 `flow.asFlux()` solo hace avanzar al `Flow` cuando Reactor pide: `countingFlowAsFlux` produjo exactamente 25 de 1 000
 elementos cuando se pidieron 25 con `limitRate(10).take(25)`, y 5 cuando la demanda fue 5 (medido; `backpressure crosses
 the bridge`). En la otra dirección, `flux.asFlow()` pide a Reactor de a lotes y deja de pedir si el colector no avanza.
 Ningún puente agrega un buffer sin límite.
+
+[↑ Volver al índice](#índice)
 
 ### 7. Las trampas
 
@@ -76,11 +113,15 @@ Ningún puente agrega un buffer sin límite.
 - Las pruebas que cruzan a Reactor no pueden usar el reloj virtual de `runTest`: los schedulers de Reactor corren con
   tiempo real. Las de esta lección usan `runBlocking` y esperas de milisegundos, o `StepVerifier`.
 
+[↑ Volver al índice](#índice)
+
 ### 8. Los mismos puentes para RxJava
 
 `kotlinx-coroutines-rx3` tiene los equivalentes: `Single.await()`, `Maybe.awaitSingleOrNull()`, `Observable.asFlow()`,
 `rxSingle { }`, `rxObservable { }`, `Flow.asObservable()` y `Scheduler.asCoroutineDispatcher()`. Se usan en la
 migración de `rxjava`. → [kotlinx-coroutines-rx3][rx3-api]
+
+[↑ Volver al índice](#índice)
 
 ## Cómo correrla
 
@@ -88,6 +129,8 @@ migración de `rxjava`. → [kotlinx-coroutines-rx3][rx3-api]
 ./gradlew -p 03-reactive run -Plesson=bridges
 ./gradlew -p 03-reactive test --tests '*.bridges.*'
 ```
+
+[↑ Volver al índice](#índice)
 
 ## Recorrido sugerido
 
@@ -97,6 +140,8 @@ migración de `rxjava`. → [kotlinx-coroutines-rx3][rx3-api]
    `endlessCoroutineFeed`) y la backpressure (`countingFlowAsFlux`).
 2. `BridgesTest.kt` y `Main.kt`.
 
+[↑ Volver al índice](#índice)
+
 ## Mapa del código
 
 | Archivo | Qué muestra | Símbolos | Lo prueba |
@@ -104,6 +149,8 @@ migración de `rxjava`. → [kotlinx-coroutines-rx3][rx3-api]
 | `Bridges.kt` | Reactor → corrutinas | `ReactivePriceClient`, `priceOf`, `priceOrNull`, `feedAsFlow` | `BridgesTest` (`awaitSingle suspends for the value and fails on empty`, `a Flux becomes a Flow`) |
 | `Bridges.kt` | Corrutinas → Reactor | `quoteMono`, `toFlux` | `BridgesTest` (`mono and asFlux offer coroutine code to Reactor`) |
 | `Bridges.kt` | Contexto, cancelación y backpressure | `correlationIdSeenByCoroutine`, `correlationIdSeenByReactor`, `endlessReactorFeed`, `endlessCoroutineFeed`, `countingFlowAsFlux` | `BridgesTest` (`the Reactor context reaches the coroutine`, `the coroutine context reaches Reactor`, `cancelling the Flow cancels the Reactor subscription`, `cancelling the subscription cancels the coroutine`, `backpressure crosses the bridge`) |
+
+[↑ Volver al índice](#índice)
 
 ## Para profundizar
 
@@ -127,6 +174,8 @@ migración de `rxjava`. → [kotlinx-coroutines-rx3][rx3-api]
 - [Asynchronous Data Streams with Kotlin Flow][video-flow] (Roman Elizarov, KotlinConf 2019): incluye la relación de
   `Flow` con Reactive Streams y los puentes.
 
+[↑ Volver al índice](#índice)
+
 ## Estado
 
 - **Hecho:** código y 8 pruebas; 40 ejercicios más el ⚡ (6 🎤; B3, tanda 4); 0 resueltos en `practice/`.
@@ -140,3 +189,5 @@ migración de `rxjava`. → [kotlinx-coroutines-rx3][rx3-api]
 [elizarov-rs]: https://elizarov.medium.com/reactive-streams-and-kotlin-flows-bfd12772cda4
 [vivo-cancellation]: https://medium.com/androiddevelopers/cancellation-in-coroutines-aa6b90163629
 [video-flow]: https://www.youtube.com/watch?v=tYcqn48SMT8
+
+[↑ Volver al índice](#índice)

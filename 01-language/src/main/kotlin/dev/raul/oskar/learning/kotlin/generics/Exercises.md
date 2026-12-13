@@ -1,5 +1,16 @@
 # Ejercicios: genéricos
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: genéricos](#ejercicios-genéricos)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `generics` · **Dónde se resuelven:** `generics/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../generics/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 01-language test --tests '*.generics.practice.*'`
 >
@@ -11,6 +22,8 @@
 > lo demuestra, con el mensaje del compilador. El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno (la ruta corta cubre las 10 lecciones base). **Entrevista (🎤):** 01, 13, 16, 27, 32, 33.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -72,6 +85,8 @@
 - Firma: `inline fun <K, reified V> Map<K, *>.firstOfType(): Pair<K, V>?`
 - Casos: `mixed.firstOfType<_, Money>()` sobre un mapa con un `String`, un `Money` y un `null`; sin ningún `Money` →
   `null`. Escribe también la llamada con los dos tipos explícitos.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -152,6 +167,8 @@
   `@JvmSuppressWildcards` (o `@JvmWildcard` en un retorno). Necesita `kotlin-reflect`; si no quieres agregarlo, usa
   `Class.forName("…practice.Ex26…Kt").methods`.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 PECS en Kotlin.** Reescribe `Collections.max(Collection<? extends T>, Comparator<? super T>)`.
@@ -212,6 +229,8 @@
 - Casos: con los ticks de `ticks.json` convertidos a trades y `k = 5`, coincide con `sortedWith(...).take(5)`; memoria
   acotada (nunca más de `k` elementos guardados: compruébalo); `k = 0` → `IllegalArgumentException`.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Tipos fantasma.** Que el compilador impida sumar dólares con euros.
@@ -241,6 +260,8 @@
   `MarketEvent`; agregar un tipo nuevo a la jerarquía no obliga a tocar el registro; el despacho de 10 000 eventos no
   recorre todos los manejadores cada vez (cachea por clase concreta: pruébalo contando las búsquedas).
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Colecciones persistentes covariantes.** `PersistentList<out T>` y `PersistentMap<K, out V>` inmutables con
@@ -257,3 +278,5 @@ compartición estructural: cada `plus` devuelve una versión nueva sin copiar to
   semilla fija, comparando después de cada una); una prueba de que una versión vieja no cambia después de un `plus`;
   y una que asigna un `PersistentList<Trade>` a un `PersistentList<MarketEvent>` (varianza) y explica en un comentario
   por qué la versión mutable no compilaría.
+
+[↑ Volver al índice](#índice)

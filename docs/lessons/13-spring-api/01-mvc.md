@@ -1,9 +1,32 @@
 # 01 · `mvc` — La API de transferencias con Spring MVC, JPA, seguridad y caché
 
+<!-- toc -->
+## Índice
+
+- [01 · `mvc` — La API de transferencias con Spring MVC, JPA, seguridad y caché](#01--mvc--la-api-de-transferencias-con-spring-mvc-jpa-seguridad-y-caché)
+  - [Qué vas a aprender](#qué-vas-a-aprender)
+  - [Teoría](#teoría)
+    - [1. Un contrato, dos sabores](#1-un-contrato-dos-sabores)
+    - [2. Seguridad: un *resource server* que emite sus propios tokens](#2-seguridad-un-resource-server-que-emite-sus-propios-tokens)
+    - [3. Flyway manda; Hibernate valida](#3-flyway-manda-hibernate-valida)
+    - [4. Idempotencia en la base](#4-idempotencia-en-la-base)
+    - [5. Reintentos y circuit breaker en capas](#5-reintentos-y-circuit-breaker-en-capas)
+    - [6. Dos cachés con dos dueños](#6-dos-cachés-con-dos-dueños)
+    - [7. Pruebas con contenedores reales](#7-pruebas-con-contenedores-reales)
+    - [8. Documentación y observabilidad](#8-documentación-y-observabilidad)
+  - [Cómo correrla](#cómo-correrla)
+  - [Recorrido sugerido](#recorrido-sugerido)
+  - [Mapa del código](#mapa-del-código)
+  - [Para profundizar](#para-profundizar)
+  - [Estado](#estado)
+<!-- /toc -->
+
 **Sección:** `13-spring-api` (módulos `contract` y `mvc`; Spring Boot 4.2) · **Paquete:** `dev.raul.oskar.learning.kotlin.mvc` · **Caso:** Banco
 **Enlaces:** [temario](../../Temario.md#13--mvc--la-api-de-transferencias-con-spring-mvc-jpa-seguridad-y-caché) · [ejercicios](../../../13-spring-api/mvc/src/main/kotlin/dev/raul/oskar/learning/kotlin/mvc/Exercises.md) · [código](../../../13-spring-api/mvc/src/main/kotlin/dev/raul/oskar/learning/kotlin/mvc/) · [pruebas](../../../13-spring-api/mvc/src/test/kotlin/dev/raul/oskar/learning/kotlin/mvc/) · [contrato](../../../13-spring-api/contract/src/main/kotlin/dev/raul/oskar/learning/kotlin/contract/TransferApiContract.kt)
 
 > Guía de estudio: teoría, mapa del código y fuentes. Enlaces revisados el 2026-12-13.
+
+[↑ Volver al índice](#índice)
 
 ## Qué vas a aprender
 
@@ -11,6 +34,8 @@ A llevar la API de `09 · boot` a algo que se pueda poner en producción: persis
 con JWT, documentación con springdoc, Actuator, configuración tipada, idempotencia en la base, reintentos y circuit
 breaker contra un proveedor externo, y caché en dos niveles (EhCache 3 local y Valkey distribuida). Todo probado contra
 PostgreSQL y Valkey reales en Testcontainers y con un **contrato** que también pasa el sabor `reactive`.
+
+[↑ Volver al índice](#índice)
 
 ## Teoría
 
@@ -22,6 +47,8 @@ PostgreSQL y Valkey reales en Testcontainers y con un **contrato** que también 
 pruebas van en `src/main` del módulo para que otros las usen como dependencia de pruebas. Si un sabor cambia una
 respuesta, falla el contrato; si se agrega un caso al contrato, los dos sabores tienen que cumplirlo.
 
+[↑ Volver al índice](#índice)
+
 ### 2. Seguridad: un *resource server* que emite sus propios tokens
 
 `SecurityConfig` usa el DSL de Kotlin de Spring Security (`http { authorizeHttpRequests { … }; oauth2ResourceServer {
@@ -32,6 +59,8 @@ el resto de Actuator pide el *scope* `ops` (el *claim* `scope` se convierte en l
 Actuator sin seguridad publica el entorno y la configuración. → [Resource server con JWT][rs-jwt], [Spring Security en
 Kotlin][security-kotlin]
 
+[↑ Volver al índice](#índice)
+
 ### 3. Flyway manda; Hibernate valida
 
 El esquema lo crean las migraciones (`V1__ledger.sql`, `V2__seed.sql`) y Hibernate solo lo valida (`ddl-auto:
@@ -39,6 +68,8 @@ validate`): una entidad que no coincide con la base no deja arrancar, y eso es l
 arranque: la columna `currency CHAR(3)` frente a un `String` en la entidad da "wrong column type encountered in column
 [currency] … found [bpchar], but expecting [char(3) (Types#VARCHAR)]"; la lección usa `VARCHAR(3)` (o se anotaría el
 campo con `@JdbcTypeCode(SqlTypes.CHAR)`). → [Inicialización de la base con Flyway][flyway]
+
+[↑ Volver al índice](#índice)
 
 ### 4. Idempotencia en la base
 
@@ -48,6 +79,8 @@ clave con la misma huella devuelve el asiento original (la misma respuesta, sin 
 clave chocan en el `UNIQUE`: `TransferFacade` reintenta (con `@Retryable` del núcleo de Spring 7) y el segundo intento
 encuentra el asiento del primero. El reintento envuelve a la transacción **entera**: un reintento dentro de una
 transacción ya fallida repetiría sobre un estado roto.
+
+[↑ Volver al índice](#índice)
 
 ### 5. Reintentos y circuit breaker en capas
 
@@ -64,6 +97,8 @@ provider failures`); fallas continuas abren el breaker después de cuatro llamad
 llama** al proveedor (prueba `the circuit breaker opens …`). Agotado o abierto, la API responde 503 `fx-unavailable`.
 → [Circuit breaker de Resilience4j][r4j-cb], [resiliencia en Spring Framework][spring-resilience]
 
+[↑ Volver al índice](#índice)
+
 ### 6. Dos cachés con dos dueños
 
 - **EhCache 3 por JCache, local:** las cuentas (`AccountQueries.find`), con TTL corto y dos niveles (`ehcache.xml`):
@@ -79,6 +114,8 @@ Cada `@Cacheable` dice su `cacheManager`. Como `@Transactional`, `@Cacheable` en
 por el proxy y no cachea. → [Abstracción de caché][cache], [Caché en Spring Boot][boot-cache], [EhCache y JCache][ehcache-107],
 [niveles de EhCache][ehcache-tiering]
 
+[↑ Volver al índice](#índice)
+
 ### 7. Pruebas con contenedores reales
 
 `Containers` declara PostgreSQL y Valkey como beans de Testcontainers con `@ServiceConnection` (Valkey como servicio
@@ -89,11 +126,15 @@ que la prueba espera a ver la clave antes de comprobar el acierto. Las pruebas p
 cubren lo que el contrato no ve por HTTP: aciertos de caché, la clave en Valkey, reintentos y el breaker. → [Testcontainers
 en Spring Boot][boot-tc]
 
+[↑ Volver al índice](#índice)
+
 ### 8. Documentación y observabilidad
 
 springdoc genera `/v3/api-docs` y `/swagger-ui.html` desde los controladores (el contrato comprueba que `/transfers`
 está documentado). Actuator expone `health` (público, sin detalles) y, para `ops`, `metrics`, `caches`, `env` y
 `circuitbreakers`. → [springdoc-openapi][springdoc], [Actuator][actuator]
+
+[↑ Volver al índice](#índice)
 
 ## Cómo correrla
 
@@ -104,6 +145,8 @@ docker compose -f docker/valkey/compose.yaml up -d --wait
 ./gradlew -p 13-spring-api :mvc:test                      # Testcontainers: no necesita los compose (sí Docker)
 ```
 
+[↑ Volver al índice](#índice)
+
 ## Recorrido sugerido
 
 1. `contract/.../TransferApiContract.kt`: lo que la API promete.
@@ -112,6 +155,8 @@ docker compose -f docker/valkey/compose.yaml up -d --wait
 4. `Transfers.kt` (idempotencia y reintento) y `Ledger.kt`.
 5. `Fx.kt` (las tres capas) y `Config.kt` con `ehcache.xml` (las dos cachés).
 6. Las pruebas: `Containers.kt`, `MvcContractTest.kt` y `MvcBehaviourTest.kt`.
+
+[↑ Volver al índice](#índice)
 
 ## Mapa del código
 
@@ -124,6 +169,8 @@ docker compose -f docker/valkey/compose.yaml up -d --wait
 | `Config.kt`, `ehcache.xml` | EhCache 3 por JCache (heap + off-heap) y `RedisCacheManager` | `CacheConfig`, `LOCAL_CACHE`, `REDIS_CACHE` | `MvcBehaviourTest` (`the local cache is EhCache …`) |
 | `Errors.kt` | Errores de dominio y de la petición como `ProblemDetail` | `BankException`, `FxUnavailable`, `ProblemHandler` | `MvcContractTest` (`insufficient funds …`, `an invalid transfer …`) |
 | `Ledger.kt`, `db/migration` | Entidades validadas contra Flyway | `Account`, `JournalEntry`, `AccountDto`, `TransferDto` | `MvcContractTest` (`a transfer returns 201 …`) |
+
+[↑ Volver al índice](#índice)
 
 ## Para profundizar
 
@@ -143,6 +190,8 @@ docker compose -f docker/valkey/compose.yaml up -d --wait
 **Videos**
 
 - Ninguno verificado todavía: los que se encuentren se agregan después de revisar título, orador y año.
+
+[↑ Volver al índice](#índice)
 
 ## Estado
 
@@ -164,3 +213,5 @@ docker compose -f docker/valkey/compose.yaml up -d --wait
 [springdoc]: https://springdoc.org/
 [boot-tc]: https://docs.spring.io/spring-boot/reference/testing/testcontainers.html
 [valkey]: https://valkey.io/
+
+[↑ Volver al índice](#índice)

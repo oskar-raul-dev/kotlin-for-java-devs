@@ -1,5 +1,20 @@
 # Tutorial: instalar y preparar el entorno
 
+<!-- toc -->
+## Índice
+
+- [Tutorial: instalar y preparar el entorno](#tutorial-instalar-y-preparar-el-entorno)
+  - [Qué hace falta](#qué-hace-falta)
+  - [1. SDKMAN](#1-sdkman)
+  - [2. Sin SDKMAN](#2-sin-sdkman)
+  - [3. Gradle no se instala](#3-gradle-no-se-instala)
+  - [4. Toolchains de Gradle](#4-toolchains-de-gradle)
+  - [5. El IDE](#5-el-ide)
+  - [6. Docker](#6-docker)
+  - [Comprobar todo](#comprobar-todo)
+  - [Trampas](#trampas)
+<!-- /toc -->
+
 Qué hay que instalar para el curso y qué no: el JDK, el Kotlin de línea de comandos, Gradle (que no se instala), los
 toolchains de Gradle y el IDE. Con SDKMAN y el `.sdkmanrc` del repo, cada carpeta pide sus versiones y una terminal no
 pisa a la otra.
@@ -8,9 +23,7 @@ pisa a la otra.
 > entorno y demuestra los toolchains en un proyecto temporal (14 comprobaciones). **Ejercicios:**
 > [`Exercises.md`](Exercises.md).
 
-**Salto rápido:** [Qué hace falta](#qué-hace-falta) · [SDKMAN](#1-sdkman) · [Sin SDKMAN](#2-sin-sdkman) ·
-[Gradle](#3-gradle-no-se-instala) · [Toolchains](#4-toolchains-de-gradle) · [IDE](#5-el-ide) · [Docker](#6-docker) ·
-[Trampas](#trampas)
+[↑ Volver al índice](#índice)
 
 ## Qué hace falta
 
@@ -22,6 +35,8 @@ pisa a la otra.
 | **Compilador de Kotlin para los proyectos** | **No** | Lo baja Gradle según el plugin (`kotlin("jvm") version "2.4.21"`) |
 | IntelliJ IDEA | Recomendado | Kotlin es de JetBrains: el soporte del IDE es el de referencia |
 | Docker | Opcional | PostgreSQL, MySQL y los JDK de los tracks legacy |
+
+[↑ Volver al índice](#índice)
 
 ## 1. SDKMAN
 
@@ -54,6 +69,8 @@ sdk current                   # qué versión hay activa de cada candidato
   21 sirve para compilar y correr.
 - Con SDKMAN, `KOTLIN_HOME` apunta a `~/.sdkman/candidates/kotlin/current` y `JAVA_HOME` al JDK activo.
 
+[↑ Volver al índice](#índice)
+
 ## 2. Sin SDKMAN
 
 | Sistema | JDK | Kotlin de línea de comandos |
@@ -64,6 +81,8 @@ sdk current                   # qué versión hay activa de cada candidato
 
 Homebrew instala una sola versión a la vez; para tener 1.9.22 y 2.4.21 juntos (track legacy y base), SDKMAN es más
 cómodo.
+
+[↑ Volver al índice](#índice)
 
 ## 3. Gradle no se instala
 
@@ -79,6 +98,8 @@ cómodo.
   (`build.gradle.kts`), **no** el de tu proyecto. El del proyecto lo fija el plugin: 2.4.21 en la base, 1.9.22 en el
   track 19.
 - Gradle corre sobre el JDK de `JAVA_HOME` (o el del `PATH`). Con `sdk env`, es el 21.
+
+[↑ Volver al índice](#índice)
 
 ## 4. Toolchains de Gradle
 
@@ -124,6 +145,8 @@ tienes); comprobado que aplica en Gradle 9.9.1, pero la descarga en sí no se pr
 `jvmToolchain(n)` también fija el `jvmTarget` del bytecode a `n`: por eso un proyecto Gradle con `jvmToolchain(21)`
 genera bytecode Java 21, mientras que `kotlinc` a mano genera Java 8 por defecto ([`cli`](../02-cli/README.md)).
 
+[↑ Volver al índice](#índice)
+
 ## 5. El IDE
 
 **IntelliJ IDEA** (la versión gratuita alcanza para el curso):
@@ -141,6 +164,8 @@ genera bytecode Java 21, mientras que `kotlinc` a mano genera Java 8 por defecto
 limitado; JetBrains publica un servidor de lenguaje oficial (Kotlin LSP) ⚠️ (en desarrollo, revisar su estado). Para
 correr y probar, la terminal con `./gradlew` funciona igual.
 
+[↑ Volver al índice](#índice)
+
 ## 6. Docker
 
 Docker Desktop (o Colima, o OrbStack en macOS). Se usa para dos cosas, ninguna obligatoria:
@@ -152,12 +177,16 @@ docker compose -f docker/postgres/compose.yaml up -d --wait   # PostgreSQL para 
 
 Sin Docker, las pruebas de PostgreSQL y MySQL salen `SKIPPED` y los tracks legacy se corren en nativo.
 
+[↑ Volver al índice](#índice)
+
 ## Comprobar todo
 
 ```bash
 sdk env
 tutorials/01-install/check.sh
 ```
+
+[↑ Volver al índice](#índice)
 
 ## Trampas
 
@@ -170,3 +199,5 @@ tutorials/01-install/check.sh
 - **`Kotlin: 2.2.20` en `./gradlew --version`** no es la versión de tu proyecto.
 - **El JDK de IntelliJ y el de la terminal pueden ser distintos**: si algo compila en uno y no en el otro, revisa
   *Gradle JVM*.
+
+[↑ Volver al índice](#índice)

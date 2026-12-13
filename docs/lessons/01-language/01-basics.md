@@ -1,15 +1,38 @@
 # 01 · `basics` — Tipos, números, identidad
 
+<!-- toc -->
+## Índice
+
+- [01 · `basics` — Tipos, números, identidad](#01--basics--tipos-números-identidad)
+  - [Qué vas a aprender](#qué-vas-a-aprender)
+  - [Teoría](#teoría)
+    - [1. Todo parece objeto, pero hay primitivos](#1-todo-parece-objeto-pero-hay-primitivos)
+    - [2. Sin conversiones implícitas](#2-sin-conversiones-implícitas)
+    - [3. `==` es `equals`; `===` es identidad](#3--es-equals--es-identidad)
+    - [4. `Any`, `Unit` y `Nothing`](#4-any-unit-y-nothing)
+    - [5. Dinero: nunca `Double`](#5-dinero-nunca-double)
+    - [6. `Money`: monto y moneda juntos](#6-money-monto-y-moneda-juntos)
+  - [Cómo correrla](#cómo-correrla)
+  - [Recorrido sugerido](#recorrido-sugerido)
+  - [Mapa del código](#mapa-del-código)
+  - [Para profundizar](#para-profundizar)
+  - [Estado](#estado)
+<!-- /toc -->
+
 **Sección:** `01-language` · **Paquete:** `dev.raul.oskar.learning.kotlin.basics` · **Caso:** Banco
 **Enlaces:** [temario](../../Temario.md#01--basics--tipos-números-identidad) · [ejercicios](../../../01-language/src/main/kotlin/dev/raul/oskar/learning/kotlin/basics/Exercises.md) · [código](../../../01-language/src/main/kotlin/dev/raul/oskar/learning/kotlin/basics/) · [pruebas](../../../01-language/src/test/kotlin/dev/raul/oskar/learning/kotlin/basics/BasicsTest.kt)
 
 > Guía de estudio: teoría, mapa del código y fuentes. Enlaces revisados el 2026-11-22.
+
+[↑ Volver al índice](#índice)
 
 ## Qué vas a aprender
 
 Dónde quedaron los primitivos de Java y cuándo hay boxing, por qué no hay conversiones implícitas, qué significan
 `==` y `===`, para qué sirven `Any`, `Unit` y `Nothing`, y cómo manejar dinero con `BigDecimal` sin las trampas de
 escala, redondeo y `Double`.
+
+[↑ Volver al índice](#índice)
 
 ## Teoría
 
@@ -24,6 +47,8 @@ Consecuencia práctica: la caché de `Integer` de la JVM (−128 a 127) sigue ex
 iguales da `true` o `false` según el valor. Los números se comparan siempre con `==`. → [Numbers][numbers],
 [Types overview][types]
 
+[↑ Volver al índice](#índice)
+
 ### 2. Sin conversiones implícitas
 
 Java convierte `int` a `long` sin pedir permiso; Kotlin no: `val l: Long = i` no compila, hace falta `i.toLong()`
@@ -32,12 +57,16 @@ Java convierte `int` a `long` sin pedir permiso; Kotlin no: `val l: Long = i` no
 signo del dividendo (`mod` da siempre un resto positivo) y el overflow de `Int` es **silencioso**; para detectarlo
 está `Math.addExact` (`checkedAdd`). → [Numbers: conversiones explícitas][numbers]
 
+[↑ Volver al índice](#índice)
+
 ### 3. `==` es `equals`; `===` es identidad
 
 `a == b` se traduce a `a?.equals(b) ?: (b === null)`: llama a `equals` y además maneja `null` sin
 `NullPointerException`. La identidad de Java (`==` entre referencias) se escribe `===`. Una `data class` genera
 `equals` por contenido; una clase normal hereda el de `Any`, que es identidad (`Point` en `Identity.kt`).
 → [Equality][equality]
+
+[↑ Volver al índice](#índice)
 
 ### 4. `Any`, `Unit` y `Nothing`
 
@@ -48,6 +77,8 @@ está `Math.addExact` (`checkedAdd`). → [Numbers: conversiones explícitas][nu
   bucle infinito). Es subtipo de todos los tipos, y por eso `val x: String = y ?: fail("…")` compila: la rama de
   `fail` no produce un valor que pueda contradecir a `String` (`fail` en `Identity.kt`). → [`Nothing`][nothing],
   [jerarquía de tipos de la especificación][spec-types]
+
+[↑ Volver al índice](#índice)
 
 ### 5. Dinero: nunca `Double`
 
@@ -70,6 +101,8 @@ son extensiones, y la división `a / b` es `a.divide(b, RoundingMode.HALF_EVEN)`
 `BigDecimal("1.25") / BigDecimal("10")` da `0.12`. En Java, `divide` sin modo de redondeo lanza
 `ArithmeticException` si el resultado no termina; en Kotlin no lanza, redondea en silencio.
 
+[↑ Volver al índice](#índice)
+
 ### 6. `Money`: monto y moneda juntos
 
 `Money.kt` aplica lo anterior al Banco: una `data class` (no `value class`, porque son dos propiedades) con la escala
@@ -77,12 +110,16 @@ fija de la moneda (`Currency.defaultFractionDigits`), validada en el `init` y no
 (`Money.of`, `ofCents`). Con la escala fija, el `equals` generado deja de tener la trampa de `1.0` frente a `1.00`, y
 los operadores exigen la misma moneda con `require`. → [`Casos.md`](../../Casos.md#money)
 
+[↑ Volver al índice](#índice)
+
 ## Cómo correrla
 
 ```bash
 ./gradlew -p 01-language run -Plesson=basics
 ./gradlew -p 01-language test --tests '*.basics.*'
 ```
+
+[↑ Volver al índice](#índice)
 
 ## Recorrido sugerido
 
@@ -96,6 +133,8 @@ los operadores exigen la misma moneda con `require`. → [`Casos.md`](../../Caso
 3. `Identity.kt`: `==` frente a `===`, `Nothing` (`fail`), `when` por tipo con smart cast (`describe`), `UInt`.
 4. `BasicsTest.kt` y `Main.kt`.
 
+[↑ Volver al índice](#índice)
+
 ## Mapa del código
 
 | Archivo | Qué muestra | Símbolos | Lo prueba |
@@ -105,6 +144,8 @@ los operadores exigen la misma moneda con `require`. → [`Casos.md`](../../Caso
 | `Identity.kt` | Igualdad, `Any`/`Unit`/`Nothing`, smart casts | `Point`, `structurallyEqual`, `sameReference`, `fail`, `describe`, `unsignedMax` | `BasicsTest` (`double equals…`, `describe uses smart casts`, `nothing-returning…`) |
 
 `Money` es el tipo de dinero de todo `01-language`: `oop`, `exceptions` y `json` lo importan de aquí.
+
+[↑ Volver al índice](#índice)
 
 ## Para profundizar
 
@@ -140,6 +181,8 @@ los operadores exigen la misma moneda con `require`. → [`Casos.md`](../../Caso
 - [Kotlin for Java Developers Complete Course][course] (curso completo en YouTube, no oficial): las partes "From Java
   to Kotlin" y "Basics" repasan esta lección a ritmo de video.
 
+[↑ Volver al índice](#índice)
+
 ## Estado
 
 - **Hecho:** código en el caso Banco (B0′ tanda 3) y 12 pruebas; 40 ejercicios más el ⚡ calculadora de precisión arbitraria (5 🎯, 6 🎤; B2, tanda 1); 0 resueltos en `practice/`.
@@ -159,3 +202,5 @@ los operadores exigen la misma moneda con `require`. → [`Casos.md`](../../Caso
 [pryce]: https://www.youtube.com/watch?v=juFkdMv4B9s
 [isakova]: https://www.youtube.com/watch?v=MyljSWm0Y_k
 [course]: https://www.youtube.com/watch?v=dMyRywABp_c
+
+[↑ Volver al índice](#índice)

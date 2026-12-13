@@ -1,5 +1,16 @@
 # Ejercicios: Spring WebFlux con corrutinas (`suspend`, `Flow`, `coRouter`, `WebClient`)
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: Spring WebFlux con corrutinas (`suspend`, `Flow`, `coRouter`, `WebClient`)](#ejercicios-spring-webflux-con-corrutinas-suspend-flow-corouter-webclient)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `webflux` (módulo `09-spring/webflux`) · **Dónde se resuelven:** `webflux/practice/ExNN<Nombre>.kt` y su
 > prueba en `src/test/kotlin/.../webflux/practice/ExNN<Nombre>Test.kt`, dentro del módulo · **Correr:**
 > `./gradlew -p 09-spring :webflux:test --tests '*.webflux.practice.*'`
@@ -13,6 +24,8 @@
 > R2DBC, y la prueba de carga frente a MVC, son `13-spring-api`. El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno. **Entrevista (🎤):** 01, 07, 13, 20, 27, 33.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -66,6 +79,8 @@
 **12 🟢 `PriceFeed` en tiempo virtual.** Sin Spring.
 - Firma: pruebas de `PriceFeed` con `runTest`: 10 ticks cada 100 ms tardan 1 s virtual
 - Casos: `currentTime == 1000`; el primer precio de `ACME` con semilla 42 (anótalo).
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -132,6 +147,8 @@
 - Casos: con 20 peticiones concurrentes, nunca más del límite a la vez (contador); comenta si funciona con `suspend`
   (mídelo).
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 ¿Cuándo WebFlux no conviene?** Con datos.
@@ -181,6 +198,8 @@
 - Firma: un feed que lanza en el tick 3
 - Casos: el cliente recibe 3 ticks y luego el error (anota cómo llega); propone cómo comunicarlo (un evento de error).
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 El feed del Mercado de punta a punta.** Con velas.
@@ -202,6 +221,8 @@
   app
 - Casos: las mismas respuestas. Ensayo del contrato compartido de `13-spring-api`.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Feed de precios y transferencias reactivos.** SSE con varios suscriptores, cancelación cuando el cliente se va y
@@ -213,3 +234,5 @@ un `WebClient` que falla a tiempo.
 - **Se verifica con:** pruebas `WebTestClient` de que cada suscriptor recibe el feed, de que al cancelar el cliente el
   `Flow` del servidor se cancela (contado), y de que el `WebClient` falla dentro de su tiempo límite contra un servidor
   lento.
+
+[↑ Volver al índice](#índice)

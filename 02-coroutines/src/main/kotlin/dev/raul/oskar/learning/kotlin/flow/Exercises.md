@@ -1,5 +1,16 @@
 # Ejercicios: `Flow`, operadores, contexto y backpressure
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: `Flow`, operadores, contexto y backpressure](#ejercicios-flow-operadores-contexto-y-backpressure)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `flow` · **Dónde se resuelven:** `flow/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../flow/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 02-coroutines test --tests '*.flow.practice.*'`
 >
@@ -11,6 +22,8 @@
 > `flatMapConcat`, `flatMapLatest` y `chunked` piden `@OptIn(ExperimentalCoroutinesApi::class)` (medido). El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno todavía (la ruta corta no pasa por esta sección). **Entrevista (🎤):** 01, 06, 13, 19, 27, 31.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -67,6 +80,8 @@
 - Firma: `fun ticksFromFile(path: Path, io: CoroutineDispatcher): Flow<String>`
 - Casos: el productor corre en el dispatcher dado y el colector no; en la prueba, `io` es un
   `StandardTestDispatcher(testScheduler)`.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -143,6 +158,8 @@
 - Casos: la fuente se abre una vez para cinco colectores (cuéntalo con `TickFeed.opened`); cada flujo solo trae su
   ticker.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 Backpressure en `Flow` frente a Reactor.** El mismo productor rápido con `Flow` y con un
@@ -196,6 +213,8 @@
 - Casos: resultados iguales; tiempos con calentamiento en una tabla en un comentario; explica cuándo cada una (sin
   suspensión → `Sequence`; asíncrono → `Flow`).
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 `Flow` desde cero.** Una interfaz `MiniFlow<T>` con `collect`, constructores y cinco operadores.
@@ -223,6 +242,8 @@ evalúan sobre el flujo.
 - Casos: cada regla con su secuencia de ticks y sus disparos exactos en tiempo virtual; reglas independientes no se
   afectan.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Operadores propios con backpressure.** `windowedByTime`, `throttleLatest` y `batch(size, timeout)` escritos
@@ -234,3 +255,5 @@ con `flow { }` y `channelFlow { }`.
 - **Se verifica con:** pruebas en tiempo virtual con las emisiones exactas en los instantes exactos, una prueba con un
   consumidor lento que demuestra que el productor se frena (buffer acotado), y la comparación con `sample` de la
   librería donde hacen lo mismo.
+
+[↑ Volver al índice](#índice)

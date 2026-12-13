@@ -1,8 +1,18 @@
 # Decisiones del curso
 
+<!-- toc -->
+## Índice
+
+- [Decisiones del curso](#decisiones-del-curso)
+  - [Decisiones](#decisiones)
+  - [Preguntas de la revisión de B0, ya respondidas](#preguntas-de-la-revisión-de-b0-ya-respondidas)
+<!-- /toc -->
+
 Las decisiones de diseño del curso, con su estado y fecha. Vienen del plan de migración al monorepo (fases A y B0),
 que se cerró el 22 de noviembre de 2026; el plan completo se puede leer en git (`git show migration-closed^:Plan-Migracion-Monorepo.md`).
 El avance y el orden de lo que falta están en [`CHECKLIST.md`](../CHECKLIST.md#fase-b).
+
+[↑ Volver al índice](#índice)
 
 ## Decisiones
 
@@ -34,9 +44,12 @@ El avance y el orden de lo que falta están en [`CHECKLIST.md`](../CHECKLIST.md#
 | 24 | Tracks legacy (B5): cada track con su wrapper y JDK de la época (14: Gradle 6.8.3 + JDK 11; 16: Gradle 7.6.4 + JDK 17 por `jvmToolchain`); las librerías en la última versión compilada para ese Kotlin (kotlinx-coroutines 1.4.3 y 1.6.4; Spring Boot 2.7.18 en `boot27`) y nunca se suben; `android14` es lectura y demo JVM (su ⚡ se verifica en B7); `boot27` llega a PostgreSQL desde `k16` por `host.docker.internal`; `scripts/migration-hops.sh` mide cada salto con los `kotlinc` reales | ✅ 12 dic 2026 (B5) |
 | 25 | Backend web (B6): `09-spring` con un subproyecto por lección (MVC y WebFlux no conviven) sobre el BOM de Spring Boot 4.2.0, Testcontainers con `@ServiceConnection` donde hay base (SKIPPED sin Docker) y, en `springtesting`, dos *test suites* porque dos apps en un classpath se pisan; `10-ktor` en un módulo con paquetes, sin red en las pruebas (`testApplication`, `MockEngine`); `04 · r2dbc` con H2, PostgreSQL y MySQL y el mismo contrato | ✅ 12 dic 2026 (B6) |
 | 26 | `13-spring-api` (B6′): un build con `contract` (pruebas HTTP abstractas en `src/main`, `WebTestClient` contra un puerto real), `mvc` y `reactive`; JWT HMAC emitido por la propia API (*resource server*); reintentos con `@Retryable` del núcleo de Spring 7 (en `reactive`, a mano: medido que no reintenta un `suspend`) y circuit breaker de Resilience4j; EhCache 3 por JCache en `mvc`, Caffeine asíncrona en `reactive`, Valkey en los dos (`docker/valkey`, puerto 26379) | ✅ 12 dic 2026 (B6′) |
+| 27 | Todo documento `.md` (menos `CLAUDE.md` y `docs/archive/`) empieza con un índice de todos sus encabezados y cierra cada sección con «↑ Volver al índice»; lo genera `scripts/toc.py` entre `<!-- toc -->` y `<!-- /toc -->` (anclas como las de GitHub) y `--check` lo verifica, con las anclas internas. Reemplaza los «Salto rápido» hechos a mano | ✅ 13 dic 2026 |
 
 El punto 7 importa: si mover y actualizar van juntos, cuando algo falle no se sabe si fue el movimiento o la
 versión. Además, la lista de lo que se rompe al pasar de 1.9.22 a 2.x sirve de contenido para el track de 1.9.
+
+[↑ Volver al índice](#índice)
 
 ## Preguntas de la revisión de B0, ya respondidas
 
@@ -50,3 +63,5 @@ versión. Además, la lista de lo que se rompe al pasar de 1.9.22 a 2.x sirve de
 6. ¿Arranco con A2–A5? → Hecho el 10 de noviembre de 2026.
 7. **Guías de lección**: ¿carpetas por sección o lista plana? ¿Antes de B0′ o dentro de cada tanda? Carpetas por
    sección (`docs/lessons/01-language/01-basics.md`), escritas antes de B0′ (22 de noviembre de 2026).
+
+[↑ Volver al índice](#índice)

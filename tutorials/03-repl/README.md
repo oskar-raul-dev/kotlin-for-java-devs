@@ -1,5 +1,18 @@
 # Tutorial: REPL, expresiones y scripts
 
+<!-- toc -->
+## Índice
+
+- [Tutorial: REPL, expresiones y scripts](#tutorial-repl-expresiones-y-scripts)
+  - [1. Qué pasó con el REPL](#1-qué-pasó-con-el-repl)
+  - [2. Expresiones de una línea](#2-expresiones-de-una-línea)
+  - [3. Scripts `.kts`](#3-scripts-kts)
+  - [4. Scripts `.main.kts`](#4-scripts-mainkts)
+  - [5. En el IDE](#5-en-el-ide)
+  - [Chuleta jshell → Kotlin](#chuleta-jshell--kotlin)
+  - [Trampas](#trampas)
+<!-- /toc -->
+
 Cómo probar Kotlin sin crear un proyecto: qué pasó con el REPL de `kotlinc` (que en 2.4 ya no arranca), las
 expresiones de una línea con `-e`, y los scripts `.kts` y `.main.kts`, que bajan dependencias de Maven y sirven para
 reemplazar scripts de bash o Python con Kotlin tipado.
@@ -7,14 +20,12 @@ reemplazar scripts de bash o Python con Kotlin tipado.
 > **Versión:** Kotlin **2.4.21** sobre JDK 21; las salidas están medidas con esa versión y [`check.sh`](check.sh) las
 > vuelve a verificar. **Ejercicios:** [`Exercises.md`](Exercises.md). Antes conviene haber hecho [`cli`](../02-cli/README.md).
 
-**Salto rápido:** [El REPL](#1-qué-pasó-con-el-repl) · [Expresiones](#2-expresiones-de-una-línea) ·
-[Scripts .kts](#3-scripts-kts) · [Scripts .main.kts](#4-scripts-mainkts) · [En el IDE](#5-en-el-ide) ·
-[Chuleta](#chuleta-jshell--kotlin) · [Trampas](#trampas)
-
 ```bash
 sdk env install          # en la raíz del repo: JDK 21 y Kotlin 2.4.21
 cd tutorials/03-repl/examples
 ```
+
+[↑ Volver al índice](#índice)
 
 ## 1. Qué pasó con el REPL
 
@@ -43,6 +54,8 @@ res1: kotlin.Int = 42
 
 Pero es Kotlin 1.9: nada de lo que trajo 2.x. Para el Kotlin actual, lo que cumple el papel del REPL es lo que sigue.
 
+[↑ Volver al índice](#índice)
+
 ## 2. Expresiones de una línea
 
 ```bash
@@ -52,6 +65,8 @@ kotlinc -e 'println("acme".uppercase())'        # ACME
 
 `-e` compila y ejecuta el texto como un script. Tarda lo mismo que arrancar el compilador (~2 s), así que sirve para
 comprobar algo rápido, no para un bucle de prueba y error.
+
+[↑ Volver al índice](#índice)
 
 ## 3. Scripts `.kts`
 
@@ -72,6 +87,8 @@ kotlin closes.kts                       # cierres = [100.0, 101.5, 99.75]  prome
 Un `.kts` común no puede traer dependencias: `@file:DependsOn` da `unresolved reference 'DependsOn'`. Para eso está
 `.main.kts`. Los `.kts` comunes los vas a ver sobre todo como **`build.gradle.kts`**: Gradle los corre con su propia
 definición de script, que agrega `plugins { }`, `dependencies { }` y compañía.
+
+[↑ Volver al índice](#índice)
 
 ## 4. Scripts `.main.kts`
 
@@ -118,6 +135,8 @@ kotlin report.main.kts
 (migrar un CSV, revisar un endpoint, generar datos). Proyecto: cuando necesitas pruebas, varios módulos o un
 artefacto que se despliega.
 
+[↑ Volver al índice](#índice)
+
 ## 5. En el IDE
 
 - **Scratch files de IntelliJ** (*File → New → Scratch File → Kotlin*): un archivo `.kts` fuera del proyecto que se
@@ -127,6 +146,8 @@ artefacto que se despliega.
   edición de IntelliJ).
 - **Un `.main.kts` abierto en IntelliJ** tiene autocompletado de las dependencias de `@file:DependsOn` después de
   sincronizar el script (aviso arriba del editor).
+
+[↑ Volver al índice](#índice)
 
 ## Chuleta jshell → Kotlin
 
@@ -138,6 +159,8 @@ artefacto que se despliega.
 | Un script con dependencias: JBang | `.main.kts` con `@file:DependsOn` |
 | `#!/usr/bin/java --source 21` | `#!/usr/bin/env kotlin` en un `.main.kts` |
 
+[↑ Volver al índice](#índice)
+
 ## Trampas
 
 - **`kotlinc` sin argumentos en 2.4 no abre nada útil**: el mensaje dice `-Xrepl`, pero con `-Xrepl` tampoco
@@ -147,3 +170,5 @@ artefacto que se despliega.
 - **`.kts` frente a `.main.kts`**: solo el segundo entiende `@file:DependsOn` e `@file:Import`.
 - **La primera corrida de un `.main.kts` tarda** (dependencias + compilación); no lo midas por esa.
 - **El shebang usa el `kotlin` que esté primero en el `PATH`**: si es el 1.9.22 de SDKMAN, el script corre con 1.9.
+
+[↑ Volver al índice](#índice)

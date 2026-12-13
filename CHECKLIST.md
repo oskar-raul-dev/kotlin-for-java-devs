@@ -1,5 +1,44 @@
 # Checklist del curso
 
+<!-- toc -->
+## Índice
+
+- [Checklist del curso](#checklist-del-curso)
+  - [Infraestructura del repo](#infraestructura-del-repo)
+  - [Migración (fase A)](#migración-fase-a)
+  - [Fase B](#fase-b)
+    - [Riesgos](#riesgos)
+    - [Cuándo una lección está lista (B2 en adelante)](#cuándo-una-lección-está-lista-b2-en-adelante)
+    - [B6 en detalle](#b6-en-detalle)
+    - [B5 en detalle](#b5-en-detalle)
+    - [B4 en detalle](#b4-en-detalle)
+    - [B3 en detalle](#b3-en-detalle)
+    - [B2 en detalle](#b2-en-detalle)
+  - [Secciones](#secciones)
+  - [Lecciones](#lecciones)
+    - [tutorials](#tutorials)
+    - [01-language](#01-language)
+    - [02-coroutines](#02-coroutines)
+    - [03-reactive](#03-reactive)
+    - [04-data](#04-data)
+    - [05-testing](#05-testing)
+    - [06-compiler](#06-compiler)
+    - [07-design](#07-design)
+    - [08-build](#08-build)
+    - [09-spring](#09-spring)
+    - [10-ktor](#10-ktor)
+    - [11-multiplatform](#11-multiplatform)
+    - [12-android](#12-android)
+    - [13-spring-api](#13-spring-api)
+    - [20-legacy-kotlin14](#20-legacy-kotlin14)
+    - [21-legacy-kotlin16](#21-legacy-kotlin16)
+    - [22-legacy-kotlin19](#22-legacy-kotlin19)
+    - [25-interview](#25-interview)
+    - [26-kotlin-next](#26-kotlin-next)
+    - [🐉 Jefes finales](#-jefes-finales)
+  - [Bitácora](#bitácora)
+<!-- /toc -->
+
 Bitácora de avance: qué está creado y qué falta, sección por sección y lección por lección. Se actualiza cada vez
 que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las decisiones, en [`docs/Decisions.md`](docs/Decisions.md).
 
@@ -7,8 +46,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 **Estados:** `PENDIENTE` · `EN CREACIÓN` · `LISTO`
 
-**Salto rápido:** [Infraestructura](#infraestructura-del-repo) · [Migración](#migración-fase-a) · [Fase B](#fase-b) ·
-[Secciones](#secciones) · [Lecciones](#lecciones) · [Bitácora](#bitácora)
+[↑ Volver al índice](#índice)
 
 ## Infraestructura del repo
 
@@ -36,6 +74,8 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 | Compose de PostgreSQL 17.2, MySQL 8.4.3 y Valkey 9.2.2 | ✅ | `LISTO` | `docker/postgres`, `docker/mysql`, `docker/valkey` (B6′) |
 | Contenedores de los tracks legacy (`docker/legacy-kotlin/`, `scripts/legacy.sh`) | ✅ | `LISTO` | `k14`/`k16`/`k19` con Temurin 11/17/21 por digest; `k19` probado en Apple Silicon |
 
+[↑ Volver al índice](#índice)
+
 ## Migración (fase A)
 
 ✅ **Cerrada el 13 de noviembre de 2026** (tag `phase-a`).
@@ -52,6 +92,8 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 | A6 · Track `22-legacy-kotlin19` | ✅ | Wrapper propio 9.2.1, Kotlin 1.9.22, 4 pruebas de humo; fuera del composite |
 | A8 · Contenedores legacy | ✅ | `./scripts/legacy.sh 19` = nativo (4 pruebas); `arm64` nativo |
 | A9 · Documentación | ✅ | README con índice de secciones, CLAUDE.md reescrito; tag `phase-a` |
+
+[↑ Volver al índice](#índice)
 
 ## Fase B
 
@@ -80,6 +122,8 @@ legacy, web y móvil) y deja lo transversal al final; las decisiones, en [`docs/
 [`docs/Versions.md`](docs/Versions.md) al empezar cada fase, sin subir nada que ya esté fijado. Del orden de 2,500
 ejercicios a 30 por lección: por eso va por fases.
 
+[↑ Volver al índice](#índice)
+
 ### Riesgos
 
 - ✅ **Versiones de los tracks confirmadas en B5:** Gradle 6.8.3 y JUnit 5 en el 14; Gradle 7.6.4 y las versiones de
@@ -94,6 +138,8 @@ ejercicios a 30 por lección: por eso va por fases.
 - **El composite usa el Gradle de la raíz** para todas las secciones incluidas. Si una sección necesita otro Gradle,
   sale del composite (como `12-android`).
 
+[↑ Volver al índice](#índice)
+
 ### Cuándo una lección está lista (B2 en adelante)
 
 - [ ] **Código** en el caso del temario (Banco, Mercado o los dos): `Main.kt` solo como demo y la lógica aparte.
@@ -105,6 +151,8 @@ ejercicios a 30 por lección: por eso va por fases.
 - [ ] **Documentos al día en el mismo cambio:** estado de la entrada del temario, tabla y conteos del README, esta
       fila del checklist y su bitácora, el plan y, si hay versiones nuevas, `docs/Versions.md`.
 - [ ] **Commit** por tanda con el escaneo de referencias externas vacío; tag al cerrar cada fase.
+
+[↑ Volver al índice](#índice)
 
 ### B6 en detalle
 
@@ -121,6 +169,8 @@ tanda 4 de B5 (`boot27`, `migration16`) va justo después de la tanda 1 de B6, p
 | 3 | `webflux` (Netty, SSE, `coRouter`, `WebClient`; ⚡ achicado) | 10 | 40 + ⚡ | ✅ |
 | 4 | `10-ktor`: `server`, `client`, `ktortesting` (sin red: `testApplication` y `MockEngine`) | 18 | 120 + 3 ⚡ | ✅ |
 
+[↑ Volver al índice](#índice)
+
 ### B5 en detalle
 
 Los tres tracks legacy con sus lecciones, cada una con código, pruebas con el compilador real, ejercicios, ⚡ y guía.
@@ -135,6 +185,8 @@ de B6; el track 16 llega a PostgreSQL por `host.docker.internal:25432`. Commit y
 | 2 | `android14`, `migration14` (con `scripts/migration-hops.sh`), build del track 21 (Gradle 7.6.4, JDK 17), `language16` | 23 | 120 + 3 ⚡ | ✅ |
 | 3 | Track 22: `language19`, `k2migration`, `compat` | 18 | 120 + 3 ⚡ | ✅ |
 | 4 | `boot27` (subproyecto con Boot 2.7.18 y PostgreSQL), `migration16` (después de `09 · boot`) | 15 | 80 + 2 ⚡ | ✅ |
+
+[↑ Volver al índice](#índice)
 
 ### B4 en detalle
 
@@ -151,6 +203,8 @@ módulo, que tiene avisos a propósito) y `javap` desde la prueba con `ToolProvi
 | 2 | `delegation`, `dsl` | 20 | 80 + 2 ⚡ | ✅ |
 | 3 | `interop` (Java en el módulo, JSpecify), `kotlin2` (con `version-probes.sh`) | 24 (5 en Java) | 80 + 2 ⚡ | ✅ |
 
+[↑ Volver al índice](#índice)
+
 ### B3 en detalle
 
 Las 14 lecciones nuevas de corrutinas y reactivo, con código, pruebas, ejercicios, ⚡ y guía. Decidido con el usuario
@@ -165,6 +219,8 @@ sección; `dispatchers` simula el repositorio JDBC en vez de usar el de `04-data
 | 2 | `channels`, `flow`, `hotflows` | 33 | 120 + 3 ⚡ | ✅ |
 | 3 | `sync`, `internals`, `testing`, `loom` | 39 | 160 + 4 ⚡ | ✅ |
 | 4 | Build de `03-reactive`, `reactor`, `rxjava`, `bridges`, `backpressure` | 39 | 160 + 4 ⚡ | ✅ |
+
+[↑ Volver al índice](#índice)
 
 ### B2 en detalle
 
@@ -188,6 +244,8 @@ en el enunciado y sin prueba provista; 🎤 como etiqueta (unos 6 por lección);
 | `01-language` · `exceptions` | 40 + ⚡ | 25–40 | ✅ 6 | ✅ `TransferService` completo | ✅ |
 | `04-data` · `jdbc` | 40 + ⚡ | 25–40 | ✅ 6 | ✅ Ledger concurrente en tres motores | ✅ |
 | `04-data` · `jpa` | 40 + ⚡ | 25–40 | ✅ 6 | ✅ Ledger en JPA con concurrencia | ✅ |
+
+[↑ Volver al índice](#índice)
 
 ## Secciones
 
@@ -213,10 +271,14 @@ en el enunciado y sin prueba provista; 🎤 como etiqueta (unos 6 por lección);
 | [`25-interview`](#25-interview) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 | [`26-kotlin-next`](#26-kotlin-next) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
 
+[↑ Volver al índice](#índice)
+
 ## Lecciones
 
 Las 12 lecciones con código ya están en los casos y tienen su guía de estudio; quedan 🟡 hasta llevar sus
 ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o se completa cada lección.
+
+[↑ Volver al índice](#índice)
 
 ### tutorials
 
@@ -227,6 +289,8 @@ ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o 
 | — | `03-repl` | ✅ ejemplos | ✅ `check.sh` (17) | ✅ 15 | ➖ | ➖ (su README) | B1 | `LISTO` |
 | — | `04-decompile` | ✅ ejemplos | ✅ `check.sh` (47) | ✅ 16 | ✅ enunciado | ➖ (su README) | B1 | `LISTO` |
 | — | `05-debug` | ✅ ejemplos | ✅ `check.sh` (28) | ✅ 14 | ➖ | ➖ (su README) | B1 | `LISTO` |
+
+[↑ Volver al índice](#índice)
 
 ### 01-language
 
@@ -249,6 +313,8 @@ ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o 
 | 33 | `interop` | ✅ | ✅ 14 | ✅ 40 | ✅ enunciado | ✅ | B4 | `LISTO` |
 | 34 | `kotlin2` | ✅ | ✅ 10 | ✅ 40 | ✅ enunciado | ✅ | B4 | `LISTO` |
 
+[↑ Volver al índice](#índice)
+
 ### 02-coroutines
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
@@ -264,6 +330,8 @@ ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o 
 | 23 | `testing` | ✅ | ✅ 12 | ✅ 40 | ✅ enunciado | ✅ | B3 | `LISTO` |
 | 24 | `loom` | ✅ | ✅ 5 | ✅ 40 | ✅ enunciado | ✅ | B3 | `LISTO` |
 
+[↑ Volver al índice](#índice)
+
 ### 03-reactive
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
@@ -272,6 +340,8 @@ ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o 
 | 26 | `rxjava` | ✅ | ✅ 10 | ✅ 40 | ✅ enunciado | ✅ | B3 | `LISTO` |
 | 27 | `bridges` | ✅ | ✅ 8 | ✅ 40 | ✅ enunciado | ✅ | B3 | `LISTO` |
 | 28 | `backpressure` | ✅ | ✅ 12 | ✅ 40 | ✅ enunciado | ✅ | B3 | `LISTO` |
+
+[↑ Volver al índice](#índice)
 
 ### 04-data
 
@@ -284,6 +354,8 @@ ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o 
 | 43 | `r2dbc` | ✅ | ✅ 30 | ✅ 40 | ✅ enunciado | ✅ | B6 | `LISTO` |
 | — | `sqldelight` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B8 | `PENDIENTE` |
 
+[↑ Volver al índice](#índice)
+
 ### 05-testing
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
@@ -292,6 +364,8 @@ ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o 
 | — | `mockk` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B8 | `PENDIENTE` |
 | — | `assertions` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B8 | `PENDIENTE` |
 | — | `testcontainers` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B8 | `PENDIENTE` |
+
+[↑ Volver al índice](#índice)
 
 ### 06-compiler
 
@@ -302,6 +376,8 @@ ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o 
 | — | `ksp` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B8 | `PENDIENTE` |
 | — | `compilerplugins` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B8 | `PENDIENTE` |
 
+[↑ Volver al índice](#índice)
+
 ### 07-design
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
@@ -310,6 +386,8 @@ ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o 
 | — | `gof` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
 | — | `fp` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
 | — | `architecture` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
+
+[↑ Volver al índice](#índice)
 
 ### 08-build
 
@@ -320,6 +398,8 @@ ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o 
 | — | `docs` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
 | — | `packaging` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
 
+[↑ Volver al índice](#índice)
+
 ### 09-spring
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
@@ -329,6 +409,8 @@ ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o 
 | 49 | `webflux` | ✅ | ✅ 10 | ✅ 40 | ✅ enunciado | ✅ | B6 | `LISTO` |
 | 48 | `springtesting` | ✅ | ✅ 10 | ✅ 40 | ✅ enunciado | ✅ | B6 | `LISTO` |
 
+[↑ Volver al índice](#índice)
+
 ### 10-ktor
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
@@ -336,6 +418,8 @@ ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o 
 | 50 | `server` | ✅ | ✅ 6 | ✅ 40 | ✅ enunciado | ✅ | B6 | `LISTO` |
 | 51 | `client` | ✅ | ✅ 8 | ✅ 40 | ✅ enunciado | ✅ | B6 | `LISTO` |
 | 52 | `ktortesting` | ✅ | ✅ 4 | ✅ 40 | ✅ enunciado | ✅ | B6 | `LISTO` |
+
+[↑ Volver al índice](#índice)
 
 ### 11-multiplatform
 
@@ -345,6 +429,8 @@ ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o 
 | — | `composemp` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B7 | `PENDIENTE` |
 | — | `shared` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B7 | `PENDIENTE` |
 | — | `web` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B7 | `PENDIENTE` |
+
+[↑ Volver al índice](#índice)
 
 ### 12-android
 
@@ -357,6 +443,8 @@ ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o 
 | — | `di` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B7 | `PENDIENTE` |
 | — | `background` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B7 | `PENDIENTE` |
 | — | `androidtesting` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B7 | `PENDIENTE` |
+
+[↑ Volver al índice](#índice)
 
 ### 13-spring-api
 
@@ -372,6 +460,8 @@ Los dos llevan Spring Security, springdoc-openapi, Actuator, `@ConfigurationProp
 cliente de tipos de cambio y Testcontainers (PostgreSQL y Valkey). Sus entradas del temario se escribieron al empezar B6′; el
 contrato (`contract`) lo pasan los dos sabores.
 
+[↑ Volver al índice](#índice)
+
 ### 20-legacy-kotlin14
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
@@ -381,6 +471,8 @@ contrato (`contract`) lo pasan los dos sabores.
 | 37 | `android14` | ✅ | ✅ 6 | ✅ 40 | 🟡 enunciado (se verifica en B7) | ✅ | B5 | `LISTO` |
 | 38 | `migration14` | ✅ | ✅ 7 | ✅ 40 | ✅ enunciado | ✅ | B5 | `LISTO` |
 
+[↑ Volver al índice](#índice)
+
 ### 21-legacy-kotlin16
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
@@ -388,6 +480,8 @@ contrato (`contract`) lo pasan los dos sabores.
 | 39 | `language16` | ✅ | ✅ 10 | ✅ 40 | ✅ enunciado | ✅ | B5 | `LISTO` |
 | 45 | `boot27` | ✅ | ✅ 9 | ✅ 40 | ✅ enunciado | ✅ | B5 | `LISTO` |
 | 46 | `migration16` | ✅ | ✅ 6 | ✅ 40 | ✅ enunciado | ✅ | B5 | `LISTO` |
+
+[↑ Volver al índice](#índice)
 
 ### 22-legacy-kotlin19
 
@@ -397,6 +491,8 @@ contrato (`contract`) lo pasan los dos sabores.
 | 41 | `k2migration` | ✅ | ✅ 5 | ✅ 40 | ✅ enunciado | ✅ | B5 | `LISTO` |
 | 42 | `compat` | ✅ | ✅ 7 | ✅ 40 | ✅ enunciado | ✅ | B5 | `LISTO` |
 
+[↑ Volver al índice](#índice)
+
 ### 25-interview
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
@@ -404,11 +500,15 @@ contrato (`contract`) lo pasan los dos sabores.
 | — | `livecoding` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
 | — | `prreview` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
 
+[↑ Volver al índice](#índice)
+
 ### 26-kotlin-next
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
 | — | `kotlin25` | ⬜️ | ⬜️ | ⬜️ | ➖ | ⬜️ | B10 | `PENDIENTE` |
+
+[↑ Volver al índice](#índice)
 
 ### 🐉 Jefes finales
 
@@ -416,6 +516,8 @@ contrato (`contract`) lo pasan los dos sabores.
 |---|---|---|
 | Mini `kotlinx.coroutines` (`02` + `06`) | B10 | `PENDIENTE` |
 | Producto full-stack de finanzas: backend + cliente KMP (`04` + `09`/`10` + `11`/`12` + `08`) | B10 | `PENDIENTE` |
+
+[↑ Volver al índice](#índice)
 
 ## Bitácora
 
@@ -853,3 +955,10 @@ contrato (`contract`) lo pasan los dos sabores.
   (una llamada); `CaffeineCache.nativeCache` es una vista síncrona; el handler reactivo trata la cabecera faltante en
   `handleMissingRequestValueException`; hace falta `testcontainers-r2dbc` para la conexión R2DBC. Decisiones 24 a 26.
   README: 2132 ejercicios y 496 pruebas en la base. Tag `phase-b6-prime`.
+- **2026-12-13** · **Índice en todos los documentos:** `scripts/toc.py` agrega al inicio de cada `.md` (127, menos
+  `CLAUDE.md` y `docs/archive/`) un índice con todos sus encabezados y un enlace «↑ Volver al índice» al final de
+  cada sección; `--check` falla si un documento está desactualizado o si un enlace `#ancla` interno no existe. Los
+  «Salto rápido» hechos a mano se quitaron, y los dos encabezados «Índice» que ya había pasaron a «Tutoriales»
+  (`tutorials/README.md`) y «Guías por sección» (`docs/lessons/README.md`). Decisión 27.
+
+[↑ Volver al índice](#índice)

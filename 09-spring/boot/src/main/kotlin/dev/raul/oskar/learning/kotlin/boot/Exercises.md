@@ -1,5 +1,16 @@
 # Ejercicios: Spring Boot desde Kotlin (`kotlin-spring`, inyección por constructor, `@ConfigurationProperties`, validación)
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: Spring Boot desde Kotlin (`kotlin-spring`, inyección por constructor, `@ConfigurationProperties`, validación)](#ejercicios-spring-boot-desde-kotlin-kotlin-spring-inyección-por-constructor-configurationproperties-validación)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `boot` (módulo `09-spring/boot`) · **Dónde se resuelven:** `boot/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../boot/practice/ExNN<Nombre>Test.kt`, dentro del módulo · **Correr:**
 > `./gradlew -p 09-spring :boot:test --tests '*.boot.practice.*'`
@@ -13,6 +24,8 @@
 > Boot. Lo que mida algo del compilador se mide, no se copia (`kotlinc` de SDKMAN). El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno. **Entrevista (🎤):** 01, 07, 13, 20, 27, 33.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -71,6 +84,8 @@
 **12 🟢 Perfil de pruebas.** `application-test.yml`.
 - Firma: un perfil `test` con otro `max-transfer` y una prueba con `@ActiveProfiles("test")`
 - Casos: el límite del perfil se aplica.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -138,6 +153,8 @@
 - Firma: `GET /accounts/{id}/entries?page=0&size=10` con `@RequestParam` y valores por defecto de Kotlin
 - Casos: sin parámetros usa los defectos; `size=1000` da 400 (con `@Max`).
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 ¿Qué diferencia hay entre `@Component` en una clase y un `@Bean`?** Con pruebas.
@@ -184,6 +201,8 @@
 - Firma: pruebas de `TransferService` e `InMemoryLedger` instanciados a mano (sin contexto)
 - Casos: las mismas reglas que `BootTest` en milisegundos; comenta qué no cubren (validación, HTTP, proxies).
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Un *starter* propio.** Autoconfiguración.
@@ -206,6 +225,8 @@
   inesperado) que comprueba que **todos** responden `application/problem+json`
 - Casos: los siete; arregla los que no (por ejemplo, `spring.mvc.problemdetails.enabled`).
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ API de transferencias con idempotencia.** `POST /transfers` con cabecera `Idempotency-Key`, validación que
@@ -216,3 +237,5 @@ acumula errores y errores de dominio a HTTP.
   duplicar el asiento; la misma clave con otro cuerpo da 422; todo error sale como `ProblemDetail`.
 - **Se verifica con:** pruebas MockMvc de que la misma clave devuelve la misma respuesta sin duplicar el asiento, de que
   una solicitud inválida devuelve todos sus errores en un 400, y de que sin fondos da 422 con `ProblemDetail`.
+
+[↑ Volver al índice](#índice)

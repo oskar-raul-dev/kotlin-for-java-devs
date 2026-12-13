@@ -1,5 +1,16 @@
 # Ejercicios: JDBC con SQLite, PostgreSQL y MySQL
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: JDBC con SQLite, PostgreSQL y MySQL](#ejercicios-jdbc-con-sqlite-postgresql-y-mysql)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lecciones:** `jdbc.sqlite`, `jdbc.postgres`, `jdbc.mysql` (y lo común en `jdbc/`) · **Dónde se resuelven:**
 > `jdbc/practice/ExNN<Nombre>.kt`, con pruebas en `src/test/kotlin/.../jdbc/practice/`. Si el ejercicio vale para los tres motores,
 > escribe la prueba como **contrato** abstracto (igual que `LedgerRepositoryContract`) y una subclase por motor.
@@ -10,6 +21,8 @@
 > cierra la lección. Los números 26 a 40 se agregaron después y van dentro de su nivel; el ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno; esta lección va después de las de lenguaje. **Entrevista (🎤):** 07, 08, 16, 17, 26, 33.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -60,6 +73,8 @@ como parámetro.
 - Firma: `fun movementsBetween(conn: Connection, account: String, from: LocalDate, toInclusive: LocalDate): List<MovementRow>`
 - Casos: los dos bordes entran, un rango vacío, `from > to` → `IllegalArgumentException`; en SQLite las fechas son
   `TEXT` ISO y la comparación funciona porque el orden lexicográfico coincide (explícalo en un comentario).
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -122,6 +137,8 @@ pide algo distinto.
   `fetchSize = Int.MIN_VALUE`); en SQLite ya es así. La prueba suma los montos con el heap limitado y comprueba que
   el `ResultSet` se cierra aunque el bloque lance.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **16 🟠 🎤 Niveles de aislamiento.** `[PG]` `[MySQL]` Con dos conexiones, reproducir una *non-repeatable read* en `READ COMMITTED` y
@@ -169,6 +186,8 @@ filas, y comparar con `FOR UPDATE`.
   hacen upsert de la misma moneda a la vez sin dejar duplicados); las tres subclases en verde y las de PG y MySQL en
   `SKIPPED` si su contenedor está abajo.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **22 🔴 Mini-ORM.** `[todos]` `insert(entity)` y `findById<T>(id)` genéricos por reflexión de Java sobre `data class` con una anotación `@Table`.
@@ -183,6 +202,8 @@ Compara con el resultado en Kotlin del ejercicio 21 de `collections`.
 **25 🔴 Mismo ejercicio, tres motores.** `[todos]` Repite el 24 en MySQL 8 (funciones de ventana) y en SQLite (también las tiene desde 3.25)
 y documenta las diferencias de sintaxis de intervalos.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Ledger concurrente en tres motores.** `[todos]` El `LedgerRepository` de la lección con transferencias
@@ -196,3 +217,5 @@ concurrentes: varios hilos, cada uno con su conexión (o un pool), moviendo dine
   perdida sin bloqueo (leer, restar, escribir) y otra que la evita con cada estrategia; después de 5000
   transferencias en 8 hilos, la suma de todos los saldos es la misma que al inicio, ningún saldo es negativo y todos
   los asientos están balanceados (`unbalancedEntries()` vacío).
+
+[↑ Volver al índice](#índice)

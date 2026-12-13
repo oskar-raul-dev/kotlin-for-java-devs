@@ -1,5 +1,16 @@
 # Ejercicios: el cliente HTTP de Ktor
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: el cliente HTTP de Ktor](#ejercicios-el-cliente-http-de-ktor)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `client` (sección `10-ktor`) · **Dónde se resuelven:** `client/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../client/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 10-ktor test --tests '*.client.practice.*'`
 >
@@ -11,6 +22,8 @@
 > en `testApplication` (con `client.engine`). El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno. **Entrevista (🎤):** 01, 07, 13, 20, 27, 33.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -64,6 +77,8 @@
 **12 🟢 Logging del cliente.** El plugin `Logging`.
 - Firma: el plugin `Logging` (agrega `ktor-client-logging`) en nivel `HEADERS`
 - Casos: la salida capturada tiene el método y la URL.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -127,6 +142,8 @@
 - Firma: el servidor de prueba responde con `Cache-Control: max-age=60` y el cliente con `HttpCache`
 - Casos: la segunda petición no llega al servidor.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 ¿Cómo pruebas un cliente HTTP?** Varias formas.
@@ -172,6 +189,8 @@
 - Firma: 1 000 peticiones contra el servidor real y el cálculo de p50, p95 y p99
 - Casos: la tabla; repite con un servidor con latencia variable.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Un cliente de precios resiliente de punta a punta.** Con el servidor real.
@@ -190,6 +209,8 @@
 - Firma: un plugin de cliente que graba peticiones y respuestas en un archivo y un `MockEngine` que las repite
 - Casos: una sesión grabada contra el servidor real se repite igual sin red.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Cliente resistente de cotizaciones.** Reintentos con espera exponencial, tiempo límite y un corte tras N fallas
@@ -199,3 +220,5 @@ seguidas.
   total acotado; *circuit breaker* tras N fallas seguidas.
 - **Se verifica con:** pruebas con `MockEngine` que cuentan los intentos, verifican que el tiempo límite salta y que un
   `POST` reintentado lleva siempre la misma clave de idempotencia.
+
+[↑ Volver al índice](#índice)

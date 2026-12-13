@@ -1,5 +1,24 @@
 # Rutas de estudio
 
+<!-- toc -->
+## Índice
+
+- [Rutas de estudio](#rutas-de-estudio)
+  - [Cómo leer una ruta](#cómo-leer-una-ruta)
+  - [Mapa](#mapa)
+  - [1 · Corta (crash)](#1--corta-crash)
+  - [2 · Lenguaje completo](#2--lenguaje-completo)
+    - [Bloque común de lenguaje](#bloque-común-de-lenguaje)
+  - [3 · Backend sin Spring Boot (Ktor)](#3--backend-sin-spring-boot-ktor)
+  - [4 · Spring reactivo](#4--spring-reactivo)
+  - [5 · Spring MVC clásico](#5--spring-mvc-clásico)
+  - [6 · Móvil (Android y multiplataforma)](#6--móvil-android-y-multiplataforma)
+  - [7 · Concurrencia a fondo](#7--concurrencia-a-fondo)
+  - [8 · Mantener código legacy](#8--mantener-código-legacy)
+  - [9 · Entrevista](#9--entrevista)
+  - [10 · Completa (full)](#10--completa-full)
+<!-- /toc -->
+
 Recorridos por el curso según el objetivo: qué lecciones hacer, en qué orden y qué ejercicios de cada una. No hace
 falta hacer el curso entero: elige una ruta, y cuando termines sigue por la que la continúa.
 
@@ -9,11 +28,7 @@ falta hacer el curso entero: elige una ruta, y cuando termines sigue por la que 
 - Las lecciones marcadas **(Bn)** todavía no existen: llegan en esa fase. Una ruta se puede empezar igual con lo que
   ya está.
 
-**Salto rápido:** [Cómo leer una ruta](#cómo-leer-una-ruta) · [Mapa](#mapa) · [1 · Corta](#1--corta-crash) ·
-[2 · Lenguaje](#2--lenguaje-completo) · [3 · Backend sin Spring](#3--backend-sin-spring-boot-ktor) ·
-[4 · Spring reactivo](#4--spring-reactivo) · [5 · Spring MVC](#5--spring-mvc-clásico) · [6 · Móvil](#6--móvil-android-y-multiplataforma) ·
-[7 · Concurrencia](#7--concurrencia-a-fondo) · [8 · Legacy](#8--mantener-código-legacy) · [9 · Entrevista](#9--entrevista) ·
-[10 · Completa](#10--completa-full)
+[↑ Volver al índice](#índice)
 
 ## Cómo leer una ruta
 
@@ -29,6 +44,8 @@ En cada paso se dice qué hacer en la lección con estas medidas, de menos a má
 
 Las lecciones de un paso se hacen en el orden en que aparecen. En `jdbc`, los ejercicios marcados con un motor
 (`[PG]`, `[MySQL]`) se pueden dejar para cuando se necesite ese motor.
+
+[↑ Volver al índice](#índice)
 
 ## Mapa
 
@@ -49,6 +66,8 @@ Las rutas 3 a 6 comparten el [bloque común](#bloque-común-de-lenguaje); la 2 l
 
 ---
 
+[↑ Volver al índice](#índice)
+
 ## 1 · Corta (crash)
 
 Lo que se puede hacer **hoy** de punta a punta: la ruta prioritaria del curso desde su primera versión (43
@@ -64,6 +83,8 @@ sacar estadísticas, y termina con el manejo de errores de una transferencia del
 
 **Al terminar:** lees Kotlin idiomático, conoces las trampas de nulos, `split`, fechas y `BigDecimal`, y sabes
 revisar el manejo de errores de un PR. **Sigue con:** la [ruta 2](#2--lenguaje-completo).
+
+[↑ Volver al índice](#índice)
 
 ## 2 · Lenguaje completo
 
@@ -81,11 +102,15 @@ El lenguaje y su stdlib a fondo; es la base de todas las demás rutas.
 **Al terminar:** puedes escribir una librería en Kotlin y llamarla desde Java. **Sigue con:** la ruta de tu
 objetivo (3 a 9).
 
+[↑ Volver al índice](#índice)
+
 ### Bloque común de lenguaje
 
 Lo mínimo del lenguaje para las rutas 3 a 6, si no hiciste la 2: `basics`, `control`, `strings`, `oop`,
 `collections`, `functional` y `exceptions` en **núcleo**, más `generics` e `interop` en **núcleo**. Con la
 ruta 1 hecha, se puede bajar a 🟢 y 🎤.
+
+[↑ Volver al índice](#índice)
 
 ## 3 · Backend sin Spring Boot (Ktor)
 
@@ -105,6 +130,8 @@ Un servicio HTTP con Ktor, corrutinas y acceso a datos con librerías de Kotlin,
 **Al terminar:** un servicio del Mercado con Ktor, probado con contenedores y empaquetado. **Sigue con:** el 🐉 2
 (producto full-stack) con Ktor de backend.
 
+[↑ Volver al índice](#índice)
+
 ## 4 · Spring reactivo
 
 Spring Boot con WebFlux, corrutinas en los controladores, `Flow` de punta a punta y R2DBC.
@@ -123,6 +150,8 @@ Spring Boot con WebFlux, corrutinas en los controladores, `Flow` de punta a punt
 **Al terminar:** la API de transferencias del Banco en WebFlux, con seguridad, caché asíncrona y pruebas con
 contenedores. **Sigue con:** la [ruta 7](#7--concurrencia-a-fondo) o el sabor `mvc` para comparar.
 
+[↑ Volver al índice](#índice)
+
 ## 5 · Spring MVC clásico
 
 Spring Boot bloqueante con JPA: lo más común en servicios que vienen de Java.
@@ -140,6 +169,8 @@ Spring Boot bloqueante con JPA: lo más común en servicios que vienen de Java.
 la [ruta 4](#4--spring-reactivo) para el sabor reactivo, o la [ruta 8](#8--mantener-código-legacy) si el proyecto
 real está en Boot 2.
 
+[↑ Volver al índice](#índice)
+
 ## 6 · Móvil (Android y multiplataforma)
 
 Android con Compose y una capa compartida con Kotlin Multiplatform.
@@ -156,6 +187,8 @@ Android con Compose y una capa compartida con Kotlin Multiplatform.
 
 **Al terminar:** una app de los casos en Android y desktop, con la capa de datos compartida y el estado en `StateFlow`. **Sigue con:** el 🐉 2 con el cliente móvil.
 
+[↑ Volver al índice](#índice)
+
 ## 7 · Concurrencia a fondo
 
 Para quien escribe código concurrente: corrutinas por dentro, reactivo, el modelo de memoria y los hilos virtuales.
@@ -169,6 +202,8 @@ Para quien escribe código concurrente: corrutinas por dentro, reactivo, el mode
 | 5 | `04 · jdbc`, ejercicios de concurrencia (16, 17, 18, 37 y el ⚡) | Esos |
 
 **Al terminar:** el 🐉 1 (un mini `kotlinx.coroutines`) está a tu alcance.
+
+[↑ Volver al índice](#índice)
 
 ## 8 · Mantener código legacy
 
@@ -185,6 +220,8 @@ Para proyectos que siguen en Kotlin 1.4, 1.6 o 1.9, o que mezclan Java y Kotlin.
 
 **Al terminar:** sabes migrar un proyecto de 1.4 a 2.4 (y de Boot 2.7 a 3) paso a paso, con los compiladores reales.
 
+[↑ Volver al índice](#índice)
+
 ## 9 · Entrevista
 
 Las preguntas típicas, los algoritmos de pizarra y la revisión de PRs.
@@ -199,6 +236,8 @@ Las preguntas típicas, los algoritmos de pizarra y la revisión de PRs.
 | 6 | `25 · livecoding` y `prreview` **(B9)** | Todo |
 
 **Al terminar:** respuestas con código detrás para las preguntas de Kotlin que más salen.
+
+[↑ Volver al índice](#índice)
 
 ## 10 · Completa (full)
 
@@ -219,3 +258,5 @@ Todo el curso, en un orden que respeta las dependencias entre secciones (no el n
 | 11 | Los dos 🐉: mini `kotlinx.coroutines` y producto full-stack **(B10)** | Todo |
 
 **Al terminar:** el curso completo, de 88 entradas y los dos 🐉.
+
+[↑ Volver al índice](#índice)

@@ -1,5 +1,15 @@
 # Ejercicios: instalar y preparar el entorno
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: instalar y preparar el entorno](#ejercicios-instalar-y-preparar-el-entorno)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+<!-- /toc -->
+
 > **Tutorial:** [`install`](README.md) · **Dónde se resuelven:** `tutorials/01-install/practice/` (un `NOTAS.md` con los
 > comandos, las salidas y las respuestas; y los proyectos de prueba que armes) · **Verificar:** cada ejercicio trae
 > el comando y lo que debe salir.
@@ -8,6 +18,8 @@
 > **🎯 = prioritario** (ruta mínima).
 
 **Prioritarios (🎯):** 01, 03, 06, 08.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -24,6 +36,8 @@ que baja el wrapper, qué versión usa la raíz y cuál el track 19, y qué pasa
 
 **04 🟢 Dos Kotlin.** Explica la línea `Kotlin: …` de `./gradlew --version` y por qué no coincide con la del plugin
 del proyecto. Demuéstralo con la versión que reporta `KotlinVersion.CURRENT` en un `Main` de `01-language`.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -48,6 +62,8 @@ Gradle en 21, toolchain 17, target 11) y el `major` que sale en cada uno.
 **09 🟡 IntelliJ.** Abre el repo en IntelliJ, corre una prueba de `01-language` desde el IDE y luego cambia
 *Gradle JVM* a un JDK 17. Copia lo que pasa al sincronizar y al correr la prueba, y vuelve a dejarlo en 21.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **10 🟠 Sin SDKMAN.** En un contenedor limpio (`docker run --rm -it -v "$PWD":/work -w /work eclipse-temurin:21-jdk
@@ -59,6 +75,8 @@ bash`), consigue correr `./gradlew -p 01-language test` y un `kotlinc -version` 
 código compila con 17 (`tasks.test { javaLauncher.set(javaToolchains.launcherFor { … }) }`).
 - Casos: una prueba que imprima la versión con que corre; demuestra que el código sigue siendo bytecode 61.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **12 🔴 Instalador del curso.** `practice/setup.sh`: deja una máquina lista para el curso desde cero (instala SDKMAN si
@@ -66,3 +84,5 @@ no está, hace `sdk env install` en la raíz y en el track 19, levanta las bases
 todos los `check.sh` de los tutoriales). Debe poder correrse dos veces sin romper nada (idempotente).
 - Casos: segunda corrida sin descargas; mensaje claro si falta Docker; código de salida distinto de 0 si algún
   `check.sh` falla.
+
+[↑ Volver al índice](#índice)

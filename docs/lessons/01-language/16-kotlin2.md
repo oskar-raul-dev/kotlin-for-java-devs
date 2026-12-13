@@ -1,9 +1,32 @@
 # 16 · `kotlin2` — Lo de 2.0 a 2.4, con su etiqueta
 
+<!-- toc -->
+## Índice
+
+- [16 · `kotlin2` — Lo de 2.0 a 2.4, con su etiqueta](#16--kotlin2--lo-de-20-a-24-con-su-etiqueta)
+  - [Qué vas a aprender](#qué-vas-a-aprender)
+  - [Teoría](#teoría)
+    - [1. K2 es otro compilador](#1-k2-es-otro-compilador)
+    - [2. Smart casts nuevos `[2.0]`](#2-smart-casts-nuevos-20)
+    - [3. `when` con guardas `[2.2]` y exhaustividad por flujo de datos `[2.3]`](#3-when-con-guardas-22-y-exhaustividad-por-flujo-de-datos-23)
+    - [4. La stdlib de 2.x: `Uuid`, `Instant`, `Clock`, hexadecimal y Base64](#4-la-stdlib-de-2x-uuid-instant-clock-hexadecimal-y-base64)
+    - [5. Opt-in para implementar `[2.1]` y `enumEntries` `[2.0]`](#5-opt-in-para-implementar-21-y-enumentries-20)
+    - [6. Lo de 2.4: *context parameters* y *explicit backing fields*](#6-lo-de-24-context-parameters-y-explicit-backing-fields)
+    - [7. Cambios que se notan sin tocar el código](#7-cambios-que-se-notan-sin-tocar-el-código)
+    - [8. Cómo se miden las etiquetas](#8-cómo-se-miden-las-etiquetas)
+  - [Cómo correrla](#cómo-correrla)
+  - [Recorrido sugerido](#recorrido-sugerido)
+  - [Mapa del código](#mapa-del-código)
+  - [Para profundizar](#para-profundizar)
+  - [Estado](#estado)
+<!-- /toc -->
+
 **Sección:** `01-language` · **Paquete:** `dev.raul.oskar.learning.kotlin.kotlin2` · **Caso:** Ambos
 **Enlaces:** [temario](../../Temario.md#01--kotlin2--lo-de-20-a-24-con-su-etiqueta) · [ejercicios](../../../01-language/src/main/kotlin/dev/raul/oskar/learning/kotlin/kotlin2/Exercises.md) · [código](../../../01-language/src/main/kotlin/dev/raul/oskar/learning/kotlin/kotlin2/) · [pruebas](../../../01-language/src/test/kotlin/dev/raul/oskar/learning/kotlin/kotlin2/Kotlin2Test.kt)
 
 > Guía de estudio: teoría, mapa del código y fuentes. Enlaces revisados el 2026-11-25.
+
+[↑ Volver al índice](#índice)
 
 ## Qué vas a aprender
 
@@ -11,6 +34,8 @@ Qué trajo cada versión de 2.0 a 2.4 (lenguaje, stdlib y compilador), qué camb
 código que se migra. Cada construcción lleva su etiqueta **medida**: `scripts/version-probes.sh` la compila con cada
 `kotlinc` instalado, y cada prueba lleva la etiqueta en el nombre (`2_2 …`: la JVM no admite puntos en un nombre de
 método).
+
+[↑ Volver al índice](#índice)
 
 ## Teoría
 
@@ -22,6 +47,8 @@ pasar. Las notas de la migración de este repo ([`k2-notes.md`][k2-notes]) muest
 compilaba sin avisos con 1.9.22 (un `!!` innecesario después de un `assertNotNull` con contrato, entre otros). La regla
 para migrar: primero el plugin y el compilador, después leer los avisos nuevos uno por uno, después buscar los cambios
 de comportamiento (las secciones 6 y 7). → [K2 compiler migration guide][k2-guide], [What's new in Kotlin 2.0.0][whatsnew20]
+
+[↑ Volver al índice](#índice)
 
 ### 2. Smart casts nuevos `[2.0]`
 
@@ -37,6 +64,8 @@ casts that K1 rejected`):
 En Java 21 el equivalente más cercano es el *pattern matching* (`if (x instanceof Trade t)`), que siempre declara una
 variable nueva; Kotlin reusa la misma.
 
+[↑ Volver al índice](#índice)
+
 ### 3. `when` con guardas `[2.2]` y exhaustividad por flujo de datos `[2.3]`
 
 `is Trade if event.quantity >= 1_000 ->` es el `case Trade t when t.quantity() >= 1000 ->` de Java 21 (`describe`). La
@@ -46,6 +75,8 @@ recuerda lo que un `return` anterior descartó, y en `side` el `when` sin la ram
 "'when' expression must be exhaustive" (medido con la prueba nueva del script, `when-dataflow-exhaustive`; `2_2 a
 guard adds a condition to a when branch`, `2_3 when is exhaustive after an early return`). → [Guard conditions in
 when][guards], [What's new in Kotlin 2.3.0][whatsnew23]
+
+[↑ Volver al índice](#índice)
 
 ### 4. La stdlib de 2.x: `Uuid`, `Instant`, `Clock`, hexadecimal y Base64
 
@@ -60,6 +91,8 @@ Lo que antes era de `java.util` y `java.time` ahora existe en la stdlib, y por e
 `2_4 Uuid keys an idempotent transfer`, `2_3 Instant and Clock from the stdlib` y `2_2 hex and Base64 in the stdlib` lo
 prueban. → [`Uuid`][uuid], [`Instant`][instant]
 
+[↑ Volver al índice](#índice)
+
 ### 5. Opt-in para implementar `[2.1]` y `enumEntries` `[2.0]`
 
 `@SubclassOptInRequired(LedgerInternals::class)` sobre `PostingRule` hace que usar la interfaz sea libre e
@@ -67,6 +100,8 @@ implementarla pida el opt-in: sin `@OptIn`, "this class or interface requires op
 para APIs que se pueden llamar pero cuyo contrato de implementación todavía cambia. En 2.0 pedía además
 `@ExperimentalSubclassOptIn`. `enumEntries<E>()` da las constantes de un enum genérico (`parseEnum`), sin `values()`
 (que crea un arreglo nuevo en cada llamada) ni reflexión. → [Opt-in requirements][optin]
+
+[↑ Volver al índice](#índice)
 
 ### 6. Lo de 2.4: *context parameters* y *explicit backing fields*
 
@@ -76,6 +111,8 @@ together`): `quotes` es una `MutableList` dentro y una `List` afuera, y `add` pi
 *context receivers* sin nombre (`context(EventLog)`), experimentales desde 1.6.20, se **retiraron** `[rm 2.4]`: en 2.4
 dan "context parameters must be named", así que el código que los usaba con su opción hay que migrarlo. → [What's new
 in Kotlin 2.4.0][whatsnew24]
+
+[↑ Volver al índice](#índice)
 
 ### 7. Cambios que se notan sin tocar el código
 
@@ -92,6 +129,8 @@ Tres cambios de 2.x no piden escribir nada nuevo, pero cambian lo que pasa:
 Además, un `kotlinc` 2.4 rechaza `-language-version 1.9` (tutorial `cli`): para compilar como 1.9 hace falta el
 compilador de 1.9, que es lo que hacen los tracks legacy.
 
+[↑ Volver al índice](#índice)
+
 ### 8. Cómo se miden las etiquetas
 
 `scripts/version-probes.sh` tiene una línea por construcción (nombre y código de una línea) y la compila con cada
@@ -101,6 +140,8 @@ compilador de 1.9, que es lo que hacen los tracks legacy.
 [referencia medida][reference]. Una etiqueta `[2.2]` quiere decir "estable en 2.2.21 y no en la versión anterior
 medida", no una fecha de la documentación. → [Kotlin evolution principles][evolution]
 
+[↑ Volver al índice](#índice)
+
 ## Cómo correrla
 
 ```bash
@@ -108,6 +149,8 @@ medida", no una fecha de la documentación. → [Kotlin evolution principles][ev
 ./gradlew -p 01-language test --tests '*.kotlin2.*'
 scripts/version-probes.sh guard when-dataflow-exhaustive smartcast-or uuid    # las etiquetas, con cada kotlinc
 ```
+
+[↑ Volver al índice](#índice)
 
 ## Recorrido sugerido
 
@@ -117,6 +160,8 @@ scripts/version-probes.sh guard when-dataflow-exhaustive smartcast-or uuid    # 
 3. `OptIn.kt` (`@SubclassOptInRequired`), `Book.kt` (lo de 2.4) y `Lambdas.kt`.
 4. `Kotlin2Test.kt` (una prueba por etiqueta) y `Main.kt`. Después, `scripts/version-probes.sh` con los nombres de la
    sección 8.
+
+[↑ Volver al índice](#índice)
 
 ## Mapa del código
 
@@ -128,6 +173,8 @@ scripts/version-probes.sh guard when-dataflow-exhaustive smartcast-or uuid    # 
 | `OptIn.kt` | `@SubclassOptInRequired` `[2.1]` | `LedgerInternals`, `PostingRule`, `RoundToCents`, `applyAll` | `Kotlin2Test` (`2_1 SubclassOptInRequired guards implementations only`) |
 | `Book.kt` | Campo de respaldo explícito y parámetro de contexto `[2.4]` | `EventLog`, `QuoteBook` | `Kotlin2Test` (`2_4 explicit backing field and context parameter together`) |
 | `Lambdas.kt` | Lambdas con `invokedynamic` `[2.0]` y `@JvmSerializableLambda` | `describeLambda`, `serializableTask`, `plainTask` | `Kotlin2Test` (`2_0 lambdas use invokedynamic and changed their toString`) |
+
+[↑ Volver al índice](#índice)
 
 ## Para profundizar
 
@@ -149,6 +196,8 @@ scripts/version-probes.sh guard when-dataflow-exhaustive smartcast-or uuid    # 
 
 - Ninguno verificado todavía: los que se encuentren se agregan después de revisar título, orador y año.
 
+[↑ Volver al índice](#índice)
+
 ## Estado
 
 - **Hecho:** código y 10 pruebas; 40 ejercicios más el ⚡ (6 🎤; B4, tanda 3); 4 construcciones nuevas en
@@ -169,3 +218,5 @@ scripts/version-probes.sh guard when-dataflow-exhaustive smartcast-or uuid    # 
 [instant]: https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-instant/
 [evolution]: https://kotlinlang.org/docs/kotlin-evolution-principles.html
 [blog20]: https://blog.jetbrains.com/kotlin/2024/05/celebrating-kotlin-2-0-fast-smart-and-multiplatform/
+
+[↑ Volver al índice](#índice)

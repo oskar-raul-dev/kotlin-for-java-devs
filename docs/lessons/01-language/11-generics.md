@@ -1,14 +1,39 @@
 # 11 · `generics` — Varianza, `*`, `reified`, `T & Any`, `typealias`
 
+<!-- toc -->
+## Índice
+
+- [11 · `generics` — Varianza, `*`, `reified`, `T & Any`, `typealias`](#11--generics--varianza--reified-t--any-typealias)
+  - [Qué vas a aprender](#qué-vas-a-aprender)
+  - [Teoría](#teoría)
+    - [1. Por qué existe la varianza](#1-por-qué-existe-la-varianza)
+    - [2. Varianza en la declaración: `out` e `in`](#2-varianza-en-la-declaración-out-e-in)
+    - [3. Varianza en el uso y proyección estrella](#3-varianza-en-el-uso-y-proyección-estrella)
+    - [4. Borrado y `reified`](#4-borrado-y-reified)
+    - [5. Cotas, `where` y `T & Any`](#5-cotas-where-y-t--any)
+    - [6. Inferencia y guion bajo](#6-inferencia-y-guion-bajo)
+    - [7. `typealias` no es un tipo](#7-typealias-no-es-un-tipo)
+    - [8. Clases genéricas con cota, y lo que Java ve](#8-clases-genéricas-con-cota-y-lo-que-java-ve)
+  - [Cómo correrla](#cómo-correrla)
+  - [Recorrido sugerido](#recorrido-sugerido)
+  - [Mapa del código](#mapa-del-código)
+  - [Para profundizar](#para-profundizar)
+  - [Estado](#estado)
+<!-- /toc -->
+
 **Sección:** `01-language` · **Paquete:** `dev.raul.oskar.learning.kotlin.generics` · **Caso:** Mercado
 **Enlaces:** [temario](../../Temario.md#01--generics--varianza--reified-t--any-typealias) · [ejercicios](../../../01-language/src/main/kotlin/dev/raul/oskar/learning/kotlin/generics/Exercises.md) · [código](../../../01-language/src/main/kotlin/dev/raul/oskar/learning/kotlin/generics/) · [pruebas](../../../01-language/src/test/kotlin/dev/raul/oskar/learning/kotlin/generics/GenericsTest.kt)
 
 > Guía de estudio: teoría, mapa del código y fuentes. Enlaces revisados el 2026-11-24.
 
+[↑ Volver al índice](#índice)
+
 ## Qué vas a aprender
 
 A escribir APIs genéricas que acepten lo que deben, con varianza en la declaración y en el uso; qué se borra en
 runtime y cuándo `reified` lo evita; y a leer las firmas genéricas de la stdlib sin adivinar.
+
+[↑ Volver al índice](#índice)
 
 ## Teoría
 
@@ -22,6 +47,8 @@ runtime con `ArrayStoreException` (`writeIntoTradeArray`, prueba `jvm arrays are
 Kotlin hace invariante a `Array<T>` y a `MutableList<T>` (no compila asignar `Array<Trade>` a `Array<MarketEvent>`:
 medido) y pone la varianza en el tipo. → [Generics: in, out, where][generics]
 
+[↑ Volver al índice](#índice)
+
 ### 2. Varianza en la declaración: `out` e `in`
 
 `interface Source<out T>` promete que `T` solo sale (retornos): entonces `Source<Trade>` **es** un
@@ -34,6 +61,8 @@ una sola vez, en la clase, y no en cada firma: `drain(source, handler)` no lleva
 covariante (solo lee) y `MutableList` no (lee y escribe). → [Kotlin Generic Variance Modifiers][kt-variance],
 [An Illustrated Guide to Covariance and Contravariance in Kotlin][leeds]
 
+[↑ Volver al índice](#índice)
+
 ### 3. Varianza en el uso y proyección estrella
 
 Cuando el tipo es invariante (`MutableList`), la varianza se pone en el parámetro: `from: List<out MarketEvent>` (solo
@@ -42,6 +71,8 @@ destino. `List<*>` es la **proyección estrella**: "una lista de algo que no sé
 `MutableList<*>` no se puede escribir nada ("star projection which prohibits the use of 'fun add'", medido), aunque
 sí `removeAt` y `clear` (`dropFirst`). No es lo mismo que `MutableList<Any?>`, que acepta cualquier cosa. Es el
 `List<?>` de Java, sin los tipos crudos, que Kotlin no tiene.
+
+[↑ Volver al índice](#índice)
 
 ### 4. Borrado y `reified`
 
@@ -54,6 +85,8 @@ reified", medido), y desde Java no se puede llamar a una función `reified`. `de
 real: el serializador se elige con el tipo completo, argumentos incluidos (`reified decode keeps the type argument`). La
 stdlib lo usa en `filterIsInstance`, `emptyArray` y `typeOf`. → [Reified type parameters][reified]
 
+[↑ Volver al índice](#índice)
+
 ### 5. Cotas, `where` y `T & Any`
 
 `T : Comparable<T>` es el `<T extends Comparable<T>>` de Java (`highest`), y varias cotas van en un `where`
@@ -62,11 +95,15 @@ stdlib lo usa en `filterIsInstance`, `emptyArray` y `typeOf`. → [Reified type 
 solo uso, `T & Any` `[1.7]` (*definitely non-nullable*): `firstPresent` recibe una `List<String?>` y devuelve `String`.
 Es lo que Java intenta con `@NonNull T`, que el compilador de Java no comprueba. → [Generics: in, out, where][generics]
 
+[↑ Volver al índice](#índice)
+
 ### 6. Inferencia y guion bajo
 
 Kotlin infiere los argumentos de tipo de los argumentos y del tipo esperado. Cuando solo uno no se puede inferir, el
 guion bajo `[1.7]` deja escribir ese y nada más: `mixed.valuesOfType<_, Money>()` infiere la clave del receptor. En
 Java, con un argumento explícito hay que escribirlos todos (`Util.<String, Money>valuesOfType(m)`).
+
+[↑ Volver al índice](#índice)
 
 ### 7. `typealias` no es un tipo
 
@@ -75,6 +112,8 @@ sentidos (`a typealias is only a name`). Sirve para acortar tipos función y gen
 `typealias AccountNumber = String` deja pasar un ticker (`accountLabel("ACME")`). Para un tipo distinto hace falta una
 `value class` (lección `inline`). Desde 2.3 un alias puede ir anidado en una clase (`OrderBook.Ladder`), pero no puede
 usar los parámetros de tipo de la clase ("unresolved reference 'O'", medido). → [Type aliases][typealias]
+
+[↑ Volver al índice](#índice)
 
 ### 8. Clases genéricas con cota, y lo que Java ve
 
@@ -86,12 +125,16 @@ ve como `List<? extends MarketEvent>`, pero un `List<Trade>` se ve sin comodín,
 tener subtipos (medido con `javap`). Si una API Java necesita otra cosa, se usa `@JvmSuppressWildcards` o
 `@JvmWildcard`. → [Variant generics][interop-variance]
 
+[↑ Volver al índice](#índice)
+
 ## Cómo correrla
 
 ```bash
 ./gradlew -p 01-language run -Plesson=generics
 ./gradlew -p 01-language test --tests '*.generics.*'
 ```
+
+[↑ Volver al índice](#índice)
 
 ## Recorrido sugerido
 
@@ -103,6 +146,8 @@ tener subtipos (medido con `javap`). Si una API Java necesita otra cosa, se usa 
 4. `GenericBook.kt`: `OrderBook<O : Order>`, su alias anidado `Ladder`, `bestBid` y `totalOrders`.
 5. `GenericsTest.kt`: en los comentarios está lo que **no** compila, con el motivo. `Main.kt` imprime todo junto.
 
+[↑ Volver al índice](#índice)
+
 ## Mapa del código
 
 | Archivo | Qué muestra | Símbolos | Lo prueba |
@@ -111,6 +156,8 @@ tener subtipos (medido con `javap`). Si una API Java necesita otra cosa, se usa 
 | `Erasure.kt` | Borrado, `reified`, arreglos covariantes de la JVM | `sameClassAtRuntime`, `onlyOfClass`, `only`, `typeName`, `decode`, `writeIntoTradeArray` | `GenericsTest` (`generic types are erased at runtime`, `reified filters by type without a Class parameter`, `reified decode keeps the type argument`, `jvm arrays are covariant and check every write`) |
 | `Bounds.kt` | Cotas, `where`, `T & Any`, guion bajo, alias | `highest`, `highestSerializable`, `firstPresent`, `valuesOfType`, `Prices`, `valueOf`, `AccountNumber`, `accountLabel` | `GenericsTest` (`bounds and where clauses`, `T and Any excludes null in one use`, `underscore infers the key type`, `a typealias is only a name`) |
 | `GenericBook.kt` | Clase genérica con cota, alias anidado, extensión sobre el tipo concreto | `OrderBook`, `OrderBook.Ladder`, `bestBid`, `totalOrders` | `GenericsTest` (`generic order book keeps the concrete type`) |
+
+[↑ Volver al índice](#índice)
 
 ## Para profundizar
 
@@ -131,6 +178,8 @@ tener subtipos (medido con `javap`). Si una API Java necesita otra cosa, se usa 
 
 - Ninguno verificado todavía: los que se encuentren se agregan después de revisar título, orador y año.
 
+[↑ Volver al índice](#índice)
+
 ## Estado
 
 - **Hecho:** código y 13 pruebas; 40 ejercicios más el ⚡ (6 🎤; B4, tanda 1); 0 resueltos en `practice/`.
@@ -143,3 +192,5 @@ tener subtipos (medido con `javap`). Si una API Java necesita otra cosa, se usa 
 [kt-variance]: https://kt.academy/article/ak-variance
 [leeds]: https://typealias.com/guides/illustrated-guide-covariance-contravariance/
 [leeds-generics]: https://typealias.com/guides/ins-and-outs-of-generic-variance/
+
+[↑ Volver al índice](#índice)

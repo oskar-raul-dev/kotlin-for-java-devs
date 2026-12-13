@@ -1,5 +1,16 @@
 # Ejercicios: corrutinas de la época de 1.4 (`BroadcastChannel`, `ConflatedBroadcastChannel`)
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: corrutinas de la época de 1.4 (`BroadcastChannel`, `ConflatedBroadcastChannel`)](#ejercicios-corrutinas-de-la-época-de-14-broadcastchannel-conflatedbroadcastchannel)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `coroutines14` (track `20-legacy-kotlin14`, Kotlin 1.4.32, kotlinx-coroutines 1.4.3) · **Dónde se
 > resuelven:** `coroutines14/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../coroutines14/practice/ExNN<Nombre>Test.kt`, dentro del track · **Correr:**
@@ -16,6 +27,8 @@
 > `02-coroutines/src/main/kotlin/.../hotflows/practice/` (con su prueba en la base). El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno (track legacy). **Entrevista (🎤):** 01, 06, 13, 18, 27, 32.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -74,6 +87,8 @@
 **12 🟢 `crossing`.** Umbrales con borde.
 - Firma: pruebas de `crossing` con un precio igual al umbral, uno que cruza hacia arriba y uno sin precio previo
 - Casos: igual al umbral no es "por encima"; documenta la regla en un comentario.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -147,6 +162,8 @@
 - Casos: 4 corrutinas en `Dispatchers.Default` publicando 1 000 ticks cada una (con `runBlocking`, hilos de verdad);
   no se pierde ninguna actualización. Comenta por qué `LegacyPriceBoard.publish` no es seguro sin el `Mutex`.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 Migrar un tablero sin cambiar el comportamiento.** Con pruebas que lo fijan.
@@ -200,6 +217,8 @@
   prueba que demuestra que la JVM no las necesita
 - Casos: comenta qué problema resolvían en Kotlin/Native y por qué desaparecieron con el nuevo modelo de memoria.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Un `ConflatedBroadcastChannel` hecho con `StateFlow`.** Una capa de compatibilidad.
@@ -224,6 +243,8 @@
 - Casos: con `tickFeed(steps = 100)`, el número exacto de alertas para umbrales fijos; las suscripciones quedan
   cerradas al final. Base del ⚡.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Migración del feed de la época.** El tablero de precios con `BroadcastChannel` y `ConflatedBroadcastChannel`
@@ -234,3 +255,5 @@ migrado a `SharedFlow` y `StateFlow`.
   de valores repetidos documentada en una prueba con nombre explícito en los dos lados.
 - **Se verifica con:** la batería en verde antes (`./scripts/legacy.sh 14 test --tests '*.Ex41*'`) y después
   (`./gradlew -p 02-coroutines test --tests '*.hotflows.practice.Ex41*'`), con el mismo número de pruebas.
+
+[↑ Volver al índice](#índice)

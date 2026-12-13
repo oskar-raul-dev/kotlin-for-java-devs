@@ -1,14 +1,36 @@
 # 09 · `datetime` — `java.time` correcto
 
+<!-- toc -->
+## Índice
+
+- [09 · `datetime` — `java.time` correcto](#09--datetime--javatime-correcto)
+  - [Qué vas a aprender](#qué-vas-a-aprender)
+  - [Teoría](#teoría)
+    - [1. En la JVM se usa `java.time`](#1-en-la-jvm-se-usa-javatime)
+    - [2. Qué tipo para qué](#2-qué-tipo-para-qué)
+    - [3. Zonas y horario de verano: el día de mercado no es el día UTC](#3-zonas-y-horario-de-verano-el-día-de-mercado-no-es-el-día-utc)
+    - [4. "Ahora" se inyecta](#4-ahora-se-inyecta)
+    - [5. Formatos estrictos y aritmética de calendario](#5-formatos-estrictos-y-aritmética-de-calendario)
+  - [Cómo correrla](#cómo-correrla)
+  - [Recorrido sugerido](#recorrido-sugerido)
+  - [Mapa del código](#mapa-del-código)
+  - [Para profundizar](#para-profundizar)
+  - [Estado](#estado)
+<!-- /toc -->
+
 **Sección:** `01-language` · **Paquete:** `dev.raul.oskar.learning.kotlin.datetime` · **Caso:** Ambos
 **Enlaces:** [temario](../../Temario.md#01--datetime--javatime-correcto) · [ejercicios](../../../01-language/src/main/kotlin/dev/raul/oskar/learning/kotlin/datetime/Exercises.md) · [código](../../../01-language/src/main/kotlin/dev/raul/oskar/learning/kotlin/datetime/) · [pruebas](../../../01-language/src/test/kotlin/dev/raul/oskar/learning/kotlin/datetime/DateTimeTest.kt)
 
 > Guía de estudio: teoría, mapa del código y fuentes. Enlaces revisados el 2026-11-22.
 
+[↑ Volver al índice](#índice)
+
 ## Qué vas a aprender
 
 Usar `java.time` sin los errores clásicos (zonas, horario de verano, formatos estrictos, "ahora" sin inyectar) con el
 calendario del Mercado de Nueva York, y saber qué aporta la stdlib de Kotlin (`kotlin.time`).
+
+[↑ Volver al índice](#índice)
 
 ## Teoría
 
@@ -19,6 +41,8 @@ Kotlin no reemplaza `java.time` en la JVM: lo usa tal cual (es lo que hace la le
 Lo que sí cambia es la ergonomía: los rangos sobre cualquier `Comparable` (`d in inicio..<fin`, desde 1.9),
 `generateSequence(d) { it.plusDays(1) }` para iterar días, y `Duration` de Kotlin (`5.minutes`), que no es la de Java
 (cuidado con los *imports*). → [`java.time`][java-time], [Time measurement][kotlin-time]
+
+[↑ Volver al índice](#índice)
 
 ### 2. Qué tipo para qué
 
@@ -34,6 +58,8 @@ La regla que evita casi todos los errores: **se guarda un instante y se muestra 
 Un `LocalDateTime` **no** es un instante: guardar un tick como `LocalDateTime` pierde la zona, y la misma hora local
 existe dos veces el día que termina el horario de verano. → [Tutorial de Date-Time][oracle-tutorial]
 
+[↑ Volver al índice](#índice)
+
 ### 3. Zonas y horario de verano: el día de mercado no es el día UTC
 
 `America/New_York` está a UTC−4 en verano y a UTC−5 en invierno. Dos consecuencias que la lección prueba: un tick de las
@@ -43,12 +69,16 @@ antes del 1 de noviembre y a las 14:30 después (`sessionBounds`). Un día dura 
 actualiza: por eso se usan zonas con nombre (`America/New_York`), nunca desplazamientos fijos (`-05:00`), para fechas
 futuras. → [IANA Time Zone Database][iana]
 
+[↑ Volver al índice](#índice)
+
 ### 4. "Ahora" se inyecta
 
 `Instant.now()` dentro de la lógica hace que el resultado dependa del reloj de la máquina: imposible de probar. La
 lección recibe un `Clock` como parámetro con valor por defecto (`isOpenNow(clock = Clock.systemUTC())`), y las pruebas
 pasan un `Clock.fixed(…)` para un lunes a las 09:45, un sábado o un feriado. Es el mismo patrón que en Java; en Kotlin
 el parámetro por defecto evita la sobrecarga.
+
+[↑ Volver al índice](#índice)
 
 ### 5. Formatos estrictos y aritmética de calendario
 
@@ -58,12 +88,16 @@ aritmética de calendario tiene sus propias reglas: el 31 de enero más un mes e
 (`plusOneMonth`), y volver un mes no regresa al 31. El cierre de mes del Banco retrocede desde el último día hasta el
 último día hábil (`monthClose`).
 
+[↑ Volver al índice](#índice)
+
 ## Cómo correrla
 
 ```bash
 ./gradlew -p 01-language run -Plesson=datetime
 ./gradlew -p 01-language test --tests '*.datetime.*'
 ```
+
+[↑ Volver al índice](#índice)
 
 ## Recorrido sugerido
 
@@ -77,11 +111,15 @@ aritmética de calendario tiene sus propias reglas: el 31 de enero más un mes e
 2. `DateTimeTest.kt`: relojes fijos, la sesión en marzo y noviembre, feriados y fines de semana.
 3. `Main.kt`.
 
+[↑ Volver al índice](#índice)
+
 ## Mapa del código
 
 | Archivo | Qué muestra | Símbolos | Lo prueba |
 |---|---|---|---|
 | `DateTimes.kt` | `java.time` sin trampas, con el calendario del Mercado | `MARKET_ZONE`, `MARKET_OPEN`, `MARKET_CLOSE`, `HOLIDAYS_2026`, `parseUsDate`, `formatUsDate`, `isTradingDay`, `tradingDays`, `marketDateOf`, `sessionBounds`, `isMarketOpen`, `isOpenNow`, `windowBefore`, `daysBetween`, `lastDayOfMonth`, `monthClose`, `plusOneMonth`, `holdingPeriod`, `hoursInDay`, `convert`, `isoInstant`, `formatDuration`, `zonedNow` | `DateTimeTest` (las 8 pruebas, de `strict parsing of US dates` a `daylight saving changes the length of a day`) |
+
+[↑ Volver al índice](#índice)
 
 ## Para profundizar
 
@@ -103,6 +141,8 @@ aritmética de calendario tiene sus propias reglas: el 31 de enero más un mes e
 - [Date and Time in Java 8][colebourne] (Stephen Colebourne, autor de `java.time`, JDK IO 2016): el diseño de la API
   contado por quien la escribió.
 
+[↑ Volver al índice](#índice)
+
 ## Estado
 
 - **Hecho:** código en los casos (B0′ tanda 4) y 8 pruebas; 40 ejercicios más el ⚡ (5 🎯, 6 🎤; B2, tanda 3); 0 resueltos en `practice/`.
@@ -115,3 +155,5 @@ aritmética de calendario tiene sus propias reglas: el 31 de enero más un mes e
 [iana]: https://www.iana.org/time-zones
 [skeet-utc]: https://codeblog.jonskeet.uk/2019/03/27/storing-utc-is-not-a-silver-bullet/
 [colebourne]: https://www.youtube.com/watch?v=2HXc3f-C3L0
+
+[↑ Volver al índice](#índice)

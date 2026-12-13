@@ -1,5 +1,16 @@
 # Ejercicios: POO: clases, herencia, polimorfismo y enums
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: POO: clases, herencia, polimorfismo y enums](#ejercicios-poo-clases-herencia-polimorfismo-y-enums)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `oop` · **Dónde se resuelven:** `oop/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../oop/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 01-language test --tests '*.oop.practice.*'`
 >
@@ -9,6 +20,8 @@
 > después y van dentro de su nivel; el ⚡ es el 41.
 
 **Prioritarios (🎯):** 01, 02, 08, 09. **Entrevista (🎤):** 01, 11, 13, 20, 25, 28.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -62,6 +75,8 @@ pueda cambiar `fee` (`final override`).
 superior en el mismo archivo; una subclase en otro archivo del mismo paquete.
 - Casos: desde la subclase se ve lo `protected`; desde una prueba del mismo módulo se ve lo `internal`. Deja comentado
   lo que no compila y explica en un comentario por qué en Kotlin no hay package-private y qué significa "módulo".
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -128,6 +143,8 @@ construir) y `val totals: Map<String, Long> by lazy { … }`.
   `totals` se calcula una sola vez (un contador lo prueba) aunque se lea varias veces. Explica en un comentario por qué
   `lateinit` no sirve con `Int` ni con tipos nullables.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **16 🟠 Máquina de estados.** `enum class OrderState` (`NEW → PARTIALLY_FILLED → FILLED`, y `CANCELLED` o `REJECTED` desde `NEW`) con un mapa de
@@ -180,6 +197,8 @@ y dos decoradores con `by`: uno que cuenta llamadas y otro que guarda en caché 
   si la implementación de `total()` llama a su propio `find`, esa llamada no pasa por el decorador (el problema de la
   auto-llamada) y explicarlo en un comentario; `toString` no se delega.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **21 🔴 Inyección sin framework.** Un mini contenedor: `container.register<Repo> { InMemoryRepo() }`, `container.get<Service>()`
@@ -195,6 +214,8 @@ genera dos asientos, el ledger siempre suma cero y una propiedad prueba (1000 tr
 **24 🔴 Rediseño de un script.** Escribe primero un `main` monolítico que lea `/data/ticks.json`, valide, agrupe y genere un reporte, y luego propón (en `oop/practice`) un diseño con `TickReport`, `TickSource`,
 `TickValidator` y `ReportSink` como interfaces, con implementaciones en memoria y pruebas. Objetivo: que cada pieza se pruebe sola.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Evaluador de expresiones con `sealed`.** Fórmulas de comisión como `max(1.00, 0.001 * notional)` sobre un AST
@@ -209,3 +230,5 @@ sellado, evaluadas con `BigDecimal`.
   `notional` y `quantity`); de simplificación (`x * 1 → x`, `0 + x → x`, `x * 0 → 0`, constantes plegadas,
   `-(-x) → x`); de ida y vuelta texto → AST → texto (con los paréntesis mínimos) sobre al menos 20 fórmulas; y una
   prueba que documenta, con el código comentado, que agregar un nodo sin su rama en un `when` no compila.
+
+[↑ Volver al índice](#índice)

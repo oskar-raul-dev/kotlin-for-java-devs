@@ -1,5 +1,16 @@
 # Ejercicios: Reactor desde Kotlin
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: Reactor desde Kotlin](#ejercicios-reactor-desde-kotlin)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `reactor` · **Dónde se resuelven:** `reactor/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../reactor/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 03-reactive test --tests '*.reactor.practice.*'`
 >
@@ -11,6 +22,8 @@
 > JSpecify: Kotlin ve sus `null` en compilación. El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno todavía (la ruta corta no pasa por esta sección). **Entrevista (🎤):** 01, 05, 13, 20, 27, 31.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -67,6 +80,8 @@
 **12 🟢 `take`, `skip`, `distinctUntilChanged`.** Los primeros cambios de precio.
 - Firma: `fun Flux<Money>.firstChanges(n: Long): Flux<Money>`
 - Casos: `100, 100, 101, 101, 102` con n = 2 → `100, 101`.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -137,6 +152,8 @@
 - Firma: `fun marketClock(): Flux<Long>` (un tick por segundo, solo 5)
 - Casos: con `withVirtualTime`, 5 valores en 5 s exactos; sin `take`, nunca termina (la prueba usa `thenCancel`).
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 El pipeline del feed, completo.** Limpieza, velas y cruces encadenados, con su prueba de equivalencia.
@@ -185,6 +202,8 @@
 - Firma: el pipeline de 27 en Reactor y en `Flow` (en tu práctica; `03-reactive` tiene kotlinx-coroutines)
 - Casos: mismo resultado; cuenta líneas y operadores; anota en un comentario qué fue más fácil en cada uno.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Un `Publisher` de Reactive Streams a mano.** Sin Reactor.
@@ -205,6 +224,8 @@ práctica).
 - Firma: un endpoint `/prices/{ticker}` que devuelve un `Flux` de precios como *server-sent events*
 - Casos: un cliente recibe precios; al cerrar la conexión, el `Flux` se cancela (cuéntalo); se retoma en `09-spring`.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Pipeline del feed en Reactor.** Limpieza, velas y alertas del feed sobre `Flux`.
@@ -213,3 +234,5 @@ práctica).
 - Reglas: estado por suscripción; sin `block()` en el pipeline; tiempos sobre el feed temporizado (`timedFeed`).
 - **Se verifica con:** pruebas con `StepVerifier` en tiempo virtual (`withVirtualTime`) que dan las mismas velas que la
   versión `Flow` de `02 · flow` para el mismo feed (aquí, contra `candlesReference` y tu versión `Flow` del 36).
+
+[↑ Volver al índice](#índice)

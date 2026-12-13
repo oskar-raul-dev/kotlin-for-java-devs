@@ -1,5 +1,16 @@
 # Ejercicios: RxJava desde Kotlin y su migración a corrutinas
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: RxJava desde Kotlin y su migración a corrutinas](#ejercicios-rxjava-desde-kotlin-y-su-migración-a-corrutinas)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `rxjava` · **Dónde se resuelven:** `rxjava/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../rxjava/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 03-reactive test --tests '*.rxjava.practice.*'`
 >
@@ -10,6 +21,8 @@
 > de nulabilidad de RxJava 3 (medido): un `null` explícito no compila; se cuela por platform types de Java. El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno todavía (la ruta corta no pasa por esta sección). **Entrevista (🎤):** 01, 05, 13, 20, 27, 31.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -66,6 +79,8 @@
 - Firma: `fun quoteBlocking(t: String): Money = quote(t).blockingGet()` (solo para una prueba)
 - Casos: funciona en una prueba; explica en un comentario por qué en el hilo principal de Android (o en un hilo de un
   servidor reactivo) es un error.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -132,6 +147,8 @@
 - Firma: `inline fun <T> Disposable.useAndDispose(block: () -> T): T`
 - Casos: al salir (bien o con excepción), `isDisposed` es verdadero.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 Migrar RxJava a corrutinas sin reescribir todo.** Un servicio con tres capas, migrado de abajo hacia arriba.
@@ -182,6 +199,8 @@
 - Firma: `fun connectionFeed(log: MutableList<String>): Observable<Tick>` con `emitter.setCancellable { cerrar }`
 - Casos: `take(3)`, error y `dispose` cierran la conexión exactamente una vez.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Un operador propio de RxJava.** `lift` con un `Observer` intermedio.
@@ -202,6 +221,8 @@ fronteras mientras dura.
 - Firma: tres implementaciones con la misma interfaz y la misma batería de pruebas
 - Casos: un informe en un comentario con líneas de código, tiempos y facilidad de prueba de cada una.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Migración incremental.** El pipeline en RxJava migrado a `Flow` por partes, con puentes en las fronteras.
@@ -210,3 +231,5 @@ fronteras mientras dura.
 - Reglas: la misma interfaz pública en cada paso; sin `blockingGet` fuera de las pruebas.
 - **Se verifica con:** la misma batería de pruebas en verde en cada paso de la migración (un commit por paso), y una
   prueba final sin dependencias de RxJava en el núcleo.
+
+[↑ Volver al índice](#índice)

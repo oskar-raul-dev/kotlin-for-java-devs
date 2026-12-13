@@ -1,5 +1,15 @@
 # Ejercicios: REPL, expresiones y scripts
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: REPL, expresiones y scripts](#ejercicios-repl-expresiones-y-scripts)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+<!-- /toc -->
+
 > **Tutorial:** [`repl`](README.md) · **Dónde se resuelven:** `tutorials/03-repl/practice/` (scripts `.kts` y
 > `.main.kts`, y un `NOTAS.md` con los comandos y las respuestas) · **Verificar:** cada ejercicio trae el comando y lo
 > que debe salir. No hay pruebas de Gradle: el tutorial es de nivel 0 (sin build).
@@ -8,6 +18,8 @@
 > **🎯 = prioritario** (ruta mínima).
 
 **Prioritarios (🎯):** 01, 04, 06, 09, 12.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -30,6 +42,8 @@ mínimo de USD 1.00, en `BigDecimal` y `HALF_EVEN`.
 
 **05 🟢 `.kts` frente a `.main.kts`.** Pon el mismo `@file:DependsOn` en un `.kts` y en un `.main.kts` y anota qué
 pasa con cada uno.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -64,6 +78,8 @@ for f in "$1"/*.json; do echo "$(wc -l < "$f") $f"; done | sort -rn > resumen.tx
 línea: migrar un CSV una vez; una API REST; un generador de datos de prueba que usa el equipo; una herramienta de
 línea de comandos que se distribuye; revisar a mano un endpoint.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **12 🟠 🎯 Conciliación en un script.** `practice/reconcile.main.kts` recibe dos CSV (extracto del banco y movimientos
@@ -80,6 +96,8 @@ aritméticas simples (`+ - * /`, paréntesis, `BigDecimal`), guardando el últim
 muestra cada uno, cómo se pasan argumentos y qué versión de Kotlin usa el scratch (la del plugin del IDE, no la del
 `PATH`). Anota la versión que ves.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **15 🔴 Generador de ticks.** `practice/gen-ticks.main.kts` genera un `ticks.json` sintético para el caso Mercado:
@@ -88,3 +106,5 @@ fija** (`Random(42)`), y las imperfecciones de [`docs/Casos.md`](../../docs/Caso
 desorden, un tick fuera de horario, el cambio de horario de noviembre).
 - Casos: dos corridas dan el mismo archivo byte a byte (`shasum`); ningún precio es ≤ 0; el tick fuera de horario
   existe. Es un candidato a generador real del paso B0′.
+
+[↑ Volver al índice](#índice)

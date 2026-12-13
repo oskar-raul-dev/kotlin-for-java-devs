@@ -1,5 +1,16 @@
 # Ejercicios: migrar de Kotlin 1.4 a 1.6 (y a 2.x) por saltos chicos
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: migrar de Kotlin 1.4 a 1.6 (y a 2.x) por saltos chicos](#ejercicios-migrar-de-kotlin-14-a-16-y-a-2x-por-saltos-chicos)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `migration14` (track `20-legacy-kotlin14`, Kotlin 1.4.32) · **Dónde se resuelven:**
 > `migration14/practice/ExNN<Nombre>.kt` y su prueba en `src/test/kotlin/.../migration14/practice/ExNN<Nombre>Test.kt`,
 > dentro del track · **Correr:** `./scripts/legacy.sh 14 test --tests '*.migration14.practice.*'` o
@@ -14,6 +25,8 @@
 > SDKMAN trae `kotlinc` 1.4.31, 1.5.31, 1.6.21, 1.7.21, 1.8.20, 1.9.22 y de 2.0.21 a 2.4.21. El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno (track legacy). **Entrevista (🎤):** 01, 07, 13, 20, 27, 33.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -75,6 +88,8 @@
 - Firma: compila `Bytecode.kt` con 1.4.31 y con 1.5.31 y lista las clases generadas (`ls` del directorio de salida)
 - Casos: anota en un comentario las diferencias de nombres (`$lambda`, `$1`); explica por qué eso rompe *stack traces*
   guardados y reglas de ofuscación.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -150,6 +165,8 @@
 - Firma: `parseQuote` con `QuoteResult` (1.4) y con `Result<Cents>` (1.5+, en una copia)
 - Casos: los mismos casos de `Language14Test`; comenta qué se pierde (`Invalid` con motivo propio) y qué se gana.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 El salto a K2.** 1.9 → 2.0.
@@ -202,6 +219,8 @@
 - Casos: las verificaciones pasan; compara las clases generadas con las de 1.5.31. Explica por qué probar el IR en 1.4
   era una forma de achicar el salto a 1.5.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Una herramienta de migración.** Reescritura automática.
@@ -228,6 +247,8 @@
 - Casos: las 28 pruebas del track en verde en cada salto (adaptando solo lo que el salto obliga); un registro por
   salto. Es el ⚡ a lo grande.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Migración paso a paso.** La mini app de 1.4 subida a 1.6, 1.9 y 2.4, con un commit por salto de versión.
@@ -238,3 +259,5 @@
   rompió, qué lo anunciaba (aviso del salto anterior) y cómo se arregló, con la entrada de `BREAKAGES` que lo cubre.
 - **Se verifica con:** las mismas pruebas en verde en cada commit, con el compilador real de cada versión
   (`scripts/migration-hops.sh` sin errores en la versión de ese commit), y el registro por salto completo.
+
+[↑ Volver al índice](#índice)

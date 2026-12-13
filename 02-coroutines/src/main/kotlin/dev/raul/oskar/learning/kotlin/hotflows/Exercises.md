@@ -1,5 +1,16 @@
 # Ejercicios: flujos calientes, `StateFlow` y `SharedFlow`
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: flujos calientes, `StateFlow` y `SharedFlow`](#ejercicios-flujos-calientes-stateflow-y-sharedflow)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `hotflows` · **Dónde se resuelven:** `hotflows/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../hotflows/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 02-coroutines test --tests '*.hotflows.practice.*'`
 >
@@ -10,6 +21,8 @@
 > `StateFlow` o `SharedFlow` nunca termina solo. El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno todavía (la ruta corta no pasa por esta sección). **Entrevista (🎤):** 01, 05, 13, 18, 27, 31.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -68,6 +81,8 @@
 **12 🟢 Saldos de la lección.** Usar `LiveBalances` con varias cuentas.
 - Firma: `fun totalOf(balances: LiveBalances, accounts: List<String>): Money`
 - Casos: después de tres transferencias, el total de todas las cuentas no cambió (doble partida).
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -147,6 +162,8 @@
 - Casos: dentro del TTL no vuelve a llamar; vencido, llama y actualiza; dos llamadas concurrentes con la caché vencida
   hacen una sola consulta.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 Tablero con varios orígenes.** Precios de dos feeds (principal y de respaldo) combinados en un solo
@@ -204,6 +221,8 @@
 - Casos: el callback recibe los cambios; `close()` cancela la suscripción; explica en un comentario por qué no se puede
   llamar a `collect` desde Java directamente.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Un `StateFlow` propio.** Con `value`, `collect` conflado y `compareAndSet`, sin usar el de la librería.
@@ -230,6 +249,8 @@ clientes conectados.
 - Casos: mismo comportamiento para el suscriptor tardío; diferencias en el manejo de un suscriptor lento (el sink falla
   con `FAIL_OVERFLOW`, el `SharedFlow` suspende). Tabla de diferencias en un comentario.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Tablero de precios en vivo.** Un `StateFlow` por ticker alimentado por el feed y un `SharedFlow` de alertas.
@@ -240,3 +261,5 @@ clientes conectados.
 - **Se verifica con:** pruebas con Turbine en tiempo virtual: el suscriptor tardío recibe el último precio en el acto,
   las alertas no se repiten para quien llega tarde, y la fuente se detiene exactamente 5 s después del último
   suscriptor.
+
+[↑ Volver al índice](#índice)

@@ -1,5 +1,129 @@
 # Temario: Kotlin para quien viene de Java
 
+<!-- toc -->
+## Índice
+
+- [Temario: Kotlin para quien viene de Java](#temario-kotlin-para-quien-viene-de-java)
+  - [Leyenda](#leyenda)
+  - [Mapa general](#mapa-general)
+  - [tutorials](#tutorials)
+    - [T · `install` — Instalar y preparar el entorno](#t--install--instalar-y-preparar-el-entorno)
+    - [T · `cli` — Kotlin desde la línea de comandos](#t--cli--kotlin-desde-la-línea-de-comandos)
+    - [T · `repl` — REPL, expresiones y scripts](#t--repl--repl-expresiones-y-scripts)
+    - [T · `decompile` — Decompilar Kotlin](#t--decompile--decompilar-kotlin)
+    - [T · `debug` — Depurar Kotlin](#t--debug--depurar-kotlin)
+  - [01-language](#01-language)
+    - [01 · `basics` — Tipos, números, identidad](#01--basics--tipos-números-identidad)
+    - [01 · `control` — `if`/`when` como expresiones, rangos, bucles](#01--control--ifwhen-como-expresiones-rangos-bucles)
+    - [01 · `strings` — Plantillas, extensiones de `String`, regex](#01--strings--plantillas-extensiones-de-string-regex)
+    - [01 · `oop` — Clases, herencia, `sealed`, enums, objetos](#01--oop--clases-herencia-sealed-enums-objetos)
+    - [01 · `io` — Archivos, recursos, consola, logging](#01--io--archivos-recursos-consola-logging)
+    - [01 · `collections` — Solo lectura frente a mutable, estructuras](#01--collections--solo-lectura-frente-a-mutable-estructuras)
+    - [01 · `functional` — Funciones, lambdas, scope functions, pipelines](#01--functional--funciones-lambdas-scope-functions-pipelines)
+    - [01 · `json` — kotlinx-serialization](#01--json--kotlinx-serialization)
+    - [01 · `datetime` — `java.time` correcto](#01--datetime--javatime-correcto)
+    - [01 · `exceptions` — Sin checked exceptions, errores como valores](#01--exceptions--sin-checked-exceptions-errores-como-valores)
+    - [01 · `generics` — Varianza, `*`, `reified`, `T & Any`, `typealias`](#01--generics--varianza--reified-t--any-typealias)
+    - [01 · `inline` — `noinline`, `crossinline`, contratos, `value class`](#01--inline--noinline-crossinline-contratos-value-class)
+    - [01 · `interop` — Platform types, `@Jvm*`, Java y Kotlin en el mismo módulo](#01--interop--platform-types-jvm-java-y-kotlin-en-el-mismo-módulo)
+    - [01 · `delegation` — Delegados propios, `by map`, delegación de clase](#01--delegation--delegados-propios-by-map-delegación-de-clase)
+    - [01 · `dsl` — `@DslMarker`, builders](#01--dsl--dslmarker-builders)
+    - [01 · `kotlin2` — Lo de 2.0 a 2.4, con su etiqueta](#01--kotlin2--lo-de-20-a-24-con-su-etiqueta)
+  - [02-coroutines](#02-coroutines)
+    - [02 · `fundamentals` — `suspend`, structured concurrency, `Job`](#02--fundamentals--suspend-structured-concurrency-job)
+    - [02 · `cancellation` — Cooperativa, `withTimeout`, excepciones, `SupervisorJob`](#02--cancellation--cooperativa-withtimeout-excepciones-supervisorjob)
+    - [02 · `dispatchers` — `withContext`, `limitedParallelism`, bloquear hilos](#02--dispatchers--withcontext-limitedparallelism-bloquear-hilos)
+    - [02 · `channels` — `Channel`, `select`, productores](#02--channels--channel-select-productores)
+    - [02 · `flow` — Operadores, `flowOn`, buffer, conflate](#02--flow--operadores-flowon-buffer-conflate)
+    - [02 · `hotflows` — `StateFlow`, `SharedFlow`](#02--hotflows--stateflow-sharedflow)
+    - [02 · `sync` — `Mutex`, `Semaphore`, atomicfu, `@Volatile` y el JMM](#02--sync--mutex-semaphore-atomicfu-volatile-y-el-jmm)
+    - [02 · `internals` — CPS, máquina de estados decompilada, `Continuation` a mano](#02--internals--cps-máquina-de-estados-decompilada-continuation-a-mano)
+    - [02 · `testing` — `runTest`, tiempo virtual, Turbine](#02--testing--runtest-tiempo-virtual-turbine)
+    - [02 · `loom` — Corrutinas frente a hilos virtuales](#02--loom--corrutinas-frente-a-hilos-virtuales)
+  - [03-reactive](#03-reactive)
+    - [03 · `reactor` — `Mono`/`Flux` desde Kotlin, extensiones](#03--reactor--monoflux-desde-kotlin-extensiones)
+    - [03 · `rxjava` — RxJava desde Kotlin](#03--rxjava--rxjava-desde-kotlin)
+    - [03 · `bridges` — `kotlinx-coroutines-reactor`, `awaitSingle`, `asFlow`, `asFlux`](#03--bridges--kotlinx-coroutines-reactor-awaitsingle-asflow-asflux)
+    - [03 · `backpressure` — Backpressure en los tres modelos](#03--backpressure--backpressure-en-los-tres-modelos)
+  - [04-data](#04-data)
+    - [04 · `jdbc` — JDBC idiomático, tres motores (SQLite, PostgreSQL, MySQL)](#04--jdbc--jdbc-idiomático-tres-motores-sqlite-postgresql-mysql)
+    - [04 · `jpa` — Hibernate 7 sin Spring](#04--jpa--hibernate-7-sin-spring)
+    - [04 · `exposed` — Exposed (DSL y DAO)](#04--exposed--exposed-dsl-y-dao)
+    - [04 · `jooq` — jOOQ desde Kotlin](#04--jooq--jooq-desde-kotlin)
+    - [04 · `r2dbc` — R2DBC con corrutinas](#04--r2dbc--r2dbc-con-corrutinas)
+    - [04 · `sqldelight` — SQLDelight](#04--sqldelight--sqldelight)
+  - [05-testing](#05-testing)
+    - [05 · `kotest` — Estilos, property-based](#05--kotest--estilos-property-based)
+    - [05 · `mockk` — MockK, incluido `coEvery`](#05--mockk--mockk-incluido-coevery)
+    - [05 · `assertions` — Kotest, AssertK, power-assert](#05--assertions--kotest-assertk-power-assert)
+    - [05 · `testcontainers` — Testcontainers](#05--testcontainers--testcontainers)
+  - [06-compiler](#06-compiler)
+    - [06 · `bytecode` — Lambdas, `companion`, `value class`, propiedades](#06--bytecode--lambdas-companion-value-class-propiedades)
+    - [06 · `reflection` — `KClass`, `KProperty`, `kotlin-reflect` y su costo](#06--reflection--kclass-kproperty-kotlin-reflect-y-su-costo)
+    - [06 · `ksp` — KSP frente a kapt](#06--ksp--ksp-frente-a-kapt)
+    - [06 · `compilerplugins` — all-open, no-arg, serialization, power-assert, uno propio con FIR](#06--compilerplugins--all-open-no-arg-serialization-power-assert-uno-propio-con-fir)
+  - [07-design](#07-design)
+    - [07 · `idioms` — Effective Kotlin](#07--idioms--effective-kotlin)
+    - [07 · `gof` — Qué patrones desaparecen en Kotlin](#07--gof--qué-patrones-desaparecen-en-kotlin)
+    - [07 · `fp` — Arrow: `Either`, `Raise`, optics](#07--fp--arrow-either-raise-optics)
+    - [07 · `architecture` — Hexagonal + DDD](#07--architecture--hexagonal--ddd)
+  - [08-build](#08-build)
+    - [08 · `gradle` — Kotlin DSL, version catalogs, convention plugins en `build-logic`](#08--gradle--kotlin-dsl-version-catalogs-convention-plugins-en-build-logic)
+    - [08 · `quality` — detekt, ktlint, Kover](#08--quality--detekt-ktlint-kover)
+    - [08 · `docs` — Dokka](#08--docs--dokka)
+    - [08 · `packaging` — Fat jar, jlink, GraalVM native image](#08--packaging--fat-jar-jlink-graalvm-native-image)
+  - [09-spring](#09-spring)
+    - [09 · `boot` — Plugin `kotlin-spring`, constructor injection, `@ConfigurationProperties`, validación](#09--boot--plugin-kotlin-spring-constructor-injection-configurationproperties-validación)
+    - [09 · `springdata` — Spring Data desde Kotlin](#09--springdata--spring-data-desde-kotlin)
+    - [09 · `webflux` — Corrutinas, `Flow`, `coRouter`, `WebClient`](#09--webflux--corrutinas-flow-corouter-webclient)
+    - [09 · `springtesting` — MockMvc DSL, `WebTestClient`, SpringMockK](#09--springtesting--mockmvc-dsl-webtestclient-springmockk)
+  - [10-ktor](#10-ktor)
+    - [10 · `server` — Routing, plugins, auth, WebSockets](#10--server--routing-plugins-auth-websockets)
+    - [10 · `client` — Cliente HTTP de Ktor](#10--client--cliente-http-de-ktor)
+    - [10 · `ktortesting` — Pruebas de Ktor](#10--ktortesting--pruebas-de-ktor)
+  - [11-multiplatform](#11-multiplatform)
+    - [11 · `kmp` — `expect`/`actual`, source sets, targets](#11--kmp--expectactual-source-sets-targets)
+    - [11 · `composemp` — Compose Multiplatform: desktop, wasm, iOS](#11--composemp--compose-multiplatform-desktop-wasm-ios)
+    - [11 · `shared` — Ktor client + SQLDelight + kotlinx-datetime](#11--shared--ktor-client--sqldelight--kotlinx-datetime)
+    - [11 · `web` — Kotlin/JS y Wasm](#11--web--kotlinjs-y-wasm)
+  - [12-android](#12-android)
+    - [12 · `android` — Activity, ciclo de vida](#12--android--activity-ciclo-de-vida)
+    - [12 · `compose` — Jetpack Compose](#12--compose--jetpack-compose)
+    - [12 · `architecture` — ViewModel, `StateFlow`, navegación](#12--architecture--viewmodel-stateflow-navegación)
+    - [12 · `androiddata` — Room, DataStore](#12--androiddata--room-datastore)
+    - [12 · `di` — Hilt frente a Koin](#12--di--hilt-frente-a-koin)
+    - [12 · `background` — WorkManager](#12--background--workmanager)
+    - [12 · `androidtesting` — Pruebas de Compose, Robolectric](#12--androidtesting--pruebas-de-compose-robolectric)
+  - [13-spring-api](#13-spring-api)
+    - [13 · `mvc` — La API de transferencias con Spring MVC, JPA, seguridad y caché](#13--mvc--la-api-de-transferencias-con-spring-mvc-jpa-seguridad-y-caché)
+    - [13 · `reactive` — La misma API con WebFlux, corrutinas, R2DBC y caché asíncrona](#13--reactive--la-misma-api-con-webflux-corrutinas-r2dbc-y-caché-asíncrona)
+  - [20-legacy-kotlin14](#20-legacy-kotlin14)
+    - [20 · `language14` — Lo que no existía todavía](#20--language14--lo-que-no-existía-todavía)
+    - [20 · `coroutines14` — `BroadcastChannel`, `ConflatedBroadcastChannel`](#20--coroutines14--broadcastchannel-conflatedbroadcastchannel)
+    - [20 · `android14` — Synthetics y kapt (solo lectura y demo JVM)](#20--android14--synthetics-y-kapt-solo-lectura-y-demo-jvm)
+    - [20 · `migration14` — De 1.4 a 1.6](#20--migration14--de-14-a-16)
+  - [21-legacy-kotlin16](#21-legacy-kotlin16)
+    - [21 · `language16` — Kotlin 1.6 frente a 2.4](#21--language16--kotlin-16-frente-a-24)
+    - [21 · `boot27` — Spring Boot 2.7 con `javax`, WebFlux + corrutinas de la época](#21--boot27--spring-boot-27-con-javax-webflux--corrutinas-de-la-época)
+    - [21 · `migration16` — Boot 2.7 → 3, `javax` → `jakarta`](#21--migration16--boot-27--3-javax--jakarta)
+  - [22-legacy-kotlin19](#22-legacy-kotlin19)
+    - [22 · `language19` — Kotlin 1.9 frente a 2.4](#22--language19--kotlin-19-frente-a-24)
+    - [22 · `k2migration` — Lo que cambió en el paso A7 y por qué (`k2-notes.md`)](#22--k2migration--lo-que-cambió-en-el-paso-a7-y-por-qué-k2-notesmd)
+    - [22 · `compat` — `apiVersion`, `languageVersion`, compatibilidad binaria y `@Metadata`](#22--compat--apiversion-languageversion-compatibilidad-binaria-y-metadata)
+  - [25-interview](#25-interview)
+    - [25 · `livecoding` — Simulacros en Kotlin](#25--livecoding--simulacros-en-kotlin)
+    - [25 · `prreview` — Leer un PR: `!!`, `lateinit` abusado, scope functions anidadas, `data class` mutables, `runCatching`](#25--prreview--leer-un-pr--lateinit-abusado-scope-functions-anidadas-data-class-mutables-runcatching)
+  - [26-kotlin-next](#26-kotlin-next)
+    - [26 · `kotlin25` — Lo nuevo de 2.5 cuando salga estable](#26--kotlin25--lo-nuevo-de-25-cuando-salga-estable)
+  - [🐉 Jefes finales](#-jefes-finales)
+    - [🐉 1 · Mini `kotlinx.coroutines` (`02` + `06`)](#-1--mini-kotlinxcoroutines-02--06)
+    - [🐉 2 · Producto full-stack (`04` + `09`/`10` + `11`/`12` + `08`)](#-2--producto-full-stack-04--0910--1112--08)
+  - [Chuleta Java → Kotlin](#chuleta-java--kotlin)
+  - [Idioms transversales](#idioms-transversales)
+  - [Trampas consolidadas](#trampas-consolidadas)
+  - [Trazabilidad](#trazabilidad)
+<!-- /toc -->
+
 Qué enseña el curso, lección por lección: el **mapeo Java → Kotlin**, las **trampas**, la **versión** de cada
 construcción, el **caso** (Banco o Mercado) y el **⚡** que la cierra. Cubre 18 secciones: 5 tutoriales y 83
 lecciones, más `13-spring-api` (pendiente, fase B6′).
@@ -18,12 +142,9 @@ Jenkins, JPMS y JVM internals a fondo (GC, JIT): ya están en el repo de Java y 
   Versiones fijadas: [`Versions.md`](Versions.md).
 - Este documento describe **qué** se enseña; el código, las pruebas y los ejercicios se escriben de B2 en adelante.
 
-**Salto rápido:** [Leyenda](#leyenda) · [Mapa general](#mapa-general) ·
-[`tutorials`](#tutorials) · [`01-language`](#01-language) · [`02-coroutines`](#02-coroutines) · [`03-reactive`](#03-reactive) · [`04-data`](#04-data) · [`05-testing`](#05-testing) · [`06-compiler`](#06-compiler) · [`07-design`](#07-design) · [`08-build`](#08-build) · [`09-spring`](#09-spring) · [`10-ktor`](#10-ktor) · [`11-multiplatform`](#11-multiplatform) · [`12-android`](#12-android) · [`20-legacy-kotlin14`](#20-legacy-kotlin14) · [`21-legacy-kotlin16`](#21-legacy-kotlin16) · [`22-legacy-kotlin19`](#22-legacy-kotlin19) · [`25-interview`](#25-interview) · [`26-kotlin-next`](#26-kotlin-next) ·
-[🐉 Jefes finales](#-jefes-finales) · [Chuleta Java → Kotlin](#chuleta-java--kotlin) · [Idioms](#idioms-transversales) ·
-[Trampas](#trampas-consolidadas) · [Trazabilidad](#trazabilidad)
-
 ---
+
+[↑ Volver al índice](#índice)
 
 ## Leyenda
 
@@ -40,6 +161,8 @@ Jenkins, JPMS y JVM internals a fondo (GC, JIT): ya están en el repo de Java y 
 | ⚠️ | Por verificar al escribir la sección |
 
 ---
+
+[↑ Volver al índice](#índice)
 
 ## Mapa general
 
@@ -69,9 +192,13 @@ Jenkins, JPMS y JVM internals a fondo (GC, JIT): ya están en el repo de Java y 
 
 ---
 
+[↑ Volver al índice](#índice)
+
 ## tutorials
 
 Guías de la terminal y del entorno. **Build:** 0 · **Caso:** Ambos (ejemplos).
+
+[↑ Volver al índice](#índice)
 
 ### T · `install` — Instalar y preparar el entorno
 
@@ -84,6 +211,8 @@ Gradle no se instala (wrapper), toolchains de Gradle, JDK del IDE frente al de l
 los tracks legacy. **Trampa principal:** `./gradlew --version` informa el Kotlin embebido de Gradle, no el del
 proyecto.
 
+[↑ Volver al índice](#índice)
+
 ### T · `cli` — Kotlin desde la línea de comandos
 
 **Objetivo:** compilar, empaquetar y correr Kotlin sin Gradle ni IDE, y entender qué hace el build por debajo.
@@ -94,6 +223,8 @@ proyecto.
 compilador (`-jvm-target`, `-Xjdk-release`, `-language-version`, `-Werror`). **Trampa principal:** `kotlinc` a mano
 compila para Java 8 y `-language-version 1.9` ya no se acepta en 2.4.
 
+[↑ Volver al índice](#índice)
+
 ### T · `repl` — REPL, expresiones y scripts
 
 **Objetivo:** probar Kotlin sin crear un proyecto y reemplazar scripts de bash o Python por scripts tipados.
@@ -102,6 +233,8 @@ compila para Java 8 y `-language-version 1.9` ya no se acepta en 2.4.
 **Cubre:** qué pasó con el REPL de `kotlinc` (funciona en 1.9, deprecado en 2.1, no arranca en 2.4), expresiones con
 `-e`, scripts `.kts` y `.main.kts` con `@file:DependsOn`/`@file:Import`, su caché, scratch files y Kotlin Notebook
 en IntelliJ. **Trampa principal:** buscar un `jshell` de Kotlin: en 2.4 la respuesta es `.main.kts`.
+
+[↑ Volver al índice](#índice)
 
 ### T · `decompile` — Decompilar Kotlin
 
@@ -118,6 +251,8 @@ cómo cambia el bytecode con el `jvmTarget` (`typeSwitch`, `makeConcatWithConsta
 CFR y su costo, con la versión en que apareció · **Se verifica con:** un `check.sh` propio que compila los fuentes
 con `-jvm-target 21` y comprueba con `javap` cada afirmación del catálogo.
 
+[↑ Volver al índice](#índice)
+
 ### T · `debug` — Depurar Kotlin
 
 **Objetivo:** depurar Kotlin con las herramientas de la JVM y saber qué cambia frente a Java: `inline`, corrutinas y
@@ -131,9 +266,13 @@ no adjuntarse.
 
 ---
 
+[↑ Volver al índice](#índice)
+
 ## 01-language
 
 El lenguaje y su stdlib desde Java. **Build:** 1 · **Caso:** Ambos.
+
+[↑ Volver al índice](#índice)
 
 ### 01 · `basics` — Tipos, números, identidad
 
@@ -181,6 +320,8 @@ resta, multiplicación y división con `n` decimales y redondeo `HALF_EVEN`), es
 verifica con:** pruebas contra `java.math.BigInteger`/`BigDecimal` sobre 10 000 pares aleatorios con semilla fija,
 más los bordes (cero, negativos, divisor cero con `ArithmeticException`).
 
+[↑ Volver al índice](#índice)
+
 ### 01 · `control` — `if`/`when` como expresiones, rangos, bucles
 
 **Objetivo:** escribir el control de flujo como expresiones, recorrer rangos sin `for (;;)` y resolver los
@@ -224,6 +365,8 @@ colas de cantidades): cada orden entra con búsqueda binaria e inserción, y se 
 `when` (en `collections` se rehace con `TreeMap` + `ArrayDeque`) · **Se verifica con:** una secuencia fija de órdenes
 cuyas ejecuciones coinciden con una lista esperada, y una comprobación después de cada orden de que el libro nunca
 queda cruzado.
+
+[↑ Volver al índice](#índice)
 
 ### 01 · `strings` — Plantillas, extensiones de `String`, regex
 
@@ -269,6 +412,8 @@ escribe un `$` literal en una plantilla?
 y vuelta sobre un juego de mensajes válidos, y mensajes corruptos (checksum malo, tag repetido, `44=abc`, longitud
 falsa) que dan exactamente el error y la posición esperados.
 
+[↑ Volver al índice](#índice)
+
 ### 01 · `oop` — Clases, herencia, `sealed`, enums, objetos
 
 **Objetivo:** modelar dominio con clases, `data class`, jerarquías selladas, enums y objetos, y saber qué cambia
@@ -312,6 +457,8 @@ comisión como `max(1.00, 0.001 * notional)`, con evaluación sobre `BigDecimal`
 **Se verifica con:** pruebas de evaluación, de simplificación (`x * 1 → x`, `0 + x → x`), de ida y vuelta
 texto → AST → texto, y una prueba que documenta que agregar un nodo sin su rama en `when` no compila.
 
+[↑ Volver al índice](#índice)
+
 ### 01 · `io` — Archivos, recursos, consola, logging
 
 **Objetivo:** leer y escribir archivos con `kotlin.io.path` sin ceremonia, procesar archivos grandes de forma
@@ -354,6 +501,8 @@ la consola? · `use` frente a try-with-resources: ¿qué pasa con la excepción 
 tolerancias (±1 día, ±0.01 USD) y escribe el reporte de diferencias (conciliadas, solo en el extracto, solo en el
 ledger, monto distinto) · **Se verifica con:** la salida idéntica a un archivo dorado, y una prueba con un extracto
 sintético de un millón de líneas que corre con el heap limitado (lectura por streaming con `useLines`).
+
+[↑ Volver al índice](#índice)
 
 ### 01 · `collections` — Solo lectura frente a mutable, estructuras
 
@@ -401,6 +550,8 @@ implementa `MutableMap` y se usa con claves del caso (tickers y `AccountId`) · 
 diferencial contra `java.util.HashMap` (100 000 operaciones aleatorias con semilla fija, mismo resultado en cada
 paso), una prueba con claves de `hashCode` constante, y una medición con `measureTime` `[1.9]` frente al del
 JDK.
+
+[↑ Volver al índice](#índice)
 
 ### 01 · `functional` — Funciones, lambdas, scope functions, pipelines
 
@@ -450,6 +601,8 @@ cruce de medias) para un backtest simple · **Se verifica con:** pruebas que com
 la versión ansiosa sobre `ticks.json`, un contador que demuestra cuántos elementos se consumen (pereza), y una
 secuencia infinita que funciona con `take`.
 
+[↑ Volver al índice](#índice)
+
 ### 01 · `json` — kotlinx-serialization
 
 **Objetivo:** leer y escribir JSON sin Jackson ni reflexión, con la configuración tolerante que pide un feed real,
@@ -491,6 +644,8 @@ una jerarquía sellada? · ¿Qué diferencia hay entre un campo nullable y uno o
 *varint*, cadenas con prefijo de longitud, sin nombres de campo) que sirve para cualquier clase `@Serializable` ·
 **Se verifica con:** ida y vuelta de `Tick`, `MarketEvent` y listas; bytes exactos para un caso fijo; y una prueba
 que mide que `ticks.json` en binario ocupa menos que en JSON.
+
+[↑ Volver al índice](#índice)
 
 ### 01 · `datetime` — `java.time` correcto
 
@@ -535,6 +690,8 @@ prueba código que depende de "ahora"? · `Duration` frente a `Period`.
 zona y el horario de verano, con los ticks fuera de horario descartados y reportados · **Se verifica con:** pruebas
 con ticks de los días de cambio de horario de marzo y noviembre (las dos sesiones duran 6.5 h y una vela por día UTC
 daría otro resultado) y con el tick fuera de horario de `ticks.json`.
+
+[↑ Volver al índice](#índice)
 
 ### 01 · `exceptions` — Sin checked exceptions, errores como valores
 
@@ -581,6 +738,8 @@ todos los errores de una solicitud, idempotencia por clave (la misma clave devue
 a HTTP · **Se verifica con:** una prueba parametrizada de tabla (solicitud → resultado o excepción → código HTTP), un
 reintento con la misma clave que no duplica asientos, y una comprobación de que ningún saldo queda negativo.
 
+[↑ Volver al índice](#índice)
+
 ### 01 · `generics` — Varianza, `*`, `reified`, `T & Any`, `typealias`
 
 **Objetivo:** escribir APIs genéricas que acepten lo que deben (varianza en la declaración y en el uso), saber qué se
@@ -622,6 +781,8 @@ diferencial contra `List`/`Map` de la stdlib (10 000 operaciones aleatorias con 
 versión vieja no cambia después de un `plus`, y una que asigna un `PersistentList<Trade>` a un
 `PersistentList<MarketEvent>` (varianza) y documenta en un comentario por qué la versión mutable no compilaría.
 
+[↑ Volver al índice](#índice)
+
 ### 01 · `inline` — `noinline`, `crossinline`, contratos, `value class`
 
 **Objetivo:** saber qué hace `inline` con el bytecode y cuándo vale la pena, controlar los `return` dentro de lambdas,
@@ -661,6 +822,8 @@ como `value class`, usadas por un servicio de transferencias en memoria · **Se 
 clase que las usa: cero `invokedynamic` y cero clases `$lambda` para las lambdas inline, `Cents` como `long` en las
 firmas; una prueba de que el `return` no local sale de la función llamadora; y una de que la lambda `noinline`
 guardada se puede invocar después.
+
+[↑ Volver al índice](#índice)
 
 ### 01 · `interop` — Platform types, `@Jvm*`, Java y Kotlin en el mismo módulo
 
@@ -703,6 +866,8 @@ mismo módulo de Gradle · **Se verifica con:** una prueba JUnit escrita en Java
 `Companion`, sin `INSTANCE` y con parámetros opcionales; el build con `-Werror` y JSpecify en modo estricto; y una
 salida de `javap` guardada en la prueba que muestra los métodos `static` y las sobrecargas generadas.
 
+[↑ Volver al índice](#índice)
+
 ### 01 · `delegation` — Delegados propios, `by map`, delegación de clase
 
 **Objetivo:** reemplazar decoradores, holders perezosos y listeners escritos a mano por delegación de clase y de
@@ -741,6 +906,8 @@ cambios · **Se verifica con:** pruebas de que una clave mal escrita falla **al 
 y no en el primer acceso, de que un valor fuera de rango se rechaza con `vetoable`, y de que el registro de cambios
 queda en orden.
 
+[↑ Volver al índice](#índice)
+
 ### 01 · `dsl` — `@DslMarker`, builders
 
 **Objetivo:** diseñar DSLs type-safe con lambdas con receptor, evitar que se mezclen los receptores de bloques
@@ -777,6 +944,8 @@ receptores de extensión: cuándo cada uno?
 con escape de texto y atributos tipados · **Se verifica con:** la salida idéntica a un HTML dorado, una prueba de que
 `<script>` en el nombre de un ticker sale escapado, y un comentario con el código que **no** compila gracias a
 `@DslMarker` (llamar a `table` dentro de `td`).
+
+[↑ Volver al índice](#índice)
 
 ### 01 · `kotlin2` — Lo de 2.0 a 2.4, con su etiqueta
 
@@ -820,9 +989,13 @@ incluido que cada ejemplo **no** compila con la versión anterior a su etiqueta.
 
 ---
 
+[↑ Volver al índice](#índice)
+
 ## 02-coroutines
 
 Corrutinas, `Flow` y concurrencia. **Build:** 1 · **Caso:** Mercado (y Banco en `sync`).
+
+[↑ Volver al índice](#índice)
 
 ### 02 · `fundamentals` — `suspend`, structured concurrency, `Job`
 
@@ -859,6 +1032,8 @@ corrutina es un hilo?
 de un `coroutineScope` · **Se verifica con:** una prueba en tiempo virtual (`runTest`) donde el tiempo total es el de
 la fuente más lenta y no la suma, y otra donde una fuente falla y se comprueba que las demás quedaron canceladas (no
 terminaron).
+
+[↑ Volver al índice](#índice)
 
 ### 02 · `cancellation` — Cooperativa, `withTimeout`, excepciones, `SupervisorJob`
 
@@ -898,6 +1073,8 @@ reversión si algo falla o se cancela · **Se verifica con:** pruebas en tiempo 
 instante exacto, la compensación corre una sola vez aunque la cancelación llegue durante la compensación, y la
 cancelación del padre se propaga (no se traga).
 
+[↑ Volver al índice](#índice)
+
 ### 02 · `dispatchers` — `withContext`, `limitedParallelism`, bloquear hilos
 
 **Objetivo:** elegir en qué hilos corre cada cosa (CPU, E/S bloqueante, UI), limitar el paralelismo sin crear pools a
@@ -935,6 +1112,8 @@ llamadas simultáneas a la base?
 llamadas simultáneas que demuestra que `limitedParallelism(10)` nunca pasa de 10, y la tabla de tiempos de cada
 variante guardada junto a la prueba (con calentamiento).
 
+[↑ Volver al índice](#índice)
+
 ### 02 · `channels` — `Channel`, `select`, productores
 
 **Objetivo:** comunicar corrutinas con canales (el `BlockingQueue` que suspende en vez de bloquear), esperar varias
@@ -969,6 +1148,8 @@ modifica el libro, sin locks; las ejecuciones salen por otro canal hacia la liqu
 precio-tiempo y ejecuciones parciales · **Se verifica con:** la misma secuencia de órdenes que el ⚡ de `control` da
 las mismas ejecuciones, y una prueba con 100 corrutinas que envían órdenes a la vez donde el libro nunca queda cruzado
 y la cantidad total se conserva.
+
+[↑ Volver al índice](#índice)
 
 ### 02 · `flow` — Operadores, `flowOn`, buffer, conflate
 
@@ -1005,6 +1186,8 @@ qué no se usa `withContext` adentro?
 instantes exactos, una prueba con un consumidor lento que demuestra que el productor se frena (buffer acotado), y la
 comparación con `sample` de la librería donde hacen lo mismo.
 
+[↑ Volver al índice](#índice)
+
 ### 02 · `hotflows` — `StateFlow`, `SharedFlow`
 
 **Objetivo:** publicar estado y eventos a varios suscriptores con flujos calientes, convertir uno frío en caliente sin
@@ -1036,6 +1219,8 @@ qué sirve `WhileSubscribed(5000)`?
 **⚡ Tablero de precios en vivo:** `StateFlow` por ticker alimentado por el feed y un `SharedFlow` de alertas · **Se
 verifica con:** pruebas con Turbine en tiempo virtual: el suscriptor tardío recibe el último precio en el acto, las
 alertas no se repiten para quien llega tarde, y la fuente se detiene exactamente 5 s después del último suscriptor.
+
+[↑ Volver al índice](#índice)
 
 ### 02 · `sync` — `Mutex`, `Semaphore`, atomicfu, `@Volatile` y el JMM
 
@@ -1074,6 +1259,8 @@ deadlock al transferir entre dos cuentas?
 saldo queda negativo, otra con transferencias cruzadas A→B y B→A que termina dentro de un `withTimeout` (sin deadlock),
 y una variante con el mismo estado confinado a un actor que da el mismo resultado.
 
+[↑ Volver al índice](#índice)
+
 ### 02 · `internals` — CPS, máquina de estados decompilada, `Continuation` a mano
 
 **Objetivo:** entender qué genera el compilador para una función `suspend`, adaptar APIs de callbacks a `suspend` y
@@ -1110,6 +1297,8 @@ y `delay`, sin kotlinx · **Se verifica con:** una prueba del intercalado exacto
 y la máquina de estados decompilada (tutorial `decompile`) guardada en la lección, con tantos estados como puntos de
 suspensión más uno.
 
+[↑ Volver al índice](#índice)
+
 ### 02 · `testing` — `runTest`, tiempo virtual, Turbine
 
 **Objetivo:** probar código con corrutinas, tiempos y flujos de forma determinista y en milisegundos, sin `sleep` ni
@@ -1144,6 +1333,8 @@ tiempo virtual.
 **⚡ Una sesión de mercado en un segundo:** la sesión completa (6.5 h de ticks simulados) procesada en tiempo virtual
 · **Se verifica con:** `measureTime` que muestra menos de 1 s de reloj real, el mismo resultado en 100 corridas
 seguidas, y pruebas con Turbine del orden de las velas y las alertas.
+
+[↑ Volver al índice](#índice)
 
 ### 02 · `loom` — Corrutinas frente a hilos virtuales
 
@@ -1181,9 +1372,13 @@ p99 y memoria de cada modelo guardada en la lección (con calentamiento y repeti
 
 ---
 
+[↑ Volver al índice](#índice)
+
 ## 03-reactive
 
 Reactor, RxJava y puentes con corrutinas. **Build:** 2 · **Caso:** Mercado.
+
+[↑ Volver al índice](#índice)
 
 ### 03 · `reactor` — `Mono`/`Flux` desde Kotlin, extensiones
 
@@ -1221,6 +1416,8 @@ admite `null`?
 con `StepVerifier` en tiempo virtual (`withVirtualTime`) que dan las mismas velas que la versión `Flow` de
 `02 · flow` para el mismo `ticks.json`.
 
+[↑ Volver al índice](#índice)
+
 ### 03 · `rxjava` — RxJava desde Kotlin
 
 **Objetivo:** mantener código RxJava (muy común en Android y en servicios viejos) desde Kotlin y saber cómo migrarlo
@@ -1254,6 +1451,8 @@ corrutinas sin reescribir todo de golpe?
 **Se verifica con:** la misma batería de pruebas en verde en cada paso de la migración (un commit por paso), y una
 prueba final sin dependencias de RxJava en el núcleo.
 
+[↑ Volver al índice](#índice)
+
 ### 03 · `bridges` — `kotlinx-coroutines-reactor`, `awaitSingle`, `asFlow`, `asFlux`
 
 **Objetivo:** cruzar entre corrutinas y Reactor/RxJava sin perder la cancelación, el contexto ni la backpressure, que
@@ -1286,6 +1485,8 @@ puente? · ¿Qué pasa con el contexto de Reactor?
 **⚡ Puente con cancelación y contexto:** un adaptador `Flow` ↔ `Flux` para el feed, con un id de correlación en el
 contexto · **Se verifica con:** pruebas de que cancelar del lado `Flow` cancela la suscripción de Reactor (y al
 revés), de que el id de correlación llega a los dos lados, y de que la backpressure frena al productor.
+
+[↑ Volver al índice](#índice)
 
 ### 03 · `backpressure` — Backpressure en los tres modelos
 
@@ -1322,9 +1523,13 @@ primeros).
 
 ---
 
+[↑ Volver al índice](#índice)
+
 ## 04-data
 
 Bases de datos relacionales. **Build:** 2 · **Caso:** Banco.
+
+[↑ Volver al índice](#índice)
 
 ### 04 · `jdbc` — JDBC idiomático, tres motores (SQLite, PostgreSQL, MySQL)
 
@@ -1371,6 +1576,8 @@ sobre un pool) en SQLite, PostgreSQL y MySQL · **Se verifica con:** el contrato
 muestra la actualización perdida sin bloqueo y otra que la evita con `FOR UPDATE` (o con una columna de versión), y
 la suma de todos los saldos igual antes y después.
 
+[↑ Volver al índice](#índice)
+
 ### 04 · `jpa` — Hibernate 7 sin Spring
 
 **Objetivo:** usar JPA desde Kotlin sin caer en sus trampas (clases `final`, `data class`, ids nulos), entender el
@@ -1413,6 +1620,8 @@ optimista frente a pesimista.
 sin N+1 · **Se verifica con:** una prueba de dos transacciones que modifican la misma cuenta (una falla y se
 reintenta), el número exacto de sentencias SQL de cada consulta (con `statementCount()`), y la suma de saldos intacta.
 
+[↑ Volver al índice](#índice)
+
 ### 04 · `exposed` — Exposed (DSL y DAO)
 
 **Objetivo:** acceder a SQL con Exposed (el framework SQL de JetBrains), comparar su DSL type-safe con su capa DAO y
@@ -1443,6 +1652,8 @@ que en `jdbc`.
 **⚡ El ledger en Exposed:** el mismo contrato del `LedgerRepository` implementado con el DSL de Exposed · **Se verifica
 con:** el contrato de `jdbc` en verde en PostgreSQL y MySQL, y el SQL que genera cada operación guardado y revisado
 (sin N+1).
+
+[↑ Volver al índice](#índice)
 
 ### 04 · `jooq` — jOOQ desde Kotlin
 
@@ -1476,6 +1687,8 @@ escribirías una media móvil en SQL?
 **Se verifica con:** los mismos resultados que el cálculo en memoria de `functional` sobre `ticks.json` (prueba que
 compara uno a uno), en PostgreSQL y MySQL.
 
+[↑ Volver al índice](#índice)
+
 ### 04 · `r2dbc` — R2DBC con corrutinas
 
 **Objetivo:** acceder a la base sin bloquear hilos con R2DBC y corrutinas, y saber cuándo eso mejora algo y cuándo
@@ -1505,6 +1718,8 @@ transacciones?
 **⚡ La misma app en cinco accesos:** el ledger con JDBC, JPA, Exposed, jOOQ y R2DBC detrás del mismo puerto ·
 **Se verifica con:** el contrato del `LedgerRepository` en verde en las cinco, el SQL generado por cada una guardado
 para comparar, y un benchmark de throughput con carga concurrente (calentamiento y repeticiones) con su tabla.
+
+[↑ Volver al índice](#índice)
 
 ### 04 · `sqldelight` — SQLDelight
 
@@ -1541,9 +1756,13 @@ versión anterior con los datos intactos, y la misma capa usada luego por `11-mu
 
 ---
 
+[↑ Volver al índice](#índice)
+
 ## 05-testing
 
 Pruebas. **Build:** 2 · **Caso:** Ambos.
+
+[↑ Volver al índice](#índice)
 
 ### 05 · `kotest` — Estilos, property-based
 
@@ -1579,6 +1798,8 @@ de llegada se respeta dentro de un precio") y de `Money` del Banco (`a + b - b =
 **⚡ Propiedades del motor de emparejamiento:** generadores de secuencias de órdenes (`Arb` propio) contra el motor de
 `02 · channels` · **Se verifica con:** las tres propiedades del caso con 10 000 secuencias cada una, y un error
 sembrado a propósito en el motor que Kotest encuentra y reduce a una secuencia de dos o tres órdenes.
+
+[↑ Volver al índice](#índice)
 
 ### 05 · `mockk` — MockK, incluido `coEvery`
 
@@ -1616,6 +1837,8 @@ dinámicos de Java para interfaces · **Se verifica con:** pruebas que usan la m
 `TransferService` (mismos casos que con MockK) y una prueba de que la grabación de llamadas dentro de `every { }` no
 ejecuta el código real.
 
+[↑ Volver al índice](#índice)
+
 ### 05 · `assertions` — Kotest, AssertK, power-assert
 
 **Objetivo:** escribir aserciones que dicen qué falló sin tener que depurar, y elegir entre `kotlin.test`, los
@@ -1649,6 +1872,8 @@ AssertJ en Kotlin?
 **⚡ Mensajes de falla comparados:** el mismo conjunto de pruebas que fallan a propósito, escrito con `kotlin.test`,
 Kotest, AssertK y power-assert · **Se verifica con:** los mensajes de cada estilo capturados en archivos dorados
 (una prueba que corre las demás y compara su salida), y una tabla en la lección con cuál ubica la causa en una lectura.
+
+[↑ Volver al índice](#índice)
 
 ### 05 · `testcontainers` — Testcontainers
 
@@ -1687,9 +1912,13 @@ saldo en un motor y la evita con `SELECT … FOR UPDATE`.
 
 ---
 
+[↑ Volver al índice](#índice)
+
 ## 06-compiler
 
 Bytecode, reflexión, KSP y plugins del compilador. **Build:** 2 · **Caso:** —.
+
+[↑ Volver al índice](#índice)
 
 ### 06 · `bytecode` — Lambdas, `companion`, `value class`, propiedades
 
@@ -1729,6 +1958,8 @@ decompilador) guardada como dorada · **Se verifica con:** una prueba que compil
 `ToolProvider` y compara con su dorado, de modo que un cambio de compilador que altera el bytecode hace fallar la
 prueba y obliga a documentarlo.
 
+[↑ Volver al índice](#índice)
+
 ### 06 · `reflection` — `KClass`, `KProperty`, `kotlin-reflect` y su costo
 
 **Objetivo:** usar reflexión de Kotlin cuando hace falta (mappers, serialización, frameworks), saber qué funciona sin
@@ -1764,6 +1995,8 @@ por defecto con `callBy`, nullables) y su versión a mano · **Se verifica con:*
 y claves faltantes, y una medición con calentamiento (un millón de filas) guardada en la lección, con y sin caché de
 la metadata.
 
+[↑ Volver al índice](#índice)
+
 ### 06 · `ksp` — KSP frente a kapt
 
 **Objetivo:** generar código en tiempo de compilación con KSP (el reemplazo de kapt), entender por qué kapt es lento y
@@ -1796,6 +2029,8 @@ el procesamiento incremental?
 desde `Map<String, Any?>`, con errores de compilación propios (constructor privado, tipo no soportado) · **Se verifica
 con:** pruebas de compilación en memoria donde el código generado compila y funciona, y donde cada uso incorrecto da
 exactamente el error esperado, apuntando al símbolo.
+
+[↑ Volver al índice](#índice)
 
 ### 06 · `compilerplugins` — all-open, no-arg, serialization, power-assert, uno propio con FIR
 
@@ -1835,9 +2070,13 @@ de ejemplo, y una prueba de que el código válido del curso compila sin avisos 
 
 ---
 
+[↑ Volver al índice](#índice)
+
 ## 07-design
 
 Idioms, patrones, FP y arquitectura. **Build:** 1 · **Caso:** Banco (DDD) y Mercado (hexagonal).
+
+[↑ Volver al índice](#índice)
 
 ### 07 · `idioms` — Effective Kotlin
 
@@ -1873,6 +2112,8 @@ entidad, `var` innecesarios, `MutableList` expuesta).
 primero con pruebas de caracterización y refactorizada a Kotlin idiomático · **Se verifica con:** las pruebas de
 caracterización (un *golden master* sobre 1 000 entradas generadas con semilla fija) en verde antes y después, y
 cero `!!` y menos `var` medidos al final.
+
+[↑ Volver al índice](#índice)
 
 ### 07 · `gof` — Qué patrones desaparecen en Kotlin
 
@@ -1910,6 +2151,8 @@ cambian de forma y cuáles siguen igual.
 módulo · **Se verifica con:** la misma batería de pruebas parametrizada corriendo contra las dos implementaciones de
 cada patrón, y una tabla de líneas y clases de cada versión.
 
+[↑ Volver al índice](#índice)
+
 ### 07 · `fp` — Arrow: `Either`, `Raise`, optics
 
 **Objetivo:** manejar errores como valores con Arrow (`Either`, el DSL `Raise`, acumulación de errores) y modificar
@@ -1943,6 +2186,8 @@ estructuras inmutables anidadas con optics, sabiendo cuándo esto ayuda y cuánd
 **⚡ `TransferService` funcional:** el ⚡ de `exceptions` reescrito con `Either` y `Raise` · **Se verifica con:** la
 misma tabla de casos del ⚡ de `exceptions` (solicitud → resultado → código HTTP) pasando con la versión funcional,
 y una prueba basada en propiedades de que la validación devuelve **todos** los errores de una solicitud inválida.
+
+[↑ Volver al índice](#índice)
 
 ### 07 · `architecture` — Hexagonal + DDD
 
@@ -1979,9 +2224,13 @@ outbox entrega cada evento una sola vez a un consumidor falso aunque se reintent
 
 ---
 
+[↑ Volver al índice](#índice)
+
 ## 08-build
 
 Gradle, calidad, docs y empaquetado. **Build:** 5 · **Caso:** —.
+
+[↑ Volver al índice](#índice)
 
 ### 08 · `gradle` — Kotlin DSL, version catalogs, convention plugins en `build-logic`
 
@@ -2019,6 +2268,8 @@ la rompe?
 sus `Exercises.md` y genera la tabla de lecciones y los conteos del README · **Se verifica con:** pruebas del plugin
 con Gradle TestKit, y una tarea `check` que falla si el README no coincide con lo generado.
 
+[↑ Volver al índice](#índice)
+
 ### 08 · `quality` — detekt, ktlint, Kover
 
 **Objetivo:** automatizar el análisis estático, el formato y la cobertura de un proyecto Kotlin, y hacer que fallen
@@ -2051,6 +2302,8 @@ problema tiene una baseline?
 secciones · **Se verifica con:** `./gradlew check` en verde con la baseline vacía, y tres errores sembrados (un `!!`,
 un archivo mal formateado y una función sin pruebas) que hacen fallar `check` cada uno con su mensaje.
 
+[↑ Volver al índice](#índice)
+
 ### 08 · `docs` — Dokka
 
 **Objetivo:** documentar APIs con KDoc y generar la documentación con Dokka, incluidos ejemplos que compilan.
@@ -2080,6 +2333,8 @@ para publicar una librería Kotlin?
 **⚡ Sitio de documentación del curso:** Dokka sobre `01-language` y `04-data`, con `Module.md` por sección y ejemplos
 con `@sample` · **Se verifica con:** la generación sin avisos con `failOnWarning`, todos los `@sample` resueltos, y una
 prueba de que cada declaración pública de `basics` y `jdbc` tiene KDoc.
+
+[↑ Volver al índice](#índice)
 
 ### 08 · `packaging` — Fat jar, jlink, GraalVM native image
 
@@ -2115,9 +2370,13 @@ la salida con el archivo dorado, y una tabla de tamaño y tiempo de arranque de 
 
 ---
 
+[↑ Volver al índice](#índice)
+
 ## 09-spring
 
 Spring Boot y WebFlux. **Build:** 3 · **Caso:** Banco.
+
+[↑ Volver al índice](#índice)
 
 ### 09 · `boot` — Plugin `kotlin-spring`, constructor injection, `@ConfigurationProperties`, validación
 
@@ -2158,6 +2417,8 @@ acumula errores y errores de dominio a HTTP · **Se verifica con:** pruebas Mock
 misma respuesta sin duplicar el asiento, de que una solicitud inválida devuelve todos sus errores en un 400, y de que
 sin fondos da 422 con `ProblemDetail`.
 
+[↑ Volver al índice](#índice)
+
 ### 09 · `springdata` — Spring Data desde Kotlin
 
 **Objetivo:** usar Spring Data (JPA, JDBC y R2DBC con corrutinas) desde Kotlin sin `Optional` ni sorpresas de
@@ -2190,6 +2451,8 @@ desactivarlo? · Spring Data JPA frente a JDBC.
 **⚡ Ledger con Spring Data:** repositorios del ledger, reintento ante `OptimisticLockingFailureException` y consultas
 sin N+1 · **Se verifica con:** pruebas con Testcontainers donde cada endpoint ejecuta un número fijo de sentencias
 (contadas), una transferencia concurrente que se reintenta y no pierde saldo, y *open session in view* desactivado.
+
+[↑ Volver al índice](#índice)
 
 ### 09 · `webflux` — Corrutinas, `Flow`, `coRouter`, `WebClient`
 
@@ -2224,6 +2487,8 @@ a MVC pasaron a `13-spring-api`): SSE con varios suscriptores sobre un feed comp
 va y un `WebClient` con tiempo límite · **Se verifica con:** pruebas `WebTestClient` de que cada suscriptor recibe el
 feed, de que al cancelar el cliente el `Flow` del servidor se cancela (contado), y de que el `WebClient` falla dentro de
 su tiempo límite contra un servidor lento.
+
+[↑ Volver al índice](#índice)
 
 ### 09 · `springtesting` — MockMvc DSL, `WebTestClient`, SpringMockK
 
@@ -2263,9 +2528,13 @@ nivel que corresponde.
 
 ---
 
+[↑ Volver al índice](#índice)
+
 ## 10-ktor
 
 Ktor. **Build:** 3 · **Caso:** Mercado.
+
+[↑ Volver al índice](#índice)
 
 ### 10 · `server` — Routing, plugins, auth, WebSockets
 
@@ -2301,6 +2570,8 @@ lento?
 sus tickers, de que un cliente lento no frena a los demás (último valor) y de que al desconectarse no quedan
 corrutinas vivas.
 
+[↑ Volver al índice](#índice)
+
 ### 10 · `client` — Cliente HTTP de Ktor
 
 **Objetivo:** consumir APIs HTTP con el cliente de Ktor (en la JVM y en multiplataforma), con serialización,
@@ -2331,6 +2602,8 @@ en multiplataforma?
 **⚡ Cliente resistente de cotizaciones:** reintentos con espera exponencial, tiempo límite y un corte tras N fallas
 seguidas · **Se verifica con:** pruebas con `MockEngine` que cuentan los intentos, verifican que el tiempo límite salta
 y que un `POST` reintentado lleva siempre la misma clave de idempotencia.
+
+[↑ Volver al índice](#índice)
 
 ### 10 · `ktortesting` — Pruebas de Ktor
 
@@ -2364,9 +2637,13 @@ lados.
 
 ---
 
+[↑ Volver al índice](#índice)
+
 ## 11-multiplatform
 
 Kotlin Multiplatform y Compose. **Build:** 4 · **Caso:** Ambos.
+
+[↑ Volver al índice](#índice)
 
 ### 11 · `kmp` — `expect`/`actual`, source sets, targets
 
@@ -2402,6 +2679,8 @@ Kotlin Multiplatform y Compose. **Build:** 4 · **Caso:** Ambos.
 **Se verifica con:** las pruebas en verde en `jvm`, `iosSimulatorArm64`, `js` y `wasmJs`, y una comprobación que falla
 si `commonMain` importa algo de `java.*`.
 
+[↑ Volver al índice](#índice)
+
 ### 11 · `composemp` — Compose Multiplatform: desktop, wasm, iOS
 
 **Objetivo:** construir una interfaz con Compose Multiplatform que corre en escritorio, iOS y navegador, y entender
@@ -2432,6 +2711,8 @@ parámetro?
 **⚡ Tablero de portafolio en tres plataformas:** la misma UI de Compose en escritorio, iOS y Wasm, alimentada por un
 `StateFlow` de precios · **Se verifica con:** pruebas de UI con `runComposeUiTest` (filas, orden, resaltado al cambiar
 el precio) y los tres targets compilando en una tarea de verificación.
+
+[↑ Volver al índice](#índice)
 
 ### 11 · `shared` — Ktor client + SQLDelight + kotlinx-datetime
 
@@ -2464,6 +2745,8 @@ cambia con las fechas en multiplataforma?
 **⚡ Módulo compartido consumido desde escritorio y web:** el módulo con red, base y fechas usado por una app de
 escritorio y una web (Wasm) · **Se verifica con:** pruebas del módulo con `MockEngine` y SQLDelight en memoria, y las
 dos apps compilando y mostrando los mismos datos de una fuente falsa.
+
+[↑ Volver al índice](#índice)
 
 ### 11 · `web` — Kotlin/JS y Wasm
 
@@ -2498,9 +2781,13 @@ una tabla con el tamaño del bundle de cada uno.
 
 ---
 
+[↑ Volver al índice](#índice)
+
 ## 12-android
 
 Android. **Build:** 4 (fuera del composite) · **Caso:** Ambos.
+
+[↑ Volver al índice](#índice)
 
 ### 12 · `android` — Activity, ciclo de vida
 
@@ -2533,6 +2820,8 @@ guardar un `Context` en un singleton?
 con:** pruebas (Robolectric o en el emulador) que rotan y simulan la muerte del proceso, y comprueban que el
 formulario y el ticker elegido sobreviven.
 
+[↑ Volver al índice](#índice)
+
 ### 12 · `compose` — Jetpack Compose
 
 **Objetivo:** construir pantallas con Jetpack Compose: estado elevado, listas perezosas, modificadores y efectos, sin
@@ -2562,6 +2851,8 @@ caer en recomposiciones de más.
 **⚡ Pantalla de precios en Compose:** lista de tickers con precio que se actualiza, resaltado al subir o bajar y
 detalle con la vela · **Se verifica con:** pruebas de UI de Compose (orden, resaltado, navegación al detalle) y un
 contador de recomposiciones que muestra que al cambiar un precio solo se recompone su fila.
+
+[↑ Volver al índice](#índice)
 
 ### 12 · `architecture` — ViewModel, `StateFlow`, navegación
 
@@ -2594,6 +2885,8 @@ sola vez?
 **Se verifica con:** pruebas del `ViewModel` con `runTest` y Turbine (la secuencia exacta de estados, también ante un
 error de red) y una prueba de navegación.
 
+[↑ Volver al índice](#índice)
+
 ### 12 · `androiddata` — Room, DataStore
 
 **Objetivo:** guardar datos locales en Android con Room y DataStore, y hacer de la base local la fuente de verdad de
@@ -2624,6 +2917,8 @@ sincronización con el servidor cuando hay red · **Se verifica con:** pruebas d
 queda pendiente y se envía una sola vez al volver la red (servidor falso), una regla de conflicto probada, y una
 migración de esquema con datos.
 
+[↑ Volver al índice](#índice)
+
 ### 12 · `di` — Hilt frente a Koin
 
 **Objetivo:** inyectar dependencias en una app Android con Hilt (en compilación) y con Koin (en runtime), y elegir
@@ -2653,6 +2948,8 @@ según lo que cuesta cada uno.
 pruebas en las dos, una dependencia faltante que en Hilt rompe la compilación y en Koin falla una prueba en runtime, y
 una tabla con el tiempo de build y de arranque de cada una.
 
+[↑ Volver al índice](#índice)
+
 ### 12 · `background` — WorkManager
 
 **Objetivo:** hacer trabajo en segundo plano confiable en Android con WorkManager (restricciones, reintentos,
@@ -2681,6 +2978,8 @@ limita el trabajo en segundo plano en Android?
 **⚡ Sincronización periódica confiable:** el `SyncWorker` de las transferencias pendientes con restricciones,
 reintentos y nombre único · **Se verifica con:** pruebas con las herramientas de prueba de WorkManager (restricciones
 simuladas, reintento con espera, trabajo único que no se duplica) y la integración con el ⚡ de `androiddata`.
+
+[↑ Volver al índice](#índice)
 
 ### 12 · `androidtesting` — Pruebas de Compose, Robolectric
 
@@ -2714,12 +3013,16 @@ por nivel, cada uno atrapado por el nivel que corresponde.
 
 ---
 
+[↑ Volver al índice](#índice)
+
 ## 13-spring-api
 
 La API de transferencias del Banco como proyecto guiado, en dos sabores opcionales con el mismo contrato de pruebas
 (se puede hacer uno, los dos o saltar la sección). Decisiones 12 a 14 de [`Decisions.md`](Decisions.md). Un solo build
 con tres módulos: `contract` (las pruebas HTTP que pasan los dos sabores), `mvc` y `reactive`. El ⚡ de `09 · webflux`
 ya se achicó (B6): la API completa y la prueba de carga frente a MVC pasan aquí.
+
+[↑ Volver al índice](#índice)
 
 ### 13 · `mvc` — La API de transferencias con Spring MVC, JPA, seguridad y caché
 
@@ -2753,6 +3056,8 @@ transferencia?
 **⚡ La API de transferencias con idempotencia, seguridad y caché:** la API completa en verde con el contrato ·
 **Se verifica con:** el contrato de `contract` en verde contra `mvc` con PostgreSQL y Valkey en Testcontainers, las
 estadísticas de la caché mostrando aciertos, y el circuit breaker abriéndose ante un proveedor caído.
+
+[↑ Volver al índice](#índice)
 
 ### 13 · `reactive` — La misma API con WebFlux, corrutinas, R2DBC y caché asíncrona
 
@@ -2788,9 +3093,13 @@ sabores con una tabla de *throughput*, p99 y hilos usados.
 
 ---
 
+[↑ Volver al índice](#índice)
+
 ## 20-legacy-kotlin14
 
 Legacy: Android clásico y Boot 2.3–2.4 (Kotlin 1.4.32). **Build:** 6 · **Caso:** —.
+
+[↑ Volver al índice](#índice)
 
 ### 20 · `language14` — Lo que no existía todavía
 
@@ -2825,6 +3134,8 @@ actual todavía no existía y qué se escribía distinto.
 como se escribía en 1.4 · **Se verifica con:** las pruebas del track en verde con Kotlin 1.4.32 en el contenedor
 `k14`, y `scripts/version-probes.sh` confirmando que la versión moderna de cada ejemplo no compila en 1.4.
 
+[↑ Volver al índice](#índice)
+
 ### 20 · `coroutines14` — `BroadcastChannel`, `ConflatedBroadcastChannel`
 
 **Objetivo:** reconocer las APIs de corrutinas de la época de 1.4 (`BroadcastChannel`, `ConflatedBroadcastChannel`) y
@@ -2857,6 +3168,8 @@ cuidarías al migrar a `SharedFlow`?
 migrado a `SharedFlow` y `StateFlow` · **Se verifica con:** la misma batería de pruebas (en tiempo virtual) en verde
 antes (track 14) y después (base 2.4), incluida la diferencia de valores repetidos documentada en una prueba.
 
+[↑ Volver al índice](#índice)
+
 ### 20 · `android14` — Synthetics y kapt (solo lectura y demo JVM)
 
 **Objetivo:** reconocer en código Android viejo los *synthetics* de `kotlin-android-extensions` y kapt, y saber por qué
@@ -2886,6 +3199,8 @@ synthetics?
 **⚡ Guía de migración de una pantalla:** una pantalla con synthetics y kapt, su versión con ViewBinding y KSP, y la
 explicación del cambio · **Se verifica con:** la versión nueva compilando en `12-android` y una prueba de Robolectric que
 pasa con las dos versiones de la pantalla.
+
+[↑ Volver al índice](#índice)
 
 ### 20 · `migration14` — De 1.4 a 1.6
 
@@ -2918,9 +3233,13 @@ y un registro por salto con lo que se rompió y cómo se arregló.
 
 ---
 
+[↑ Volver al índice](#índice)
+
 ## 21-legacy-kotlin16
 
 Legacy: Spring Boot 2.7 con `javax` (Kotlin 1.6.21). **Build:** 6 · **Caso:** Banco (la API de `09-spring` portada).
+
+[↑ Volver al índice](#índice)
 
 ### 21 · `language16` — Kotlin 1.6 frente a 2.4
 
@@ -2952,6 +3271,8 @@ tanto código sigue en 1.6?
 **⚡ Inventario de 1.6:** las construcciones `[1.7]` a `[2.4]` escritas como en 1.6 · **Se verifica con:** pruebas del
 track en verde con Kotlin 1.6.21 en `k16`, y `version-probes.sh` confirmando que cada versión moderna no compila en
 1.6.
+
+[↑ Volver al índice](#índice)
 
 ### 21 · `boot27` — Spring Boot 2.7 con `javax`, WebFlux + corrutinas de la época
 
@@ -2985,6 +3306,8 @@ servicio que no puedes migrar todavía?
 **Se verifica con:** las mismas pruebas de contrato de la API de `09-spring` en verde contra esta versión, en el
 contenedor `k16` con PostgreSQL.
 
+[↑ Volver al índice](#índice)
+
 ### 21 · `migration16` — Boot 2.7 → 3, `javax` → `jakarta`
 
 **Objetivo:** migrar una aplicación de Spring Boot 2.7 (Kotlin 1.6, `javax`) a Boot 3 (Kotlin 2.x, `jakarta`) con un
@@ -3017,9 +3340,13 @@ con un commit por paso.
 
 ---
 
+[↑ Volver al índice](#índice)
+
 ## 22-legacy-kotlin19
 
 Legacy: el último K1 y la migración a K2 (Kotlin 1.9.22). **Build:** 6 · **Caso:** —.
+
+[↑ Volver al índice](#índice)
 
 ### 22 · `language19` — Kotlin 1.9 frente a 2.4
 
@@ -3051,6 +3378,8 @@ K2.
 **⚡ Lo de 2.x que 1.9 no compila:** el catálogo de `01 · kotlin2` corrido en el track · **Se verifica con:** cada
 ejemplo de 2.x fallando al compilar en el track (prueba que espera el error) y su versión 1.9 equivalente pasando.
 
+[↑ Volver al índice](#índice)
+
 ### 22 · `k2migration` — Lo que cambió en el paso A7 y por qué (`k2-notes.md`)
 
 **Objetivo:** entender qué cambió de verdad al pasar este repo de Kotlin 1.9.22 a 2.4.21 y aplicar lo aprendido a otro
@@ -3079,6 +3408,8 @@ proyecto.
 **⚡ Bitácora de migración de otro proyecto:** un proyecto chico de 1.9 migrado a 2.4 siguiendo los pasos de A7 ·
 **Se verifica con:** las pruebas en verde antes y después, cada aviso nuevo de K2 resuelto y anotado en una tabla como
 la de `k2-notes.md`, y la salida de los `Main` comparada antes y después.
+
+[↑ Volver al índice](#índice)
 
 ### 22 · `compat` — `apiVersion`, `languageVersion`, compatibilidad binaria y `@Metadata`
 
@@ -3116,9 +3447,13 @@ combinación) y su tabla de resultados, que coincide con la medida aquí.
 
 ---
 
+[↑ Volver al índice](#índice)
+
 ## 25-interview
 
 Simulacros y revisión de PRs. **Build:** 1 · **Caso:** Ambos.
+
+[↑ Volver al índice](#índice)
 
 ### 25 · `livecoding` — Simulacros en Kotlin
 
@@ -3149,6 +3484,8 @@ cuentas).
 **⚡ Cinco simulacros cronometrados:** cinco problemas de 35 minutos cada uno, con enunciado, pruebas ocultas y una
 rúbrica · **Se verifica con:** las pruebas de cada simulacro (casos normales y borde) y el tiempo registrado de cada
 intento.
+
+[↑ Volver al índice](#índice)
 
 ### 25 · `prreview` — Leer un PR: `!!`, `lateinit` abusado, scope functions anidadas, `data class` mutables, `runCatching`
 
@@ -3184,9 +3521,13 @@ pasan después de la corrección, y comentarios de revisión escritos como en un
 
 ---
 
+[↑ Volver al índice](#índice)
+
 ## 26-kotlin-next
 
 Radar de la siguiente versión. **Build:** 1 (fuera del composite) · **Caso:** —.
+
+[↑ Volver al índice](#índice)
 
 ### 26 · `kotlin25` — Lo nuevo de 2.5 cuando salga estable
 
@@ -3215,9 +3556,13 @@ misma referencia que el resto del curso.
 
 ---
 
+[↑ Volver al índice](#índice)
+
 ## 🐉 Jefes finales
 
 Proyectos que cruzan secciones; se hacen al final, cuando las lecciones que combinan ya están hechas.
+
+[↑ Volver al índice](#índice)
 
 ### 🐉 1 · Mini `kotlinx.coroutines` (`02` + `06`)
 
@@ -3232,6 +3577,8 @@ kotlinx.
 `Job`, cancelación que se propaga, `Channel` *rendezvous* y con buffer, `Flow` que no corre hasta `collect`), el
 pipeline del feed dando las mismas velas que con kotlinx, y la máquina de estados decompilada de una función de la
 librería comentada en la lección.
+
+[↑ Volver al índice](#índice)
 
 ### 🐉 2 · Producto full-stack (`04` + `09`/`10` + `11`/`12` + `08`)
 
@@ -3249,6 +3596,8 @@ y una posición; la suma de saldos del ledger se conserva en una prueba de carga
 sin red exactamente una vez; y el pipeline de CI construye el binario nativo del backend y corre todas las pruebas.
 
 ---
+
+[↑ Volver al índice](#índice)
 
 ## Chuleta Java → Kotlin
 
@@ -3284,6 +3633,8 @@ Lo transversal, en una sola tabla (Java 21 a la izquierda). El detalle está en 
 
 ---
 
+[↑ Volver al índice](#índice)
+
 ## Idioms transversales
 
 1. **Expresiones por todos lados:** `if`, `when`, `try` y `throw` producen valores; menos variables mutables.
@@ -3302,6 +3653,8 @@ Lo transversal, en una sola tabla (Java 21 a la izquierda). El detalle está en 
     y `PermittedSubclasses` ([`tutorials/04-decompile`](../tutorials/04-decompile/README.md)).
 
 ---
+
+[↑ Volver al índice](#índice)
 
 ## Trampas consolidadas
 
@@ -3332,6 +3685,8 @@ Lo transversal, en una sola tabla (Java 21 a la izquierda). El detalle está en 
 | K2 avisa de lo que K1 dejaba pasar (`!!` tras `assertNotNull`, `java.lang.Long::class`, `==` en arrays) | `22 · k2migration` |
 
 ---
+
+[↑ Volver al índice](#índice)
 
 ## Trazabilidad
 
@@ -3513,3 +3868,5 @@ los enlaces relativos y anclas resuelven. Comprobado con scripts, no a ojo.
 | `kotlin25` | — | nueva | — | B2+ |
 
 **🐉 Jefes finales:** mini `kotlinx.coroutines` (`02` + `06`) y producto full-stack (`04` + `09`/`10` + `11`/`12` + `08`).
+
+[↑ Volver al índice](#índice)

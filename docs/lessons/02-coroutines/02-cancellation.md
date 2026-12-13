@@ -1,14 +1,39 @@
 # 02 · `cancellation` — Cooperativa, `withTimeout`, excepciones, `SupervisorJob`
 
+<!-- toc -->
+## Índice
+
+- [02 · `cancellation` — Cooperativa, `withTimeout`, excepciones, `SupervisorJob`](#02--cancellation--cooperativa-withtimeout-excepciones-supervisorjob)
+  - [Qué vas a aprender](#qué-vas-a-aprender)
+  - [Teoría](#teoría)
+    - [1. La cancelación es cooperativa](#1-la-cancelación-es-cooperativa)
+    - [2. `CancellationException` no es un error](#2-cancellationexception-no-es-un-error)
+    - [3. Tiempos límite: `withTimeout` y `withTimeoutOrNull`](#3-tiempos-límite-withtimeout-y-withtimeoutornull)
+    - [4. `finally` y `NonCancellable`: limpiar aunque te cancelen](#4-finally-y-noncancellable-limpiar-aunque-te-cancelen)
+    - [5. Cómo se propagan las excepciones](#5-cómo-se-propagan-las-excepciones)
+    - [6. `supervisorScope` y `SupervisorJob`: que una falla no tumbe a los demás](#6-supervisorscope-y-supervisorjob-que-una-falla-no-tumbe-a-los-demás)
+    - [7. `CoroutineExceptionHandler`: solo en la raíz](#7-coroutineexceptionhandler-solo-en-la-raíz)
+    - [8. Cancelación de punta a punta](#8-cancelación-de-punta-a-punta)
+  - [Cómo correrla](#cómo-correrla)
+  - [Recorrido sugerido](#recorrido-sugerido)
+  - [Mapa del código](#mapa-del-código)
+  - [Para profundizar](#para-profundizar)
+  - [Estado](#estado)
+<!-- /toc -->
+
 **Sección:** `02-coroutines` · **Paquete:** `dev.raul.oskar.learning.kotlin.cancellation` · **Caso:** Ambos
 **Enlaces:** [temario](../../Temario.md#02--cancellation--cooperativa-withtimeout-excepciones-supervisorjob) · [ejercicios](../../../02-coroutines/src/main/kotlin/dev/raul/oskar/learning/kotlin/cancellation/Exercises.md) · [código](../../../02-coroutines/src/main/kotlin/dev/raul/oskar/learning/kotlin/cancellation/) · [pruebas](../../../02-coroutines/src/test/kotlin/dev/raul/oskar/learning/kotlin/cancellation/CancellationTest.kt)
 
 > Guía de estudio: teoría, mapa del código y fuentes. Enlaces revisados el 2026-11-22.
 
+[↑ Volver al índice](#índice)
+
 ## Qué vas a aprender
 
 Cancelar sin dejar trabajo a medias, poner tiempos límite que se conviertan en errores de dominio, limpiar recursos
 aunque la corrutina esté cancelada, y decidir cuándo una falla debe tumbar a las corrutinas hermanas y cuándo no.
+
+[↑ Volver al índice](#índice)
 
 ## Teoría
 
@@ -25,6 +50,8 @@ Para hacer cooperativo un bucle hay tres herramientas: `ensureActive()` (lanza `
 cancelaron: la de `processBatch`), `isActive` (devuelve `false`, para salir del bucle a mano) y `yield()` (además cede
 el hilo a otras corrutinas). → [Cancellation and timeouts][cancellation], [Cancellation in Kotlin Coroutines][kt-cancellation]
 
+[↑ Volver al índice](#índice)
+
 ### 2. `CancellationException` no es un error
 
 Una corrutina cancelada termina lanzando `CancellationException` desde su punto de suspensión. Esa excepción es el
@@ -40,6 +67,8 @@ cancelado. Con un bucle de sondeo, eso es un bucle que gira sin esperar. La regl
 (`rethrowingCancellation`) o usar una variante de `runCatching` que la deje pasar (`runCatchingCancellable`, la misma
 de `01-language/exceptions`). → [Cancellation in coroutines][vivo-cancellation]
 
+[↑ Volver al índice](#índice)
+
 ### 3. Tiempos límite: `withTimeout` y `withTimeoutOrNull`
 
 `withTimeoutOrNull(limit) { }` devuelve `null` si el bloque no termina a tiempo, como un `future.get(timeout)` que no
@@ -51,6 +80,8 @@ envolvía la `IOException` del cliente de tasas.
 
 En tiempo virtual, el límite salta en el instante exacto: `withTimeoutOrNull returns null exactly at the limit`
 comprueba que `currentTime` es 100. → [`withTimeout`][withtimeout-api]
+
+[↑ Volver al índice](#índice)
 
 ### 4. `finally` y `NonCancellable`: limpiar aunque te cancelen
 
@@ -64,6 +95,8 @@ después del débito, el `finally` revierte. Con `nonCancellable = false`, la pr
 compensation never runs` muestra que el dinero desaparece: el débito quedó y la reversión nunca corrió. Una regla de
 uso: `NonCancellable` solo va en limpieza; envolver trabajo normal en él rompe la cancelación del padre. → [Coroutines &
 patterns for work that shouldn't be cancelled][vivo-noncancellable], [`NonCancellable`][noncancellable-api]
+
+[↑ Volver al índice](#índice)
 
 ### 5. Cómo se propagan las excepciones
 
@@ -79,6 +112,8 @@ Cuando fallan varios hijos, la primera excepción gana y las demás se agregan c
 hermanos no se agregan). → [Coroutine exceptions handling][exceptions], [Exception handling in Kotlin
 Coroutines][kt-exceptions]
 
+[↑ Volver al índice](#índice)
+
 ### 6. `supervisorScope` y `SupervisorJob`: que una falla no tumbe a los demás
 
 A veces la falla de un hijo no debería cancelar a los hermanos: el Mercado sigue a cada ticker por separado, y la caída
@@ -92,12 +127,16 @@ padre, así que deja de ser hija del scope: `coroutineScope` vuelve sin esperarl
 (`detachedBySupervisorJob`). En kotlinx.coroutines 1.11.0 esa sobrecarga de `launch` ya da un warning de deprecación
 ("Passing a Job to coroutine builders breaks structured concurrency", medido), que anuncia que pasará a error.
 
+[↑ Volver al índice](#índice)
+
 ### 7. `CoroutineExceptionHandler`: solo en la raíz
 
 Es el `UncaughtExceptionHandler` de las corrutinas: recibe las excepciones que nadie más maneja, y solo se consulta en
 la corrutina **raíz** (un `launch` directo de un scope sin padre que la maneje). `launchWithHandler` lo usa bien; en
 `handlerOnChild`, el handler puesto en un hijo nunca corre, porque el hijo le pasa la excepción a su padre. En un
 `async`, tampoco sirve: la excepción espera al `await`. → [`CoroutineExceptionHandler`][handler-api]
+
+[↑ Volver al índice](#índice)
 
 ### 8. Cancelación de punta a punta
 
@@ -107,12 +146,16 @@ que estaba esperando. Basta con que una capa intermedia se trague la `Cancellati
 `GlobalScope`) para que la cadena se corte y el trabajo siga corriendo para nadie. Se retoma en `bridges` (Reactor),
 `09-spring` y `10-ktor`.
 
+[↑ Volver al índice](#índice)
+
 ## Cómo correrla
 
 ```bash
 ./gradlew -p 02-coroutines run -Plesson=cancellation
 ./gradlew -p 02-coroutines test --tests '*.cancellation.*'
 ```
+
+[↑ Volver al índice](#índice)
 
 ## Recorrido sugerido
 
@@ -125,6 +168,8 @@ que estaba esperando. Basta con que una capa intermedia se trague la `Cancellati
    (`launchWithHandler`, `handlerOnChild`) y la trampa de `launch(SupervisorJob())` (`detachedBySupervisorJob`).
 5. `CancellationTest.kt` y `Main.kt`.
 
+[↑ Volver al índice](#índice)
+
 ## Mapa del código
 
 | Archivo | Qué muestra | Símbolos | Lo prueba |
@@ -133,6 +178,8 @@ que estaba esperando. Basta con que una capa intermedia se trague la `Cancellati
 | `Timeouts.kt` | Tiempos límite y su traducción a dominio | `FxTimeout`, `rateOrNull`, `rateOrFail` | `CancellationTest` (`withTimeoutOrNull returns null exactly at the limit`, `withTimeout is a cancellation…`, `an uncaught timeout ends a launch silently`) |
 | `Compensation.kt` | Limpieza que suspende | `RemoteAccounts`, `CompensatingTransfer` | `CancellationTest` (`a successful transfer debits and credits`, `a timeout reverts the debit`, `cancellation after the debit is compensated under NonCancellable`, `without NonCancellable the compensation never runs`) |
 | `Supervision.kt` | Supervisión y handlers | `followEach`, `followAllOrNothing`, `launchWithHandler`, `handlerOnChild`, `detachedBySupervisorJob` | `CancellationTest` (`supervisorScope keeps the siblings alive`, `coroutineScope is all or nothing`, `the exception handler only works on the root coroutine`, `launch with a SupervisorJob leaves the hierarchy`) |
+
+[↑ Volver al índice](#índice)
 
 ## Para profundizar
 
@@ -159,6 +206,8 @@ que estaba esperando. Basta con que una capa intermedia se trague la `Cancellati
 - [Kotlin Coroutines in Practice][video-practice] (Roman Elizarov, KotlinConf 2018): cancelación y supervisión en un
   ejemplo real.
 
+[↑ Volver al índice](#índice)
+
 ## Estado
 
 - **Hecho:** código y 16 pruebas; 40 ejercicios más el ⚡ (6 🎤; B3, tanda 1); 0 resueltos en `practice/`.
@@ -177,3 +226,5 @@ que estaba esperando. Basta con que una capa intermedia se trague la `Cancellati
 [kt-exceptions]: https://kt.academy/article/cc-exception-handling
 [video-catch]: https://www.youtube.com/watch?v=w0kfnydnFWI
 [video-practice]: https://www.youtube.com/watch?v=a3agLJQ6vt8
+
+[↑ Volver al índice](#índice)

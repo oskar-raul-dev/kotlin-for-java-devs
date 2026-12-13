@@ -1,5 +1,16 @@
 # Ejercicios: corrutinas frente a hilos virtuales
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: corrutinas frente a hilos virtuales](#ejercicios-corrutinas-frente-a-hilos-virtuales)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `loom` · **Dónde se resuelven:** `loom/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../loom/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 02-coroutines test --tests '*.loom.practice.*'`
 >
@@ -12,6 +23,8 @@
 > 21 (`StructuredTaskScope`, `ScopedValue`) piden `--enable-preview`; donde aparecen, son opcionales. El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno todavía (la ruta corta no pasa por esta sección). **Entrevista (🎤):** 01, 05, 13, 18, 27, 31.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -77,6 +90,8 @@
   hilo virtual
 - Casos: mismo resultado y mismo tiempo; explica en un comentario por qué con hilos virtuales vuelve a ser razonable
   escribir código bloqueante.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -156,6 +171,8 @@
 - Casos: 990 hilos esperan conexión (cuéntalos); el throughput lo marca el pool, no los hilos; explica en un comentario
   por qué Loom no hace más rápida a la base de datos.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 El servidor de difusión con backpressure.** Un cliente lento con cada modelo.
@@ -210,6 +227,8 @@
 - Firma: `fun namedLimitedVirtualExecutor(prefix: String, maxConcurrent: Int): ExecutorService`
 - Casos: los hilos se llaman `prefix-N`; nunca hay más de `maxConcurrent` corriendo; cerrar espera a las tareas.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Corrutinas *stackful* de juguete con hilos virtuales.** Implementar `yield` entre dos tareas con hilos
@@ -233,6 +252,8 @@ virtuales y un `SynchronousQueue`.
   una app Android, cada una justificada con mediciones de los ejercicios anteriores
 - Casos: cada afirmación tiene su número y su ejercicio de origen; incluye lo que **no** se midió.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Servidor de difusión con tres modelos.** El mismo servidor de suscripciones (tipo chat) con hilos de
@@ -244,3 +265,5 @@ plataforma, hilos virtuales y corrutinas, bajo 10 000 clientes simulados.
 - **Se verifica con:** una tabla de throughput, latencia p99 y memoria de cada modelo guardada en la lección (con
   calentamiento y repeticiones), y una prueba que reproduce el *pinning* en JDK 21 con un `synchronized` y lo resuelve
   con `ReentrantLock` o `Mutex`.
+
+[↑ Volver al índice](#índice)

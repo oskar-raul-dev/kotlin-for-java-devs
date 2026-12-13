@@ -1,5 +1,16 @@
 # Ejercicios: fundamentos de corrutinas
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: fundamentos de corrutinas](#ejercicios-fundamentos-de-corrutinas)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `fundamentals` · **Dónde se resuelven:** `fundamentals/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../fundamentals/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 02-coroutines test --tests '*.fundamentals.practice.*'`
 >
@@ -10,6 +21,8 @@
 > pide `@OptIn(ExperimentalCoroutinesApi::class)` en kotlinx-coroutines-test 1.11.0. El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno todavía (la ruta corta no pasa por esta sección). **Entrevista (🎤):** 01, 12, 20, 24, 31, 32.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -72,6 +85,8 @@
 - Firma: `suspend fun failInLaunch()` y `suspend fun failInAsync(): Int`, cada una con un hijo que lanza
 - Casos: en los dos casos el `coroutineScope` falla con la misma excepción aunque nadie llame a `await`. Explica en un
   comentario cuándo usar cada uno y qué devuelve cada uno.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -151,6 +166,8 @@ cancelar.
 - Casos: 50 cuentas con latencias distintas: el total es la suma y el tiempo el de la más lenta; la cuenta más lenta
   es la que tarda más (anota el orden de llegada); lista vacía → cero.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 Resultados parciales con plazo.** Lo que llegue en 200 ms; lo demás queda `null` y se cancela.
@@ -212,6 +229,8 @@ y la verificación de cumplimiento corre en paralelo con todo.
 - Casos: una prueba que demuestra la fuga del original (una corrutina sigue viva después de terminar la prueba) y otra
   que demuestra que el nuevo cancela todo al cancelar el scope. Escribe los comentarios del PR en un comentario.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 `parallelMap` con límite, sin `Semaphore`.** N trabajadores que sacan tareas de un índice compartido.
@@ -242,6 +261,8 @@ paralelismo posible.
   `IllegalArgumentException` antes de lanzar nada; una tarea que falla cancela a las que dependen de ella y a las que
   siguen corriendo.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Fan-out de cotizaciones.** Cinco fuentes de precios simuladas, con latencias fijas, consultadas en paralelo
@@ -253,3 +274,5 @@ dentro de un `coroutineScope` para armar el valor de un portafolio.
 - **Se verifica con:** una prueba en tiempo virtual (`runTest`) donde el tiempo total es el de la fuente más lenta y
   no la suma, y otra donde una fuente falla y se comprueba que las demás quedaron canceladas (empezaron y no
   terminaron).
+
+[↑ Volver al índice](#índice)

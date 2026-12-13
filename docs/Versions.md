@@ -1,10 +1,21 @@
 # Versiones: Kotlin de 1.4 a 2.5
 
+<!-- toc -->
+## Índice
+
+- [Versiones: Kotlin de 1.4 a 2.5](#versiones-kotlin-de-14-a-25)
+  - [Versiones fijadas en la base](#versiones-fijadas-en-la-base)
+  - [Por sección](#por-sección)
+  - [Por qué estas versiones](#por-qué-estas-versiones)
+  - [Tracks legacy](#tracks-legacy)
+  - [Cómo actualizar](#cómo-actualizar)
+  - [Fuentes](#fuentes)
+<!-- /toc -->
+
 Versiones fijadas en el curso y de dónde salen. Revisada el **13 de noviembre de 2026** contra Maven Central y
 services.gradle.org; lo marcado con ⚠️ está por verificar al desarrollar.
 
-**Salto rápido:** [Base](#versiones-fijadas-en-la-base) · [Por sección](#por-sección) ·
-[Por qué estas](#por-qué-estas-versiones) · [Tracks legacy](#tracks-legacy) · [Cómo actualizar](#cómo-actualizar)
+[↑ Volver al índice](#índice)
 
 ## Versiones fijadas en la base
 
@@ -20,6 +31,8 @@ services.gradle.org; lo marcado con ⚠️ está por verificar al desarrollar.
 | JSpecify | 1.0.1 | Anotaciones de nulabilidad del Java de `interop` (`src/main/java`); Kotlin 2.4 las trata como errores sin opciones |
 | JUnit (BOM) | 5.14.4 | Última de la línea 5; `kotlin-test-junit5` 2.4.21 trae 5.10.1 y el BOM la sube |
 
+[↑ Volver al índice](#índice)
+
 ## Por sección
 
 | Sección | Librerías |
@@ -34,6 +47,8 @@ services.gradle.org; lo marcado con ⚠️ está por verificar al desarrollar.
 
 Bases de datos en Docker: PostgreSQL 17.2 y MySQL 8.4.3 (sin cambios en A7); Valkey 9.2.2 (`valkey/valkey:9.2.2-alpine`,
 B6′) para la caché distribuida de `13-spring-api`.
+
+[↑ Volver al índice](#índice)
 
 ## Por qué estas versiones
 
@@ -56,6 +71,8 @@ B6′) para la caché distribuida de `13-spring-api`.
 - **mysql-connector-j 26.x.** El conector cambió de numeración después de 9.7.0 (9.7.0 → 26.7.0 → 26.10.0). Funciona
   contra MySQL 8.4.3 sin cambios.
 
+[↑ Volver al índice](#índice)
+
 ## Tracks legacy
 
 | Track | Kotlin | Gradle | JDK | Estado |
@@ -72,6 +89,8 @@ Los tracks legacy están **fuera del composite** y traen su propio wrapper y `.s
 deprecación que serán errores en Gradle 10, así que el track 1.9 se queda en Gradle 9.2.1 (el que usaba la base antes
 de A7). Su BOM de JUnit también queda en 5.10.3.
 
+[↑ Volver al índice](#índice)
+
 ## Cómo actualizar
 
 1. Consultar la última estable en Maven Central (`maven-metadata.xml` del artefacto) y en
@@ -81,8 +100,12 @@ de A7). Su BOM de JUnit también queda en 5.10.3.
 4. Correr los `Main` de las lecciones y comparar la salida con la versión anterior.
 5. Actualizar README ("Versiones"), CLAUDE.md y `CHECKLIST.md` (bitácora) en el mismo cambio.
 
+[↑ Volver al índice](#índice)
+
 ## Fuentes
 
 - Maven Central: `org.jetbrains.kotlin:kotlin-gradle-plugin`, `org.jetbrains.kotlinx:kotlinx-serialization-json`,
   `co.touchlab:kermit`, `org.hibernate.orm:hibernate-core`, `org.junit:junit-bom` y los drivers JDBC.
 - Gradle: `https://services.gradle.org/versions/current` (9.9.1, 10 de noviembre de 2026).
+
+[↑ Volver al índice](#índice)

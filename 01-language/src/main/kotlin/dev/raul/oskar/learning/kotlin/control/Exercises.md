@@ -1,5 +1,16 @@
 # Ejercicios: condicionales, bucles y algoritmos
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: condicionales, bucles y algoritmos](#ejercicios-condicionales-bucles-y-algoritmos)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `control` · **Dónde se resuelven:** `control/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../control/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 01-language test --tests '*.control.practice.*'`
 >
@@ -9,6 +20,8 @@
 > después y van dentro de su nivel; el ⚡ es el 41.
 
 **Prioritarios (🎯):** 01, 02, 08, 11. **Entrevista (🎤):** 10, 17, 26, 27, 31, 36.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -66,6 +79,8 @@ ticks consecutivos (en centavos), con `1..<size`.
 - Firma: `fun priceLevels(lowCents: Long, highCents: Long, tickCents: Long): List<Long>`
 - Casos: `(10000, 10100, 25)` → 5 niveles, `(10000, 10010, 25)` → `[10000]`, `low > high` → vacío (como `10..0`),
   `tick <= 0` → `IllegalArgumentException` (comprueba que `step` ya la lanza).
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -135,6 +150,8 @@ de cada grupo, con bucles y `step` (sin `chunked`).
 - Casos: 10 precios de a 4 → 3 velas (la última parcial), `size` mayor que el arreglo → una vela, vacío → ninguna,
   `size <= 0` → `IllegalArgumentException`.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **16 🟠 Merge sort y quick sort.** Implementar ambos sobre `IntArray`; probar con 1000 arreglos aleatorios
@@ -177,6 +194,8 @@ con una pila monótona sobre `ArrayDeque`.
 - Casos: sin ciclo, un ciclo de tres, un lazo `A → A`, dos componentes con el ciclo en la segunda, un grafo de
   100 000 cuentas en cadena (la versión recursiva desbordaría la pila).
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **21 🔴 Mochila 0/1.** Programación dinámica con un solo `IntArray`. Devuelve el valor y qué objetos.
@@ -199,6 +218,8 @@ con una pila monótona sobre `ArrayDeque`.
 - Casos: sin arbitraje → `null`, un ciclo de tres con producto `1.0005` → ese ciclo (empezando en cualquiera de sus
   monedas), un ciclo de dos, tasas que se cancelan exactamente (producto `1.0`, con tolerancia `1e-12`) → `null`.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Matcher por búsqueda binaria.** El libro de órdenes de un ticker sobre arreglos ordenados: los precios de cada
@@ -214,3 +235,5 @@ cancelaciones de órdenes ya ejecutadas se ignoran. (En `collections` se rehace 
   cancelaciones) cuyas ejecuciones coinciden con una lista esperada; y con `datagen.orderStream(seed, 10_000)`,
   comprobando después de cada comando que el libro nunca queda cruzado (`bestBid < bestAsk`), que los precios de cada
   lado siguen ordenados y que la cantidad ejecutada más la que queda en el libro más la descartada es la que entró.
+
+[↑ Volver al índice](#índice)

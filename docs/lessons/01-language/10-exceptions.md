@@ -1,14 +1,38 @@
 # 10 · `exceptions` — Sin checked exceptions, errores como valores
 
+<!-- toc -->
+## Índice
+
+- [10 · `exceptions` — Sin checked exceptions, errores como valores](#10--exceptions--sin-checked-exceptions-errores-como-valores)
+  - [Qué vas a aprender](#qué-vas-a-aprender)
+  - [Teoría](#teoría)
+    - [1. Por qué no hay checked exceptions](#1-por-qué-no-hay-checked-exceptions)
+    - [2. `try` y `throw` son expresiones](#2-try-y-throw-son-expresiones)
+    - [3. `require`, `check`, `error`: de quién es la culpa](#3-require-check-error-de-quién-es-la-culpa)
+    - [4. Excepciones de dominio: jerarquía sellada y causa](#4-excepciones-de-dominio-jerarquía-sellada-y-causa)
+    - [5. Errores como valores: `Result` y tipos sellados](#5-errores-como-valores-result-y-tipos-sellados)
+    - [6. La trampa: `runCatching` y la cancelación](#6-la-trampa-runcatching-y-la-cancelación)
+    - [7. `use` y `@Throws`](#7-use-y-throws)
+  - [Cómo correrla](#cómo-correrla)
+  - [Recorrido sugerido](#recorrido-sugerido)
+  - [Mapa del código](#mapa-del-código)
+  - [Para profundizar](#para-profundizar)
+  - [Estado](#estado)
+<!-- /toc -->
+
 **Sección:** `01-language` · **Paquete:** `dev.raul.oskar.learning.kotlin.exceptions` · **Caso:** Banco
 **Enlaces:** [temario](../../Temario.md#01--exceptions--sin-checked-exceptions-errores-como-valores) · [ejercicios](../../../01-language/src/main/kotlin/dev/raul/oskar/learning/kotlin/exceptions/Exercises.md) · [código](../../../01-language/src/main/kotlin/dev/raul/oskar/learning/kotlin/exceptions/) · [pruebas](../../../01-language/src/test/kotlin/dev/raul/oskar/learning/kotlin/exceptions/ExceptionsTest.kt)
 
 > Guía de estudio: teoría, mapa del código y fuentes. Enlaces revisados el 2026-11-22.
 
+[↑ Volver al índice](#índice)
+
 ## Qué vas a aprender
 
 Manejar errores sin checked exceptions: precondiciones de la stdlib, jerarquías selladas con causa, `Result` y errores
 como valores, y saber cuándo usar cada uno; y entender por qué Kotlin quitó las checked exceptions.
+
+[↑ Volver al índice](#índice)
 
 ## Teoría
 
@@ -22,12 +46,16 @@ saber qué puede fallar. La postura del equipo de Kotlin, según la explica Roma
 errores de lógica y fallas que no se pueden manejar localmente; lo esperable se modela en los tipos. → [Exceptions][exceptions],
 [Kotlin and Exceptions][elizarov]
 
+[↑ Volver al índice](#índice)
+
 ### 2. `try` y `throw` son expresiones
 
 `val x = try { … } catch (e: E) { … }` devuelve un valor, y `throw` es una expresión de tipo `Nothing`, así que cabe a la
 derecha de un Elvis: `env["PORT"]?.toIntOrNull() ?: throw IllegalArgumentException(…)` (`portFrom`). No hay multi-catch
 (`catch (A | B e)`): se atrapa el padre y se distingue con `when`, relanzando lo que no se sabe manejar (`classify`). El
 `finally` corre siempre y su valor no cuenta (`withFinally`).
+
+[↑ Volver al índice](#índice)
 
 ### 3. `require`, `check`, `error`: de quién es la culpa
 
@@ -38,12 +66,16 @@ un estado inválido, culpa nuestra: un 500), `error("…")` lanza `IllegalStateE
 una lambda, así que solo se arma si falla. `TransferService` las usa así: `require` para el monto y las cuentas,
 `check` para el invariante de que ningún saldo queda negativo. → [`require`][require]
 
+[↑ Volver al índice](#índice)
+
 ### 4. Excepciones de dominio: jerarquía sellada y causa
 
 `sealed class BankException : RuntimeException` deja la lista de errores del Banco cerrada: un `when` que traduce a HTTP
 (`httpStatusFor`) es exhaustivo sin `else`, y agregar un error nuevo hace fallar la compilación donde no se cubra. Al
 traducir una falla de bajo nivel (la `IOException` del cliente de tasas) a una del dominio (`FxUnavailable`), la original
 va como **causa**: sin ella, el log pierde el motivo real (`causeChain`, `rootCause`).
+
+[↑ Volver al índice](#índice)
 
 ### 5. Errores como valores: `Result` y tipos sellados
 
@@ -53,6 +85,8 @@ Para errores de **negocio**, un tipo sellado propio es más claro: `Validation.V
 **todos** los errores de una solicitud, cosa que con excepciones (que cortan en la primera) no se puede (`validate`).
 Arrow (`Either`, `Raise`) lleva la idea más lejos (`07 · fp`). → [`Result`][result], [KEEP de `Result`][result-keep]
 
+[↑ Volver al índice](#índice)
+
 ### 6. La trampa: `runCatching` y la cancelación
 
 `runCatching` atrapa `Throwable`: también la `CancellationException` con la que se cancela una corrutina, y los `Error`
@@ -60,11 +94,15 @@ Arrow (`Either`, `Raise`) lleva la idea más lejos (`07 · fp`). → [`Result`][
 corriendo. La lección trae la variante segura (`runCatchingCancellable`), que relanza la cancelación; se retoma en
 `02 · cancellation`. → [Coroutine exceptions handling][coroutine-exceptions]
 
+[↑ Volver al índice](#índice)
+
 ### 7. `use` y `@Throws`
 
 `use { }` cierra recursos y conserva la excepción de `close()` como suprimida, igual que try-with-resources (`useTwo`).
 Y para quien llama desde Java, `@Throws(IOException::class)` agrega el `throws` al bytecode: sin él, `javac` no deja
 atrapar la checked que el método lanza (`loadConfigForJava`).
+
+[↑ Volver al índice](#índice)
 
 ## Cómo correrla
 
@@ -72,6 +110,8 @@ atrapar la checked que el método lanza (`loadConfigForJava`).
 ./gradlew -p 01-language run -Plesson=exceptions
 ./gradlew -p 01-language test --tests '*.exceptions.*'
 ```
+
+[↑ Volver al índice](#índice)
 
 ## Recorrido sugerido
 
@@ -86,6 +126,8 @@ atrapar la checked que el método lanza (`loadConfigForJava`).
 4. `Resources.kt`: `use` con dos recursos y suprimidas; `@Throws` para Java.
 5. `ExceptionsTest.kt` y `Main.kt`.
 
+[↑ Volver al índice](#índice)
+
 ## Mapa del código
 
 | Archivo | Qué muestra | Símbolos | Lo prueba |
@@ -96,6 +138,8 @@ atrapar la checked que el método lanza (`loadConfigForJava`).
 | `Resources.kt` | `use` y `@Throws` | `FakeResource`, `useTwo`, `loadConfigForJava` | `ExceptionsTest` (`use closes in reverse order…`, `close failure alone propagates`, `throws annotation…`) |
 
 `Money` viene de `basics`.
+
+[↑ Volver al índice](#índice)
 
 ## Para profundizar
 
@@ -123,6 +167,8 @@ atrapar la checked que el método lanza (`loadConfigForJava`).
 - [Coroutines! Gotta catch 'em all!][coroutines-catch] (Florina Muntenescu y Manuel Vivo, KotlinConf 2019): errores en
   corrutinas, incluido `runCatching`.
 
+[↑ Volver al índice](#índice)
+
 ## Estado
 
 - **Hecho:** código en el caso Banco (B0′ tanda 3) y 16 pruebas; 40 ejercicios más el ⚡ (4 🎯, 6 🎤; B2, tanda 4); 0 resueltos en `practice/`.
@@ -138,3 +184,5 @@ atrapar la checked que el método lanza (`loadConfigForJava`).
 [pryce-mcgregor]: https://www.youtube.com/watch?v=pvYAQNT4o0I
 [rich-errors]: https://www.youtube.com/watch?v=l2FdAobeUjs
 [coroutines-catch]: https://www.youtube.com/watch?v=w0kfnydnFWI
+
+[↑ Volver al índice](#índice)

@@ -1,5 +1,16 @@
 # Ejercicios: fechas y horas con java.time
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: fechas y horas con java.time](#ejercicios-fechas-y-horas-con-javatime)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `datetime` · **Dónde se resuelven:** `datetime/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../datetime/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 01-language test --tests '*.datetime.practice.*'`
 >
@@ -11,6 +22,8 @@
 **Prioritarios (🎯):** 01, 02, 03, 08, 09. **Entrevista (🎤):** 04, 12, 20, 25, 30, 39.
 
 > Regla para todos: **nunca `now()` sin `Clock`**. Las pruebas fijan el reloj con `Clock.fixed`.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -63,6 +76,8 @@ cayó fuera de la sesión.
 - Firma: `fun minutesSinceOpen(epochMillis: Long): Long?` (con `MARKET_ZONE`, `MARKET_OPEN` y `MARKET_CLOSE`)
 - Casos: 09:30 → 0, 15:59 → 389, 16:00 → `null`, 09:29 → `null`, un sábado → `null`, un feriado de `HOLIDAYS_2026` →
   `null`, un día después del cambio de horario.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -126,6 +141,8 @@ formato si se puede (`parseUnresolved` o `DateTimeFormatterBuilder.appendOptiona
   hora (7 minutos: alineado al epoch, documéntalo); `size` cero o negativo → `IllegalArgumentException`. Compara con
   `truncatedTo(ChronoUnit.MINUTES)`.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **16 🟠 Rangos que se cruzan.** Dadas reservas `[inicio, fin)` como `LocalDateTime`, detectar choques y fusionar las contiguas.
@@ -174,6 +191,8 @@ dos y en que se llega antes del corte local de cada una.
   cambios); una zona sin cambios (vacía). Explica en un comentario qué pasa con las fechas futuras guardadas como
   hora local si un país cambia sus reglas, y cómo se actualiza `tzdata` en el JDK.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **21 🔴 Zonas en la base.** Guardar `Instant`, `LocalDateTime` y `OffsetDateTime` en PostgreSQL (`timestamptz` y `timestamp`) por JDBC y
@@ -185,6 +204,8 @@ mostrar qué cambia al cambiar la zona de la sesión (`SET TIME ZONE`). Usa el c
 
 **24 🔴 kotlinx-datetime.** Reescribe 5 ejercicios con `kotlinx-datetime` (agrega la dependencia en un experimento aparte) y compara
 la API con `java.time`: ¿qué gana y qué pierde en un proyecto solo JVM?
+
+[↑ Volver al índice](#índice)
 
 ## ⚡ Saiyajin
 
@@ -198,3 +219,5 @@ horario o de días sin mercado se descartan y se reportan.
   de mercado después de cada cambio de horario): las dos sesiones duran 6.5 h, las velas empiezan a las 09:30 locales
   (13:30 UTC en marzo, 14:30 UTC en noviembre) y agrupar por día UTC daría otro resultado (la prueba lo muestra); un
   tick a las 16:00 exactas queda fuera; y el tick fuera de horario de `ticks.json` aparece en `rejected`.
+
+[↑ Volver al índice](#índice)

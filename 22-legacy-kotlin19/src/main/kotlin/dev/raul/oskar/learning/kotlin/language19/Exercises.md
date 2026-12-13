@@ -1,5 +1,16 @@
 # Ejercicios: Kotlin 1.9 frente a 2.4
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: Kotlin 1.9 frente a 2.4](#ejercicios-kotlin-19-frente-a-24)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `language19` (track `22-legacy-kotlin19`, Kotlin 1.9.22, el último K1) · **Dónde se resuelven:**
 > `language19/practice/ExNN<Nombre>.kt` y su prueba en `src/test/kotlin/.../language19/practice/ExNN<Nombre>Test.kt`,
 > dentro del track · **Correr:** `cd 22-legacy-kotlin19 && ./gradlew test --tests '*.language19.practice.*'` o
@@ -13,6 +24,8 @@
 > No cambies ninguna versión del track (`Legacy19SmokeTest` falla a propósito si deja de correr 1.9.22). El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno (track legacy). **Entrevista (🎤):** 01, 07, 13, 20, 27, 33.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -69,6 +82,8 @@
 - Firma: en una copia del build con `-Xcontext-receivers`, `context(StringBuilder) fun log(e: MarketEvent)`
 - Casos: compila con la opción en 1.9.22; mide `context-receivers` y `context-parameters` con `version-probes.sh` y
   comenta qué pasó en 2.4 (`[rm 2.4]`).
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -137,6 +152,8 @@
 - Casos: copia lo que pasa (mide `subclass-opt-in`: en 1.9.22 da `ok`, en 2.0.21 `exp`; explica la rareza con la
   fuente).
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 ¿Cómo planificarías el paso a K2?** Un plan con pruebas.
@@ -185,6 +202,8 @@
 - Firma: `./scripts/legacy.sh 19` y `cd 22-legacy-kotlin19 && ./gradlew test`, comparando salidas
 - Casos: el mismo número de pruebas y la misma salida de `Main`; anota la versión del JDK de cada uno.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Un detector de construcciones 2.x.** Para un PR que debe quedarse en 1.9.
@@ -206,6 +225,8 @@
 - Casos: las 22 pruebas en verde en cada subpaso salvo las que fijan K1 a propósito (documenta cuáles y por qué); un
   registro como el de `k2-notes.md`.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Lo de 2.x que 1.9 no compila.** El catálogo de `01 · kotlin2` corrido en el track.
@@ -216,3 +237,5 @@
   (`2_2 guard fails in 1_9 …`); si `kotlinc` no está instalado, la prueba se salta con `assumeTrue`.
 - **Se verifica con:** cada ejemplo de 2.x fallando al compilar en el track (la prueba que espera el error) y su
   versión 1.9 pasando, en `./scripts/legacy.sh 19 test --tests '*.Ex41*'` o en nativo.
+
+[↑ Volver al índice](#índice)

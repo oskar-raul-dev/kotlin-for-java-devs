@@ -1,5 +1,16 @@
 # Ejercicios: backpressure en Reactor, RxJava y `Flow`
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: backpressure en Reactor, RxJava y `Flow`](#ejercicios-backpressure-en-reactor-rxjava-y-flow)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `backpressure` · **Dónde se resuelven:** `backpressure/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../backpressure/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 03-reactive test --tests '*.backpressure.practice.*'`
 >
@@ -12,6 +23,8 @@
 > órdenes, nunca. El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno todavía (la ruta corta no pasa por esta sección). **Entrevista (🎤):** 01, 05, 13, 20, 27, 31.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -70,6 +83,8 @@
 - Firma: `fun unboundedBufferSize(produced: Int, consumed: Int): Int` (cuántos quedan esperando)
 - Casos: con `onBackpressureBuffer()` sin tamaño y un consumidor que pidió 10 de 100 000, hay 99 990 en memoria (cuenta
   con un contador). Explica en un comentario por qué solo cambia cuándo se acaba la memoria.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -142,6 +157,8 @@
   `doOnDiscard`
 - Casos: la lista de descartados más los recibidos son todos los emitidos.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 El pipeline del feed bajo carga.** Los tres modelos con la misma ráfaga y la misma estrategia por dato.
@@ -194,6 +211,8 @@ libro.
 - Firma: `fun throughputByBatch(batch: Long, items: Int): Duration`
 - Casos: tabla con lotes de 1, 16, 128 y 1 024; explica por qué el prefetch existe.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Un `onBackpressureBuffer` propio.** Con cola acotada, demanda de abajo y desborde configurable.
@@ -215,6 +234,8 @@ libro.
   anteriores
 - Casos: cada afirmación con su número y su ejercicio de origen.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ El mismo pipeline en tres modelos.** El pipeline del feed en Reactor, RxJava y `Flow`, bajo la misma carga.
@@ -224,3 +245,5 @@ libro.
 - **Se verifica con:** una tabla de throughput y memoria máxima de cada uno (con calentamiento, carga sostenida de un
   minuto) guardada en la lección, y una prueba por estrategia que muestra qué elementos llegan (todos, los últimos, los
   primeros).
+
+[↑ Volver al índice](#índice)

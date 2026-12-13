@@ -1,5 +1,16 @@
 # Ejercicios: Android de 2020 (synthetics, kapt, `AsyncTask`), leído y simulado en la JVM
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: Android de 2020 (synthetics, kapt, `AsyncTask`), leído y simulado en la JVM](#ejercicios-android-de-2020-synthetics-kapt-asynctask-leído-y-simulado-en-la-jvm)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `android14` (track `20-legacy-kotlin14`, Kotlin 1.4.32) · **Dónde se resuelven:**
 > `android14/practice/ExNN<Nombre>.kt` y su prueba en `src/test/kotlin/.../android14/practice/ExNN<Nombre>Test.kt`,
 > dentro del track · **Correr:** `./scripts/legacy.sh 14 test --tests '*.android14.practice.*'` o, en nativo,
@@ -15,6 +26,8 @@
 > B7): hasta entonces queda el enunciado. El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno (track legacy). **Entrevista (🎤):** 01, 06, 13, 19, 27, 31.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -77,6 +90,8 @@
 - Firma: un comentario sobre `kotlinOptions { jvmTarget = '1.8' }` de `build.gradle.txt`
 - Casos: relaciónalo con la prueba `default jvmTarget of 1_4 is 1_6 …` de `language14`. Comenta por qué Android
   necesitaba 1.8 (lambdas de Java 8 en librerías, *desugaring*).
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -154,6 +169,8 @@
 - Casos: anota los tiempos (con calentamiento); comenta por qué el caché importaba en 2015 y por qué ViewBinding lo
   hace innecesario (cada vista se busca una sola vez, al inflar).
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 Synthetics, ViewBinding, DataBinding y Compose.** Una comparación.
@@ -213,6 +230,8 @@
   dependencias `kapt` y `inner class` con referencia a la pantalla
 - Casos: los números exactos para los cuatro fragmentos; comenta cómo usarías eso para estimar una migración.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Migrar `BalanceFragment.kt.txt` completo.** En la JVM.
@@ -236,6 +255,8 @@
   que escribe un archivo `.kt` en `build/generated` antes de compilar, con una tarea de Gradle propia)
 - Casos: los dos registros coinciden; comenta qué gana la generación en compilación y qué cuesta en el build.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Guía de migración de una pantalla.** Una pantalla con synthetics y kapt, su versión con ViewBinding y KSP, y
@@ -246,3 +267,5 @@ la explicación del cambio.
   `viewLifecycleOwner.lifecycleScope` y KSP para Room; la guía explica cada cambio con la falla que evita.
 - **Se verifica con:** la versión nueva compilando en `12-android` y una prueba de Robolectric que pasa con las dos
   versiones de la pantalla (fase B7; hasta entonces, la batería del 39 en la JVM).
+
+[↑ Volver al índice](#índice)

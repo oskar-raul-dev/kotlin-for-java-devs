@@ -1,9 +1,31 @@
 # 03 · `android14` — Synthetics y kapt (solo lectura y demo JVM)
 
+<!-- toc -->
+## Índice
+
+- [03 · `android14` — Synthetics y kapt (solo lectura y demo JVM)](#03--android14--synthetics-y-kapt-solo-lectura-y-demo-jvm)
+  - [Qué vas a aprender](#qué-vas-a-aprender)
+  - [Teoría](#teoría)
+    - [1. Por qué un Android de juguete](#1-por-qué-un-android-de-juguete)
+    - [2. Qué eran los synthetics](#2-qué-eran-los-synthetics)
+    - [3. Las tres fallas](#3-las-tres-fallas)
+    - [4. ViewBinding: el reemplazo](#4-viewbinding-el-reemplazo)
+    - [5. kapt y KSP](#5-kapt-y-ksp)
+    - [6. `@Parcelize` cambió de plugin](#6-parcelize-cambió-de-plugin)
+    - [7. `AsyncTask`: sin ciclo de vida](#7-asynctask-sin-ciclo-de-vida)
+  - [Cómo correrla](#cómo-correrla)
+  - [Recorrido sugerido](#recorrido-sugerido)
+  - [Mapa del código](#mapa-del-código)
+  - [Para profundizar](#para-profundizar)
+  - [Estado](#estado)
+<!-- /toc -->
+
 **Sección:** `20-legacy-kotlin14` (Kotlin 1.4.32) · **Paquete:** `dev.raul.oskar.learning.kotlin.android14` · **Caso:** Banco (una app vieja de saldo)
 **Enlaces:** [temario](../../Temario.md#20--android14--synthetics-y-kapt-solo-lectura-y-demo-jvm) · [ejercicios](../../../20-legacy-kotlin14/src/main/kotlin/dev/raul/oskar/learning/kotlin/android14/Exercises.md) · [código](../../../20-legacy-kotlin14/src/main/kotlin/dev/raul/oskar/learning/kotlin/android14/) · [fragmentos de 2020](../../../20-legacy-kotlin14/src/main/resources/android14/legacy/) · [pruebas](../../../20-legacy-kotlin14/src/test/kotlin/dev/raul/oskar/learning/kotlin/android14/Android14Test.kt)
 
 > Guía de estudio: teoría, mapa del código y fuentes. Enlaces revisados el 2026-12-12.
+
+[↑ Volver al índice](#índice)
 
 ## Qué vas a aprender
 
@@ -11,6 +33,8 @@ A reconocer en código Android de 2019–2021 los *synthetics* de `kotlin-androi
 saber por qué se reemplazaron (ViewBinding, KSP, corrutinas con ciclo de vida) y a planear la migración pantalla por
 pantalla. El track **no compila Android**: lee fragmentos de la época y reproduce sus fallas con un Android de juguete
 en la JVM. La app de verdad, y el ⚡, llegan con `12-android` (fase B7).
+
+[↑ Volver al índice](#índice)
 
 ## Teoría
 
@@ -22,6 +46,8 @@ con un id entero, un árbol con `findViewById` (búsqueda en profundidad, la pri
 **solo espacio de ids** para todos los layouts, como la que generaba el build. Los fragmentos de
 `src/main/resources/android14/legacy/` son el código de la época tal cual, en `.txt` para que no se compilen.
 
+[↑ Volver al índice](#índice)
+
 ### 2. Qué eran los synthetics
 
 Con el plugin `kotlin-android-extensions`, `import kotlinx.android.synthetic.main.activity_balance.*` traía una
@@ -31,6 +57,8 @@ un caché `HashMap<Int, View>` y un método `_$_findCachedViewById`; en un `Frag
 `BalanceActivity.kt.txt` muestra cómo se usaba. Comparado con Java de la época (`findViewById` y un cast en cada
 pantalla, o Butter Knife), eliminaba mucho código repetido: por eso se usó tanto. → [What's new in Kotlin
 1.4.20][whatsnew1420]
+
+[↑ Volver al índice](#índice)
 
 ### 3. Las tres fallas
 
@@ -44,6 +72,8 @@ pantalla, o Butter Knife), eliminaba mucho código repetido: por eso se usó tan
   `ClassCastException` (prueba `ids share one namespace …`).
 - **Sin seguridad de tipos**: el tipo venía del layout importado, no del que estaba inflado.
 
+[↑ Volver al índice](#índice)
+
 ### 4. ViewBinding: el reemplazo
 
 ViewBinding genera **una clase por layout** (`ActivityBalanceBinding`) con un campo tipado por vista, sacado de **ese**
@@ -53,6 +83,8 @@ layout, y busca todas las vistas una vez al inflar (`ActivityBalanceBinding.infl
 comprueba `_binding` (`showBalanceIfAlive`). La migración se hace pantalla por pantalla. → [View binding][viewbinding],
 [Migrate from Kotlin synthetics to view binding][vb-migration]
 
+[↑ Volver al índice](#índice)
+
 ### 5. kapt y KSP
 
 kapt hace correr los procesadores de anotaciones **de Java** (Room, Dagger) sobre código Kotlin: para eso genera
@@ -61,12 +93,16 @@ modelo de Kotlin directamente, sin *stubs*, y es el reemplazo para Room, Moshi o
 marca cada línea `kapt`). La lección `06 · ksp` (fase B8) lo ve a fondo. → [kapt][kapt], [KSP][ksp], [Migrate from
 kapt to KSP][migrate-ksp]
 
+[↑ Volver al índice](#índice)
+
 ### 6. `@Parcelize` cambió de plugin
 
 `@Parcelize` vivía dentro de `kotlin-android-extensions` (`kotlinx.android.parcel.Parcelize`, `Movement.kt.txt`). En
 1.4.20 pasó a su propio plugin, `kotlin-parcelize` (`kotlinx.parcelize.Parcelize`), y el resto del plugin viejo, los
 synthetics, entró en deprecación. Una app que usaba los dos tenía que cambiar los `import` y el plugin aunque no
 tocara las vistas. → [Parcelable implementation generator][parcelize]
+
+[↑ Volver al índice](#índice)
 
 ### 7. `AsyncTask`: sin ciclo de vida
 
@@ -78,6 +114,8 @@ El reemplazo son las corrutinas con un *scope* atado al ciclo de vida (`lifecycl
 `viewLifecycleOwner.lifecycleScope`), que se cancelan solas: es la cancelación estructurada de
 `02-coroutines/fundamentals`. → [`AsyncTask`][asynctask]
 
+[↑ Volver al índice](#índice)
+
 ## Cómo correrla
 
 ```bash
@@ -86,6 +124,8 @@ El reemplazo son las corrutinas con un *scope* atado al ciclo de vida (`lifecycl
 cd 20-legacy-kotlin14 && sdk env && ./gradlew test --tests '*.android14.*'    # en nativo
 ```
 
+[↑ Volver al índice](#índice)
+
 ## Recorrido sugerido
 
 1. Los fragmentos de `src/main/resources/android14/legacy/`: `BalanceActivity.kt.txt`, `BalanceFragment.kt.txt`
@@ -93,6 +133,8 @@ cd 20-legacy-kotlin14 && sdk env && ./gradlew test --tests '*.android14.*'    # 
 2. `Views.kt` y `Synthetics.kt`: el mecanismo de los synthetics.
 3. `ViewBinding.kt` y `Tasks.kt`: el reemplazo y el problema de `AsyncTask`.
 4. `Android14Test.kt` y `Main.kt`.
+
+[↑ Volver al índice](#índice)
 
 ## Mapa del código
 
@@ -103,6 +145,8 @@ cd 20-legacy-kotlin14 && sdk env && ./gradlew test --tests '*.android14.*'    # 
 | `ViewBinding.kt` | ViewBinding y el patrón `_binding` | `ActivityBalanceBinding`, `BindingBalanceFragment`, `showBalanceIfAlive` | `Android14Test` (`view binding is typed per layout …`, `binding finds every view once …`) |
 | `Tasks.kt` | `AsyncTask` sin ciclo de vida | `LegacyAsyncTask`, `BalanceScreen`, `LoadBalanceTask` | `Android14Test` (`an AsyncTask delivers its result to a destroyed screen`) |
 | `resources/android14/legacy/*.txt` | El código de 2020, para leer | — | — |
+
+[↑ Volver al índice](#índice)
 
 ## Para profundizar
 
@@ -123,6 +167,8 @@ cd 20-legacy-kotlin14 && sdk env && ./gradlew test --tests '*.android14.*'    # 
 
 - Ninguno verificado todavía: los que se encuentren se agregan después de revisar título, orador y año.
 
+[↑ Volver al índice](#índice)
+
 ## Estado
 
 - **Hecho:** código y 6 pruebas; 40 ejercicios más el ⚡ (6 🎤; B5, tanda 2); 0 resueltos en `practice/`.
@@ -136,3 +182,5 @@ cd 20-legacy-kotlin14 && sdk env && ./gradlew test --tests '*.android14.*'    # 
 [ksp]: https://kotlinlang.org/docs/ksp-overview.html
 [migrate-ksp]: https://developer.android.com/build/migrate-to-ksp
 [asynctask]: https://developer.android.com/reference/android/os/AsyncTask
+
+[↑ Volver al índice](#índice)

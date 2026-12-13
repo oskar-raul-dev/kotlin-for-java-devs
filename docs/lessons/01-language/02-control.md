@@ -1,14 +1,35 @@
 # 02 · `control` — `if`/`when` como expresiones, rangos, bucles
 
+<!-- toc -->
+## Índice
+
+- [02 · `control` — `if`/`when` como expresiones, rangos, bucles](#02--control--ifwhen-como-expresiones-rangos-bucles)
+  - [Qué vas a aprender](#qué-vas-a-aprender)
+  - [Teoría](#teoría)
+    - [1. `if` y `when` devuelven un valor](#1-if-y-when-devuelven-un-valor)
+    - [2. Rangos en vez de `for (;;)`](#2-rangos-en-vez-de-for-)
+    - [3. `return`, `break` y `continue` con etiquetas](#3-return-break-y-continue-con-etiquetas)
+    - [4. Recursión de cola y algoritmos](#4-recursión-de-cola-y-algoritmos)
+  - [Cómo correrla](#cómo-correrla)
+  - [Recorrido sugerido](#recorrido-sugerido)
+  - [Mapa del código](#mapa-del-código)
+  - [Para profundizar](#para-profundizar)
+  - [Estado](#estado)
+<!-- /toc -->
+
 **Sección:** `01-language` · **Paquete:** `dev.raul.oskar.learning.kotlin.control` · **Caso:** Ambos
 **Enlaces:** [temario](../../Temario.md#01--control--ifwhen-como-expresiones-rangos-bucles) · [ejercicios](../../../01-language/src/main/kotlin/dev/raul/oskar/learning/kotlin/control/Exercises.md) · [código](../../../01-language/src/main/kotlin/dev/raul/oskar/learning/kotlin/control/) · [pruebas](../../../01-language/src/test/kotlin/dev/raul/oskar/learning/kotlin/control/ControlTest.kt)
 
 > Guía de estudio: teoría, mapa del código y fuentes. Enlaces revisados el 2026-11-22.
 
+[↑ Volver al índice](#índice)
+
 ## Qué vas a aprender
 
 Escribir el control de flujo como **expresiones** (que devuelven un valor), recorrer rangos sin `for (;;)`, salir de
 bucles y lambdas sin sorpresas, y resolver los algoritmos de pizarra en Kotlin idiomático.
+
+[↑ Volver al índice](#índice)
 
 ## Teoría
 
@@ -26,6 +47,8 @@ guardas (`case Integer i when i > 0`). Kotlin tiene guardas desde 2.2 (`is Int i
 queda: en Kotlin `when` sin argumento reemplaza una cadena de `if/else if` (`fizzBuzz`), y `if` sigue siendo
 expresión en todos lados. → [JEP 441][jep441]
 
+[↑ Volver al índice](#índice)
+
 ### 2. Rangos en vez de `for (;;)`
 
 No hay `for (int i = 0; i < n; i++)`: se itera sobre algo. `1..n` es un `IntRange` **cerrado** (incluye `n`),
@@ -36,6 +59,8 @@ un bucle con contador, sin crear el objeto. → [Ranges and progressions][ranges
 Lo que más se rompe al portar: `0..n` en lugar de `0..<n` (un elemento de más), `10..0` es un rango **vacío** (no
 cuenta hacia atrás) y `step` no acepta negativos.
 
+[↑ Volver al índice](#índice)
+
 ### 3. `return`, `break` y `continue` con etiquetas
 
 Un `return` dentro de la lambda de `forEach { }` **sale de la función que contiene el `forEach`**, no de la iteración:
@@ -45,6 +70,8 @@ la lambda está en línea (`inline`) y el `return` es *no local*. Para "pasar al
 `throw` son expresiones de tipo `Nothing`, caben a la derecha de un Elvis: `?: return 0` (`firstWordLength`).
 → [Returns and jumps][returns]
 
+[↑ Volver al índice](#índice)
+
 ### 4. Recursión de cola y algoritmos
 
 `tailrec fun gcd(…)` le pide al compilador que convierta la recursión de cola en un bucle: sin `StackOverflowError`
@@ -53,12 +80,16 @@ Los algoritmos de la lección (`binarySearch`, `twoSum`, `balanced`) usan lo mis
 `IntArray`, `HashMap`, una pila), con una trampa idéntica: `(lo + hi) / 2` desborda con índices grandes y se escribe
 `(lo + hi) ushr 1`. → [Tail recursive functions][tailrec]
 
+[↑ Volver al índice](#índice)
+
 ## Cómo correrla
 
 ```bash
 ./gradlew -p 01-language run -Plesson=control
 ./gradlew -p 01-language test --tests '*.control.*'
 ```
+
+[↑ Volver al índice](#índice)
 
 ## Recorrido sugerido
 
@@ -69,6 +100,8 @@ Los algoritmos de la lección (`binarySearch`, `twoSum`, `balanced`) usan lo mis
    overflow (sobre precios en centavos), `insertionSort`, `twoSum`, `balanced` con `ArrayDeque`.
 4. `ControlTest.kt` y `Main.kt`.
 
+[↑ Volver al índice](#índice)
+
 ## Mapa del código
 
 | Archivo | Qué muestra | Símbolos | Lo prueba |
@@ -76,6 +109,8 @@ Los algoritmos de la lección (`binarySearch`, `twoSum`, `balanced`) usan lo mis
 | `Conditionals.kt` | `if`/`when` como expresiones | `sign`, `commissionRate`, `isWeekend`, `fizzBuzz`, `firstWordLength` | `ControlTest` (`when with ranges`, `when without subject`, `elvis return exits early`) |
 | `Loops.kt` | Rangos y bucles | `sumTo`, `indicesUntil`, `countdown`, `indexed`, `digits`, `firstPairWithSum`, `stars` | `ControlTest` (`ranges until downTo and step`, `labeled break leaves outer loop`) |
 | `Algorithms.kt` | Algoritmos de entrevista | `gcd`, `isPrime`, `fibonacci`, `binarySearch`, `insertionSort`, `twoSum`, `balanced` | `ControlTest` (`classic algorithms`) |
+
+[↑ Volver al índice](#índice)
 
 ## Para profundizar
 
@@ -102,6 +137,8 @@ Los algoritmos de la lección (`binarySearch`, `twoSum`, `balanced`) usan lo mis
 - [Kotlin When Expression: Multiple Conditions, Ranges & Type Checks][when-video] (no oficial): `when` con varias
   condiciones, rangos y tipos.
 
+[↑ Volver al índice](#índice)
+
 ## Estado
 
 - **Hecho:** código en los casos (B0′ tanda 4) y 6 pruebas; 40 ejercicios más el ⚡ matcher por búsqueda binaria (4 🎯, 6 🎤; B2, tanda 1); 0 resueltos en `practice/`.
@@ -117,3 +154,5 @@ Los algoritmos de la lección (`binarySearch`, `twoSum`, `balanced`) usan lo mis
 [bootcamp-basics]: https://developers.google.com/codelabs/kotlin-bootcamp-basics?hl=es-419
 [tips-loops]: https://www.youtube.com/watch?v=i-kyPp1qFBA
 [when-video]: https://www.youtube.com/watch?v=HQhTd5kMZ94
+
+[↑ Volver al índice](#índice)

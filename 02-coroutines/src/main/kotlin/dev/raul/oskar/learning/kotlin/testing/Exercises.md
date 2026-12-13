@@ -1,5 +1,16 @@
 # Ejercicios: `runTest`, tiempo virtual y Turbine
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: `runTest`, tiempo virtual y Turbine](#ejercicios-runtest-tiempo-virtual-y-turbine)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `testing` · **Dónde se resuelven:** `testing/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../testing/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 02-coroutines test --tests '*.testing.practice.*'`
 >
@@ -12,6 +23,8 @@
 > del reloj real, salvo que el enunciado lo pida para comparar. El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno todavía (la ruta corta no pasa por esta sección). **Entrevista (🎤):** 01, 05, 13, 19, 27, 31.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -74,6 +87,8 @@
 - Firma: la misma prueba del 01 con `runBlocking`
 - Casos: tarda los 5 minutos… así que redúcelo a 200 ms y mídelo; explica en un comentario por qué la prueba con
   `runBlocking` es lenta y frágil.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -151,6 +166,8 @@
   comentario por qué un fake con tiempos es mejor que un mock para código con corrutinas (se retoma en `05-testing`
   con MockK y `coEvery`).
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 Probar código con varios dispatchers.** Un servicio con `io` y `cpu` inyectados.
@@ -206,6 +223,8 @@ alguna prueba.
 - Casos: 1 000 secuencias aleatorias de órdenes con semilla dan las mismas ejecuciones en los dos; al primer
   desacuerdo, la prueba imprime la secuencia mínima que lo reproduce (achica la lista a mano).
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Un `runTest` de juguete.** Tiempo virtual propio sobre el bucle de eventos de `internals` (ejercicio 37).
@@ -230,6 +249,8 @@ alguna prueba.
 - Casos: el pipeline de `flow` con tiempo virtual (lógica: tiempos exactos) y con tiempo real (rendimiento: throughput
   con calentamiento); explica en un comentario por qué cada uno responde una pregunta distinta y no se mezclan.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Una sesión de mercado en un segundo.** La sesión completa (6.5 h de ticks simulados) procesada en tiempo
@@ -241,3 +262,5 @@ virtual.
   `runBlocking` en las pruebas.
 - **Se verifica con:** `measureTime` que muestra menos de 1 s de reloj real, el mismo resultado en 100 corridas
   seguidas, y pruebas con Turbine del orden de las velas y las alertas.
+
+[↑ Volver al índice](#índice)

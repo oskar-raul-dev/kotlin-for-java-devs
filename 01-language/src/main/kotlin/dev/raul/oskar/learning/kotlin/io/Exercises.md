@@ -1,5 +1,16 @@
 # Ejercicios: entrada y salida: archivos y consola
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: entrada y salida: archivos y consola](#ejercicios-entrada-y-salida-archivos-y-consola)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `io` · **Dónde se resuelven:** `io/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../io/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 01-language test --tests '*.io.practice.*'`
 >
@@ -11,6 +22,8 @@
 **Prioritarios (🎯):** 01, 07, 08. **Entrevista (🎤):** 06, 09, 10, 13, 24, 30.
 
 > Las pruebas usan un directorio temporal propio (`createTempDirectory`) y lo borran al terminar, como `IoTest`.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -66,6 +79,8 @@ las descripciones con comas o comillas van entre comillas y las comillas se dobl
 - Firma: `fun writeCsv(path: Path, lines: List<StatementLine>)`
 - Casos: ida y vuelta con `readStatement` para el recurso completo, una descripción con `"` y otra con `,`, lista vacía
   (solo el encabezado).
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -133,6 +148,8 @@ campo y el monto no se parsea.
 - Casos: el mismo texto con `\n`, con `\r\n` y mezclado da lo mismo; demuestra el fallo con `split("\n")` y
   compara con `lines()` y con `readLines()`.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **15 🟠 Vigilar un directorio.** Con `WatchService`, detectar archivos nuevos `.json` y procesarlos; prueba con un hilo que crea archivos.
@@ -178,6 +195,8 @@ vez guardando el desplazamiento en bytes en un archivo de control.
 - Casos: todo bien, líneas cortas, un monto ilegible, archivo vacío; los dos archivos de salida se escriben de forma
   atómica (ejercicio 10) y un fallo a mitad no deja salidas parciales.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **20 🔴 Ordenamiento externo.** Ordenar un archivo de 10 millones de enteros con poca memoria: partir en trozos ordenados y mezclar
@@ -189,6 +208,8 @@ con una `PriorityQueue`.
 
 **23 🔴 Re-procesador idempotente.** Procesar archivos de un directorio de entrada, moverlos a `done/` o `failed/`, y que una caída a mitad
 no procese nada dos veces (marcadores y `ATOMIC_MOVE`).
+
+[↑ Volver al índice](#índice)
 
 ## ⚡ Saiyajin
 
@@ -202,3 +223,5 @@ reporte de diferencias: conciliadas, solo en el extracto, solo en el ledger y mo
   chicos escritos a mano para cada categoría y para los empates; y un extracto sintético de un millón de líneas que
   corre con el heap limitado (por ejemplo, una prueba en un `Test` aparte con `maxHeapSize = "64m"`), lo que obliga a
   leer el extracto en streaming con `useLines`.
+
+[↑ Volver al índice](#índice)

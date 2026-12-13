@@ -1,5 +1,16 @@
 # Ejercicios: delegación de clase y de propiedades
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: delegación de clase y de propiedades](#ejercicios-delegación-de-clase-y-de-propiedades)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `delegation` · **Dónde se resuelven:** `delegation/practice/ExNN<Nombre>.kt` y su prueba en
 > `src/test/kotlin/.../delegation/practice/ExNN<Nombre>Test.kt` · **Correr:** `./gradlew -p 01-language test --tests '*.delegation.practice.*'`
 >
@@ -11,6 +22,8 @@
 > ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno (la ruta corta cubre las 10 lecciones base). **Entrevista (🎤):** 01, 08, 14, 20, 27, 31.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -71,6 +84,8 @@
 **12 🟢 `ReadOnlyProperty` con lambda.** Un delegado en una línea.
 - Firma: `fun upper(source: () -> String) = ReadOnlyProperty<Any?, String> { _, _ -> source().uppercase() }`
 - Casos: `val code by upper { raw }` devuelve el valor en mayúsculas y lo vuelve a calcular en cada acceso.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -147,6 +162,8 @@
 - Casos: copia lo que pasa al leer en el `init` de la clase base una propiedad que la subclase inicializa (es `null`
   aunque el tipo diga que no). Explica en un comentario por qué `by lazy` en la subclase lo evita.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 ¿Cómo se escribe un delegado de propiedad propio?** Uno que guarda en un almacén externo.
@@ -203,6 +220,8 @@
 - Casos: con `javap`, compara el getter de una propiedad `Cents` normal (`long`) con el de una delegada. Explica en un
   comentario dónde se boxea y si importa.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Configuración por capas.** Variables de entorno sobre un archivo sobre valores por defecto.
@@ -227,6 +246,8 @@
   operación atómica expuesta por el delegado, no. Explica en un comentario por qué un delegado no vuelve atómico un
   `++`.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Configuración tipada con delegados.** Una clase `BankSettings` cuyas propiedades salen de un `Map` (o de las
@@ -238,3 +259,5 @@ variables de entorno) con `by setting<Int>("retries", default = 3)`.
 - **Se verifica con:** pruebas de que una clave mal escrita falla **al construir** el objeto (`provideDelegate`) y no
   en el primer acceso, de que un valor fuera de rango se rechaza con `vetoable`, y de que el registro de cambios queda
   en orden.
+
+[↑ Volver al índice](#índice)

@@ -1,5 +1,16 @@
 # Ejercicios: lo que cambió en el paso A7 (K1 → K2) y por qué
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: lo que cambió en el paso A7 (K1 → K2) y por qué](#ejercicios-lo-que-cambió-en-el-paso-a7-k1--k2-y-por-qué)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `k2migration` (track `22-legacy-kotlin19`, Kotlin 1.9.22) · **Dónde se resuelven:**
 > `k2migration/practice/ExNN<Nombre>.kt` y su prueba en `src/test/kotlin/.../k2migration/practice/ExNN<Nombre>Test.kt`,
 > dentro del track · **Correr:** `cd 22-legacy-kotlin19 && ./gradlew test --tests '*.k2migration.practice.*'`
@@ -12,6 +23,8 @@
 > hacen en **copias** (`build/tmp` o el scratchpad), nunca en el track ni en la base. El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno (track legacy). **Entrevista (🎤):** 01, 07, 13, 20, 27, 33.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -68,6 +81,8 @@
 **12 🟢 Gradle 10 y el plugin 1.9.22.** Avisos del build.
 - Firma: corre el track con `--warning-mode=all` y copia las deprecaciones
 - Casos: las mismas que dice `k2-notes.md` (o las que veas hoy); explica por qué el track se queda en Gradle 9.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -133,6 +148,8 @@
 - Firma: una dependencia compilada con 2.x en el track (por ejemplo, kotlinx-coroutines 1.11.0 en una copia)
 - Casos: copia el error de metadata; explica la regla (lección `compat`).
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 ¿Qué pasa con las herramientas que leen bytecode?** `invokedynamic`.
@@ -183,6 +200,8 @@
   plugin 1.9.22
 - Casos: copia lo que pasa; explica la diferencia con migrar el plugin.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Una herramienta que lee `k2-notes.md`.** Y verifica.
@@ -202,6 +221,8 @@
 - Firma: compila `01-language` en `monorepo-1.9.22` y en `main`, con caché fría, tres veces cada uno
 - Casos: una tabla con medianas; explica qué cambió además del compilador (más código en `main`) y cómo aislarlo.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Bitácora de migración de otro proyecto.** Un proyecto chico de 1.9 migrado a 2.4 siguiendo los pasos de A7.
@@ -212,3 +233,5 @@
   guardada antes y comparada después.
 - **Se verifica con:** las pruebas en verde antes y después, cada aviso nuevo de K2 resuelto y anotado en una tabla como
   la de `k2-notes.md`, y la salida de los `Main` comparada antes y después.
+
+[↑ Volver al índice](#índice)

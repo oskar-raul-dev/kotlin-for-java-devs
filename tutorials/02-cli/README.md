@@ -1,5 +1,19 @@
 # Tutorial: Kotlin desde la línea de comandos
 
+<!-- toc -->
+## Índice
+
+- [Tutorial: Kotlin desde la línea de comandos](#tutorial-kotlin-desde-la-línea-de-comandos)
+  - [Preparar](#preparar)
+  - [1. Compilar y correr](#1-compilar-y-correr)
+  - [2. Jars](#2-jars)
+  - [3. Paquetes, librerías y classpath](#3-paquetes-librerías-y-classpath)
+  - [4. Java consumiendo Kotlin](#4-java-consumiendo-kotlin)
+  - [5. Opciones del compilador](#5-opciones-del-compilador)
+  - [Chuleta Java → Kotlin](#chuleta-java--kotlin)
+  - [Trampas](#trampas)
+<!-- /toc -->
+
 `kotlinc` y `kotlin` sin Gradle ni IDE: qué genera el compilador, por qué un jar de Kotlin no corre solo con
 `java -jar`, cómo se arma un jar ejecutable y cómo lo consume código Java. Es lo que hace Gradle por debajo; verlo a
 mano evita sorpresas cuando un build falla o cuando hay que correr algo en un servidor sin herramientas.
@@ -7,9 +21,7 @@ mano evita sorpresas cuando un build falla o cuando hay que correr algo en un se
 > **Versión:** Kotlin **2.4.21** sobre JDK 21. Todas las salidas de este tutorial están medidas con esa versión, y
 > [`check.sh`](check.sh) las vuelve a verificar. **Ejercicios:** [`Exercises.md`](Exercises.md).
 
-**Salto rápido:** [Preparar](#preparar) · [Compilar y correr](#1-compilar-y-correr) · [Jars](#2-jars) ·
-[Paquetes y classpath](#3-paquetes-librerías-y-classpath) · [Desde Java](#4-java-consumiendo-kotlin) ·
-[Opciones](#5-opciones-del-compilador) · [Chuleta](#chuleta-java--kotlin) · [Trampas](#trampas)
+[↑ Volver al índice](#índice)
 
 ## Preparar
 
@@ -27,6 +39,8 @@ propio compilador. El compilador de línea de comandos solo hace falta para este
 |---|---|---|
 | `kotlinc` | `javac` | Compilar `.kt` a `.class` o a un `.jar`; también corre scripts (`-script`) y expresiones (`-e`) |
 | `kotlin` | `java` | Correr una clase o un jar **agregando la stdlib de Kotlin** al classpath; también scripts `.main.kts` |
+
+[↑ Volver al índice](#índice)
 
 ## 1. Compilar y correr
 
@@ -74,6 +88,8 @@ El bytecode de Kotlin llama a la **stdlib de Kotlin** (aquí, `Intrinsics`, que 
 `kotlin` la agrega sola al classpath; `java` no. Con SDKMAN, `$KOTLIN_HOME` es
 `~/.sdkman/candidates/kotlin/current`; con Gradle, la stdlib llega como dependencia.
 
+[↑ Volver al índice](#índice)
+
 ## 2. Jars
 
 ```bash
@@ -98,6 +114,8 @@ kotlin hello-fat.jar Luis                          # Hola, Luis (kotlin también
 - ¿Por qué 5.7 MB? `-include-runtime` mete la stdlib (1.85 MB) **y también `kotlin-reflect`** (3.8 MB), aunque el
   programa no use reflexión. Nada se recorta: eso es trabajo de R8/ProGuard en Android. Gradle, en cambio, solo
   empaqueta `kotlin-reflect` si lo declaras como dependencia.
+
+[↑ Volver al índice](#índice)
 
 ## 3. Paquetes, librerías y classpath
 
@@ -132,6 +150,8 @@ unzip -p bank.jar META-INF/MANIFEST.MF             # Main-Class: dev.raul.oskar.
 java -jar bank.jar                                 # total = USD 14.75
 ```
 
+[↑ Volver al índice](#índice)
+
 ## 4. Java consumiendo Kotlin
 
 [`examples/java/UseMoney.java`](examples/java/UseMoney.java):
@@ -156,6 +176,8 @@ java -cp javaout:money.jar:$KOTLIN_HOME/lib/kotlin-stdlib.jar UseMoney
 
 Lo demás de la interoperabilidad (`@JvmStatic`, `@JvmOverloads`, `@Throws`, tipos de plataforma) va en la lección
 `interop` de `01-language`.
+
+[↑ Volver al índice](#índice)
 
 ## 5. Opciones del compilador
 
@@ -189,6 +211,8 @@ Warn.kt:3:17: warning: unnecessary non-null assertion (!!) on a non-null receive
                 ^^
 ```
 
+[↑ Volver al índice](#índice)
+
 ## Chuleta Java → Kotlin
 
 | Java | Kotlin |
@@ -200,6 +224,8 @@ Warn.kt:3:17: warning: unnecessary non-null assertion (!!) on a non-null receive
 | `javac --release 17` | `kotlinc -jvm-target 17 -Xjdk-release=17` (`-jvm-target` fija el bytecode; `-Xjdk-release`, la API del JDK visible) |
 | `jshell` | No hay REPL estable en 2.4: scripts `.main.kts` ([`repl`](../03-repl/README.md)) |
 
+[↑ Volver al índice](#índice)
+
 ## Trampas
 
 - **`java -jar` de un jar de Kotlin sin `-include-runtime`:** `NoClassDefFoundError: kotlin/jvm/internal/Intrinsics`.
@@ -210,3 +236,5 @@ Warn.kt:3:17: warning: unnecessary non-null assertion (!!) on a non-null receive
 - **La carpeta no define el paquete.** Kotlin no se queja si no coinciden; las herramientas y tus compañeros sí.
 - **Arrancar `kotlinc` cuesta ~2.5 s** aunque el archivo sea mínimo. Gradle mantiene un *daemon* del compilador para
   no pagarlo en cada build.
+
+[↑ Volver al índice](#índice)

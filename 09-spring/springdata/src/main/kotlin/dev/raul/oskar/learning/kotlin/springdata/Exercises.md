@@ -1,5 +1,16 @@
 # Ejercicios: Spring Data desde Kotlin
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: Spring Data desde Kotlin](#ejercicios-spring-data-desde-kotlin)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin](#-saiyajin)
+<!-- /toc -->
+
 > **Lección:** `springdata` (módulo `09-spring/springdata`) · **Dónde se resuelven:** `springdata/practice/ExNN<Nombre>.kt`
 > y su prueba en `src/test/kotlin/.../springdata/practice/ExNN<Nombre>Test.kt`, dentro del módulo · **Correr:**
 > `./gradlew -p 09-spring :springdata:test --tests '*.springdata.practice.*'`
@@ -13,6 +24,8 @@
 > (`hibernate.generate_statistics` ya está activo). El ⚡ es el 41.
 
 **Prioritarios (🎯):** ninguno. **Entrevista (🎤):** 01, 07, 13, 20, 27, 33.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -67,6 +80,8 @@
 **12 🟢 Paginación.** `Pageable`.
 - Firma: `fun findByCurrency(currency: String, page: Pageable): Page<Account>`
 - Casos: página 0 de tamaño 1; `totalElements` correcto; comenta la consulta `count` extra.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -128,6 +143,8 @@
 - Firma: las pruebas de repositorios con `@DataJpaTest` y Testcontainers (como `springtesting`)
 - Casos: corren en transacciones revertidas; compara el tiempo con `@SpringBootTest`.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **27 🟠 🎤 Transacciones y corrutinas en Spring Data JPA.** No se mezclan.
@@ -174,6 +191,8 @@
 - Firma: insertar 10 000 asientos con `saveAll` con y sin `hibernate.jdbc.batch_size`
 - Casos: el número de sentencias y el tiempo de cada una; explica por qué `IDENTITY` impide el *batching* de inserts.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **37 🔴 Ledger con Spring Data JDBC.** Sin JPA.
@@ -196,6 +215,8 @@
   solo asiento
 - Casos: 10 peticiones concurrentes con la misma clave → un asiento y nueve respuestas iguales.
 
+[↑ Volver al índice](#índice)
+
 ## ⚡ Saiyajin
 
 **41 ⚡ Ledger con Spring Data.** Repositorios del ledger, reintento ante `OptimisticLockingFailureException` y consultas
@@ -207,3 +228,5 @@ sin N+1.
 - **Se verifica con:** pruebas con Testcontainers donde cada endpoint (u operación del servicio) ejecuta un número fijo
   de sentencias (contadas), una transferencia concurrente que se reintenta y no pierde saldo, y *open session in view*
   desactivado.
+
+[↑ Volver al índice](#índice)

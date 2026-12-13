@@ -1,5 +1,16 @@
 # Ejercicios: decompilar Kotlin
 
+<!-- toc -->
+## Índice
+
+- [Ejercicios: decompilar Kotlin](#ejercicios-decompilar-kotlin)
+  - [🟢 Fáciles](#-fáciles)
+  - [🟡 Medios](#-medios)
+  - [🟠 Difíciles](#-difíciles)
+  - [🔴 Muy difíciles](#-muy-difíciles)
+  - [⚡ Saiyajin: catálogo "qué genera kotlinc"](#-saiyajin-catálogo-qué-genera-kotlinc)
+<!-- /toc -->
+
 > **Tutorial:** [`decompile`](README.md) · **Dónde se resuelven:** `tutorials/04-decompile/practice/` (fuentes `.kt`,
 > un `NOTAS.md` con los comandos, fragmentos de `javap`/CFR y las respuestas; el ⚡ con su propio `check.sh`) ·
 > **Verificar:** cada ejercicio dice qué tiene que aparecer (o no) en el bytecode.
@@ -10,6 +21,8 @@
 > Compila siempre con `-jvm-target 21` salvo que el ejercicio pida otro: es lo que genera un proyecto Gradle del curso.
 
 **Prioritarios (🎯):** 01, 03, 05, 08, 11.
+
+[↑ Volver al índice](#índice)
 
 ## 🟢 Fáciles
 
@@ -28,6 +41,8 @@
 **04 🟢 Chequeos de null.** Escribe `fun transfer(from: String, to: String?, amount: java.math.BigDecimal)` y cuenta
 los `checkNotNullParameter` en el bytecode.
 - Casos: dos (no `to`). Luego márcala `private` y vuelve a contar: explica la diferencia.
+
+[↑ Volver al índice](#índice)
 
 ## 🟡 Medios
 
@@ -57,6 +72,8 @@ llama a `getLastTrade()`.
 - Casos: el primero devuelve `null` sin error, el segundo lanza `UninitializedPropertyAccessException`. Explica por qué
   el campo es público.
 
+[↑ Volver al índice](#índice)
+
 ## 🟠 Difíciles
 
 **11 🟠 🎯 `suspend` por dentro.** Escribe una función `suspend` con dos puntos de suspensión (dos llamadas a otra
@@ -78,11 +95,15 @@ cinco propiedades, y escribe a mano un `equals` equivalente en Java.
 una función es `inline` o `operator`.
 - Casos: sobre `Functions` y `Account`, con su salida en `NOTAS.md`.
 
+[↑ Volver al índice](#índice)
+
 ## 🔴 Muy difíciles
 
 **15 🔴 Leer un jar sin fuentes.** Toma `kotlinx-serialization-json-jvm-1.13.0.jar` de `~/.m2` o de la caché de Gradle
 y, solo con `javap`, CFR y `metadata.main.kts`, explica cómo está hecha `Json.Default`: qué clase es, qué tipo de
 `object` y qué funciones de nivel superior expone.
+
+[↑ Volver al índice](#índice)
 
 ## ⚡ Saiyajin: catálogo "qué genera kotlinc"
 
@@ -99,3 +120,5 @@ compruebe con `javap` lo que el catálogo afirma.
   Kotlin apareció la construcción (`[1.0]`, `[1.5]`, `[1.9]`…).
 - Opcional: correr el mismo catálogo con el `kotlinc` 1.9.22 del track legacy y anotar qué entradas cambian (lambdas,
   `when`, nombres mutilados).
+
+[↑ Volver al índice](#índice)
