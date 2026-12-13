@@ -19,4 +19,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "android"
 
-include("cases", "android", "compose", "architecture", "androiddata", "di")
+include("cases", "android", "compose", "architecture", "androiddata", "di", "background", "androidtesting")

@@ -104,7 +104,7 @@ cd 22-legacy-kotlin19 && ./gradlew test                         # track legacy K
 
 Estado actual: **773 pruebas** en la base (178 en `01-language`, 109 en `02-coroutines`, 39 en `03-reactive`, 142 en
 `04-data`, 63 en `05-testing`, 53 en `06-compiler`, 45 en `07-design`, 35 en `08-build`, 41 en `09-spring`, 18 en `10-ktor`, 31 en `13-spring-api` y 19 en `25-interview`), todas en verde, más las de los tracks legacy, que van aparte:
-**28** en `20-legacy-kotlin14`, **25** en `21-legacy-kotlin16` (5 contra PostgreSQL) y **22** en `22-legacy-kotlin19` (4 de ellas, la prueba de humo), **44** en `12-android` (JVM y Robolectric, fuera del composite) y **11** en `26-kotlin-next` (Kotlin 2.5.0, fuera del composite). Las 74 de PostgreSQL y MySQL (JDBC, R2DBC, Exposed y jOOQ) salen `SKIPPED` si sus contenedores no están arriba, y las 62 con
+**28** en `20-legacy-kotlin14`, **25** en `21-legacy-kotlin16` (5 contra PostgreSQL) y **22** en `22-legacy-kotlin19` (4 de ellas, la prueba de humo), **57** en `12-android` (JVM y Robolectric, fuera del composite) y **11** en `26-kotlin-next` (Kotlin 2.5.0, fuera del composite). Las 74 de PostgreSQL y MySQL (JDBC, R2DBC, Exposed y jOOQ) salen `SKIPPED` si sus contenedores no están arriba, y las 62 con
 Testcontainers (`05-testing`, `09-spring` y `13-spring-api`), si no hay Docker.
 
 [↑ Volver al índice](#índice)
@@ -130,7 +130,7 @@ El número del directorio es el orden de estudio. El nivel indica qué tan compl
 | [`09-spring/`](09-spring/) | Spring Boot y WebFlux | 2.4 | 3 | `boot`, `springdata`, `webflux`, `springtesting` | ✅ 4 lecciones (B6; Spring Boot 4.2, un módulo por lección) |
 | [`10-ktor/`](10-ktor/) | Ktor | 2.4 | 3 | `server`, `client`, `ktortesting` | ✅ 3 lecciones (B6; Ktor 3.6.2, un módulo con paquetes) |
 | [`11-multiplatform/`](11-multiplatform/) | Kotlin Multiplatform y Compose | 2.4 | 4 | `kmp`, `composemp`, `shared`, `web` | Fase B7 |
-| [`12-android/`](12-android/) | Android | 2.4 | 4 (fuera del composite) | `android`, `compose`, `architecture`, `androiddata`, `di`, `background`, `androidtesting` | 🟡 5 de 7 (B7) |
+| [`12-android/`](12-android/) | Android | 2.4 | 4 (fuera del composite) | `android`, `compose`, `architecture`, `androiddata`, `di`, `background`, `androidtesting` | ✅ 7 lecciones (B7) |
 | [`13-spring-api/`](13-spring-api/) | API Spring de punta a punta (MVC y reactiva) | 2.4 | 3 | `mvc`, `reactive` (sabores opcionales) | ✅ 2 sabores con el mismo contrato (B6′) |
 | [`20-legacy-kotlin14/`](20-legacy-kotlin14/) | Legacy: Android clásico y Boot 2.3–2.4 | 1.4.32 | 6 | `language14`, `coroutines14`, `android14`, `migration14` | ✅ 4 lecciones (B5; Gradle 6.8.3, JDK 11) |
 | [`21-legacy-kotlin16/`](21-legacy-kotlin16/) | Legacy: Spring Boot 2.7 con `javax` | 1.6.21 | 6 | `language16`, `boot27`, `migration16` | ✅ 3 lecciones (B5; Gradle 7.6.4, JDK 17, `boot27` en Boot 2.7.18) |
@@ -276,6 +276,8 @@ no van en un archivo: las pruebas las piden al vuelo con `orderStream(seed, coun
 | 78 | `architecture` | `ViewModel` con `StateFlow` y estado sellado, `asStateFlow`, eventos de una vez por `Channel` frente al aviso guardado como estado, `flowWithLifecycle`, Turbine con `Dispatchers.setMain`, y navegación con rutas tipadas probada con `TestNavHostController` | [40 + ⚡](12-android/architecture/src/main/kotlin/dev/raul/oskar/learning/kotlin/architecture/Exercises.md) | — |
 | 79 | `androiddata` | Room con KSP como fuente de verdad (lectura *offline-first*), la consulta bloqueante en el hilo principal, el `Flow` que emite de más, la migración 1→2 validada con `MigrationTestHelper` contra los esquemas exportados, y DataStore con su instancia única | [40 + ⚡](12-android/androiddata/src/main/kotlin/dev/raul/oskar/learning/kotlin/androiddata/Exercises.md) | — |
 | 80 | `di` | El mismo `TransferService` con Hilt (`@HiltAndroidApp`, `@HiltViewModel`, `@BindValue` en Robolectric), con Koin (la dependencia faltante que falla al ejecutar, `verify()`, el *scope* equivocado) y a mano | [40 + ⚡](12-android/di/src/main/kotlin/dev/raul/oskar/learning/kotlin/di/Exercises.md) | — |
+| 81 | `background` | WorkManager: `CoroutineWorker` con `success`/`retry`/`failure`, la excepción que no se reintenta, `WorkerFactory` con dependencias, restricciones, espera exponencial, el mínimo de 15 minutos y el trabajo único, con `TestDriver` y `TestListenableWorkerBuilder` | [40 + ⚡](12-android/background/src/main/kotlin/dev/raul/oskar/learning/kotlin/background/Exercises.md) | — |
+| 82 | `androidtesting` | La pirámide de pruebas de la pantalla de saldo: unidad, Robolectric (la pantalla con ViewBinding del ⚡ de `android14`), UI de Compose (`testTag` frente a texto traducido, `waitUntil` en vez de `sleep`) e instrumentada en el emulador | [40 + ⚡](12-android/androidtesting/src/main/kotlin/dev/raul/oskar/learning/kotlin/androidtesting/Exercises.md) | — |
 | 87 | `kotlin25` | Kotlin 2.5.0 medido sin subir la base (sección fuera del composite): estable la desestructuración por nombre, `TAU` y `KCallable.container`; experimentales los bloques y extensiones de `companion` (estáticos en la JVM), las clases y objetos `value` completos, `onTrue`/`ifOrNull` y `CodePoint`; diez construcciones nuevas en `version-probes.sh` | [40](26-kotlin-next/src/main/kotlin/dev/raul/oskar/learning/kotlin/kotlin25/Exercises.md) | — |
 
 `jdbc/` (sin subpaquete) tiene lo compartido: el ledger del Banco (`LedgerRepository`), la interfaz `Dialect`, las extensiones
@@ -288,7 +290,7 @@ los tres motores comparten un solo `jdbc/Exercises.md`, con cada ejercicio etiqu
 
 ## Ejercicios
 
-**3238 ejercicios** en 79 archivos `Exercises.md`, 40 por lección más su ⚡ (fases B2 a B10; `kotlin25`, el radar de 2.5, no lleva ⚡), sin soluciones.
+**3320 ejercicios** en 81 archivos `Exercises.md`, 40 por lección más su ⚡ (fases B2 a B10; `kotlin25`, el radar de 2.5, no lleva ⚡), sin soluciones.
 
 **Semáforo:**
 

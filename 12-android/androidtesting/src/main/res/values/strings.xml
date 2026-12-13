@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Banco · pruebas</string>
+    <string name="balance_title">Saldo</string>
+    <string name="refresh">Actualizar</string>
+    <string name="offline">Sin conexión</string>
+</resources>

@@ -32,7 +32,7 @@ extra["serializationJson"] = "org.jetbrains.kotlinx:kotlinx-serialization-json:1
 
 // Tareas agregadas: solo pruebas en la JVM (unidad y Robolectric) de la variante debug. Las instrumentadas
 // (connectedDebugAndroidTest) se corren a mano con un emulador.
-val lessonModules = listOf(":cases", ":android", ":compose", ":architecture", ":androiddata", ":di")
+val lessonModules = listOf(":cases", ":android", ":compose", ":architecture", ":androiddata", ":di", ":background", ":androidtesting")
 listOf("build", "test", "check", "clean").forEach { name ->
     tasks.register(name) {
         group = "monorepo"

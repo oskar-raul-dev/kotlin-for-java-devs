@@ -2966,9 +2966,9 @@ una tabla con el tiempo de build y de arranque de cada una.
 
 **Objetivo:** hacer trabajo en segundo plano confiable en Android con WorkManager (restricciones, reintentos,
 periodicidad) dentro de los límites del sistema.
-**Sección:** `12-android` · **Build:** nivel 4 (fuera del composite) · **Caso:** Banco · **Estado:** nueva
+**Sección:** `12-android` · **Build:** nivel 4 (fuera del composite) · **Caso:** Banco · **Estado:** existe (B7, tanda 3)
 
-| Java 21 | Kotlin (WorkManager ⚠️) | Nota |
+| Java 21 | Kotlin (WorkManager 2.12.0) | Nota |
 |---|---|---|
 | `ScheduledExecutorService` | `PeriodicWorkRequestBuilder<SyncWorker>(15, MINUTES)` | Sobrevive al reinicio del dispositivo |
 | Hilo con reintentos a mano | `CoroutineWorker` + `Result.retry()` + `setBackoffCriteria` | |
@@ -2997,9 +2997,9 @@ simuladas, reintento con espera, trabajo único que no se duplica) y la integrac
 
 **Objetivo:** probar una app Android en la JVM (unidad y Robolectric), con pruebas de UI de Compose y en el emulador,
 sabiendo qué atrapa cada nivel.
-**Sección:** `12-android` · **Build:** nivel 4 (fuera del composite) · **Caso:** Ambos · **Estado:** nueva
+**Sección:** `12-android` · **Build:** nivel 4 (fuera del composite) · **Caso:** Ambos · **Estado:** existe (B7, tanda 3)
 
-| Java 21 | Kotlin (AndroidX Test, Robolectric, Compose UI Test ⚠️) | Nota |
+| Java 21 | Kotlin (AndroidX Test 1.7.0, Robolectric 4.18.1, Compose UI Test de la BOM) | Nota |
 |---|---|---|
 | JUnit en la JVM | Pruebas de unidad de `ViewModel` y repositorios | Con `Dispatchers.setMain(StandardTestDispatcher())` |
 | Pruebas de Android en el dispositivo | Robolectric (en la JVM) | Rápidas, pero no es un dispositivo real |
@@ -3209,8 +3209,9 @@ se reemplazaron (ViewBinding, KSP), sin necesidad de compilar Android en el trac
 synthetics?
 
 **⚡ Guía de migración de una pantalla:** una pantalla con synthetics y kapt, su versión con ViewBinding y KSP, y la
-explicación del cambio · **Se verifica con:** la versión nueva compilando en `12-android` y una prueba de Robolectric que
-pasa con las dos versiones de la pantalla.
+explicación del cambio · **Se verifica con:** la versión nueva (ViewBinding, sin kapt) compilando en `12-android` y
+una prueba de Robolectric que pasa con ella; la versión con synthetics queda como lectura (verificado en B7: el último
+`kotlin-android-extensions` publicado es el 2.2.10, que no compila con el Kotlin del curso).
 
 [↑ Volver al índice](#índice)
 

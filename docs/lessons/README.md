@@ -248,7 +248,8 @@ solución para los ejercicios y los ⚡.
 | 03 | [`architecture`](12-android/03-architecture.md) — ViewModel, `StateFlow`, navegación | Banco | 7 | 40 + ⚡ |
 | 04 | [`androiddata`](12-android/04-androiddata.md) — Room, DataStore | Banco | 8 | 40 + ⚡ |
 | 05 | [`di`](12-android/05-di.md) — Hilt frente a Koin | Banco | 7 | 40 + ⚡ |
-__ROWS12__
+| 06 | [`background`](12-android/06-background.md) — WorkManager | Mercado y Banco | 8 | 40 + ⚡ |
+| 07 | [`androidtesting`](12-android/07-androidtesting.md) — Pruebas de Compose, Robolectric | Ambos | 5 (+ 1 instrumentada) | 40 + ⚡ |
 
 Un módulo por lección más `:cases` (copias mínimas de los casos, 3 pruebas). Las pruebas de `test` corren en la JVM
 (unidad y Robolectric, sobre JUnit 4); las instrumentadas (`androidTest`) se corren a mano con el emulador.

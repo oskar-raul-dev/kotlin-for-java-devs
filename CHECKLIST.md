@@ -170,7 +170,7 @@ paralelo y se integraron por tanda. Commit y tag por tanda, sin push.
 |---|---|---|---|---|
 | 1 | Build de `12-android` (+ `:cases`), `android`, `compose` | 22 (3 + 8 + 11) | 80 + 2 ⚡ | ✅ |
 | 2 | `architecture`, `androiddata`, `di` | 22 (7 + 8 + 7) | 120 + 3 ⚡ | ✅ |
-| 3 | `background`, `androidtesting` + el ⚡ de `android14` | 13 (8 + 5) | 80 + 2 ⚡ | ⬜️ |
+| 3 | `background`, `androidtesting` + el ⚡ de `android14` | 13 (8 + 5) | 80 + 2 ⚡ | ✅ |
 | 4 | `11-multiplatform`: `kmp`, `composemp`, `shared`, `web` | — | 160 + 4 ⚡ | ⬜️ |
 
 [↑ Volver al índice](#índice)
@@ -316,7 +316,7 @@ en el enunciado y sin prueba provista; 🎤 como etiqueta (unos 6 por lección);
 | [`09-spring`](#09-spring) | ✅ | ✅ Gradle (Boot 4.2.0, un módulo por lección) | ✅ 4 de 4 | ✅ 41 | ✅ 164 | ➖ | `LISTO` |
 | [`10-ktor`](#10-ktor) | ✅ | ✅ Gradle (2.4.21, Ktor 3.6.2) | ✅ 3 de 3 | ✅ 18 | ✅ 123 | ➖ | `LISTO` |
 | [`11-multiplatform`](#11-multiplatform) | ✅ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ | `PENDIENTE` |
-| [`12-android`](#12-android) | ✅ | ✅ AGP 9.5.3 (wrapper propio 9.9.1, un módulo por lección) | 🟡 5 de 7 | 🟡 44 | 🟡 205 | ➖ | `EN CREACIÓN` |
+| [`12-android`](#12-android) | ✅ | ✅ AGP 9.5.3 (wrapper propio 9.9.1, un módulo por lección) | ✅ 7 de 7 | ✅ 57 | ✅ 287 | ➖ | `LISTO` |
 | [`13-spring-api`](#13-spring-api) | ✅ | ✅ Gradle (Boot 4.2.0; `contract`, `mvc`, `reactive`) | ✅ 2 de 2 | ✅ 31 | ✅ 82 | ➖ | `LISTO` |
 | [`20-legacy-kotlin14`](#20-legacy-kotlin14) | ✅ | ✅ Gradle 6.8.3 (1.4.32) | ✅ 4 de 4 | ✅ 28 | ✅ 164 | ➖ | `LISTO` |
 | [`21-legacy-kotlin16`](#21-legacy-kotlin16) | ✅ | ✅ Gradle 7.6.4 (1.6.21) | ✅ 3 de 3 | ✅ 25 | ✅ 123 | ➖ | `LISTO` |
@@ -494,8 +494,8 @@ ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o 
 | 78 | `architecture` | ✅ | ✅ 7 | ✅ 40 | ✅ enunciado | ✅ | B7 | `LISTO` |
 | 79 | `androiddata` | ✅ | ✅ 8 | ✅ 40 | ✅ enunciado | ✅ | B7 | `LISTO` |
 | 80 | `di` | ✅ | ✅ 7 | ✅ 40 | ✅ enunciado | ✅ | B7 | `LISTO` |
-| — | `background` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B7 | `PENDIENTE` |
-| — | `androidtesting` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B7 | `PENDIENTE` |
+| 81 | `background` | ✅ | ✅ 8 | ✅ 40 | ✅ enunciado | ✅ | B7 | `LISTO` |
+| 82 | `androidtesting` | ✅ | ✅ 5 | ✅ 40 | ✅ enunciado | ✅ | B7 | `LISTO` |
 
 [↑ Volver al índice](#índice)
 
@@ -521,7 +521,7 @@ contrato (`contract`) lo pasan los dos sabores.
 |---|---|---|---|---|---|---|---|---|
 | 35 | `language14` | ✅ | ✅ 10 | ✅ 40 | ✅ enunciado | ✅ | B5 | `LISTO` |
 | 36 | `coroutines14` | ✅ | ✅ 5 | ✅ 40 | ✅ enunciado | ✅ | B5 | `LISTO` |
-| 37 | `android14` | ✅ | ✅ 6 | ✅ 40 | 🟡 enunciado (se verifica en B7) | ✅ | B5 | `LISTO` |
+| 37 | `android14` | ✅ | ✅ 6 | ✅ 40 | ✅ enunciado (verificado en B7: la versión nueva compila y pasa en Robolectric; la vieja, de lectura) | ✅ | B5 | `LISTO` |
 | 38 | `migration14` | ✅ | ✅ 7 | ✅ 40 | ✅ enunciado | ✅ | B5 | `LISTO` |
 
 [↑ Volver al índice](#índice)
@@ -1104,6 +1104,13 @@ contrato (`contract`) lo pasan los dos sabores.
   a emitir por cambios de otra cuenta; dos DataStore sobre el mismo archivo lanzan "multiple DataStores"; una
   dependencia faltante en Koin 4.2.2 llega como `InstanceCreationException`; Hilt 2.61 corre con KSP. README: 3238
   ejercicios. Tag `b7-batch2`.
+- **2026-12-13** · **B7, tanda 3 (`background`, `androidtesting`, ⚡ de `android14`):** `background` (8 pruebas con
+  `work-testing`) y `androidtesting` (5 en la JVM y una instrumentada que compila con `assembleDebugAndroidTest`). El ⚡ de
+  `android14` queda verificado: la pantalla nueva con ViewBinding (sin kapt ni KSP) compila en `12-android` y pasa en
+  Robolectric; la vieja con *synthetics* es de lectura (el último `kotlin-android-extensions` publicado es el 2.2.10).
+  Medido: tras un `retry` hay que volver a marcar las restricciones en el `TestDriver`; un período de 5 minutos queda en
+  15 sin aviso; la imagen del AVD `Medium_Phone_2` estaba incompleta, así que la instrumentada no se corrió. `12-android`
+  completa: 57 pruebas. README: 3320 ejercicios. Tag `b7-batch3`.
 - **2026-12-13** · Borrador [`docs/Propuesta-14-19.md`](docs/Propuesta-14-19.md): seis secciones para los números
   libres (`14-messaging`, `15-distributed`, `16-performance`, `17-native`, `18-ai`, `19-concurrency-lab`; 23
   lecciones y 2 🐉) con orden propuesto como fase B11, código por lección e ideas de ejercicios. Sin aprobar: no
