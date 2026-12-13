@@ -62,7 +62,7 @@ its plan was deleted (tag `migration-closed`). Phase B (new content) continues; 
 
 | Where | Kotlin | Gradle | JDK | Notable libraries |
 |---|---|---|---|---|
-| Base: `01-language`, `04-data` | 2.4.21 | 9.9.1 (root wrapper) | 21 (toolchain, `.sdkmanrc`) | kotlinx-serialization 1.13.0, Kermit 2.2.0, JSpecify 1.0.1, Hibernate 7.4.15, H2 2.5.252, JUnit BOM 5.14.4; `04-data` also r2dbc-spi 1.0.0, r2dbc-pool 1.0.2, r2dbc-h2 1.1.0, r2dbc-postgresql 1.1.3, r2dbc-mysql (io.asyncer) 1.4.3, kotlinx-coroutines-reactor 1.11.0 |
+| Base: `01-language`, `04-data` | 2.4.21 | 9.9.1 (root wrapper) | 21 (toolchain, `.sdkmanrc`) | kotlinx-serialization 1.13.0, Kermit 2.2.0, JSpecify 1.0.1, Hibernate 7.4.15, H2 2.5.252, JUnit BOM 5.14.4; `04-data` also r2dbc-spi 1.0.0, r2dbc-pool 1.0.2, r2dbc-h2 1.1.0, r2dbc-postgresql 1.1.3, r2dbc-mysql (io.asyncer) 1.4.3, kotlinx-coroutines-reactor 1.11.0, Exposed 1.6.1 (`org.jetbrains.exposed.v1`), jOOQ 3.21.10 (plugin `org.jooq.jooq-codegen-gradle`, generated from `src/main/resources/jooq/schema.sql` with `DDLDatabase`), SQLDelight 2.4.1 (plugin `app.cash.sqldelight`, `sqlite-3-38-dialect`, `verifyMigrations`) |
 | `tutorials/` (no build) | 2.4.21 CLI (`.sdkmanrc`: `kotlin=2.4.21`) | — | 21 | Folders are numbered in reading order (`01-install` … `05-debug`; Kotlin packages keep the bare name, `…tutorials.cli`). Each tutorial has a `check.sh` that re-runs every command in its README; keep them in sync |
 | `02-coroutines` | 2.4.21 | 9.9.1 (root wrapper) | 21 | kotlinx-coroutines 1.11.0 (core, test), Turbine 1.2.1, atomicfu 0.33.0 (Gradle plugin) |
 | `03-reactive` | 2.4.21 | 9.9.1 (root wrapper) | 21 | Reactor BOM 2026.0.0, reactor-kotlin-extensions 1.3.3, kotlinx-coroutines-reactor/-rx3 1.11.0, RxJava 3.1.12, RxKotlin 3.0.1 |
@@ -91,7 +91,9 @@ of study (`Legacy19SmokeTest` fails on purpose if track 19 stops running Kotlin 
 ./gradlew -p 03-reactive run -Plesson=bridges                 # default in 03-reactive: reactor
 ./gradlew -p 04-data run -Plesson=jdbc.postgres               # default in 04-data: jdbc.sqlite
 ./gradlew -p 04-data run -Plesson=jpa --args=postgres         # JPA against Docker Postgres (drop-and-create)
-./gradlew -p 04-data run -Plesson=r2dbc --args=mysql          # R2DBC: h2 (default), postgres or mysql
+./gradlew -p 04-data run -Plesson=r2dbc --args=mysql          # R2DBC: h2 (default), postgres or mysql (same for exposed, jooq)
+./gradlew -p 04-data jooqCodegen                              # regenerate jOOQ code (also runs before compileKotlin)
+./gradlew -p 04-data verifyMainLocalDbMigration               # SQLDelight: migrations vs databases/N.db (runs in check)
 ./gradlew -p 09-spring :boot:bootRun                          # a Spring lesson is a subproject (port 8080); :boot:test for its tests
 ./gradlew -p 10-ktor run -Plesson=client                       # default in 10-ktor: server (port 8081)
 cd 22-legacy-kotlin19 && ./gradlew test                       # legacy track 19, natively (own wrapper)
@@ -141,7 +143,8 @@ all tests with both databases up** (no SKIPPED).
 - Lessons: `01-language` has `basics`, `control`, `strings`, `oop`, `collections`, `functional`, `exceptions`, `io`,
   `datetime`, `json`, `generics`, `inline`, `interop`, `delegation`, `dsl`, `kotlin2` (plus `datagen`, the data generator, which is not a lesson); `02-coroutines` has `fundamentals`,
   `cancellation`, `dispatchers`, `channels`, `flow`, `hotflows`, `sync`, `internals`, `testing`, `loom`; `03-reactive` has
-  `reactor`, `rxjava`, `bridges`, `backpressure`; `04-data` has `jdbc.*`, `jpa` and `r2dbc`; `09-spring` has `boot`, `springdata`, `webflux`, `springtesting` (subprojects; `webflux` tests use a real Netty port and `runBlocking`; `10-ktor` has `server`, `client`, `ktortesting` (tests run without network: `testApplication` and `MockEngine`); `13-spring-api` has the `mvc` and `reactive` flavors, both extending `contract`'s `TransferApiContract`; DB tests use Testcontainers and are SKIPPED without Docker); track `20-legacy-kotlin14` has
+  `reactor`, `rxjava`, `bridges`, `backpressure`; `04-data` has `jdbc.*`, `jpa`, `exposed`, `jooq`, `r2dbc` and `sqldelight`
+  (`exposed`/`jooq` follow the `r2dbc` pattern: an abstract contract with H2, PostgreSQL and MySQL subclasses); `09-spring` has `boot`, `springdata`, `webflux`, `springtesting` (subprojects; `webflux` tests use a real Netty port and `runBlocking`; `10-ktor` has `server`, `client`, `ktortesting` (tests run without network: `testApplication` and `MockEngine`); `13-spring-api` has the `mvc` and `reactive` flavors, both extending `contract`'s `TransferApiContract`; DB tests use Testcontainers and are SKIPPED without Docker); track `20-legacy-kotlin14` has
   `language14`, `coroutines14`, `android14` (a toy Android on the JVM plus 2020 code as `.txt` resources),
   `migration14` (its own `cases`, written in 1.4 style; default `-Plesson` is `language14`); track `21-legacy-kotlin16`
   has `language16` and `migration16` (own `cases` with the Bank; default `-Plesson` is `language16`) plus the `boot27`
@@ -217,6 +220,12 @@ and update `CHECKLIST.md`.
 - JPA entities must not be `data class`; the `jpa` (no-arg) and `allopen` plugins are configured for
   `@Entity`/`@MappedSuperclass`/`@Embeddable`.
 - MySQL `ON DUPLICATE KEY UPDATE` consumes `AUTO_INCREMENT` values even when it updates.
+- jOOQ `DDLDatabase` stores CHECK constraints as H2 rendered them (`("balance" >= …)`): exporting them with `ddl()` breaks
+  MySQL, so `jooq/Jooq.kt` translates `schema.sql` with jOOQ's parser (names quoted in lower case for H2). Generated
+  `TableField`s are nullable even for NOT NULL columns (records are not).
+- SQLDelight: a schema change needs its `.sqm` **and** the old-version snapshot (`generateMainLocalDbSchema` before
+  editing the `.sq`); SQLDelight 2.4.1 warns on Gradle 9.9 about `Configuration.setVisible` (plugin side). SQLite's
+  `INSERT OR IGNORE` also drops rows that violate a CHECK (tested on purpose).
 - `*.code-workspace` and `.idea/` are git-ignored on purpose (personal IDE settings).
 - kotlinx-coroutines-test 1.11.0: `currentTime`, `runCurrent` and `advanceTimeBy` need
   `@OptIn(ExperimentalCoroutinesApi::class)` (the coroutine tests opt in at file level). Gradle runs tests with `-ea`,

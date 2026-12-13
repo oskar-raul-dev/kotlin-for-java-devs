@@ -100,9 +100,9 @@ cd 22-legacy-kotlin19 && ./gradlew test                         # track legacy K
 - `--args` pasa argumentos al `main(args)`.
 - `--console=plain` quita la barra de progreso de Gradle, que se mezcla con lo que se escribe en la consola.
 
-Estado actual: **496 pruebas** en la base (178 en `01-language`, 109 en `02-coroutines`, 39 en `03-reactive`, 80 en
+Estado actual: **558 pruebas** en la base (178 en `01-language`, 109 en `02-coroutines`, 39 en `03-reactive`, 142 en
 `04-data`, 41 en `09-spring`, 18 en `10-ktor` y 31 en `13-spring-api`), todas en verde, más las de los tracks legacy, que van aparte:
-**28** en `20-legacy-kotlin14`, **25** en `21-legacy-kotlin16` (5 contra PostgreSQL) y **22** en `22-legacy-kotlin19` (4 de ellas, la prueba de humo). Las 46 de PostgreSQL y MySQL (JDBC y R2DBC) salen `SKIPPED` si sus contenedores no están arriba, y las 45 con
+**28** en `20-legacy-kotlin14`, **25** en `21-legacy-kotlin16` (5 contra PostgreSQL) y **22** en `22-legacy-kotlin19` (4 de ellas, la prueba de humo). Las 74 de PostgreSQL y MySQL (JDBC, R2DBC, Exposed y jOOQ) salen `SKIPPED` si sus contenedores no están arriba, y las 45 con
 Testcontainers (`09-spring` y `13-spring-api`), si no hay Docker.
 
 [↑ Volver al índice](#índice)
@@ -120,7 +120,7 @@ El número del directorio es el orden de estudio. El nivel indica qué tan compl
 | [`01-language/`](01-language/) | El lenguaje y su stdlib desde Java | 2.4 | 1 | `basics`, `control`, `strings`, `oop`, `io`, `collections`, `functional`, `json`, `datetime`, `exceptions`, `generics`, `inline`, `interop`, `delegation`, `dsl`, `kotlin2` | ✅ 16 lecciones (B4) |
 | [`02-coroutines/`](02-coroutines/) | Corrutinas, `Flow` y concurrencia | 2.4 | 1 | `fundamentals`, `cancellation`, `dispatchers`, `channels`, `flow`, `hotflows`, `sync`, `internals`, `testing`, `loom` | ✅ 10 lecciones (B3) |
 | [`03-reactive/`](03-reactive/) | Reactor, RxJava y puentes con corrutinas | 2.4 | 2 | `reactor`, `rxjava`, `bridges`, `backpressure` | ✅ 4 lecciones (B3) |
-| [`04-data/`](04-data/) | Bases de datos relacionales | 2.4 | 2 | `jdbc` (SQLite, PostgreSQL, MySQL), `jpa`, `r2dbc` · luego `exposed`, `jooq`, `sqldelight` | 🟡 5 lecciones |
+| [`04-data/`](04-data/) | Bases de datos relacionales | 2.4 | 2 | `jdbc` (SQLite, PostgreSQL, MySQL), `jpa`, `exposed`, `jooq`, `r2dbc`, `sqldelight` | ✅ 8 lecciones (B8) |
 | [`05-testing/`](05-testing/) | Pruebas | 2.4 | 2 | `kotest`, `mockk`, `assertions`, `testcontainers` | Fase B8 |
 | [`06-compiler/`](06-compiler/) | Bytecode, reflexión, KSP y plugins del compilador | 2.4 | 2 | `bytecode`, `reflection`, `ksp`, `compilerplugins` | Fase B8 |
 | [`07-design/`](07-design/) | Idioms, patrones, FP y arquitectura | 2.4 | 1 | `idioms`, `gof`, `fp`, `architecture` | Fase B9 |
@@ -163,6 +163,9 @@ Agregado para backend web (B6): Spring Boot 4.2.0 (su BOM fija Spring Framework 
 Ktor 3.6.2 (BOM), springdoc-openapi 3.3.0, Resilience4j 2.4.0, EhCache 3.12.0, Caffeine 3.3.1 y la imagen
 `valkey/valkey:9.2.2-alpine`.
 
+Agregado para datos, pruebas y compilador (B8): Exposed 1.6.1, jOOQ 3.21.10 (con su plugin de Gradle y
+`jooq-meta-extensions` para generar desde DDL) y SQLDelight 2.4.1 en `04-data`.
+
 Agregado para corrutinas y reactivo (B3): kotlinx-coroutines 1.11.0 (`-core`, `-test`, `-reactor`, `-rx3`),
 Turbine 1.2.1, atomicfu 0.33.0, el BOM de Reactor 2026.0.0 (reactor-core 3.9.0), reactor-kotlin-extensions 1.3.3,
 RxJava 3.1.12 y RxKotlin 3.0.1.
@@ -173,7 +176,7 @@ RxJava 3.1.12 y RxKotlin 3.0.1.
 
 Paquete raíz: `dev.raul.oskar.learning.kotlin`. Cada subpaquete tiene su `Main.kt` y su `Exercises.md` en
 `<sección>/src/main/kotlin/…/<subpaquete>/`, y sus pruebas en el mismo paquete bajo `<sección>/src/test/kotlin`.
-Las lecciones 1–9, 14 y 29–34 están en `01-language`; la 43 (`r2dbc`) en `04-data`, con las de bases de datos; las 44 y 47–49 (`boot`, `springdata`, `springtesting`, `webflux`) en los módulos de `09-spring`; las 50–52, en `10-ktor`; las 53–54, los dos sabores de `13-spring-api`; las 35–38, en el track `20-legacy-kotlin14` (Kotlin 1.4.32), la 39 y las 45–46, en `21-legacy-kotlin16` (Kotlin 1.6.21), y las 40–42, en `22-legacy-kotlin19` (Kotlin 1.9.22); las de bases de datos (10–13), en `04-data`; las de corrutinas (15–24),
+Las lecciones 1–9, 14 y 29–34 están en `01-language`; la 43 (`r2dbc`) y las 55–57 (`exposed`, `jooq`, `sqldelight`) en `04-data`, con las de bases de datos; las 44 y 47–49 (`boot`, `springdata`, `springtesting`, `webflux`) en los módulos de `09-spring`; las 50–52, en `10-ktor`; las 53–54, los dos sabores de `13-spring-api`; las 35–38, en el track `20-legacy-kotlin14` (Kotlin 1.4.32), la 39 y las 45–46, en `21-legacy-kotlin16` (Kotlin 1.6.21), y las 40–42, en `22-legacy-kotlin19` (Kotlin 1.9.22); las de bases de datos (10–13), en `04-data`; las de corrutinas (15–24),
 en `02-coroutines`, y las de reactivo (25–28), en `03-reactive`; cada una de esas dos secciones trae su propio paquete
 `cases` (copias mínimas de `Money` y de los casos). Cada una tiene su
 **guía** en [`docs/lessons/`](docs/lessons/README.md): por dónde empezar a leer, qué muestra cada archivo y qué prueba
@@ -237,6 +240,9 @@ no van en un archivo: las pruebas las piden al vuelo con `orderStream(seed, coun
 | 52 | `ktortesting` | `testApplication` sin puertos, el cliente real sobre `client.engine` (servidor y cliente juntos en memoria), el modelo `@Serializable` como contrato (un campo renombrado falla con `JsonConvertException`), `MockEngine` frente a WireMock, WebSockets que se cierran y no dejan colectores | [40 + ⚡](10-ktor/src/main/kotlin/dev/raul/oskar/learning/kotlin/ktortesting/Exercises.md) | — |
 | 53 | `mvc` (`13-spring-api`) | La API de transferencias lista para producción en Spring MVC: contrato HTTP compartido, JWT HMAC emitido por la propia API, Flyway con `validate` (el `CHAR(3)` que no deja arrancar), idempotencia en la base, `@Retryable` del núcleo + circuit breaker de Resilience4j, EhCache 3 por JCache con *off-heap* y Valkey, springdoc y Actuator, PostgreSQL y Valkey en Testcontainers | [40 + ⚡](13-spring-api/mvc/src/main/kotlin/dev/raul/oskar/learning/kotlin/mvc/Exercises.md) | — |
 | 54 | `reactive` (`13-spring-api`) | La misma API con WebFlux, `suspend` y R2DBC, con el mismo contrato: `@Version Long?` (con `Long` primitivo, `save` hace INSERT: medido), Flyway por JDBC, Caffeine asíncrona para `@Cacheable` en `suspend`, Valkey reactivo, `@Retryable` que no reintenta un `suspend` (medido) y el breaker con `executeSuspendFunction` | [40 + ⚡](13-spring-api/reactive/src/main/kotlin/dev/raul/oskar/learning/kotlin/reactive/Exercises.md) | — |
+| 55 | `exposed` | El ledger del Banco con Exposed 1.x en H2, PostgreSQL y MySQL con el mismo contrato: el esquema en Kotlin (`IdTable`, `LongIdTable`, CHECK, foreign keys), el DSL tipado (lotes, update relativo, JOIN, `CASE`, upsert por motor), `transaction { }` como receptor, `suspendTransaction`, la capa DAO con su caché por transacción, el N+1 y `with()`, y el SQL registrado con `SqlLogger` | [40 + ⚡](04-data/src/main/kotlin/dev/raul/oskar/learning/kotlin/exposed/Exercises.md) | — |
+| 56 | `jooq` | jOOQ con código generado desde `schema.sql` (`DDLDatabase`, sin base en el build) en H2, PostgreSQL y MySQL: el ledger con `transactionResult`, upsert emulado por dialecto, `fetchOne`/`fetchAny`, el DDL traducido con el parser, y la analítica del Mercado (VWAP diario y media móvil con ventana `ROWS`) comparada uno a uno con el cálculo en memoria | [40 + ⚡](04-data/src/main/kotlin/dev/raul/oskar/learning/kotlin/jooq/Exercises.md) | — |
+| 57 | `sqldelight` | La capa local de la app en SQLite: consultas `.sq` con tipos generados, un `ColumnAdapter`, centavos en vez de decimales, transacciones, `INSERT OR IGNORE` (y su trampa con los CHECK), consultas reactivas que se repiten por tabla, y la migración `1.sqm` verificada al compilar contra la foto `1.db` | [40 + ⚡](04-data/src/main/kotlin/dev/raul/oskar/learning/kotlin/sqldelight/Exercises.md) | — |
 
 `jdbc/` (sin subpaquete) tiene lo compartido: el ledger del Banco (`LedgerRepository`), la interfaz `Dialect`, las extensiones
 `mapRows` e `inTransaction`, y el recorrido `runDemo`. Las tres bases pasan **la misma batería de pruebas**
@@ -248,7 +254,7 @@ los tres motores comparten un solo `jdbc/Exercises.md`, con cada ejercicio etiqu
 
 ## Ejercicios
 
-**2132 ejercicios** en 52 archivos `Exercises.md`, 40 por lección más su ⚡ (fases B2 a B5), sin soluciones.
+**2255 ejercicios** en 55 archivos `Exercises.md`, 40 por lección más su ⚡ (fases B2 a B8), sin soluciones.
 
 **Semáforo:**
 
@@ -511,6 +517,11 @@ kotlin-for-java-devs/
   `org.jboss.logging.provider=slf4j` (`jpa/Jpa.kt`).
 - **Entidades JPA en Kotlin:** nada de `data class`; hacen falta los plugins `jpa` (constructor vacío) y
   `allopen` (proxies lazy).
+- **jOOQ y los CHECK de `DDLDatabase`:** el modelo generado guarda los CHECK como los dejó su H2 interno
+  (`("balance" >= …)`, con comillas dobles); exportado con `ddl()` a MySQL, `"balance"` es una cadena. `jooq/Jooq.kt`
+  traduce `schema.sql` con el parser de jOOQ en vez de exportar el modelo.
+- **`INSERT OR IGNORE` en SQLite también se traga los CHECK:** una fila inválida desaparece sin error
+  (`sqldelight/Local.kt`).
 - **MySQL gasta ids en los upserts:** cada `ON DUPLICATE KEY UPDATE` que termina en UPDATE consume un valor de
   `AUTO_INCREMENT` (`jdbc/mysql/Main.kt`).
 

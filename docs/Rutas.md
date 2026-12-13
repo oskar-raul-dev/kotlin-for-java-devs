@@ -121,7 +121,7 @@ Un servicio HTTP con Ktor, corrutinas y acceso a datos con librerías de Kotlin,
 | 1 | [Bloque común](#bloque-común-de-lenguaje), más `json` y `datetime` | Núcleo |
 | 2 | `02 · fundamentals`, `cancellation`, `dispatchers`, `flow`, `testing` | Núcleo |
 | 3 | `04 · jdbc` | Núcleo + ⚡ (el ledger concurrente) |
-| 4 | `04 · exposed` y `jooq` **(B8)** | Núcleo + ⚡ de una de las dos |
+| 4 | `04 · exposed` y `jooq` | Núcleo + ⚡ de una de las dos |
 | 5 | `05 · kotest`, `mockk`, `testcontainers` **(B8)** | Núcleo |
 | 6 | `10 · server`, `client`, `ktortesting` | Núcleo + ⚡ |
 | 7 | `07 · architecture` (hexagonal sobre el Mercado) **(B9)** | Núcleo |
@@ -179,7 +179,7 @@ Android con Compose y una capa compartida con Kotlin Multiplatform.
 |---|---|---|
 | 1 | [Bloque común](#bloque-común-de-lenguaje), más `json`, `datetime`, `delegation` y `dsl` | Núcleo |
 | 2 | `02 · fundamentals`, `cancellation`, `dispatchers`, `flow`, `hotflows`, `testing` | Núcleo |
-| 3 | `04 · sqldelight` **(B8)** | Núcleo |
+| 3 | `04 · sqldelight` | Núcleo |
 | 4 | `05 · kotest` y `mockk` **(B8)** | 🟢 y 🎤 |
 | 5 | `11 · kmp`, `shared`, `composemp` **(B7)** | Núcleo + ⚡ |
 | 6 | `12 · android`, `compose`, `architecture`, `androiddata`, `di`, `background`, `androidtesting` **(B7)** | Núcleo + ⚡ de `architecture` |

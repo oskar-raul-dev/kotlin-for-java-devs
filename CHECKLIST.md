@@ -9,6 +9,7 @@
   - [Fase B](#fase-b)
     - [Riesgos](#riesgos)
     - [Cuándo una lección está lista (B2 en adelante)](#cuándo-una-lección-está-lista-b2-en-adelante)
+    - [B8 en detalle](#b8-en-detalle)
     - [B6 en detalle](#b6-en-detalle)
     - [B5 en detalle](#b5-en-detalle)
     - [B4 en detalle](#b4-en-detalle)
@@ -97,7 +98,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue: B7** (móvil). B5 (tag `phase-b5`), B6 (tag `phase-b6`, [detalle](#b6-en-detalle)) y B6′ (tag `phase-b6-prime`) cerradas. B0, B0′, B0″ y B1 están cerrados (tag `phase-b0`); B2 (tag `phase-b2`), B3 (tag `phase-b3`, [detalle](#b3-en-detalle)) y B4 (tag `phase-b4`, [detalle](#b4-en-detalle)), también. El orden va primero por lo pedido explícitamente (corrutinas, reactivo,
+👉 **En curso: B8** (datos, pruebas y compilador; [detalle](#b8-en-detalle)), después B9 y B7 (el orden lo pidió el usuario el 13 de diciembre de 2026). B5 (tag `phase-b5`), B6 (tag `phase-b6`, [detalle](#b6-en-detalle)) y B6′ (tag `phase-b6-prime`) cerradas. B0, B0′, B0″ y B1 están cerrados (tag `phase-b0`); B2 (tag `phase-b2`), B3 (tag `phase-b3`, [detalle](#b3-en-detalle)) y B4 (tag `phase-b4`, [detalle](#b4-en-detalle)), también. El orden va primero por lo pedido explícitamente (corrutinas, reactivo,
 legacy, web y móvil) y deja lo transversal al final; las decisiones, en [`docs/Decisions.md`](docs/Decisions.md); el contenido de cada lección, en
 [`docs/Temario.md`](docs/Temario.md) (su trazabilidad dice caso, ⚡ y ejercicios de cada una).
 
@@ -114,7 +115,7 @@ legacy, web y móvil) y deja lo transversal al final; las decisiones, en [`docs/
 | B6 · Backend web | `04 · r2dbc` (adelantado), `09-spring` (con WebFlux) y `10-ktor` | 8 | B3 | Spring Boot 4.2.0, r2dbc 1.0 (pool 1.0.2, h2 1.1.0, postgresql 1.1.3, mysql 1.4.3), SpringMockK 5.0.1, Ktor 3.6.2 (fijadas) | ✅ |
 | B6′ · API Spring (`13-spring-api`) | La API de transferencias del Banco en dos sabores opcionales, `mvc` y `reactive`, con el mismo contrato de pruebas ([detalle](#13-spring-api)) | 2 proyectos | B6 | Spring Boot 4.2.0, springdoc 3.3.0, Resilience4j 2.4.0, EhCache 3.12.0, Caffeine 3.3.1, Valkey 9.2.2, Testcontainers 2.0.5; `@Retryable` del núcleo de Spring 7 (fijadas) | ✅ |
 | B7 · Móvil | `11-multiplatform` y `12-android` (con iOS: Android SDK y Xcode instalados) | 11 | B3 | AGP, Compose Multiplatform, kotlinx-datetime, AndroidX (Room, Navigation, WorkManager), Hilt, Koin | ⬜️ |
-| B8 · Datos, pruebas y compilador | `04-data` nuevas (`exposed`, `jooq`, `sqldelight`), `05-testing`, `06-compiler` | 11 | — | Exposed, jOOQ, SQLDelight, Kotest, MockK, AssertK, Testcontainers, KSP | ⬜️ |
+| B8 · Datos, pruebas y compilador | `04-data` nuevas (`exposed`, `jooq`, `sqldelight`), `05-testing`, `06-compiler` | 11 | — | Exposed 1.6.1, jOOQ 3.21.10, SQLDelight 2.4.1, Kotest 6.2.7, MockK 1.14.13, AssertK 0.28.1, Testcontainers 2.0.5, KSP 2.3.15, KotlinPoet 2.4.0, kctfork 0.15.0 (fijadas) | 🟡 |
 | B9 · Diseño, build y entrevistas | `07-design`, `08-build`, `25-interview` y `docs/EffectiveKotlin.md` | 10 | — | Arrow, detekt, ktlint, Kover, Dokka, Shadow, GraalVM Native Build Tools | ⬜️ |
 | B10 · Cierre | Los dos 🐉 y `26-kotlin-next` cuando Kotlin 2.5 salga estable | 1 + 2 🐉 | B2–B9 | Kotlin 2.5 | ⬜️ |
 
@@ -151,6 +152,22 @@ ejercicios a 30 por lección: por eso va por fases.
 - [ ] **Documentos al día en el mismo cambio:** estado de la entrada del temario, tabla y conteos del README, esta
       fila del checklist y su bitácora, el plan y, si hay versiones nuevas, `docs/Versions.md`.
 - [ ] **Commit** por tanda con el escaneo de referencias externas vacío; tag al cerrar cada fase.
+
+[↑ Volver al índice](#índice)
+
+### B8 en detalle
+
+Las tres lecciones nuevas de `04-data`, las cuatro de `05-testing` y las cuatro de `06-compiler`. Decidido con el
+usuario al empezar (2026-12-13): B8 y B9 antes que B7; mismo formato (40 + ⚡ como el 41, 6 🎤); versiones medidas y
+confirmadas (fila de B8); jOOQ genera desde los DDL (`DDLDatabase`, sin base en el build); `05-testing` un módulo en el
+composite; `06-compiler` con subproyectos por lección y un plugin de K2 (FIR) mínimo atado a 2.4.21. Commit y tag por
+tanda, sin push.
+
+| Tanda | Lecciones | Pruebas | Ejercicios | Estado |
+|---|---|---|---|---|
+| 1 | `04-data`: `exposed`, `jooq`, `sqldelight` | 62 (27 + 25 + 10) | 120 + 3 ⚡ | ✅ |
+| 2 | `05-testing`: `kotest`, `mockk`, `assertions`, `testcontainers` | — | 160 + 4 ⚡ | ⬜️ |
+| 3 | `06-compiler`: `bytecode`, `reflection`, `ksp`, `compilerplugins` | — | 160 + 4 ⚡ | ⬜️ |
 
 [↑ Volver al índice](#índice)
 
@@ -349,10 +366,10 @@ ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o 
 |---|---|---|---|---|---|---|---|---|
 | 10–12 | `jdbc` (SQLite, PostgreSQL, MySQL) | ✅ | ✅ | ✅ 40 | ✅ enunciado | ✅ | B2 | `LISTO` |
 | 13 | `jpa` | ✅ | ✅ | ✅ 40 | ✅ enunciado | ✅ | B2 | `LISTO` |
-| — | `exposed` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B8 | `PENDIENTE` |
-| — | `jooq` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B8 | `PENDIENTE` |
+| 55 | `exposed` | ✅ | ✅ 27 | ✅ 40 | ✅ enunciado | ✅ | B8 | `LISTO` |
+| 56 | `jooq` | ✅ | ✅ 25 | ✅ 40 | ✅ enunciado | ✅ | B8 | `LISTO` |
 | 43 | `r2dbc` | ✅ | ✅ 30 | ✅ 40 | ✅ enunciado | ✅ | B6 | `LISTO` |
-| — | `sqldelight` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B8 | `PENDIENTE` |
+| 57 | `sqldelight` | ✅ | ✅ 10 | ✅ 40 | ✅ enunciado | ✅ | B8 | `LISTO` |
 
 [↑ Volver al índice](#índice)
 
@@ -960,5 +977,18 @@ contrato (`contract`) lo pasan los dos sabores.
   cada sección; `--check` falla si un documento está desactualizado o si un enlace `#ancla` interno no existe. Los
   «Salto rápido» hechos a mano se quitaron, y los dos encabezados «Índice» que ya había pasaron a «Tutoriales»
   (`tutorials/README.md`) y «Guías por sección» (`docs/lessons/README.md`). Decisión 27.
+- **2026-12-13** · **Validación de B0–B6′ y arranque de B8:** todo en verde antes de seguir (496 pruebas de la base, 28 +
+  25 + 22 de los tracks legacy, ninguna SKIPPED; 41 ejercicios por lección; 136 comprobaciones de los tutoriales; índices
+  y enlaces sin errores). El usuario pidió B8 y B9 antes que B7 y todas las tandas seguidas; versiones de B8 medidas y
+  confirmadas (Kotlin 2.5.0 ya es estable: habilita `26-kotlin-next` en B10).
+- **2026-12-13** · **B8, tanda 1 (`exposed`, `jooq`, `sqldelight`):** `04-data` suma tres lecciones con código,
+  pruebas, 40 ejercicios + ⚡ y guía. `exposed`: el ledger con el DSL de Exposed 1.6.1 y la capa DAO, contrato en H2,
+  PostgreSQL y MySQL (27 pruebas). `jooq`: código generado desde `schema.sql` con `DDLDatabase` y el ledger y la
+  analítica del Mercado (VWAP, media móvil) comparados con el cálculo en memoria en los tres motores (25). `sqldelight`:
+  la capa local en SQLite con migración verificada (10). Medido: los CHECK que guarda `DDLDatabase` llevan las comillas
+  de su H2 interno y `ddl()` los rompe en MySQL (se traduce `schema.sql` con el parser); `verifyMigrations` atrapó un
+  índice olvidado en `1.sqm`; `INSERT OR IGNORE` de SQLite también descarta una fila que viola un CHECK; un decimal con
+  escala de más se redondea sin aviso en H2 (10.005 → 10.01); los `TableField` generados son nullables aunque la columna
+  sea NOT NULL. Decisión 28. README: 2255 ejercicios y 558 pruebas en la base. Tag `b8-batch1`.
 
 [↑ Volver al índice](#índice)

@@ -1626,15 +1626,15 @@ reintenta), el número exacto de sentencias SQL de cada consulta (con `statement
 
 **Objetivo:** acceder a SQL con Exposed (el framework SQL de JetBrains), comparar su DSL type-safe con su capa DAO y
 con JDBC/JPA.
-**Sección:** `04-data` · **Build:** nivel 2 · **Caso:** Banco · **Estado:** nueva
+**Sección:** `04-data` · **Build:** nivel 2 · **Caso:** Banco · **Estado:** existe (B8, tanda 1)
 
-| Java 21 | Kotlin (Exposed ⚠️ se fija al escribir la sección) | Nota |
+| Java 21 | Kotlin (Exposed 1.6.1, API `org.jetbrains.exposed.v1`) | Nota |
 |---|---|---|
 | SQL en cadenas con JDBC | `Accounts.selectAll().where { Accounts.status eq OPEN }` | DSL type-safe: las columnas son objetos |
 | `CREATE TABLE` a mano | `object Accounts : LongIdTable() { val balance = decimal(…) }` | El esquema en Kotlin; `SchemaUtils` lo crea |
 | Entidades de JPA | DAO: `class Account(id) : LongEntity(id)` | Más liviano que JPA, sin proxies |
 | `@Transactional` | `transaction { }` | Bloque con la transacción como receptor |
-| `inTransaction` propio (lección `jdbc`) | `newSuspendedTransaction { }` | Versión con corrutinas |
+| `inTransaction` propio (lección `jdbc`) | `suspendTransaction { }` (1.x; `newSuspendedTransaction` quedó en `experimental`) | Versión con corrutinas: el driver JDBC sigue bloqueando su hilo |
 
 **Trampas:**
 - Fuera de un bloque `transaction { }` no hay conexión: una consulta perezosa usada afuera lanza.
@@ -1659,9 +1659,9 @@ con:** el contrato de `jdbc` en verde en PostgreSQL y MySQL, y el SQL que genera
 
 **Objetivo:** escribir SQL complejo (ventanas, CTE, upserts) con el DSL type-safe de jOOQ generado desde el esquema,
 desde Kotlin.
-**Sección:** `04-data` · **Build:** nivel 2 · **Caso:** Ambos · **Estado:** nueva
+**Sección:** `04-data` · **Build:** nivel 2 · **Caso:** Ambos · **Estado:** existe (B8, tanda 1)
 
-| Java 21 | Kotlin (jOOQ ⚠️ se fija al escribir la sección) | Nota |
+| Java 21 | Kotlin (jOOQ 3.21.10, generado desde DDL con `DDLDatabase`) | Nota |
 |---|---|---|
 | `ctx.select(ACCOUNT.ID).from(ACCOUNT).where(…)` | Lo mismo, con lambdas finales y sin `;` | jOOQ es Java: desde Kotlin se usa igual |
 | Clases generadas desde el esquema | Generación con el plugin de Gradle de jOOQ | Las tablas y columnas tipadas salen de la base |
@@ -1670,7 +1670,9 @@ desde Kotlin.
 | `MERGE`/upsert por motor | `insertInto(…).onConflict(…).doUpdate()` | jOOQ traduce al dialecto |
 
 **Trampas:**
-- La generación de código necesita una base con el esquema (o los DDL): el build depende de eso.
+- La generación de código necesita una base con el esquema (o los DDL): el build depende de eso. Con `DDLDatabase`, los
+  CHECK quedan como los escribió su H2 interno (comillas dobles): exportarlos con `ddl()` a MySQL falla; se traduce el
+  DDL original con el parser.
 - Los tipos generados son Java: una columna nullable aparece como platform type salvo que se configure la generación
   para Kotlin.
 - La edición gratuita de jOOQ cubre bases de código abierto (PostgreSQL, MySQL, SQLite); otras piden licencia.
@@ -1725,9 +1727,9 @@ para comparar, y un benchmark de throughput con carga concurrente (calentamiento
 
 **Objetivo:** escribir el SQL a mano en archivos `.sq` y obtener APIs Kotlin type-safe generadas, que es el acceso a
 datos más usado en Kotlin Multiplatform y Android.
-**Sección:** `04-data` · **Build:** nivel 2 · **Caso:** Ambos · **Estado:** nueva
+**Sección:** `04-data` · **Build:** nivel 2 · **Caso:** Ambos · **Estado:** existe (B8, tanda 1)
 
-| Java 21 | Kotlin (SQLDelight ⚠️) | Nota |
+| Java 21 | Kotlin (SQLDelight 2.4.1, dialecto `sqlite-3-38`) | Nota |
 |---|---|---|
 | SQL en cadenas dentro del código | Archivos `.sq` con las consultas con nombre | El SQL es la fuente: se valida al compilar |
 | DAOs escritos a mano | Interfaces generadas (`ledgerQueries.selectByAccount(id)`) | Tipos de Kotlin, nullables incluidos |
@@ -1741,7 +1743,9 @@ datos más usado en Kotlin Multiplatform y Android.
 - El dialecto se configura en el build: escribir SQL de PostgreSQL con el dialecto de SQLite no compila.
 - Las consultas reactivas (`asFlow()`) vuelven a correr ante cualquier cambio en la tabla, no solo en las filas que
   importan.
-- Las migraciones son responsabilidad propia: un `.sqm` faltante deja bases viejas sin la columna nueva.
+- Las migraciones son responsabilidad propia: un `.sqm` faltante deja bases viejas sin la columna nueva
+  (`verifyMigrations` lo detecta contra la foto `.db` de la versión vieja).
+- `INSERT OR IGNORE` de SQLite descarta en silencio también una fila que viola un CHECK, no solo la clave repetida.
 - En multiplataforma, cada plataforma necesita su driver y su forma de crear la base.
 
 **Caso:** el saldo y los movimientos de una cuenta del Banco y la lista de seguimiento de tickers del Mercado, como la

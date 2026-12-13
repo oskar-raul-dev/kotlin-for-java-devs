@@ -135,6 +135,9 @@ Como en `02-coroutines`, `cases` trae copias mínimas de los casos y las referen
 | 01 | [`jdbc`](04-data/01-jdbc.md) — JDBC idiomático, tres motores | Banco | 39 (13 × 3 motores) | 40 + ⚡ |
 | 02 | [`jpa`](04-data/02-jpa.md) — Hibernate 7 sin Spring | Banco | 11 | 40 + ⚡ |
 | 03 | [`r2dbc`](04-data/03-r2dbc.md) — R2DBC con corrutinas | Banco | 30 (10 × 3 motores) | 40 + ⚡ |
+| 04 | [`exposed`](04-data/04-exposed.md) — Exposed (DSL y DAO) | Banco | 27 (7 × 3 motores + 6) | 40 + ⚡ |
+| 05 | [`jooq`](04-data/05-jooq.md) — jOOQ desde Kotlin | Ambos | 25 (7 × 3 motores + 4) | 40 + ⚡ |
+| 06 | [`sqldelight`](04-data/06-sqldelight.md) — SQLDelight | Ambos | 10 | 40 + ⚡ |
 
 [↑ Volver al índice](#índice)
 

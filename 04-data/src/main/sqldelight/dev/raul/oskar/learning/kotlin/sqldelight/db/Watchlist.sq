@@ -1,0 +1,22 @@
+-- La lista de seguimiento de tickers del Mercado. Versión 2 del esquema: alert_price llegó con migrations/1.sqm.
+-- "AS BigDecimal": la columna es TEXT en SQLite y BigDecimal en Kotlin, con un ColumnAdapter (ver Local.kt).
+import java.math.BigDecimal;
+
+CREATE TABLE watchlist (
+    symbol      TEXT    NOT NULL PRIMARY KEY,
+    position    INTEGER NOT NULL,
+    alert_price TEXT AS BigDecimal
+);
+
+add:
+INSERT INTO watchlist (symbol, position, alert_price)
+VALUES (:symbol, (SELECT COALESCE(MAX(position), 0) + 1 FROM watchlist), :alertPrice);
+
+selectAll:
+SELECT * FROM watchlist ORDER BY position;
+
+setAlert:
+UPDATE watchlist SET alert_price = :alertPrice WHERE symbol = :symbol;
+
+remove:
+DELETE FROM watchlist WHERE symbol = ?;

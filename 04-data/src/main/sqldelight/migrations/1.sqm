@@ -1,0 +1,7 @@
+-- De la versión 1 a la 2: la lista de seguimiento gana un precio de alerta opcional.
+-- Una migración no puede usar los tipos de Kotlin (AS BigDecimal): es SQL de SQLite tal cual.
+ALTER TABLE watchlist ADD COLUMN alert_price TEXT;
+
+-- El índice nuevo de movement también es parte de la versión 2: sin esta línea, verifyMigrations falla con
+-- "/tables[movement]/indexes[movement.movement_by_account] - ADDED" (una base vieja quedaría sin él).
+CREATE INDEX movement_by_account ON movement (account_id, entry_id);
