@@ -152,3 +152,6 @@ nbdist/
 *.keystore
 !**/src/test/resources/**/*.p12
 !**/src/test/resources/**/*.jks
+
+# --- Python (scripts/toc.py) ---
+__pycache__/
