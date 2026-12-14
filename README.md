@@ -49,7 +49,7 @@ ejercicios graduados **sin soluciones**. Los ejemplos y los ejercicios siguen do
 | [`docs/Propuesta-14-19.md`](docs/Propuesta-14-19.md) | Borrador para discutir: seis secciones nuevas (14 a 19: mensajería, servicios distribuidos, rendimiento, Kotlin nativo y Wasm, LLMs, laboratorio de concurrencia) con planificación, código e ideas de ejercicios y proyectos |
 | [`docs/Rutas.md`](docs/Rutas.md) | Rutas de estudio según el objetivo: corta (los 🎯), lenguaje, backend sin Spring, Spring reactivo, Spring MVC, móvil, concurrencia, legacy, entrevista y completa |
 | [`docs/EffectiveKotlin.md`](docs/EffectiveKotlin.md) | Los consejos de *Effective Java* (3.ª ed.) revisados en Kotlin, por capítulo: qué resuelve el lenguaje, qué cambia de forma, la trampa nueva y la lección del curso que lo muestra |
-| [`docs/Plan-Cierre.md`](docs/Plan-Cierre.md) | Lo que falta para cerrar el curso: la base a Kotlin 2.5 y las soluciones en la rama `solutions`, con sus tandas |
+| [`docs/Plan-Cierre.md`](docs/Plan-Cierre.md) | Lo que falta para cerrar el curso, con sus tandas: la base a Kotlin 2.5 y las soluciones en la rama `solutions` (C), lo móvil pendiente (D) y las secciones 14 a 19, por definir (E) |
 | [`docs/JavaToKotlin.md`](docs/JavaToKotlin.md) | La chuleta Java 21 → Kotlin en una página, por tema, con la lección que explica cada fila |
 | [`docs/Temario.md`](docs/Temario.md) | Temario por lección: mapeo Java → Kotlin, trampas, versión, caso y ⚡ (completo y revisado; el anterior, en [`docs/archive/`](docs/archive/Temario-v1.md)) |
 | [`docs/lessons/`](docs/lessons/README.md) | Guías de lección: por dónde leer cada lección con código, qué archivo muestra qué y qué prueba lo demuestra |

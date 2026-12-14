@@ -17,7 +17,7 @@
     - [B4 en detalle](#b4-en-detalle)
     - [B3 en detalle](#b3-en-detalle)
     - [B2 en detalle](#b2-en-detalle)
-  - [Fase C · Cierre del curso](#fase-c--cierre-del-curso)
+  - [Cierre del curso](#cierre-del-curso)
   - [Secciones](#secciones)
   - [Lecciones](#lecciones)
     - [tutorials](#tutorials)
@@ -44,7 +44,7 @@
 <!-- /toc -->
 
 Bitácora de avance: qué está creado y qué falta, sección por sección y lección por lección. Se actualiza cada vez
-que se termina algo. Lo que falta está en [Fase C · Cierre del curso](#fase-c--cierre-del-curso) (plan en [`docs/Plan-Cierre.md`](docs/Plan-Cierre.md)); las decisiones, en [`docs/Decisions.md`](docs/Decisions.md).
+que se termina algo. Lo que falta está en [Cierre del curso](#cierre-del-curso) (fases C, D y E; plan en [`docs/Plan-Cierre.md`](docs/Plan-Cierre.md)); las decisiones, en [`docs/Decisions.md`](docs/Decisions.md).
 
 **Leyenda:** ✅ listo · 🟡 en progreso · ⬜️ pendiente · ➖ no aplica
 
@@ -74,8 +74,8 @@ que se termina algo. Lo que falta está en [Fase C · Cierre del curso](#fase-c-
 | `docs/Casos.md` | ✅ | `LISTO` | Diseño de los casos Banco y Mercado y su puente; se revisa al implementar |
 | `docs/Rutas.md` | ✅ | `LISTO` | 10 rutas de estudio por objetivo; se actualiza al nacer cada lección (sus marcas **(Bn)**) |
 | `docs/EffectiveKotlin.md` | ✅ | `LISTO` | *Effective Java* revisado en Kotlin, con enlaces a las lecciones (B9) |
-| `docs/Plan-Cierre.md` | ✅ | `LISTO` | Plan de la fase C (base a 2.5 y soluciones en la rama `solutions`), con sus tandas (2026-12-14) |
-| `docs/Propuesta-14-19.md` | 🟡 | `EN CREACIÓN` | Borrador de las secciones 14 a 19, sin aprobar; fuera del plan de cierre |
+| `docs/Plan-Cierre.md` | ✅ | `LISTO` | Plan de cierre: fase C (base a 2.5 y soluciones en la rama `solutions`), D (móvil pendiente) y E (secciones 14 a 19, por definir), con sus tandas (2026-12-14) |
+| `docs/Propuesta-14-19.md` | 🟡 | `EN CREACIÓN` | Borrador de las secciones 14 a 19, sin aprobar; al aprobarse llena la fase E del plan de cierre |
 | `docs/JavaToKotlin.md` | ✅ | `LISTO` | Chuleta Java → Kotlin sacada de `docs/Temario.md`, por tema y con la lección de cada fila (2026-12-14) |
 | `CLAUDE.md` | ✅ | `LISTO` | Reescrito en A9: documentos y reglas de sincronía, versiones, arquitectura, niveles, leyenda, git |
 | Compose de PostgreSQL 17.2, MySQL 8.4.3 y Valkey 9.2.2 | ✅ | `LISTO` | `docker/postgres`, `docker/mysql`, `docker/valkey` (B6′) |
@@ -139,7 +139,7 @@ empezar cada fase, sin subir nada que ya estuviera fijado.
   abrir el track como proyecto aparte o trabajarlo solo por CLI y contenedor.
 - ✅ **Móvil medido en B7:** AGP 9.5.3 acepta Gradle 9.9.1 y el target iOS compila y prueba con Xcode 27.2. Queda
   abierto solo el emulador: la imagen del AVD `Medium_Phone_2` estaba incompleta, así que las pruebas instrumentadas
-  compilan pero no se corrieron (decisión 38: lo hace el usuario al estudiar móvil).
+  compilan pero no se corrieron (fase D, decisión 38: lo hace el usuario al estudiar móvil).
 - ✅ **Versiones de `13-spring-api` fijadas en B6′:** Spring Boot 4.2.0 (Spring 7.1), `@Retryable` en el núcleo (sin
   Spring Retry), springdoc 3.3.0, EhCache 3.12.0, Caffeine 3.3.1, Resilience4j 2.4.0 y Valkey 9.2.2. La caché asíncrona
   del sabor `reactive` es Caffeine (EhCache por JCache queda en `mvc`, síncrona).
@@ -305,21 +305,35 @@ en el enunciado y sin prueba provista; 🎤 como etiqueta (unos 6 por lección);
 
 [↑ Volver al índice](#índice)
 
-## Fase C · Cierre del curso
+## Cierre del curso
 
-⬜️ **Pendiente**, para una sesión nueva: el plan completo, con decisiones y tandas, está en
-[`docs/Plan-Cierre.md`](docs/Plan-Cierre.md) (decisiones 36 a 38). La propuesta de las secciones 14 a 19 no entra.
+⬜️ **Pendiente.** El plan, con decisiones y tandas, está en [`docs/Plan-Cierre.md`](docs/Plan-Cierre.md) (decisiones
+36 a 39).
 
 | Fase | Qué entrega | Tandas | Condición | Estado |
 |---|---|---|---|---|
 | C1 · Base a Kotlin 2.5 | Secciones del composite, móvil y 🐉 en el último 2.5.x, con el plugin FIR adaptado y los documentos al día | C1.1 (medir y confirmar) a C1.4 | La línea 2.5 sigue estable al empezar (2.5.0 lo es desde el 2 de diciembre de 2026) | ⬜️ `PENDIENTE` |
 | C2 · Soluciones | Todos los ejercicios, los ⚡, los tutoriales y los dos 🐉 resueltos en la rama `solutions`; `main` sigue sin soluciones | C2.1 a C2.26 | Después de `phase-c1` | ⬜️ `PENDIENTE` |
+| D · Móvil pendiente | `12-android` sobre el dominio de `11 · shared` y la prueba instrumentada corrida en el emulador; lo hace el usuario | D1, D2 | Cuando el usuario llegue a la ruta móvil; no depende de C | ⬜️ `PENDIENTE` |
+| E · Secciones 14 a 19 | Por definir | Por definir | Que se apruebe [`docs/Propuesta-14-19.md`](docs/Propuesta-14-19.md) | ⬜️ por definir |
 
-**Fuera del plan (decisión 38), al estudiar móvil:**
+**Fase D, paso a paso:**
 
-- [ ] Que `12-android` use el dominio de `11 · shared` en vez de sus copias en `:cases`.
-- [ ] Correr `cd 12-android && ./gradlew :androidtesting:connectedDebugAndroidTest` con la imagen android-36 del AVD
-      `Medium_Phone_2` reinstalada.
+- [ ] D1 · Que `12-android` use el dominio de `11 · shared` en vez de sus copias en `:cases`.
+- [ ] D2 · Correr `cd 12-android && ./gradlew :androidtesting:connectedDebugAndroidTest` con la imagen android-36 del
+      AVD `Medium_Phone_2` reinstalada.
+
+**Fase E, por definir** (se llena al aprobar la propuesta):
+
+| Sección | Lecciones | Tandas | Estado |
+|---|---|---|---|
+| `14-messaging` | Por definir | Por definir | ⬜️ por definir |
+| `15-distributed` | Por definir | Por definir | ⬜️ por definir |
+| `16-performance` | Por definir | Por definir | ⬜️ por definir |
+| `17-native` | Por definir | Por definir | ⬜️ por definir |
+| `18-ai` | Por definir | Por definir | ⬜️ por definir |
+| `19-concurrency-lab` | Por definir | Por definir | ⬜️ por definir |
+| 🐉 de la fase E | Por definir | Por definir | ⬜️ por definir |
 
 ---
 
@@ -1162,7 +1176,12 @@ contrato (`contract`) lo pasan los dos sabores.
 - **2026-12-14** · **Plan de cierre:** [`docs/Plan-Cierre.md`](docs/Plan-Cierre.md) con las decisiones del usuario
   (36 a 38): fase C1, la base sube a Kotlin 2.5 si sigue estable; fase C2, Claude escribe todas las soluciones en la
   rama `solutions` (`main` sigue sin ellas); lo móvil pendiente lo hace el usuario al estudiar móvil. Checklist al día:
-  la sección [Fase C](#fase-c--cierre-del-curso), las filas del composite y de las guías (85), los riesgos de móvil,
+  la sección [Cierre del curso](#cierre-del-curso), las filas del composite y de las guías (85), los riesgos de móvil,
   la introducción de «Lecciones» y el conteo de pruebas en rojo del 🐉 1.
+- **2026-12-14** · **Plan de cierre, fases D y E:** lo móvil pendiente pasa a ser la fase D (D1: `12-android` sobre
+  el dominio de `11 · shared`; D2: la prueba instrumentada en el AVD `Medium_Phone_2`), que hace el usuario al estudiar
+  móvil (decisión 38), y las secciones 14 a 19 entran como fase E por definir (decisión 39): se llena al aprobar la
+  propuesta, cuyo orden sugerido pasa de B11 a E. La sección del checklist ahora se llama
+  [Cierre del curso](#cierre-del-curso).
 
 [↑ Volver al índice](#índice)

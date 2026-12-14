@@ -55,7 +55,8 @@ El avance y el orden de lo que falta están en [`CHECKLIST.md`](../CHECKLIST.md#
 | 27 | Todo documento `.md` (menos `CLAUDE.md` y `docs/archive/`) empieza con un índice de todos sus encabezados y cierra cada sección con «↑ Volver al índice»; lo genera `scripts/toc.py` entre `<!-- toc -->` y `<!-- /toc -->` (anclas como las de GitHub) y `--check` lo verifica, con las anclas internas. Reemplaza los «Salto rápido» hechos a mano | ✅ 13 dic 2026 |
 | 36 | **Fase C1 (cierre):** la base sube a Kotlin 2.5 (el último parche 2.5.x medido al empezar, si sigue estable) antes de escribir soluciones; la lista de versiones compatibles se confirma con el usuario. Plan en [`Plan-Cierre.md`](Plan-Cierre.md) | 🗓️ planeado 14 dic 2026 |
 | 37 | **Fase C2 (cierre):** Claude escribe las soluciones de todos los ejercicios, los ⚡, los tutoriales y los dos 🐉, en la rama `solutions` (convención `practice/ExNN<Name>.kt`); `main` sigue sin soluciones, así que la regla «sin soluciones» (decisión 3) vale para `main` | 🗓️ planeado 14 dic 2026 |
-| 38 | Lo móvil pendiente (que `12-android` use el dominio de `11 · shared` y correr la prueba instrumentada en el emulador) lo hace el usuario al estudiar móvil, fuera del plan de cierre | ✅ 14 dic 2026 |
+| 38 | **Fase D (cierre):** lo móvil pendiente (que `12-android` use el dominio de `11 · shared` y correr la prueba instrumentada en el emulador) lo hace el usuario al estudiar móvil, en `main`; no depende de C | 🗓️ planeado 14 dic 2026 |
+| 39 | **Fase E (cierre):** las secciones 14 a 19 entran al plan como por definir; se llenan (tandas, versiones, conteos) cuando se apruebe [`Propuesta-14-19.md`](Propuesta-14-19.md), cuyo orden sugerido pasa a llamarse E.1 a E.12 | 🗓️ por definir, 14 dic 2026 |
 
 El punto 7 importa: si mover y actualizar van juntos, cuando algo falle no se sabe si fue el movimiento o la
 versión. Además, la lista de lo que se rompe al pasar de 1.9.22 a 2.x sirve de contenido para el track de 1.9.

@@ -6,7 +6,7 @@
 - [Propuesta: secciones 14 a 19](#propuesta-secciones-14-a-19)
   - [Resumen](#resumen)
   - [Planificación](#planificación)
-    - [Orden propuesto (fase B11)](#orden-propuesto-fase-b11)
+    - [Orden propuesto (fase E)](#orden-propuesto-fase-e)
     - [Infraestructura nueva](#infraestructura-nueva)
     - [Versiones a medir ⚠️](#versiones-a-medir-️)
   - [14 · `14-messaging` — Eventos y mensajería](#14--14-messaging--eventos-y-mensajería)
@@ -82,25 +82,25 @@ Son 30 lecciones, unos 1 200 ejercicios, 30 ⚡ y 2 🐉. Las
 
 ## Planificación
 
-### Orden propuesto (fase B11)
+### Orden propuesto (fase E)
 
-La fase B11 empezaría cuando termine B10. Las secciones independientes van primero para que las que dependen de
+La fase E (ver [`Plan-Cierre.md`](Plan-Cierre.md)) empezaría cuando se apruebe esta propuesta. Las secciones independientes van primero para que las que dependen de
 Spring y Kafka encuentren todo listo:
 
 | Tanda | Contenido | Por qué en ese orden |
 |---|---|---|
-| B11.1 | `19-concurrency-lab` completa | Solo depende de `01` y `02`; refuerza lo que viene después |
-| B11.2 | `16-performance`: `jmh`, `allocation`, `profiling` | Independiente; las mediciones sirven de referencia a `nativeimage` |
-| B11.3 | `14-messaging`: `kafka`, `rabbitmq` | Primera sección con brokers en Docker: log y cola de trabajo, uno al lado del otro |
-| B11.4 | `14-messaging`: `jms`, `cloudqueues` | JMS y los emuladores; el mismo evento del Banco en cada broker para comparar garantías |
-| B11.5 | `14-messaging`: `outbox`, `inbox` | Usa el ledger de `13-spring-api` como modelo (copia mínima, decisión 22); el *relay* publica en Kafka y en RabbitMQ; primera vez con Debezium |
-| B11.6 | `14-messaging`: `choreography`, `eventsourcing` | La coreografía reusa el outbox y el inbox de la tanda anterior |
-| B11.7 | `15-distributed`: `grpc`, `graphql` | gRPC con `Flow` y GraphQL con `suspend` |
-| B11.8 | `15-distributed`: `observability`, `saga` (+ las candidatas que se aprueben) | Necesita Kafka (14) y dos servicios (`grpc`); `saga` se compara con `14 · choreography` |
-| B11.9 | `16-performance`: `nativeimage` + `17-native` | Los dos builds más pesados juntos (GraalVM y Kotlin/Native) |
-| B11.10 | `18-ai`: `ml`, `deeplearning` | Aprendizaje automático clásico y redes: envejece más despacio que la parte de LLMs |
-| B11.11 | `18-ai`: `llmclient`, `springai`, `rag`, `agents`, `mcp` | Al final: es lo que más rápido envejece; se miden las versiones el mismo día |
-| B11.12 | Los dos 🐉 y el cierre | Cruzan secciones; cierre con tag `phase-b11` |
+| E.1 | `19-concurrency-lab` completa | Solo depende de `01` y `02`; refuerza lo que viene después |
+| E.2 | `16-performance`: `jmh`, `allocation`, `profiling` | Independiente; las mediciones sirven de referencia a `nativeimage` |
+| E.3 | `14-messaging`: `kafka`, `rabbitmq` | Primera sección con brokers en Docker: log y cola de trabajo, uno al lado del otro |
+| E.4 | `14-messaging`: `jms`, `cloudqueues` | JMS y los emuladores; el mismo evento del Banco en cada broker para comparar garantías |
+| E.5 | `14-messaging`: `outbox`, `inbox` | Usa el ledger de `13-spring-api` como modelo (copia mínima, decisión 22); el *relay* publica en Kafka y en RabbitMQ; primera vez con Debezium |
+| E.6 | `14-messaging`: `choreography`, `eventsourcing` | La coreografía reusa el outbox y el inbox de la tanda anterior |
+| E.7 | `15-distributed`: `grpc`, `graphql` | gRPC con `Flow` y GraphQL con `suspend` |
+| E.8 | `15-distributed`: `observability`, `saga` (+ las candidatas que se aprueben) | Necesita Kafka (14) y dos servicios (`grpc`); `saga` se compara con `14 · choreography` |
+| E.9 | `16-performance`: `nativeimage` + `17-native` | Los dos builds más pesados juntos (GraalVM y Kotlin/Native) |
+| E.10 | `18-ai`: `ml`, `deeplearning` | Aprendizaje automático clásico y redes: envejece más despacio que la parte de LLMs |
+| E.11 | `18-ai`: `llmclient`, `springai`, `rag`, `agents`, `mcp` | Al final: es lo que más rápido envejece; se miden las versiones el mismo día |
+| E.12 | Los dos 🐉 y el cierre | Cruzan secciones; cierre con tag `phase-e` |
 
 Cada tanda termina con commit + tag (`b11-batchN`) y pruebas con todas las bases y contenedores arriba, sin SKIPPED.
 
@@ -1098,7 +1098,7 @@ Si alguna sección no convence, estas pueden ocupar su número:
 ## Pendiente de decidir
 
 1. Qué secciones entran y si alguna se reemplaza por una alternativa.
-2. El orden de la fase B11 (la tabla de arriba es una sugerencia).
+2. El orden de la fase E (la tabla de arriba es una sugerencia).
 3. `18-ai`: si entra, con qué proveedor corre la demo real (las pruebas no dependen de ninguno); si sus siete
    lecciones se parten en dos secciones (LLMs y ML), y Tribuo (Apache 2) o Smile (GPL desde la 3.0 ⚠️).
 4. `17-native`: qué *targets* (¿solo el de la máquina, o también `linuxX64` en contenedor?).

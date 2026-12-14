@@ -14,7 +14,7 @@ The repo is **public on GitHub**: never mention specific companies, clients or h
 docs, tests, exercises, commit messages).
 
 The migration (phase A and B0: monorepo, Kotlin 2.x, legacy track 19, the cases, the syllabus, the guides) is done and
-its plan was deleted (tag `migration-closed`). Phase B (new content) is complete (2026-12-13); what remains is phase C in `docs/Plan-Cierre.md` (base to Kotlin 2.5, then solutions on the `solutions` branch).
+its plan was deleted (tag `migration-closed`). Phase B (new content) is complete (2026-12-13); what remains is in `docs/Plan-Cierre.md`: phase C (base to Kotlin 2.5, then solutions on the `solutions` branch), D (pending mobile work, done by the user) and E (sections 14–19, to be defined).
 
 ## Documents and what each one owns
 
@@ -28,10 +28,10 @@ its plan was deleted (tag `migration-closed`). Phase B (new content) is complete
 | `docs/Casos.md` | The two case studies (Bank: ledger/transfers/reconciliation; Market: ticks/candles/order book/P&L) and which lesson uses which |
 | `docs/Rutas.md` | Study paths by goal (short = the 🎯 route, language, backend without Spring, Spring reactive, Spring MVC, mobile, concurrency, legacy, interview, full): lessons, order and how much of each |
 | `docs/EffectiveKotlin.md` | Effective Java items mapped to Kotlin idioms, traps and the course lessons that show them |
-| `docs/Plan-Cierre.md` | The course-closing plan (phase C): base to Kotlin 2.5 (C1), then every solution on the `solutions` branch (C2); `main` never gets solutions |
+| `docs/Plan-Cierre.md` | The course-closing plan: phase C (base to Kotlin 2.5, then every solution on the `solutions` branch; `main` never gets solutions), D (pending mobile work) and E (sections 14–19, to be defined) |
 | `docs/JavaToKotlin.md` | The cross-cutting Java 21 → Kotlin cheat sheet, by topic, each row linked to the lesson guide that explains it |
 | `docs/Temario.md` | Per-lesson syllabus (Java → Kotlin mapping, traps); rewritten in phase B0 |
-| `docs/Propuesta-14-19.md` | Draft (not approved) of sections 14–19: planning (phase B11), code per lesson, exercise and project ideas. Once approved it moves into `Temario.md`/`CHECKLIST.md`/`Rutas.md` and this file goes to `docs/archive/` |
+| `docs/Propuesta-14-19.md` | Draft (not approved) of sections 14–19: planning (phase E of `docs/Plan-Cierre.md`, still to be defined), code per lesson, exercise and project ideas. Once approved it moves into `Temario.md`/`CHECKLIST.md`/`Rutas.md` and this file goes to `docs/archive/` |
 | `docs/archive/` | Closed material: syllabus v1, the B0 batch plan `Temario-Plan.md` (lesson template, measured version tags from `scripts/version-probes.sh`) and its prompt |
 | `docs/lessons/` | One guide per lesson with code (`<section>/NN-<subpackage>.md`): reading order, file → symbols → test map, how to run, status. Index and rules in `docs/lessons/README.md`, template in `_template.md` |
 | `22-legacy-kotlin19/docs/k2-notes.md` | What actually changed when the base moved from 1.9.22 (K1) to 2.4.21 (K2) |
