@@ -204,7 +204,8 @@ Los dos validan el SQL al compilar. En `12-android` aparece Room (`androiddata`)
 
 - **Hecho:** código y 10 pruebas (SQLite en memoria y en archivo, sin Docker); 40 ejercicios más el ⚡ (6 🎤; B8, tanda
   1); 0 resueltos en `practice/`.
-- **Falta:** que `11-multiplatform` (`shared`, B7) use esta capa sin cambios, como pide el ⚡.
+- **Falta:** nada de esta lección. `11 · shared` (B7) copió estos `.sq` a `commonMain`: compilan sin cambios salvo
+  `Watchlist.sq` (`AS java.math.BigDecimal` pasa a `AS Cents`).
 
 [home]: https://sqldelight.github.io/sqldelight/latest/
 [jvm]: https://sqldelight.github.io/sqldelight/latest/jvm_sqlite/

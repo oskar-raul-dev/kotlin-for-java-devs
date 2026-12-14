@@ -200,7 +200,7 @@ después el refactor, con las mismas pruebas en verde antes y después. → [Cha
 
 - **Hecho:** código y 11 pruebas; 40 ejercicios más el ⚡ (6 🎤; B9, tanda 1) con su material
   (`LegacyTransferService`); 0 resueltos en `practice/`.
-- **Falta:** `docs/EffectiveKotlin.md` (B9, tanda 3).
+- **Falta:** nada de esta lección; [`docs/EffectiveKotlin.md`](../../EffectiveKotlin.md) ya existe (B9, tanda 3).
 
 [idioms]: https://kotlinlang.org/docs/idioms.html
 [conventions]: https://kotlinlang.org/docs/coding-conventions.html

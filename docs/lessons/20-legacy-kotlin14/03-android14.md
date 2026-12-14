@@ -172,7 +172,8 @@ cd 20-legacy-kotlin14 && sdk env && ./gradlew test --tests '*.android14.*'    # 
 ## Estado
 
 - **Hecho:** código y 6 pruebas; 40 ejercicios más el ⚡ (6 🎤; B5, tanda 2); 0 resueltos en `practice/`.
-- **Falta:** la verificación del ⚡ en `12-android` con Robolectric (fase B7).
+- **Falta:** nada: el ⚡ quedó verificado en B7 (la pantalla con ViewBinding compila en `12-android` y pasa en
+  Robolectric; la versión con *synthetics* es de lectura, porque no hay `kotlin-android-extensions` para Kotlin 2.4).
 
 [whatsnew1420]: https://kotlinlang.org/docs/whatsnew1420.html
 [viewbinding]: https://developer.android.com/topic/libraries/view-binding

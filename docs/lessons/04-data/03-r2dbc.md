@@ -173,7 +173,7 @@ que no encuentra su resolvedor DNS nativo; `simplelogger.properties` lo silencia
 
 - **Hecho:** código y 30 pruebas (10 × 3 motores; H2 sin Docker); 40 ejercicios más el ⚡ (6 🎤; B6, tanda 1); 0
   resueltos en `practice/`.
-- **Falta:** los adaptadores de Exposed y jOOQ del ⚡, cuando existan sus lecciones (B8).
+- **Falta:** nada de esta lección; `exposed` y `jooq` ya existen (B8), así que el ⚡ de los cinco accesos se puede hacer.
 
 [spec]: https://r2dbc.io/spec/1.0.0.RELEASE/spec/html/
 [r2dbc-io]: https://r2dbc.io/
