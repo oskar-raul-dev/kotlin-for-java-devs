@@ -17,6 +17,7 @@
     - [B4 en detalle](#b4-en-detalle)
     - [B3 en detalle](#b3-en-detalle)
     - [B2 en detalle](#b2-en-detalle)
+  - [Fase C · Cierre del curso](#fase-c--cierre-del-curso)
   - [Secciones](#secciones)
   - [Lecciones](#lecciones)
     - [tutorials](#tutorials)
@@ -43,7 +44,7 @@
 <!-- /toc -->
 
 Bitácora de avance: qué está creado y qué falta, sección por sección y lección por lección. Se actualiza cada vez
-que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las decisiones, en [`docs/Decisions.md`](docs/Decisions.md).
+que se termina algo. Lo que falta está en [Fase C · Cierre del curso](#fase-c--cierre-del-curso) (plan en [`docs/Plan-Cierre.md`](docs/Plan-Cierre.md)); las decisiones, en [`docs/Decisions.md`](docs/Decisions.md).
 
 **Leyenda:** ✅ listo · 🟡 en progreso · ⬜️ pendiente · ➖ no aplica
 
@@ -57,7 +58,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 |---|---|---|---|
 | Repositorio git | ✅ | `LISTO` | Rama `main`, usuario local; remoto `origin` en GitHub; tags `baseline-1.9.22`, `monorepo-1.9.22`, `monorepo-2.4.21` y `legacy-kotlin19` |
 | `.gitignore` del ecosistema Java/JVM | ✅ | `LISTO` | El de `java-champion-review`, con `.idea/` completo ignorado |
-| Gradle Wrapper 9.9.1 + composite build | ✅ | `LISTO` | `01-language`, `02-coroutines`, `03-reactive`, `04-data`, `09-spring`, `10-ktor` y `13-spring-api`; `./gradlew test` en verde |
+| Gradle Wrapper 9.9.1 + composite build | ✅ | `LISTO` | `01-language` a `10-ktor`, `13-spring-api` y `25-interview` (12 secciones); fuera quedan los tracks legacy, `11-multiplatform`, `12-android`, `26-kotlin-next` y `27-dragons`; `./gradlew test` en verde (773 pruebas) |
 | Kotlin 2.x en la base | ✅ | `LISTO` | Kotlin 2.4.21, Gradle 9.9.1 (A7) |
 | `.sdkmanrc` | ✅ | `LISTO` | Raíz, `22-legacy-kotlin19` (Zulu 21.0.8) `20-legacy-kotlin14` (Zulu 11.0.32) y `21-legacy-kotlin16` (Zulu 17.0.16) listos |
 | Proyecto de IntelliJ (`.idea/`) | ✅ | `LISTO` | Ignorado por git; composite importado con `01-language` y `04-data` como builds incluidos |
@@ -65,7 +66,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 | `README.md` (índice general) | ✅ | `LISTO` | Documentos, requisitos, IDE y terminal, índice de secciones, tracks legacy, convenciones (A9) |
 | `CHECKLIST.md` | ✅ | `LISTO` | Este archivo |
 | `docs/Decisions.md` | ✅ | `LISTO` | Las decisiones del curso con su fecha; reemplaza al plan de migración, cerrado y borrado el 2026-11-22 (tag `migration-closed`) |
-| `docs/lessons/` (guías de estudio) | ✅ | `LISTO` | Índice, reglas, plantilla y 26 guías de estudio (teoría, mapa del código y fuentes verificadas), en `docs/lessons/<sección>/NN-<lección>.md` (B0″); `scripts/check-guide-links.sh` |
+| `docs/lessons/` (guías de estudio) | ✅ | `LISTO` | Índice, reglas, plantilla y 85 guías de estudio, una por lección con código (teoría, mapa del código y fuentes verificadas), en `docs/lessons/<sección>/NN-<lección>.md` (B0″); `scripts/check-guide-links.sh` |
 | `docs/Temario.md` | ✅ | `LISTO` | Las 88 entradas, los dos 🐉 y la trazabilidad (tandas 0 a 10), revisado con el usuario (B0 cerrado). El anterior, en `docs/archive/Temario-v1.md` |
 | `docs/archive/Temario-Plan.md` y `docs/archive/prompts/temario-tanda.md` | ✅ | `LISTO` | Archivados al cerrar B0. Plan de B0 (plantilla, 11 tandas, versiones medidas) y prompt maestro por tanda |
 | `docs/Versions.md` | ✅ | `LISTO` | Versiones de la base, por sección y de los tracks; cómo actualizar |
@@ -73,6 +74,8 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 | `docs/Casos.md` | ✅ | `LISTO` | Diseño de los casos Banco y Mercado y su puente; se revisa al implementar |
 | `docs/Rutas.md` | ✅ | `LISTO` | 10 rutas de estudio por objetivo; se actualiza al nacer cada lección (sus marcas **(Bn)**) |
 | `docs/EffectiveKotlin.md` | ✅ | `LISTO` | *Effective Java* revisado en Kotlin, con enlaces a las lecciones (B9) |
+| `docs/Plan-Cierre.md` | ✅ | `LISTO` | Plan de la fase C (base a 2.5 y soluciones en la rama `solutions`), con sus tandas (2026-12-14) |
+| `docs/Propuesta-14-19.md` | 🟡 | `EN CREACIÓN` | Borrador de las secciones 14 a 19, sin aprobar; fuera del plan de cierre |
 | `docs/JavaToKotlin.md` | ✅ | `LISTO` | Chuleta Java → Kotlin sacada de `docs/Temario.md`, por tema y con la lección de cada fila (2026-12-14) |
 | `CLAUDE.md` | ✅ | `LISTO` | Reescrito en A9: documentos y reglas de sincronía, versiones, arquitectura, niveles, leyenda, git |
 | Compose de PostgreSQL 17.2, MySQL 8.4.3 y Valkey 9.2.2 | ✅ | `LISTO` | `docker/postgres`, `docker/mysql`, `docker/valkey` (B6′) |
@@ -122,9 +125,9 @@ legacy, web y móvil) y deja lo transversal al final; las decisiones, en [`docs/
 | B9 · Diseño, build y entrevistas | `07-design`, `08-build`, `25-interview` y `docs/EffectiveKotlin.md` | 10 | — | Arrow 2.3.0, detekt 1.23.8, ktlint-gradle 15.0.1 (ktlint 1.8.0), Kover 0.9.11, Dokka 2.3.1, Shadow 9.6.1, GraalVM Native Build Tools 1.1.21, GraalVM CE 21.0.2 (fijadas) | ✅ |
 | B10 · Cierre | Los dos 🐉 y `26-kotlin-next` cuando Kotlin 2.5 salga estable | 1 + 2 🐉 | B2–B9 | Kotlin 2.5.0 (solo en `26-kotlin-next`; estable desde el 2 de diciembre de 2026) | ✅ |
 
-**Total:** 12 lecciones que rehacer (B2), 71 nuevas (B3–B10) y los dos sabores de `13-spring-api`, más los dos 🐉. Las versiones se fijan en
-[`docs/Versions.md`](docs/Versions.md) al empezar cada fase, sin subir nada que ya esté fijado. Del orden de 2,500
-ejercicios a 30 por lección: por eso va por fases.
+**Total:** 12 lecciones rehechas (B2), 71 nuevas (B3–B10) y los dos sabores de `13-spring-api`, más los dos 🐉: 88
+lecciones con código y 3484 ejercicios (README). Las versiones se fijaron en [`docs/Versions.md`](docs/Versions.md) al
+empezar cada fase, sin subir nada que ya estuviera fijado.
 
 [↑ Volver al índice](#índice)
 
@@ -134,8 +137,9 @@ ejercicios a 30 por lección: por eso va por fases.
   Spring Boot 2.7.18 en el 16.
 - **IntelliJ y Gradle viejo**: puede que un IntelliJ actual no importe bien un proyecto con Gradle 6.8. Alternativa:
   abrir el track como proyecto aparte o trabajarlo solo por CLI y contenedor.
-- **Android** necesita Android SDK y emulador, y su AGP fija la versión de Gradle (AGP 9.0 exige Gradle 9.1+).
-  **iOS** necesita Xcode; sin él, KMP se hace con targets desktop y wasm.
+- ✅ **Móvil medido en B7:** AGP 9.5.3 acepta Gradle 9.9.1 y el target iOS compila y prueba con Xcode 27.2. Queda
+  abierto solo el emulador: la imagen del AVD `Medium_Phone_2` estaba incompleta, así que las pruebas instrumentadas
+  compilan pero no se corrieron (decisión 38: lo hace el usuario al estudiar móvil).
 - ✅ **Versiones de `13-spring-api` fijadas en B6′:** Spring Boot 4.2.0 (Spring 7.1), `@Retryable` en el núcleo (sin
   Spring Retry), springdoc 3.3.0, EhCache 3.12.0, Caffeine 3.3.1, Resilience4j 2.4.0 y Valkey 9.2.2. La caché asíncrona
   del sabor `reactive` es Caffeine (EhCache por JCache queda en `mvc`, síncrona).
@@ -301,6 +305,26 @@ en el enunciado y sin prueba provista; 🎤 como etiqueta (unos 6 por lección);
 
 [↑ Volver al índice](#índice)
 
+## Fase C · Cierre del curso
+
+⬜️ **Pendiente**, para una sesión nueva: el plan completo, con decisiones y tandas, está en
+[`docs/Plan-Cierre.md`](docs/Plan-Cierre.md) (decisiones 36 a 38). La propuesta de las secciones 14 a 19 no entra.
+
+| Fase | Qué entrega | Tandas | Condición | Estado |
+|---|---|---|---|---|
+| C1 · Base a Kotlin 2.5 | Secciones del composite, móvil y 🐉 en el último 2.5.x, con el plugin FIR adaptado y los documentos al día | C1.1 (medir y confirmar) a C1.4 | La línea 2.5 sigue estable al empezar (2.5.0 lo es desde el 2 de diciembre de 2026) | ⬜️ `PENDIENTE` |
+| C2 · Soluciones | Todos los ejercicios, los ⚡, los tutoriales y los dos 🐉 resueltos en la rama `solutions`; `main` sigue sin soluciones | C2.1 a C2.26 | Después de `phase-c1` | ⬜️ `PENDIENTE` |
+
+**Fuera del plan (decisión 38), al estudiar móvil:**
+
+- [ ] Que `12-android` use el dominio de `11 · shared` en vez de sus copias en `:cases`.
+- [ ] Correr `cd 12-android && ./gradlew :androidtesting:connectedDebugAndroidTest` con la imagen android-36 del AVD
+      `Medium_Phone_2` reinstalada.
+
+---
+
+[↑ Volver al índice](#índice)
+
 ## Secciones
 
 | Sección | Estructura | Build base | Código | Pruebas | Ejercicios | Tutorial / docs | Estado |
@@ -329,8 +353,9 @@ en el enunciado y sin prueba provista; 🎤 como etiqueta (unos 6 por lección);
 
 ## Lecciones
 
-Las 12 lecciones con código ya están en los casos y tienen su guía de estudio; quedan 🟡 hasta llevar sus
-ejercicios a la escala nueva (B2). La columna **Fase** dice en qué fase nace o se completa cada lección.
+Las 88 lecciones con código están `LISTO`: código en los casos, pruebas, 40 ejercicios más su ⚡ y guía de estudio.
+La columna **Fase** dice en qué fase nació o se completó cada lección. Sus soluciones llegan en la fase C2, en la rama
+`solutions` ([plan](docs/Plan-Cierre.md)).
 
 [↑ Volver al índice](#índice)
 
@@ -568,8 +593,8 @@ contrato (`contract`) lo pasan los dos sabores.
 
 | Proyecto | Fase | Estado |
 |---|---|---|
-| Mini `kotlinx.coroutines` (`02` + `06`) — arnés en `27-dragons/01-mini-coroutines` (18 pruebas en rojo a propósito) | B10 | `LISTO` (sin solución, como todo ejercicio) |
-| Producto full-stack de finanzas: backend + cliente KMP (`04` + `09`/`10` + `11`/`12` + `08`) — arnés en `27-dragons/02-fullstack` (8 pruebas en rojo a propósito) | B10 | `LISTO` (sin solución, como todo ejercicio) |
+| Mini `kotlinx.coroutines` (`02` + `06`) — arnés en `27-dragons/01-mini-coroutines` (16 de sus 18 pruebas en rojo a propósito) | B10 | `LISTO` (sin solución, como todo ejercicio) |
+| Producto full-stack de finanzas: backend + cliente KMP (`04` + `09`/`10` + `11`/`12` + `08`) — arnés en `27-dragons/02-fullstack` (sus 8 pruebas en rojo a propósito) | B10 | `LISTO` (sin solución, como todo ejercicio) |
 
 [↑ Volver al índice](#índice)
 
@@ -1134,5 +1159,10 @@ contrato (`contract`) lo pasan los dos sabores.
 - **2026-12-14** · [`docs/JavaToKotlin.md`](docs/JavaToKotlin.md): la chuleta Java → Kotlin sale de `docs/Temario.md`
   (que ahora la enlaza), agrupada en seis temas y con una columna que enlaza la guía de la lección de cada fila, más
   fuentes de kotlinlang.org. README, `CLAUDE.md` y `docs/EffectiveKotlin.md` apuntan al documento nuevo.
+- **2026-12-14** · **Plan de cierre:** [`docs/Plan-Cierre.md`](docs/Plan-Cierre.md) con las decisiones del usuario
+  (36 a 38): fase C1, la base sube a Kotlin 2.5 si sigue estable; fase C2, Claude escribe todas las soluciones en la
+  rama `solutions` (`main` sigue sin ellas); lo móvil pendiente lo hace el usuario al estudiar móvil. Checklist al día:
+  la sección [Fase C](#fase-c--cierre-del-curso), las filas del composite y de las guías (85), los riesgos de móvil,
+  la introducción de «Lecciones» y el conteo de pruebas en rojo del 🐉 1.
 
 [↑ Volver al índice](#índice)
