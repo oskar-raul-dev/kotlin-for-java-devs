@@ -28,6 +28,7 @@ its plan was deleted (tag `migration-closed`). Phase B (new content) continues; 
 | `docs/Casos.md` | The two case studies (Bank: ledger/transfers/reconciliation; Market: ticks/candles/order book/P&L) and which lesson uses which |
 | `docs/Rutas.md` | Study paths by goal (short = the 🎯 route, language, backend without Spring, Spring reactive, Spring MVC, mobile, concurrency, legacy, interview, full): lessons, order and how much of each |
 | `docs/EffectiveKotlin.md` | Effective Java items mapped to Kotlin idioms, traps and the course lessons that show them |
+| `docs/JavaToKotlin.md` | The cross-cutting Java 21 → Kotlin cheat sheet, by topic, each row linked to the lesson guide that explains it |
 | `docs/Temario.md` | Per-lesson syllabus (Java → Kotlin mapping, traps); rewritten in phase B0 |
 | `docs/Propuesta-14-19.md` | Draft (not approved) of sections 14–19: planning (phase B11), code per lesson, exercise and project ideas. Once approved it moves into `Temario.md`/`CHECKLIST.md`/`Rutas.md` and this file goes to `docs/archive/` |
 | `docs/archive/` | Closed material: syllabus v1, the B0 batch plan `Temario-Plan.md` (lesson template, measured version tags from `scripts/version-probes.sh`) and its prompt |

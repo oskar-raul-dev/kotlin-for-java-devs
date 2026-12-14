@@ -3624,35 +3624,8 @@ sin red exactamente una vez; y el pipeline de CI construye el binario nativo del
 
 ## Chuleta Java → Kotlin
 
-Lo transversal, en una sola tabla (Java 21 a la izquierda). El detalle está en cada lección.
-
-| Java | Kotlin |
-|---|---|
-| `final var x = …` / `var x = …` | `val x = …` / `var x = …` |
-| `@Nullable String` | `String?` — `?.`, `?:`, `!!`, `let` |
-| Package-private por defecto | `public` por defecto; `internal` = visible en el módulo; no hay package-private |
-| `static` / clase utilitaria | Funciones de nivel superior, `object`, `companion object` |
-| `x instanceof Foo f` | `x is Foo` (smart cast) / `x as? Foo` |
-| `switch` con patrones y `when` (21) | `when (x) { is Foo -> … }`; con guardas `is Foo if x.ok ->` `[2.2]` |
-| `cond ? a : b` | `if (cond) a else b` |
-| `for (;;)` | `for (i in 0..<n)` `[1.9]`, `for (i in n downTo 0 step 2)`, `repeat(n)` |
-| Getters/setters | Propiedades (`val`, `var`, `get()`, `private set`) |
-| `record` / Lombok | `data class`; `@JvmRecord` si Java necesita un `record` |
-| `sealed interface … permits` (17) | `sealed interface` (con target 17+ lleva `PermittedSubclasses`) |
-| Builder | Parámetros por defecto + con nombre, o `apply { }` |
-| Utilidades `StringUtils.x(s)` | Funciones de extensión `s.x()` |
-| `Function`, `Supplier`, `Consumer` | `(A) -> B`, `() -> T`, `(T) -> Unit` |
-| Streams + Collectors | Operaciones directas en colecciones / `Sequence` |
-| `Optional<T>` | `T?` |
-| `try-with-resources` | `use { }` |
-| `throws` | Nada (o `@Throws` para Java) |
-| `Foo.class` | `Foo::class` (`KClass`) / `Foo::class.java` |
-| `String.format`, text blocks | Plantillas `"$x"`, raw strings `"""…"""`; `$$"…"` para un `$` literal `[2.2]` |
-| `Objects.equals(a, b)` | `a == b` |
-| `CompletableFuture`, ejecutores | Corrutinas: `suspend`, `launch`/`async`, structured concurrency |
-| Hilos virtuales (21) | Corrutinas, o hilos virtuales desde Kotlin (lección `02 · loom`) |
-| `jshell`, `java Script.java` | Scripts `.main.kts` (el REPL de `kotlinc` no arranca en 2.4) |
-| `UUID.randomUUID()`, `Instant.now()` | Igual desde Kotlin; o `Uuid.random()` `[2.4]` y `Clock.System.now()` `[2.3]` de la stdlib |
+La tabla transversal Java 21 → Kotlin, agrupada por tema y con la lección que explica cada fila, vive en
+[`JavaToKotlin.md`](JavaToKotlin.md). El detalle está en cada lección.
 
 ---
 

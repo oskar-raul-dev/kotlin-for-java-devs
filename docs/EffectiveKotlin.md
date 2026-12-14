@@ -27,7 +27,7 @@ Kotlin, *Effective Kotlin* (Marcin Moskała) sigue una estructura parecida.
 
 **Cómo leerlo:** ✅ = el lenguaje lo resuelve (ya no hay que acordarse) · 🔁 = sigue valiendo, con otra forma · ⚠️ =
 Kotlin agrega una trampa nueva. La columna "En el curso" enlaza la guía de la lección; el temario completo está en
-[`Temario.md`](Temario.md) y la chuleta transversal en su sección [Chuleta Java → Kotlin](Temario.md#chuleta-java--kotlin).
+[`Temario.md`](Temario.md) y la chuleta transversal en [`JavaToKotlin.md`](JavaToKotlin.md).
 
 [↑ Volver al índice](#índice)
 

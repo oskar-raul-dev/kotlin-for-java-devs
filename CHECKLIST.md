@@ -73,7 +73,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 | `docs/Casos.md` | ✅ | `LISTO` | Diseño de los casos Banco y Mercado y su puente; se revisa al implementar |
 | `docs/Rutas.md` | ✅ | `LISTO` | 10 rutas de estudio por objetivo; se actualiza al nacer cada lección (sus marcas **(Bn)**) |
 | `docs/EffectiveKotlin.md` | ✅ | `LISTO` | *Effective Java* revisado en Kotlin, con enlaces a las lecciones (B9) |
-| `docs/JavaToKotlin.md` | ⬜️ | `PENDIENTE` | Sin fase asignada; hoy la chuleta vive en `docs/Temario.md` ("Chuleta Java → Kotlin") |
+| `docs/JavaToKotlin.md` | ✅ | `LISTO` | Chuleta Java → Kotlin sacada de `docs/Temario.md`, por tema y con la lección de cada fila (2026-12-14) |
 | `CLAUDE.md` | ✅ | `LISTO` | Reescrito en A9: documentos y reglas de sincronía, versiones, arquitectura, niveles, leyenda, git |
 | Compose de PostgreSQL 17.2, MySQL 8.4.3 y Valkey 9.2.2 | ✅ | `LISTO` | `docker/postgres`, `docker/mysql`, `docker/valkey` (B6′) |
 | Contenedores de los tracks legacy (`docker/legacy-kotlin/`, `scripts/legacy.sh`) | ✅ | `LISTO` | `k14`/`k16`/`k19` con Temurin 11/17/21 por digest; `k19` probado en Apple Silicon |
@@ -1131,5 +1131,8 @@ contrato (`contract`) lo pasan los dos sabores.
   libres (`14-messaging`, `15-distributed`, `16-performance`, `17-native`, `18-ai`, `19-concurrency-lab`; 23
   lecciones y 2 🐉) con orden propuesto como fase B11, código por lección e ideas de ejercicios. Sin aprobar: no
   entra todavía al temario, la checklist ni las rutas.
+- **2026-12-14** · [`docs/JavaToKotlin.md`](docs/JavaToKotlin.md): la chuleta Java → Kotlin sale de `docs/Temario.md`
+  (que ahora la enlaza), agrupada en seis temas y con una columna que enlaza la guía de la lección de cada fila, más
+  fuentes de kotlinlang.org. README, `CLAUDE.md` y `docs/EffectiveKotlin.md` apuntan al documento nuevo.
 
 [↑ Volver al índice](#índice)
